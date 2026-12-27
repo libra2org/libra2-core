@@ -22,6 +22,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Isolate the toolchain from the runner image
+        shell: bash
+        run: |
+          export RUSTUP_HOME="$RUNNER_TEMP/rustup"
+          echo "RUSTUP_HOME=$RUSTUP_HOME" >> "$GITHUB_ENV"
+          rustup set profile minimal
+          rustup default stable
+
       - name: Install Dependencies
         shell: bash
         run: |

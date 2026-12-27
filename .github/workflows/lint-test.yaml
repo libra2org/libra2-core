@@ -135,8 +135,24 @@ jobs:
   txn-stream-smoke-test:
     needs: file_change_determinator
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_BUILD_JOBS: "3"
+      LIBRA2_DISABLE_TELEMETRY: "1"
+      APTOS_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare the Linux linker and native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lld clang llvm libclang-dev cmake pkg-config libssl-dev libudev-dev libdw-dev libpq-dev protobuf-compiler
+          ld.lld --version
+          protoc --version
       - name: Verify generated defaults, startup and committed stream
         run: |
           cargo test --locked -p libra2-protos --lib txnstream_prost_defaults
