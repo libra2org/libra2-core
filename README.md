@@ -23,6 +23,13 @@ You can learn more about contributing to the Libra2 project by reading our [Cont
 
 Libra2 Core is licensed under [Apache 2.0](https://github.com/libra2org/libra2-core/blob/main/LICENSE).
 
+## Collaborative production lab
+
+The [Genesis 0.4.0 experiment](crates/libra2-genesis/production/README.md)
+runs a disposable seven-validator network with independently signed production
+contracts. Its [matched study](crates/libra2-genesis/production/RESULTS.md)
+found that direct scheduling led on average modeled value.
+
 ## Local Devnet (Single Validator)
 
 Run a local validator node with a faucet for development:

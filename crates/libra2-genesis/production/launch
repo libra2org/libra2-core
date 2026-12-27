@@ -37,6 +37,7 @@ case "${1:-help}" in
       [[ -f "$path" ]] || continue
       dir=$(dirname "$path")
       run audit "$dir"
+      if [[ "${dir##*/}" == joint-demo-* ]];then run test_receipts "$dir";fi
       count=$((count+1))
     done
     test "$count" -gt 0 ;;
@@ -55,4 +56,3 @@ case "${1:-help}" in
     done ;;
   *) echo "Genesis 0.4.0    build demo shocks campaign audit observatory regression seal checksums stop" ;;
 esac
-
