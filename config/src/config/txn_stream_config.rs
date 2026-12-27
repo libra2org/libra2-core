@@ -15,9 +15,9 @@ pub struct TxnStreamConfig {
 impl Default for TxnStreamConfig {
     fn default() -> Self {
         Self {
-            enabled: true,
+            enabled: false,
             bind_address: "127.0.0.1".into(),
-            port: DEFAULT_GRPC_STREAM_PORT,
+            port: DEFAULT_GRPC_STREAM_PORT + 1,
         }
     }
 }

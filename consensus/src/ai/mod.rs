@@ -27,7 +27,9 @@ impl AIPredictor {
     pub fn load<P: AsRef<Path>>(model: P, beta: f32, r_min: f32) -> Result<Self> {
         let model_path = model.as_ref().to_string_lossy().to_string();
         // Capture initial mtime if available
-        let mtime = std::fs::metadata(&model_path).ok().and_then(|m| m.modified().ok());
+        let mtime = std::fs::metadata(&model_path)
+            .ok()
+            .and_then(|m| m.modified().ok());
         Ok(Self {
             beta,
             r_min,
@@ -62,23 +64,37 @@ impl AIPredictor {
     /// - past_lag_count100         in [0..100]
     pub fn responsiveness(&self, features: [f32; 5]) -> Result<f32> {
         use std::io::Read;
-        let Ok(file) = std::fs::File::open(&self.model_path) else {return Ok(safe_default_r())};
-        if !file.metadata()?.is_file() {return Ok(safe_default_r())}
+        let Ok(file) = std::fs::File::open(&self.model_path) else {
+            return Ok(safe_default_r());
+        };
+        if !file.metadata()?.is_file() {
+            return Ok(safe_default_r());
+        }
         let mut data = Vec::new();
         file.take(453).read_to_end(&mut data)?;
-        self.score(features,&data)
+        self.score(features, &data)
     }
-    fn score(&self, x:[f32;5], data:&[u8])->Result<f32>{
-        ensure!((0.0..=1.0).contains(&self.beta) && (0.0..=1.0).contains(&self.r_min),"invalid bounds");
-        if data.len()!=452 || !x.iter().all(|a| (0.0..=1.0).contains(a)){return Ok(safe_default_r())}
-        let w:Vec<_>=data.chunks_exact(4).map(|b| f32::from_le_bytes([b[0],b[1],b[2],b[3]])).collect();
-        if !w.iter().all(|a|a.is_finite() && a.abs()<=1000.0){return Ok(safe_default_r())}
+    fn score(&self, x: [f32; 5], data: &[u8]) -> Result<f32> {
+        ensure!(
+            (0.0..=1.0).contains(&self.beta) && (0.0..=1.0).contains(&self.r_min),
+            "invalid bounds"
+        );
+        if data.len() != 452 || !x.iter().all(|a| (0.0..=1.0).contains(a)) {
+            return Ok(safe_default_r());
+        }
+        let w: Vec<_> = data
+            .chunks_exact(4)
+            .map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+            .collect();
+        if !w.iter().all(|a| a.is_finite() && a.abs() <= 1000.0) {
+            return Ok(safe_default_r());
+        }
         let mut z = w[112];
         for i in 0..16 {
-            let a=(0..5).fold(w[80+i],|v,j| v+w[i*5+j]*x[j]);
-            z+=a.max(0.0)*w[96+i];
+            let a = (0..5).fold(w[80 + i], |v, j| v + w[i * 5 + j] * x[j]);
+            z += a.max(0.0) * w[96 + i];
         }
-        Ok((1.0-self.beta/(1.0+(-z).exp())).clamp(self.r_min,1.0))
+        Ok((1.0 - self.beta / (1.0 + (-z).exp())).clamp(self.r_min, 1.0))
     }
 }
 
@@ -103,19 +119,21 @@ pub fn normalize_features(
 }
 
 /// Safe default: if AI is temporarily unavailable, return r=1.0
-pub fn safe_default_r() -> f32 { 1.0 }
-
+pub fn safe_default_r() -> f32 {
+    1.0
+}
 
 #[cfg(test)]
 mod ai_smoke {
     use super::*;
     #[test]
     fn predictor_runs_and_bounds_r() {
-        let pred = AIPredictor::load("/nonexistent/advisory.weights", 0.5, 0.6).expect("load model");
+        let pred =
+            AIPredictor::load("/nonexistent/advisory.weights", 0.5, 0.6).expect("load model");
         let x = normalize_features(0.4, 120.0, 0.5, 0.10, 5.0);
         let r = pred.responsiveness(x).expect("infer");
-        assert_eq!(r,1.0);
-        assert_eq!(pred.score(x,&[0;452]).unwrap(),0.75);
-        assert_eq!(pred.score(x,&[255;452]).unwrap(),1.0);
+        assert_eq!(r, 1.0);
+        assert_eq!(pred.score(x, &[0; 452]).unwrap(), 0.75);
+        assert_eq!(pred.score(x, &[255; 452]).unwrap(), 1.0);
     }
 }

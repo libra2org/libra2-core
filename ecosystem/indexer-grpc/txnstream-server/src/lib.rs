@@ -10,7 +10,7 @@ use std::{
 use anyhow::{Context, Result};
 use tokio::time::sleep;
 use tonic::{Request, Response, Status};
-use tonic_health::server::{health_reporter, HealthReporter};
+use tonic_health::server::health_reporter;
 
 use libra2_protos::txnstream::v1::{
     txn_stream_server::{TxnStream, TxnStreamServer},
@@ -18,62 +18,43 @@ use libra2_protos::txnstream::v1::{
     TransactionsResponse,
 };
 
-/// Service context pulling chain id and a read handle to committed transactions.
-/// Replace the MockStore with your real storage adapter.
+use libra2_rest_client::Client;
+
 #[derive(Clone)]
 pub struct ServiceContext {
     chain_id: u8,
-    store: Arc<dyn TxnStore + Send + Sync>,
+    store: Arc<Client>,
 }
 
-impl ServiceContext {
-    pub async fn from_env() -> Result<Self> {
-        // TODO: wire real chain id and storage
-        // e.g., read from on-chain config or your NodeConfig
-        let chain_id = 4u8;
-        let store = Arc::new(MockStore::default());
-        Ok(Self { chain_id, store })
+async fn fetch(
+    store: &Client,
+    start: u64,
+    limit: u64,
+    events: bool,
+) -> Result<Vec<TransactionOutput>> {
+    let mut out = vec![];
+    for v in start..start.checked_add(limit).context("overflow")? {
+        let data = store.get_transaction_by_version_bcs(v).await?.into_inner();
+        let libra2_api_types::TransactionData::OnChain(t) = data else {
+            anyhow::bail!("pending")
+        };
+        anyhow::ensure!(t.version == v, "wrong version");
+        out.push(TransactionOutput {
+            version: v,
+            txn: bcs::to_bytes(&t.transaction)?,
+            info: bcs::to_bytes(&t.info)?,
+            events: if events {
+                t.events
+                    .iter()
+                    .map(bcs::to_bytes)
+                    .collect::<Result<Vec<_>, _>>()?
+            } else {
+                vec![]
+            },
+        });
     }
+    Ok(out)
 }
-
-#[tonic::async_trait]
-pub trait TxnStore {
-    async fn latest_version(&self) -> Result<u64>;
-    async fn fetch_batch(
-        &self,
-        start: u64,
-        limit: u64,
-        include_events: bool,
-    ) -> Result<Vec<TransactionOutput>>;
-}
-
-// ---- TEMP MOCK (replace with real storage) ----
-#[derive(Default)]
-struct MockStore;
-#[tonic::async_trait]
-impl TxnStore for MockStore {
-    async fn latest_version(&self) -> Result<u64> {
-        Ok(0)
-    }
-    async fn fetch_batch(
-        &self,
-        start: u64,
-        limit: u64,
-        _include_events: bool,
-    ) -> Result<Vec<TransactionOutput>> {
-        let mut out = vec![];
-        for v in start..start + limit {
-            out.push(TransactionOutput {
-                version: v,
-                txn: bcs::to_bytes(&format!("tx{v}")).unwrap(),
-                events: vec![],
-                info: vec![],
-            });
-        }
-        Ok(out)
-    }
-}
-// ----------------------------------------------
 
 #[derive(Clone)]
 pub struct TxnStreamSvc {
@@ -126,18 +107,22 @@ impl TxnStream for TxnStreamSvc {
         let params = req.into_inner();
         let mut next = params.start_version;
         let include_events = params.include_events;
-        let batch_size = params.batch_size.clamp(1, 1000) as u64;
-        let max_wait = Duration::from_millis(params.max_wait_ms as u64);
+        let batch_size = params.batch_size.clamp(1, 32) as u64;
+        let max_wait = Duration::from_millis(params.max_wait_ms.min(5000) as u64);
 
         let (tx, rx) = tokio::sync::mpsc::channel(8);
         let store = self.ctx.store.clone();
 
         tokio::spawn(async move {
-            loop {
-                match store.latest_version().await {
+            while !tx.is_closed() {
+                match store
+                    .get_ledger_information()
+                    .await
+                    .map(|v| v.into_inner().version)
+                {
                     Ok(latest) if next <= latest => {
                         let limit = std::cmp::min(batch_size, (latest + 1).saturating_sub(next));
-                        match store.fetch_batch(next, limit, include_events).await {
+                        match fetch(&store, next, limit, include_events).await {
                             Ok(batch) => {
                                 next += batch.len() as u64;
                                 if tx.send(Ok(TransactionsResponse { batch })).await.is_err() {
@@ -162,8 +147,9 @@ impl TxnStream for TxnStreamSvc {
                             {
                                 break;
                             }
+                            break;
                         } else {
-                            sleep(max_wait).await;
+                            sleep(max_wait.max(Duration::from_millis(50))).await;
                         }
                     },
                     Err(e) => {
@@ -182,11 +168,19 @@ impl TxnStream for TxnStreamSvc {
     }
 }
 
-/// Start the gRPC server on given addr (e.g. "127.0.0.1:50051")
-pub async fn serve(addr: &str) -> Result<()> {
-    let addr = addr.parse().context("invalid addr")?;
-    let ctx = ServiceContext::from_env().await?;
-
+/// Stream only data read from the configured local node.
+pub async fn run_server(addr: SocketAddr, rest: String) -> Result<()> {
+    let store = Arc::new(Client::new(rest.parse()?));
+    let chain_id = tokio::time::timeout(Duration::from_secs(90), async {
+        loop {
+            if let Ok(r) = store.get_ledger_information().await {
+                break r.into_inner().chain_id;
+            }
+            sleep(Duration::from_millis(300)).await;
+        }
+    })
+    .await?;
+    let ctx = ServiceContext { store, chain_id };
     let (mut health, health_svc) = health_reporter();
     health.set_serving::<TxnStreamServer<TxnStreamSvc>>().await;
 
@@ -202,10 +196,4 @@ pub async fn serve(addr: &str) -> Result<()> {
         .context("serve txnstream")?;
 
     Ok(())
-}
-
-/// Run the gRPC server using a CLI-style signature.
-/// `rest` is currently unused but kept for API compatibility.
-pub async fn run_server(addr: SocketAddr, _rest: String) -> Result<()> {
-    serve(&addr.to_string()).await
 }

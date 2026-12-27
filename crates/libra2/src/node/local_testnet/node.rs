@@ -7,14 +7,13 @@
 use super::{health_checker::HealthChecker, traits::ServiceManager, RunLocalnet};
 use crate::node::local_testnet::utils::socket_addr_to_url;
 use anyhow::{anyhow, Context, Result};
-use libra2_config::config::{NodeConfig, DEFAULT_GRPC_STREAM_PORT};
-use libra2_node::{load_node_config, start_test_environment_node};
 use async_trait::async_trait;
 use clap::Parser;
+use libra2_config::config::{NodeConfig, DEFAULT_GRPC_STREAM_PORT};
+use libra2_node::{load_node_config, start_test_environment_node};
 use maplit::hashset;
 use rand::{rngs::StdRng, SeedableRng};
 use reqwest::Url;
-use tokio::task::JoinHandle;
 use std::{
     collections::HashSet,
     net::{IpAddr, Ipv4Addr},
@@ -22,6 +21,7 @@ use std::{
     thread,
     time::Duration,
 };
+use tokio::task::JoinHandle;
 
 /// Args specific to running a node (and its components, e.g. the txn stream) in the
 /// localnet.
@@ -64,6 +64,10 @@ pub struct NodeArgs {
     /// The port at which to expose the grpc transaction stream.
     #[clap(long, default_value_t = DEFAULT_GRPC_STREAM_PORT)]
     txn_stream_port: u16,
+
+    /// Optional extra BCS stream on a distinct port.
+    #[clap(long, conflicts_with = "no_txn_stream")]
+    bcs_stream_port: Option<u16>,
 
     /// The address at which to bind the grpc transaction stream.
     #[clap(long)]
@@ -137,6 +141,15 @@ impl NodeManager {
             test_dir.clone(),
         )?;
         let txn_addr = args.node_args.txn_stream_addr.unwrap_or(bind_to);
+        let mut node_config = node_config;
+        if let Some(port) = args.node_args.bcs_stream_port {
+            anyhow::ensure!(
+                port > 0 && port != args.node_args.txn_stream_port,
+                "BCS stream needs a separate port"
+            );
+            node_config.txn_stream.enabled = true;
+            node_config.txn_stream.port = port;
+        }
         Self::new_with_config(
             node_config,
             bind_to,
@@ -160,9 +173,8 @@ impl NodeManager {
         eprintln!();
 
         // Enable the grpc stream on the node if we will run a txn stream service.
-        node_config.txn_stream.enabled = run_txn_stream;
+        node_config.txn_stream.enabled &= run_txn_stream;
         node_config.txn_stream.bind_address = txn_stream_addr.to_string();
-        node_config.txn_stream.port = txn_stream_port;
 
         node_config.indexer_grpc.enabled = run_txn_stream;
         node_config.indexer_grpc.use_data_service_interface = run_txn_stream;
@@ -253,8 +265,10 @@ impl ServiceManager for NodeManager {
                 "{}:{}",
                 self.config.txn_stream.bind_address, self.config.txn_stream.port
             );
+            let rest = self.get_node_api_url().to_string();
+            let socket = addr.parse()?;
             handles.push(tokio::spawn(async move {
-                if let Err(e) = libra2_txnstream_server::serve(&addr).await {
+                if let Err(e) = libra2_txnstream_server::run_server(socket, rest).await {
                     tracing::error!(%addr, error = ?e, "txn-stream server failed");
                 }
             }));

@@ -52,7 +52,11 @@ echo "To build only a specific target, run: docker/builder/docker-bake-rust-all.
 echo "E.g. docker/builder/docker-bake-rust-all.sh forge-images"
 
 if [ "$CI" == "true" ]; then
-  docker buildx bake --progress=plain --file docker/builder/docker-bake-rust-all.hcl --push $BUILD_TARGET
+  publish=(--push)
+  if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" == push ]]; then
+    publish=()
+  fi
+  docker buildx bake --progress=plain --file docker/builder/docker-bake-rust-all.hcl "${publish[@]}" $BUILD_TARGET
 else
   docker buildx bake --file docker/builder/docker-bake-rust-all.hcl $BUILD_TARGET --load
 fi

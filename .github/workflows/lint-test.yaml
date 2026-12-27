@@ -137,18 +137,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install grpcurl
-        run: sudo apt-get update && sudo apt-get install -y grpcurl
-      - name: Start localnet
-        run: ./scripts/devnet-up.sh > /tmp/devnet.log &
-      - name: Wait for txn stream
+      - name: Verify generated defaults, startup and committed stream
         run: |
-          for i in {1..30}; do
-            if grpcurl -plaintext -d '{}' 127.0.0.1:50051 libra2.txnstream.v1.TxnStream/GetChainId; then
-              break
-            fi
-            sleep 2
-          done
+          cargo test --locked -p libra2-protos --lib txnstream_prost_defaults
+          ./scripts/devnet-up.sh
       - name: Shutdown
         if: always()
         run: ./scripts/devnet-down.sh

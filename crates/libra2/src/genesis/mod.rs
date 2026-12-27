@@ -21,6 +21,8 @@ use crate::{
     },
     CliCommand, CliResult,
 };
+use async_trait::async_trait;
+use clap::Parser;
 use libra2_crypto::{
     bls12381, ed25519::ED25519_PUBLIC_KEY_LENGTH, x25519, ValidCryptoMaterial,
     ValidCryptoMaterialStringExt,
@@ -40,8 +42,6 @@ use libra2_types::{
     on_chain_config::{OnChainConsensusConfig, OnChainExecutionConfig},
 };
 use libra2_vm_genesis::{default_gas_schedule, AccountBalance, EmployeePool};
-use async_trait::async_trait;
-use clap::Parser;
 use std::{
     cmp::Ordering,
     collections::{BTreeMap, BTreeSet, HashSet},
@@ -171,7 +171,10 @@ pub fn fetch_mainnet_genesis_info(git_options: GitOptions) -> CliTypedResult<Mai
         .collect();
 
     // Check that the supply matches the total
-    let total_balance_supply: u64 = accounts.iter().map(|inner| inner.balance).sum();
+    let total_balance_supply = accounts
+        .iter()
+        .try_fold(0u64, |total, item| total.checked_add(item.balance))
+        .ok_or_else(|| CliError::UnexpectedError("Total initial supply overflow".into()))?;
     if total_supply != total_balance_supply {
         return Err(CliError::UnexpectedError(format!(
             "Total supply seen {} doesn't match expected total supply {}",
@@ -354,6 +357,10 @@ fn apply_prefund(
                 ))
             })?
         } else {
+            if !layout.users.contains(key) || key.is_empty() || key == "." || key == ".."
+                || !key.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b)) {
+                return Err(CliError::UnexpectedError("Invalid prefund owner directory".into()));
+            }
             let dir = PathBuf::from(key);
             let owner_file = dir.join(OWNER_FILE);
             let owner_config: StringOwnerConfiguration = client.get(owner_file.as_path())?;

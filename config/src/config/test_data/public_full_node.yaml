@@ -26,6 +26,6 @@ api:
     address: 127.0.0.1:8080
 
 txn_stream:
-    enabled: true
+    enabled: false
     bind_address: "127.0.0.1"
-    port: 50051
+    port: 50052

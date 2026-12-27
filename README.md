@@ -33,19 +33,10 @@ Run a local validator node with a faucet for development:
 # REST: 127.0.0.1:8080, Faucet: 127.0.0.1:8081
 ```
 
-Verify the gRPC transaction stream:
-
-```bash
-grpcurl -plaintext 127.0.0.1:50051 list
-grpcurl -plaintext -d '{}' 127.0.0.1:50051 grpc.health.v1.Health/Check
-grpcurl -plaintext -d '{}' 127.0.0.1:50051 libra2.txnstream.v1.TxnStream/GetChainId
-```
-
-When done, stop the node and clean up data:
-
-```bash
-./scripts/devnet-down.sh
-```
+Use `target/debug/txnstream-server --probe` to compare the loopback BCS stream on
+port 50052 with REST. The existing indexer service remains on port 50051.
+Stop with `./scripts/devnet-down.sh`. The script archives its own directory
+and refuses to overwrite an existing network.
 
 Example CLI usage against the running devnet:
 
