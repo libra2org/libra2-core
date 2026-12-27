@@ -6,6 +6,7 @@ on:
       - '.github/workflows/operators-050.yml'
       - '.github/workflows/lint-test.yaml'
       - '.github/workflows/cli-external-deps.yaml'
+      - '.github/workflows/fuzzer-test.yaml'
       - 'crates/genesis-v2/**'
       - 'crates/libra2-genesis/**'
       - 'libra2-move/**'

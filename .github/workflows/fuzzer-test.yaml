@@ -11,20 +11,20 @@ on:
 jobs:
   test-fuzzers:
     runs-on: ubuntu-latest
+    # Rustup, system packages and the checkout share the runner volume.
+    # A separate LVM build mount can starve the package installation step.
+    permissions:
+      contents: read
     steps:
-      - name: Maximize build space
-        uses: easimon/maximize-build-space@fc881a613ad2a34aca9c9624518214ebc21dfc0c
-        with:
-          root-reserve-mb: 4096
-          swap-size-mb: 1024
-          remove-dotnet: 'true'
-          remove-android: 'true'
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Isolate the toolchain from the runner image
         shell: bash
         run: |
+          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
           export RUSTUP_HOME="$RUNNER_TEMP/rustup"
           echo "RUSTUP_HOME=$RUSTUP_HOME" >> "$GITHUB_ENV"
           rustup set profile minimal
