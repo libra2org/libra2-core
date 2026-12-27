@@ -1510,6 +1510,7 @@ module libra2_framework::stake {
                 + cur_pending_active
                 + cur_reward;
 
+            let new_voting_power = libra2_framework::genesis_v2::voting_power(new_voting_power);
             if (new_voting_power >= minimum_stake) {
                 let config = *borrow_global<ValidatorConfig>(candidate.addr);
                 config.validator_index = num_new_actives;
@@ -1800,7 +1801,7 @@ module libra2_framework::stake {
     }
 
     fun generate_validator_info(addr: address, stake_pool: &StakePool, config: ValidatorConfig): ValidatorInfo {
-        let voting_power = get_next_epoch_voting_power(stake_pool);
+        let voting_power = libra2_framework::genesis_v2::voting_power(get_next_epoch_voting_power(stake_pool));
         ValidatorInfo {
             addr,
             voting_power,

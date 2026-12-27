@@ -49,6 +49,7 @@ pub struct GenesisInfo {
     framework: ReleaseBundle,
     /// The genesis transaction, once it's been generated
     genesis: Option<Transaction>,
+    profile: Option<(genesis_v2::Charter, libra2_types::account_address::AccountAddress)>,
 
     /// Whether to allow new validators to join the set after genesis
     pub allow_new_validators: bool,
@@ -102,6 +103,7 @@ impl GenesisInfo {
             validators,
             framework,
             genesis: None,
+            profile: None,
             allow_new_validators: genesis_config.allow_new_validators,
             epoch_duration_secs: genesis_config.epoch_duration_secs,
             is_test: genesis_config.is_test,
@@ -134,8 +136,9 @@ impl GenesisInfo {
     }
 
     fn generate_genesis_txn(&self) -> Transaction {
-        libra2_vm_genesis::encode_genesis_transaction(
-            self.root_key.clone(),
+        Transaction::GenesisTransaction(libra2_types::transaction::WriteSetPayload::Direct(
+            libra2_vm_genesis::encode_profile_change_set(
+            &self.root_key,
             &self.validators,
             &self.framework,
             self.chain_id,
@@ -162,7 +165,8 @@ impl GenesisInfo {
             &self.consensus_config,
             &self.execution_config,
             &self.gas_schedule,
-        )
+            self.profile.clone(),
+        )))
     }
 
     pub fn generate_waypoint(&mut self) -> anyhow::Result<Waypoint> {

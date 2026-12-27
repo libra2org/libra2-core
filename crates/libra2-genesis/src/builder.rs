@@ -458,9 +458,11 @@ pub struct Builder {
     framework: ReleaseBundle,
     num_validators: NonZeroUsize,
     randomize_first_validator_ports: bool,
+    loopback: bool,
     init_config: Option<InitConfigFn>,
     init_genesis_stake: Option<InitGenesisStakeFn>,
     init_genesis_config: Option<InitGenesisConfigFn>,
+    profile: Option<(genesis_v2::Charter, libra2_types::account_address::AccountAddress)>,
 }
 
 impl Builder {
@@ -473,11 +475,15 @@ impl Builder {
             framework,
             num_validators: NonZeroUsize::new(1).unwrap(),
             randomize_first_validator_ports: true,
+            loopback: false,
             init_config: None,
             init_genesis_stake: None,
             init_genesis_config: None,
+            profile: None,
         })
     }
+
+    pub fn with_loopback(mut self) -> Self { self.loopback=true; self }
 
     pub fn with_randomize_first_validator_ports(mut self, value: bool) -> Self {
         self.randomize_first_validator_ports = value;
@@ -507,6 +513,12 @@ impl Builder {
         init_genesis_config: Option<InitGenesisConfigFn>,
     ) -> Self {
         self.init_genesis_config = init_genesis_config;
+        self
+    }
+
+    /// Explicit local opt-in. Bind the charter to the generated BLS roster before genesis.
+    pub fn with_agent_market(mut self, charter: genesis_v2::Charter, relay: libra2_types::account_address::AccountAddress) -> Self {
+        self.profile = Some((charter, relay));
         self
     }
 
@@ -586,6 +598,10 @@ impl Builder {
         // By default, we don't start with VFNs, so ensure that the REST port is open
         let vfn_identity_path = validator.dir.join(VFN_IDENTITY);
 
+        if self.loopback || self.profile.is_some() {
+            // Force a serialized false override instead of the testnet optimizer's default.
+            validator.config.base_config_mut().admin_service.enabled = Some(true);
+        }
         let config = &mut validator.config.override_config_mut();
         let fullnode_network_listen_address =
             if let Some(template_fullnode_config) = config.full_node_networks.first() {
@@ -624,6 +640,20 @@ impl Builder {
 
         if index > 0 || self.randomize_first_validator_ports {
             config.randomize_ports();
+        }
+
+        if self.loopback || self.profile.is_some() {
+            config.api.address.set_ip(std::net::Ipv4Addr::LOCALHOST.into());
+            config.storage.backup_service_address.set_ip(std::net::Ipv4Addr::LOCALHOST.into());
+            config.inspection_service.address = "127.0.0.1".to_owned();
+            config.admin_service.enabled = Some(false);
+            config.execution.concurrency_level = 2;
+            config.execution.num_proof_reading_threads = 2;
+            config.indexer_grpc.enabled = false;
+            for network in config.full_node_networks.iter_mut().chain(config.validator_network.iter_mut()) {
+                network.listen_address = network.listen_address.to_string()
+                    .replace("/ip4/0.0.0.0/", "/ip4/127.0.0.1/").parse()?;
+            }
         }
 
         Ok(validator)
@@ -681,6 +711,12 @@ impl Builder {
             self.framework.clone(),
             &genesis_config,
         )?;
+        if let Some((mut charter, relay)) = self.profile.clone() {
+            ensure!(genesis_info.validators.len() == 7, "seven validators required");
+            charter.seats = std::array::from_fn(|i| genesis_v2::digest(&genesis_info.validators[i].consensus_pubkey));
+            std::fs::write(self.config_dir.join("charter.bcs"), bcs::to_bytes(&charter)?)?;
+            genesis_info.profile = Some((charter, relay));
+        }
         let waypoint = genesis_info.generate_waypoint()?;
         let genesis = genesis_info.get_genesis();
 

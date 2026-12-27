@@ -4890,6 +4890,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "genesis-v2"
+version = "0.2.0"
+dependencies = [
+ "anyhow",
+ "bcs 0.1.4",
+ "ed25519-dalek 1.0.1",
+ "fs2",
+ "hex",
+ "rand 0.7.3",
+ "serde",
+ "serde_json",
+ "sha2 0.9.9",
+]
+
+[[package]]
 name = "get_if_addrs"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8811,6 +8826,8 @@ version = "0.1.1"
 dependencies = [
  "anyhow",
  "bcs 0.1.4",
+ "genesis-v2",
+ "hex",
  "libra2-cached-packages",
  "libra2-config",
  "libra2-crypto",
@@ -8819,14 +8836,18 @@ dependencies = [
  "libra2-framework",
  "libra2-keygen",
  "libra2-logger",
+ "libra2-rest-client",
  "libra2-storage-interface",
  "libra2-temppath",
  "libra2-types",
  "libra2-vm",
  "libra2-vm-genesis",
+ "move-core-types",
  "rand 0.7.3",
  "serde",
+ "serde_json",
  "serde_yaml 0.8.26",
+ "tokio",
 ]
 
 [[package]]
@@ -11418,6 +11439,7 @@ dependencies = [
  "derive_more 0.99.20",
  "fail",
  "futures",
+ "genesis-v2",
  "hex",
  "itertools 0.13.0",
  "libra2-aggregator",
@@ -11505,6 +11527,7 @@ dependencies = [
  "bcs 0.1.4",
  "bytes",
  "claims",
+ "genesis-v2",
  "libra2-cached-packages",
  "libra2-crypto",
  "libra2-framework",

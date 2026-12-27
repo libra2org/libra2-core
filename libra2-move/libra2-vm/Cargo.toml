@@ -13,6 +13,7 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+genesis-v2 = { path = "../../crates/genesis-v2" }
 anyhow = { workspace = true }
 libra2-aggregator = { workspace = true }
 libra2-block-executor = { workspace = true }

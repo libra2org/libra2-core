@@ -2,6 +2,7 @@
 resolver = "2"
 
 members = [
+    "crates/genesis-v2",
     "api",
     "api/openapi-spec-generator",
     "api/test-context",

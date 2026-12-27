@@ -270,6 +270,23 @@ pub fn encode_genesis_change_set(
     execution_config: &OnChainExecutionConfig,
     gas_schedule: &GasScheduleV2,
 ) -> ChangeSet {
+    encode_profile_change_set(core_resources_key, validators, framework, chain_id, genesis_config,
+        consensus_config, execution_config, gas_schedule, None)
+}
+
+/// Only a genesis builder may opt into this profile. The gas relay cannot choose
+/// economic effects, issue credentials or change the constitution.
+pub fn encode_profile_change_set(
+    core_resources_key: &Ed25519PublicKey,
+    validators: &[Validator],
+    framework: &ReleaseBundle,
+    chain_id: ChainId,
+    genesis_config: &GenesisConfiguration,
+    consensus_config: &OnChainConsensusConfig,
+    execution_config: &OnChainExecutionConfig,
+    gas_schedule: &GasScheduleV2,
+    profile: Option<(genesis_v2::Charter, AccountAddress)>,
+) -> ChangeSet {
     validate_genesis_config(genesis_config);
 
     let mut state_view = GenesisStateView::new();
@@ -377,6 +394,26 @@ pub fn encode_genesis_change_set(
         chain_id,
         &mut traversal_context,
     );
+    if let Some((charter, relay)) = profile {
+        assert!(genesis_config.is_test && !genesis_config.allow_new_validators);
+        assert_eq!(validators.len(), 7);
+        let power = validators[0].stake_amount;
+        assert!(power > 0 && validators.iter().all(|v| v.stake_amount == power));
+        let seats: Vec<_> = validators.iter().map(|v| genesis_v2::digest(&v.consensus_pubkey)).collect();
+        assert_eq!(seats, charter.seats);
+        let state = genesis_v2::State::genesis(charter, false).expect("invalid Genesis v2 charter");
+        let framework_signer = MoveValue::Signer(CORE_CODE_ADDRESS);
+        exec_function(&mut session, &module_storage, &mut traversal_context,
+            "libra2_account", "transfer", vec![], serialize_values(&vec![
+                MoveValue::Signer(libra2_test_root_address()), MoveValue::Address(relay),
+                MoveValue::U64(100_000_000_000),
+            ]));
+        exec_function(&mut session, &module_storage, &mut traversal_context,
+            "genesis_v2", "initialize", vec![], serialize_values(&vec![
+                framework_signer, MoveValue::Address(relay),
+                MoveValue::vector_u8(bcs::to_bytes(&state).unwrap()), MoveValue::U64(power)
+            ]));
+    }
     set_genesis_end(&mut session, &module_storage, &mut traversal_context);
 
     // Reconfiguration should happen after all on-chain invocations.

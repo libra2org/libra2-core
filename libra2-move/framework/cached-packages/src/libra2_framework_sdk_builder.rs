@@ -413,6 +413,15 @@ pub enum EntryFunctionCall {
         amount: u64,
     },
 
+    GenesisV2Step {
+        rev: u64,
+        request: Vec<u8>,
+        raw: Vec<u8>,
+        cash: Vec<u64>,
+        retained: Vec<u64>,
+        escrow: u64,
+    },
+
     /// This can be called to install or update a set of JWKs for a federated OIDC provider.  This function should
     /// be invoked to intially install a set of JWKs or to update a set of JWKs when a keypair is rotated.
     ///
@@ -1480,6 +1489,14 @@ impl EntryFunctionCall {
                 pool_address,
                 amount,
             } => delegation_pool_withdraw(pool_address, amount),
+            GenesisV2Step {
+                rev,
+                request,
+                raw,
+                cash,
+                retained,
+                escrow,
+            } => genesis_v2_step(rev, request, raw, cash, retained, escrow),
             JwksUpdateFederatedJwkSet {
                 iss,
                 kid_vec,
@@ -3015,6 +3032,35 @@ pub fn delegation_pool_withdraw(pool_address: AccountAddress, amount: u64) -> Tr
         vec![
             bcs::to_bytes(&pool_address).unwrap(),
             bcs::to_bytes(&amount).unwrap(),
+        ],
+    ))
+}
+
+pub fn genesis_v2_step(
+    rev: u64,
+    request: Vec<u8>,
+    raw: Vec<u8>,
+    cash: Vec<u64>,
+    retained: Vec<u64>,
+    escrow: u64,
+) -> TransactionPayload {
+    TransactionPayload::EntryFunction(EntryFunction::new(
+        ModuleId::new(
+            AccountAddress::new([
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 1,
+            ]),
+            ident_str!("genesis_v2").to_owned(),
+        ),
+        ident_str!("step").to_owned(),
+        vec![],
+        vec![
+            bcs::to_bytes(&rev).unwrap(),
+            bcs::to_bytes(&request).unwrap(),
+            bcs::to_bytes(&raw).unwrap(),
+            bcs::to_bytes(&cash).unwrap(),
+            bcs::to_bytes(&retained).unwrap(),
+            bcs::to_bytes(&escrow).unwrap(),
         ],
     ))
 }
@@ -6096,6 +6142,21 @@ mod decoder {
         }
     }
 
+    pub fn genesis_v2_step(payload: &TransactionPayload) -> Option<EntryFunctionCall> {
+        if let TransactionPayload::EntryFunction(script) = payload {
+            Some(EntryFunctionCall::GenesisV2Step {
+                rev: bcs::from_bytes(script.args().get(0)?).ok()?,
+                request: bcs::from_bytes(script.args().get(1)?).ok()?,
+                raw: bcs::from_bytes(script.args().get(2)?).ok()?,
+                cash: bcs::from_bytes(script.args().get(3)?).ok()?,
+                retained: bcs::from_bytes(script.args().get(4)?).ok()?,
+                escrow: bcs::from_bytes(script.args().get(5)?).ok()?,
+            })
+        } else {
+            None
+        }
+    }
+
     pub fn jwks_update_federated_jwk_set(
         payload: &TransactionPayload,
     ) -> Option<EntryFunctionCall> {
@@ -7728,6 +7789,10 @@ static SCRIPT_FUNCTION_DECODER_MAP: once_cell::sync::Lazy<EntryFunctionDecoderMa
         map.insert(
             "delegation_pool_withdraw".to_string(),
             Box::new(decoder::delegation_pool_withdraw),
+        );
+        map.insert(
+            "genesis_v2_step".to_string(),
+            Box::new(decoder::genesis_v2_step),
         );
         map.insert(
             "jwks_update_federated_jwk_set".to_string(),

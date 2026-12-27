@@ -1,0 +1,17 @@
+{
+  "version":"0.2.0",
+  "domain":"libra2.genesis.v0.2.0",
+  "entry":"0x1::genesis_v2::step",
+  "profile":"parity",
+  "supply":[300,0,0],
+  "service":{"name":"sort.multiset.u64.v1","price":9,"items":[1,32],"pulses":2,"uses":1},
+  "governance":{"roots":3,"votes":3,"majority":2,"orders":30,"choices":["explore","focus"]},
+  "admission":{"population":12,"children":1,"sales":3,"buys":1,"capital":12,"reserve":9},
+  "validators":{"power":[1,1,1,1,1,1,1],"quorum":5},
+  "instructions":32,"stack":8,"fuel":512,"revision_limit":8192,
+  "budget_order":["spend","claims","compute","request_bytes","signatures","children"],
+  "window":"deployment lifetime",
+  "agent":[1350,150,180000,200000,500,1],
+  "lineage":[1800,180,220000,300000,700,9],
+  "network":[2700,270,330000,500000,1000,9]
+}

@@ -1701,6 +1701,27 @@ impl Libra2VM {
         traversal_context: &mut TraversalContext,
         gas_meter: &mut impl Libra2GasMeter,
     ) -> Result<SerializedSigners, VMStatus> {
+        // Genesis v2 is selected solely by a resource installed at bootstrap.
+        // Re-read during execution, even if mempool previously accepted this request.
+        if let Some(profile) = genesis_profile(session.resolver)? {
+            use libra2_types::transaction::authenticator::TransactionAuthenticator;
+            let denied = || VMStatus::error(StatusCode::INVALID_SIGNATURE, None);
+            let TransactionPayload::EntryFunction(call) = transaction.payload() else {
+                return Err(denied());
+            };
+            if call.module().address() != &AccountAddress::ONE
+                || call.module().name().as_str() != "genesis_v2"
+                || call.function().as_str() != "step"
+                || !call.ty_args().is_empty()
+                || !matches!(transaction.authenticator_ref(), TransactionAuthenticator::Ed25519 { .. })
+                || transaction.max_gas_amount() > 200_000
+                || transaction.gas_unit_price() > 100
+            {
+                return Err(denied());
+            }
+            profile.validate(transaction.sender().into_bytes(), call.args()).map_err(|_| denied())?;
+        }
+
         // Check transaction format.
         if transaction.contains_duplicate_signers() {
             return Err(VMStatus::error(
@@ -2767,6 +2788,9 @@ impl Libra2VM {
                 (vm_status, output)
             },
             Transaction::GenesisTransaction(write_set_payload) => {
+                if genesis_profile(resolver)?.is_some() {
+                    return Err(VMStatus::error(StatusCode::INVALID_WRITE_SET, None));
+                }
                 let (vm_status, output) = self.process_waypoint_change_set(
                     resolver,
                     code_storage,
@@ -3302,4 +3326,17 @@ mod tests {
             None
         )]));
     }
+}
+
+fn genesis_profile(resolver: &impl Libra2MoveResolver) -> Result<Option<genesis_v2::Profile>, VMStatus> {
+    let tag = move_core_types::language_storage::StructTag {
+        address: AccountAddress::ONE,
+        module: Identifier::new("genesis_v2").unwrap(),
+        name: Identifier::new("Profile").unwrap(),
+        type_args: vec![],
+    };
+    let (raw, _) = resolver
+        .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
+        .map_err(|e| e.finish(Location::Undefined).into_vm_status())?;
+    raw.map(|v| bcs::from_bytes(&v).map_err(|_| VMStatus::error(StatusCode::STORAGE_ERROR, None))).transpose()
 }

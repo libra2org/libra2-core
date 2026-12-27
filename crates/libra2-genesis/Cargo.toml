@@ -13,6 +13,12 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+genesis-v2 = { path = "../genesis-v2" }
+libra2-rest-client.workspace = true
+move-core-types.workspace = true
+tokio.workspace = true
+hex.workspace = true
+serde_json.workspace = true
 anyhow = { workspace = true }
 libra2-cached-packages = { workspace = true }
 libra2-config = { workspace = true }
