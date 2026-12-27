@@ -1,4 +1,5 @@
 """Check a completed demo without modifying its receipts or opening wallets."""
+
 import copy
 import json
 from pathlib import Path
@@ -14,7 +15,10 @@ def negatives(source):
     original = read(source / "proof.json")
     tests = [
         ("wrong total", lambda e: e[-1]["book"]["cash"].__setitem__(0, 200)),
-        ("reissued stock", lambda e: e[4]["book"]["inventory"]["stock"].__setitem__(1, 0)),
+        (
+            "reissued stock",
+            lambda e: e[4]["book"]["inventory"]["stock"].__setitem__(1, 0),
+        ),
         ("duplicate receipt", lambda e: e.insert(6, e[5])),
         ("missing approval", lambda e: e[3]["packet"][1].pop()),
         ("wrong network", lambda e: e[3]["packet"][0].__setitem__(0, "00" * 32)),
@@ -24,7 +28,11 @@ def negatives(source):
     ]
     with tempfile.TemporaryDirectory() as name:
         tmp = Path(name)
-        for path in [source / "deployment.json", *source.glob("s*-done-*.json"), *source.glob("s*-done-0-?")]:
+        for path in [
+            source / "deployment.json",
+            *source.glob("s*-done-*.json"),
+            *source.glob("s*-done-0-?"),
+        ]:
             shutil.copyfile(path, tmp / path.name)
         for label, mutate in tests:
             data = copy.deepcopy(original)

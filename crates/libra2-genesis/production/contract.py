@@ -71,7 +71,11 @@ class Wallet:
         self.buy, self.work = SigningKey(k[:32]), SigningKey(k[64:96])
 
     def watch(self, rev=0, timeout=90):
+        next_retry = time.monotonic() + 2
+        attempts = 0
+
         def proof():
+            nonlocal next_retry, attempts
             try:
                 a = sp.run([self.bin, "watch", self.d], capture_output=True, timeout=15)
             except sp.TimeoutExpired:
@@ -83,6 +87,19 @@ class Wallet:
                 return False
             b, now, version = json.loads(a.stdout.splitlines()[-1])
             if b["rev"] < rev:
+                # A restart may discard a mempool acknowledgement. Only the
+                # original payer retransmits and only from its immutable outbox.
+                if (
+                    time.monotonic() >= next_retry
+                    and attempts < 8
+                    and b["rev"] + 1 == rev
+                    and (self.d / f"signed-{rev}.bcs").is_file()
+                    and now < read(self.d / "proposal.json")["until"]
+                ):
+                    attempts += 1
+                    next_retry = time.monotonic() + 2
+                    self.relay(rev)
+                    put(self.d / f"retry-{rev}.report", dict(attempts=attempts, at=now))
                 time.sleep(0.10)
                 return False
             assert b["rev"] == 0 or b["deployment"] == self.net
@@ -129,32 +146,35 @@ class Wallet:
             if slot.exists() and hint.exists():
                 # An uncertain HTTP result is not permission to sign a new order.
                 self.relay(rev)
+                self.watch(rev)
                 break
             if "timed out" not in reason or attempt == 2:
-                raise RuntimeError((lane,reason))
+                raise RuntimeError((lane, reason))
         put(
             d / f"broadcast-{rev}.json",
             dict(client=lane, rev=rev, hash=read(self.mail / f"tx-{rev}.json")[1]),
         )
         return rev
 
-    def relay(self,rev):
+    def relay(self, rev):
         import urllib.request, urllib.error
+
         addr = read(self.d / "deployment.json")["api"]
         assert addr.startswith("127.0.0.1:") and addr.split(":")[1].isdigit()
         assert read(self.mail / f"tx-{rev}.json")[0] == self.id
-        tx=(self.d / f"signed-{rev}.bcs").read_bytes()
-        request=urllib.request.Request(
-            "http://"+addr+"/v1/transactions", tx,
-            {"Content-Type": "application/x.libra2.signed_transaction+bcs"})
+        tx = (self.d / f"signed-{rev}.bcs").read_bytes()
+        request = urllib.request.Request(
+            "http://" + addr + "/v1/transactions",
+            tx,
+            {"Content-Type": "application/x.libra2.signed_transaction+bcs"},
+        )
         for _ in range(3):
             try:
-                with urllib.request.urlopen(request,timeout=4):
+                with urllib.request.urlopen(request, timeout=4):
                     break
-            except (OSError,urllib.error.HTTPError):
+            except (OSError, urllib.error.HTTPError):
                 # A duplicate can already be pending or committed. Require proof.
-                time.sleep(.2)
-        self.watch(rev)
+                time.sleep(0.2)
 
     def start(self):
         b = self.watch()
