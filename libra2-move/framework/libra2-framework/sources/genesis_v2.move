@@ -25,6 +25,13 @@ module libra2_framework::genesis_v2 {
         move_to(framework, Factory { ceiling: 12 });
     }
 
+    /// Three buyers, each reserving at most one cut and five finishing units.
+    fun enable_production(framework: &signer) {
+        chain_status::assert_genesis();
+        assert!(signer::address_of(framework) == @libra2_framework, 9);
+        move_to(framework, Factory { ceiling: 18 });
+    }
+
     struct Agents has key { senders: vector<address> }
 
     fun register_agents(framework: &signer, senders: vector<address>) {

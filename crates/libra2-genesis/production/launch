@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Mac lab. Keep runtime evidence outside of the repository.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/../../.."
+core=$(pwd -P)
+export PROD="$core/crates/libra2-genesis/production" FACT="$core/crates/libra2-genesis/factory"
+if [[ -z "${V:-}" ]]; then
+  export V="${LIBRA2_STUDY_DIR:-$HOME/.libra2-production-040}"
+  mkdir -p "$V"
+  V=$(cd "$V" && pwd -P)
+  export V L="$V/policies" R="$V/runs/main" ROOT="$(dirname "$core")"
+  export BIN="${CARGO_TARGET_DIR:-$core/target}/debug"
+  export PY="${LIBRA2_PYTHON:-$(command -v python3)}" NODE=/usr/bin/false PYCLIENT="$PROD/none" TSCLIENT="$PROD/none"
+  mkdir -p "$L"
+  printf '%s\n' '(version 1)' '(allow default)' '(deny network*)' > "$L/offline.sb"
+  cp "$L/offline.sb" "$L/loopback.sb"
+  echo '(allow network* (local ip "localhost:*") (remote ip "localhost:*") (local unix-socket) (remote unix-socket))' >> "$L/loopback.sb"
+fi
+mkdir -p "$V/private" "$V/active" "$R"
+export LIBRA2_DISABLE_TELEMETRY=1 APTOS_DISABLE_TELEMETRY=1 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2
+ulimit -n 16384
+run(){ "$PY" -B "$PROD/$1.py" "${@:2}"; }
+case "${1:-help}" in
+  build)
+    cargo build --locked -p libra2-node -p libra2-genesis ;;
+  demo) run exercise demo ;;
+  shocks) for mode in unused silent loss rolling split withdraw;do run exercise "$mode";done ;;
+  campaign)
+    if [[ ! -s "$R/study/protocol.json" ]];then run study freeze;fi
+    run study prepare
+    if [[ ! -s "$R/results.json" ]];then run exercise study;fi
+    run report study ;;
+  audit)
+    count=0
+    for path in "$R"/joint-*/proof.json;do
+      [[ -f "$path" ]] || continue
+      dir=$(dirname "$path")
+      run audit "$dir"
+      count=$((count+1))
+    done
+    test "$count" -gt 0 ;;
+  observatory) run report ;;
+  regression)
+    cargo test --locked -p genesis-v2 -p libra2-protos --lib --tests
+    cargo test --locked -p libra2-consensus --features ai --lib ai_smoke ;;
+  checksums) (cd "$R"; shasum -a 256 -c SHA256SUMS) ;;
+  seal)
+    (cd "$R"; test ! -e SHA256SUMS
+      find . -type f ! -name SHA256SUMS -print0 | xargs -0 shasum -a 256 >SHA256SUMS);;
+  stop)
+    for path in "$V"/active/joint-*;do
+      [[ -f "$path" && ! -L "$path" && "${path##*/}" =~ ^joint-[a-z]+-[0-9]+$ ]] || continue
+      touch "$path.stop"
+    done ;;
+  *) echo "Genesis 0.4.0    build demo shocks campaign audit observatory regression seal checksums stop" ;;
+esac
+

@@ -174,7 +174,12 @@ class Lab:
             ROOT / "libra2-python-sdk",
             ROOT / "libra2-ts-sdk",
             Path(os.environ["NODE"]).parent,
+            Path(os.environ["PY"]).parent.parent,
+            Path(os.environ["TSCLIENT"]).parent.parent,
+            Path(os.environ["PYCLIENT"]).parent.parent,
         ]:
+            if path.resolve() in self.d.resolve().parents or path.resolve() == self.d.resolve():
+                raise ValueError("public tools must be separate from private runs")
             policy += f'(allow file-read-data (subpath "{path}"))\n'
         for path in (d, self.mail):
             policy += f'(allow file-read-data file-write* (subpath "{path}"))\n'

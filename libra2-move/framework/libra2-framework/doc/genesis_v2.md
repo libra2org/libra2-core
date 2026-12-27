@@ -12,6 +12,7 @@ compares all six arguments against its computed result before Move execution.
 -  [Resource `Factory`](#0x1_genesis_v2_Factory)
 -  [Resource `Agents`](#0x1_genesis_v2_Agents)
 -  [Function `enable_factory`](#0x1_genesis_v2_enable_factory)
+-  [Function `enable_production`](#0x1_genesis_v2_enable_production)
 -  [Function `register_agents`](#0x1_genesis_v2_register_agents)
 -  [Function `initialize`](#0x1_genesis_v2_initialize)
 -  [Function `voting_power`](#0x1_genesis_v2_voting_power)
@@ -183,6 +184,33 @@ Only genesis can opt a deployment into variable prices.
     <a href="chain_status.md#0x1_chain_status_assert_genesis">chain_status::assert_genesis</a>();
     <b>assert</b>!(<a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer_address_of">signer::address_of</a>(framework) == @libra2_framework, 9);
     <b>move_to</b>(framework, <a href="genesis_v2.md#0x1_genesis_v2_Factory">Factory</a> { ceiling: 12 });
+}
+</code></pre>
+
+
+
+</details>
+
+<a id="0x1_genesis_v2_enable_production"></a>
+
+## Function `enable_production`
+
+Three buyers, each reserving at most one cut and five finishing units.
+
+
+<pre><code><b>fun</b> <a href="genesis_v2.md#0x1_genesis_v2_enable_production">enable_production</a>(framework: &<a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer">signer</a>)
+</code></pre>
+
+
+
+<details>
+<summary>Implementation</summary>
+
+
+<pre><code><b>fun</b> <a href="genesis_v2.md#0x1_genesis_v2_enable_production">enable_production</a>(framework: &<a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer">signer</a>) {
+    <a href="chain_status.md#0x1_chain_status_assert_genesis">chain_status::assert_genesis</a>();
+    <b>assert</b>!(<a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer_address_of">signer::address_of</a>(framework) == @libra2_framework, 9);
+    <b>move_to</b>(framework, <a href="genesis_v2.md#0x1_genesis_v2_Factory">Factory</a> { ceiling: 18 });
 }
 </code></pre>
 

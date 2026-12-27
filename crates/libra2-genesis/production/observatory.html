@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Production observatory · Libra2</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1160px;background:#f3f3ed;color:#162b29;font:16px/1.5 system-ui}
+header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,th,summary,label{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+h1{font:500 clamp(30px,5vw,60px) Georgia;margin:.4em 0}h2{font-size:19px;margin:1.5em 0 .6em}nav{border-block:1px solid #8d9e92;padding:14px 0}
+input{flex:1;accent-color:#136754;min-width:150px}select{font:inherit;color:inherit;padding:7px;background:none;border:1px solid}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}article{background:white;padding:20px;margin:18px 0}
+code,pre{overflow-wrap:anywhere;white-space:pre-wrap}pre{font:13px/1.6 ui-monospace,monospace}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:9px 5px;border-bottom:1px solid #ced6cc}th:first-child,td:first-child{text-align:left}.bar{gap:0;margin:7px 0;justify-content:start;background:#e8ebe4}
+.bar span{padding:15px 0;text-align:center;color:white;font-weight:600}a{color:#096b56}summary{cursor:pointer}div{overflow:auto}#note{color:#8d4217}
+</style>
+<header><small>Libra2 &nbsp; / &nbsp; Genesis 0.4.0</small><small>Offline · simulated production</small></header>
+<h1>From sheet to order</h1>
+<nav><label for="case">Run</label><select id="case"></select><input type="range" min="0" id="frame" aria-label="Finalized revision"><strong id="stage"></strong></nav>
+<p id="note"></p>
+<section><article><small>Sheet allocation · 10 × 10</small><div id="sheets"></div><p id="material"></p><small>Machine calendar</small><pre id="calendar"></pre></article>
+<article><small>Cash and contracts</small><h2 id="cash"></h2><div id="shares"></div><pre id="hold"></pre><a id="proof">Replica audit</a><pre id="hash"></pre></article></section>
+<details><summary>Offers, independent alternatives and interruptions</summary><pre id="plans"></pre></details>
+<h2>System value per released demand</h2>
+<div><table id="results"></table></div><p>Internal payments cancel in system value. The study settles whole shifts. Use the revision slider for individual signed milestones in the functional runs.</p>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), menu=el('case'), slider=el('frame');
+for(const key in data.trials)menu.add(new Option(key,key));
+const line=(id,text)=>el(id).textContent=text,fmt=x=>JSON.stringify(x,null,2);
+function update(){
+ const run=data.trials[menu.value], rows=run.frames.slice(0,+slider.value+1), current=rows.at(-1), inv=current.inventory;
+ line('stage','Revision '+current.rev+' · '+current.op);
+ const cuts=[],paid=[],machine=[];
+ let pending=null;
+ for(const row of rows){
+  if(row.op==='Hold')pending=row.active.lot;
+  if(row.op==='Cut')cuts.push(pending);
+  if(row.op==='Finish'||row.op==='Cut'||row.op==='Expire'){
+   const prior=rows[row.rev-2]; paid.push(row.op+'   '+(prior.hold-row.hold)+(row.op==='Expire'?' refunded':' paid'));
+  }
+ }
+ el('sheets').replaceChildren();
+ inv.stock.forEach((x,i)=>{
+  const bar=document.createElement('div');bar.className='bar';
+  for(const [s,offset,t,parts] of cuts)if(s===i){
+   machine.push('Cut '+t+'–'+(t+1)+'   sheet '+(s+1)+' from x='+offset);
+   for(const part of parts){
+    const span=document.createElement('span'),k=part[0];span.style.width=part[2]*10+'%';
+    span.style.background=['#156751','#bf6538','#254768'][k%3];
+    span.textContent=String.fromCharCode(65+k)+' · '+part[2];bar.append(span);
+   }
+  }
+  el('sheets').append(bar);
+ });
+ for(const [state,parts] of [['finished',inv.products],['in progress',inv.wip]])for(const p of parts)
+  machine.push('F'+p[6]+'  '+p[7]+'–'+(p[7]+1)+'   '+String.fromCharCode(65+p[0])+' · '+state);
+ const area=parts=>parts.reduce((n,p)=>n+10*p[2],0);
+ line('material','Area remaining '+inv.stock.reduce((n,w)=>n+(10-w)*10,0)+' · in progress '+area(inv.wip)+' · accepted '+area(inv.products));
+ line('calendar',machine.join('\n')||'Awaiting cut');
+ line('cash',current.cash.join(' / ')+'   +   '+current.hold+' held');
+ line('shares',paid.join(' · '));
+ line('hold',current.active?current.active.lot[3].map(p=>'Order '+String.fromCharCode(65+p[0])+' · buyer '+p[1]+' · F'+p[6]+' fee '+p[8]+' · cut 1').join('\n')+'\nExpiry '+current.active.deadline:'No active holds');
+ line('note',current.op==='Expire'?'Expiry returned the unused escrow. Cut inventory stays in progress.':menu.value==='loss'&&current.op==='Cut'?'Finisher F1 went offline after this cut. Advance to inspect recovery.':'');
+ el('proof').href=run.run+'/proof.json';line('hash','Version '+current.version+'\n'+current.hash);
+ line('plans',fmt([run.plans,run.controls]));
+}
+function select(){slider.max=data.trials[menu.value].frames.length-1;slider.value=menu.value==='loss'?4:slider.max;update()}
+menu.onchange=select;slider.oninput=update;select();
+const table=el('results');
+function row(values,kind){const r=table.insertRow();for(const s of values){const c=document.createElement(kind);c.textContent=s;r.append(c)}}
+row(['Case','Solo','Direct','Peer','Fixed','Learning','Best direct'],'th');
+for(const [name,c] of Object.entries(data.study))row([name,...['solo','direct','peer','fixed','learning'].map(a=>c.arms[a].score.toFixed(2)),c.best],'td');
+</script></html>

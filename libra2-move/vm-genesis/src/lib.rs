@@ -411,9 +411,10 @@ pub fn encode_profile_change_set(
         assert!(power > 0 && validators.iter().all(|v| v.stake_amount == power));
         let seats: Vec<_> = validators.iter().map(|v| genesis_v2::digest(&v.consensus_pubkey)).collect();
         assert_eq!(seats, charter.seats);
-        use genesis_v2::lab::{autonomy, factory};
+        use genesis_v2::lab::{autonomy, factory, production};
         let sheet = charter.policy == factory::policy();
-        let raw = if sheet || charter.policy == autonomy::policy() {
+        let joint = charter.policy == production::policy();
+        let raw = if joint || sheet || charter.policy == autonomy::policy() {
             let senders = charter.founders.each_ref().map(|a| AccountAddress::new(a.roles[2]));
             assert_eq!(relay, senders[0]);
             for addr in &senders[1..] {
@@ -428,7 +429,11 @@ pub fn encode_profile_change_set(
                     MoveValue::Signer(CORE_CODE_ADDRESS),
                     MoveValue::Vector(senders.into_iter().map(MoveValue::Address).collect()),
                 ]));
-            if sheet {
+            if joint {
+                exec_function(&mut session, &module_storage, &mut traversal_context,
+                    "genesis_v2", "enable_production", vec![], serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]));
+                production::Book::genesis(&charter).unwrap().profile().unwrap().raw
+            } else if sheet {
                 exec_function(&mut session, &module_storage, &mut traversal_context,
                     "genesis_v2", "enable_factory", vec![], serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]));
                 factory::Book::genesis(&charter).unwrap().profile().unwrap().raw
