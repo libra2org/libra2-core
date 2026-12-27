@@ -24,6 +24,10 @@ def negatives(source):
         ("wrong network", lambda e: e[3]["packet"][0].__setitem__(0, "00" * 32)),
         ("substituted signer", lambda e: e[3]["packet"][1].reverse()),
         ("expired hold", lambda e: e[3].__setitem__("time_us", e[3]["packet"][0][5])),
+        (
+            "inflated quota",
+            lambda e: e[4]["book"]["members"][2].update(calls=0, until=900),
+        ),
         ("inflated authority", lambda e: e[4]["book"]["delegates"].append(0)),
     ]
     with tempfile.TemporaryDirectory() as name:

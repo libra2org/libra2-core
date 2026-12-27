@@ -144,3 +144,69 @@ fn precedence_and_capacity() {
         .apply(0, Action::Survey(2, vec![0; 100]), &[0, 5], 2)
         .is_err());
 }
+
+#[test]
+fn keep_room_for_expiry_even_at_revision_and_call_limits() {
+    let mut r = Rig::new();
+    r.b.rev = 510;
+    assert!(r.apply(0, hold(), &[0, 2], 2).is_err());
+    r.b.rev = 509;
+    r.b.members[2].calls = 500;
+    assert!(r.apply(0, hold(), &[0, 2], 2).is_err());
+    r.b.members[2].calls = 499;
+    r.b = r.apply(0, hold(), &[0, 2], 2).unwrap();
+    assert!(r.apply(0, Action::Vote(1), &[0, 2, 4], 3).is_err());
+    r.b = r.apply(0, Action::Cut(100), &[1], 3).unwrap();
+    r.b = r.apply(2, Action::Expire(100), &[4], 100).unwrap();
+    assert_eq!((r.b.rev, r.b.members[2].calls, r.b.escrow), (512, 500, 0));
+    assert!(r.b.active.is_none());
+    assert_eq!(r.b.inventory.stock, [6, 0]);
+}
+
+#[test]
+fn either_team_can_win_the_last_slot_but_never_both() {
+    let r = Rig::new();
+    let p = r.packet(0, hold(), &[0, 2]);
+    let alternate = Action::Hold(Lot(0, 0, 1, vec![[1, 0, 7, 0, 3, 2, 2, 2, 1]]), 100);
+    let q = r.packet(0, alternate, &[0, 4]);
+    let before = r.b.clone();
+    let mut live = r;
+    for (winner, loser) in [(&p, &q), (&q, &p)] {
+        live.b = before.next(winner, 2).unwrap();
+        assert!(live.b.next(loser, 2).is_err());
+        live.b = live.apply(0, Action::Cut(100), &[1], 3).unwrap();
+        let part = live.b.inventory.wip[0];
+        let provider = part[6];
+        let work = usize::from(provider) * 2 + 1;
+        live.b = live
+            .apply(provider, Action::Finish(part[0], part[2]), &[work], 4)
+            .unwrap();
+        assert!(live.b.active.is_none());
+        assert_eq!(live.b.escrow, 0);
+        assert_eq!(live.b.inventory.products.len(), 1);
+        let old = &loser.0;
+        let ids = if provider == 1 { [0, 4] } else { [0, 2] };
+        assert!(live.apply(0, old.6.clone(), &ids, 5).is_err());
+    }
+}
+
+#[test]
+fn partial_delivery_preserves_paid_part_and_refunds_only_remaining_fee() {
+    let mut r = Rig::new();
+    let parts = vec![[0, 0, 6, 0, 3, 2, 2, 2, 2], [1, 0, 4, 0, 3, 1, 1, 2, 3]];
+    let offer = Action::Hold(Lot(0, 0, 1, parts.clone()), 100);
+    r.b.members[2].calls = 499;
+    assert!(r.apply(0, offer.clone(), &[0, 2, 4], 2).is_err());
+    r.b.members[2].calls = 498;
+    r.b = r.apply(0, offer, &[0, 2, 4], 2).unwrap();
+    r.b = r.apply(0, Action::Cut(100), &[1], 3).unwrap();
+    r.b = r.apply(2, Action::Finish(0, 6), &[5], 4).unwrap();
+    assert_eq!((r.b.escrow, r.b.cash[2]), (3, 2));
+    r.b = r.apply(2, Action::Expire(100), &[4], 100).unwrap();
+    assert_eq!(r.b.cash, [298, 0, 2]);
+    assert_eq!(r.b.inventory.stock, [10, 0]);
+    assert_eq!(r.b.inventory.products, [parts[0]]);
+    assert_eq!(r.b.inventory.wip, [parts[1]]);
+    assert_eq!(r.b.escrow, 0);
+    assert!(r.apply(0, Action::Expire(100), &[0], 101).is_err());
+}

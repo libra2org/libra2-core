@@ -203,7 +203,19 @@ def verify(out):
             and len(b["members"]) == 3
             and b["deployment"] == net
         )
-        assert b["rev"] == rev and b["preference"] == 0
+        assert b["rev"] == rev <= 512 and b["preference"] == 0
+        # These exercise traces permit no membership amendments. Reconcile
+        # quota use from the signed calls, independently of the book counters.
+        for j, member in enumerate(b["members"]):
+            assert member["root"] == j and member["generation"] == 0
+            assert member["status"] == "active" and member["until"] == 512
+            assert member["calls"] == seq[j] <= 500
+            assert member["buy"] == keys[j][0].hex()
+            assert member["work"] == keys[j][1].hex()
+        if active:
+            pending = [p for p in active["lot"][3] if p[0] not in active["done"]]
+            assert rev + len(pending) + int(not active["cut"]) <= 512
+            assert seq[2] + sum(p[6] == 2 for p in pending) < 500
     assert active is None and escrow == 0 and data[0]["terminal"] == b
     assert sorted(row["replica"] for row in data[1:]) == list(range(7))
     assert all(

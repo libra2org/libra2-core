@@ -24,7 +24,6 @@ class Cell(lab.Lab):
             i: dict(
                 mode=self.case,
                 floor=1,
-                keeper=2,
                 ttl=15500000 if self.case in ["loss", "silent", "unused"] else 24000000,
             )
             for i in range(3)
@@ -164,9 +163,13 @@ def execute(mode, retries=2):
             cell.boot()
         except RuntimeError:
             # Only retry before activation and on a real local bind failure.
-            if retries and not (cell.mail / "activation").exists() and any(
-                "Address already in use" in path.read_text(errors="replace")
-                for path in cell.d.glob("v*.log")
+            if (
+                retries
+                and not (cell.mail / "activation").exists()
+                and any(
+                    "Address already in use" in path.read_text(errors="replace")
+                    for path in cell.d.glob("v*.log")
+                )
             ):
                 cell.log("interrupted", reason="port collision before activation")
                 cell.close()

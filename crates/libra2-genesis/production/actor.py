@@ -162,7 +162,15 @@ def run(w):
             deadline = team["deadline"]
             todo = [p for p in team["lot"][3] if p[0] not in team["done"]]
             if w.now >= deadline:
-                if i == w.conf["keeper"]:
+                # The highest still-admitted seat through the remaining milestones
+                # initiates the deterministic refund. No extra rights are granted.
+                last = b["rev"] + len(todo) + int(not team["cut"])
+                keeper = max(
+                    j
+                    for j, m in enumerate(b["members"])
+                    if m["status"] == "active" and m["until"] >= last
+                )
+                if i == keeper:
                     w.broadcast({"Expire": deadline})
                     w.watch(r)
                     continue

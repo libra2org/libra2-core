@@ -588,6 +588,28 @@ impl Book {
                     <= 700,
             "quota"
         );
+        // Never spend the last possible close on an intermediate transition.
+        // A keeper can expire the hold in one call at any unfinished boundary.
+        if let Some(team) = &s.active {
+            let pending = team.lot.3.len() - team.done.len() + usize::from(!team.cut);
+            let last = s.rev + pending as u64;
+            ensure!(last <= 512, "settlement horizon");
+            let (seat, keeper) = s
+                .members
+                .iter()
+                .enumerate()
+                .rev()
+                .find(|(_, k)| k.status == "active" && k.until >= last)
+                .context("no keeper through settlement")?;
+            let duties = team
+                .lot
+                .3
+                .iter()
+                .filter(|p| p[6] as usize == seat && !team.done.contains(&p[0]))
+                .count()
+                + usize::from(!team.cut && seat == 0);
+            ensure!(keeper.calls + (duties as u64) < 500, "keeper reserve");
+        }
         ensure!(
             s.inventory.stock.iter().map(|v| *v as usize).sum::<usize>()
                 == s.inventory
