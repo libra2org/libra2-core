@@ -118,6 +118,7 @@ fuzzing = [
     "libra2-safety-rules/testing",
 ]
 failpoints = ["fail/failpoints"]
+ai = []
 
 [package.metadata.cargo-machete]
 ignored = ["serde_bytes"]

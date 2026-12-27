@@ -17,15 +17,9 @@ bcs = { workspace = true }
 # Use the generated protos from your existing 'protos/rust' crate
 libra2-protos = { workspace = true }
 
-# Pull config / telemetry / storage from your workspace
-libra2-config = { workspace = true }
-libra2-telemetry = { workspace = true }
-# Adjust to your actual storage crate(s)
-libra2-db = { workspace = true, optional = true }
-clap = { version = "4.5.43", features = ["derive"] }
-
-[features]
-default = []
+libra2-rest-client = { workspace = true }
+libra2-api-types = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
 
 [[bin]]
 name = "txnstream-server"

@@ -1,0 +1,8 @@
+*.onnx
+*.pt
+*.bin
+*.npz
+data/*.jsonl
+__pycache__/
+
+*.weights
