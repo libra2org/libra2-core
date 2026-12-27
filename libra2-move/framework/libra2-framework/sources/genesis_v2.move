@@ -32,6 +32,13 @@ module libra2_framework::genesis_v2 {
         move_to(framework, Factory { ceiling: 18 });
     }
 
+    /// Escrow for all simultaneously outstanding 050 agreements shares one closed supply.
+    fun enable_operators(framework: &signer) {
+        chain_status::assert_genesis();
+        assert!(signer::address_of(framework) == @libra2_framework, 9);
+        move_to(framework, Factory { ceiling: 300 });
+    }
+
     struct Agents has key { senders: vector<address> }
 
     fun register_agents(framework: &signer, senders: vector<address>) {
