@@ -7086,11 +7086,13 @@ dependencies = [
  "libra2-move-debugger",
  "libra2-network-checker",
  "libra2-node",
+ "libra2-protos",
  "libra2-rest-client",
  "libra2-sdk",
  "libra2-storage-interface",
  "libra2-telemetry",
  "libra2-temppath",
+ "libra2-txnstream-server",
  "libra2-types",
  "libra2-vm",
  "libra2-vm-environment",
@@ -7132,6 +7134,8 @@ dependencies = [
  "thiserror 1.0.69",
  "tokio",
  "toml 0.7.8",
+ "tonic 0.12.3",
+ "tonic-health",
  "tracing",
  "tracing-subscriber 0.3.20",
  "url",
@@ -10358,8 +10362,10 @@ dependencies = [
 name = "libra2-protos"
 version = "1.3.2"
 dependencies = [
+ "futures-core",
  "pbjson",
  "prost 0.13.5",
+ "prost-types 0.13.5",
  "serde",
  "tonic 0.12.3",
 ]
@@ -11298,6 +11304,26 @@ dependencies = [
  "once_cell",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "libra2-txnstream-server"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "bcs 0.1.4",
+ "clap 4.5.43",
+ "futures",
+ "libra2-config",
+ "libra2-db",
+ "libra2-protos",
+ "libra2-telemetry",
+ "prost 0.13.5",
+ "thiserror 1.0.69",
+ "tokio",
+ "tokio-stream",
+ "tonic 0.12.3",
+ "tonic-health",
 ]
 
 [[package]]
@@ -18871,6 +18897,19 @@ dependencies = [
  "tower-service",
  "tracing",
  "zstd 0.13.3",
+]
+
+[[package]]
+name = "tonic-health"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1eaf34ddb812120f5c601162d5429933c9b527d901ab0e7f930d3147e33a09b2"
+dependencies = [
+ "async-stream",
+ "prost 0.13.5",
+ "tokio",
+ "tokio-stream",
+ "tonic 0.12.3",
 ]
 
 [[package]]
