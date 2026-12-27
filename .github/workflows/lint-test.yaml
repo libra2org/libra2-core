@@ -141,6 +141,9 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_BUILD_JOBS: "3"
+      # RocksDB 8.10 uses fixed-width types without including their header.
+      # Recent libstdc++ no longer includes it through <memory>.
+      CXXFLAGS: "-include cstdint"
       LIBRA2_DISABLE_TELEMETRY: "1"
       APTOS_DISABLE_TELEMETRY: "1"
     steps:
@@ -151,6 +154,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends lld clang llvm libclang-dev cmake pkg-config libssl-dev libudev-dev libdw-dev libpq-dev protobuf-compiler
+          rustup component add rustfmt
           ld.lld --version
           protoc --version
       - name: Verify generated defaults, startup and committed stream
