@@ -1719,7 +1719,18 @@ impl Libra2VM {
             {
                 return Err(denied());
             }
-            profile.validate(transaction.sender().into_bytes(), call.args()).map_err(|_| denied())?;
+            use genesis_v2::lab::autonomy;
+            if profile.raw.starts_with(autonomy::PREFIX) {
+                let tag = "0x1::timestamp::CurrentTimeMicroseconds".parse().map_err(|_| denied())?;
+                let (value, _) = session.resolver
+                    .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
+                    .map_err(|_| denied())?;
+                let now: u64 = bcs::from_bytes(&value.ok_or_else(denied)?).map_err(|_| denied())?;
+                autonomy::validate(&profile, transaction.sender().into_bytes(), call.args(), now)
+                    .map_err(|_| denied())?;
+            } else {
+                profile.validate(transaction.sender().into_bytes(), call.args()).map_err(|_| denied())?;
+            }
         }
 
         // Check transaction format.

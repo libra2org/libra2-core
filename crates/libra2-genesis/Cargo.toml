@@ -13,6 +13,9 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+ed25519-dalek.workspace = true
+sha2.workspace = true
+fs2.workspace = true
 genesis-v2 = { path = "../genesis-v2" }
 libra2-rest-client.workspace = true
 move-core-types.workspace = true

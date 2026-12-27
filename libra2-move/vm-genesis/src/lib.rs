@@ -401,7 +401,26 @@ pub fn encode_profile_change_set(
         assert!(power > 0 && validators.iter().all(|v| v.stake_amount == power));
         let seats: Vec<_> = validators.iter().map(|v| genesis_v2::digest(&v.consensus_pubkey)).collect();
         assert_eq!(seats, charter.seats);
-        let state = genesis_v2::State::genesis(charter, false).expect("invalid Genesis v2 charter");
+        use genesis_v2::lab::autonomy;
+        let raw = if charter.policy == autonomy::policy() {
+            let senders = charter.founders.each_ref().map(|a| AccountAddress::new(a.roles[2]));
+            assert_eq!(relay, senders[0]);
+            for addr in &senders[1..] {
+                exec_function(&mut session, &module_storage, &mut traversal_context,
+                    "libra2_account", "transfer", vec![], serialize_values(&vec![
+                        MoveValue::Signer(libra2_test_root_address()), MoveValue::Address(*addr),
+                        MoveValue::U64(100_000_000_000),
+                    ]));
+            }
+            exec_function(&mut session, &module_storage, &mut traversal_context,
+                "genesis_v2", "register_agents", vec![], serialize_values(&vec![
+                    MoveValue::Signer(CORE_CODE_ADDRESS),
+                    MoveValue::Vector(senders.into_iter().map(MoveValue::Address).collect()),
+                ]));
+            autonomy::Market::genesis(charter, false).unwrap().profile().unwrap().raw
+        } else {
+            bcs::to_bytes(&genesis_v2::State::genesis(charter, false).expect("invalid Genesis v2 charter")).unwrap()
+        };
         let framework_signer = MoveValue::Signer(CORE_CODE_ADDRESS);
         exec_function(&mut session, &module_storage, &mut traversal_context,
             "libra2_account", "transfer", vec![], serialize_values(&vec![
@@ -411,7 +430,7 @@ pub fn encode_profile_change_set(
         exec_function(&mut session, &module_storage, &mut traversal_context,
             "genesis_v2", "initialize", vec![], serialize_values(&vec![
                 framework_signer, MoveValue::Address(relay),
-                MoveValue::vector_u8(bcs::to_bytes(&state).unwrap()), MoveValue::U64(power)
+                MoveValue::vector_u8(raw), MoveValue::U64(power)
             ]));
     }
     set_genesis_end(&mut session, &module_storage, &mut traversal_context);

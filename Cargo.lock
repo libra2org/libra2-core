@@ -8826,6 +8826,8 @@ version = "0.1.1"
 dependencies = [
  "anyhow",
  "bcs 0.1.4",
+ "ed25519-dalek 1.0.1",
+ "fs2",
  "genesis-v2",
  "hex",
  "libra2-cached-packages",
@@ -8847,6 +8849,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_yaml 0.8.26",
+ "sha2 0.9.9",
  "tokio",
 ]
 

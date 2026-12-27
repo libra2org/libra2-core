@@ -112,10 +112,15 @@ pub(super) fn run(public: &Path, private: &Path) -> Result<()> {
     let root = libra2_test_root_address();
     let sender_key = KeyGen::from_os_rng().generate_ed25519_private_key();
     let sender = from_public_key(&sender_key.public_key());
-    let receiver = AccountAddress::random();
+    let receiver_key = KeyGen::from_os_rng().generate_ed25519_private_key();
+    let receiver = from_public_key(&receiver_key.public_key());
+    // Compiled from tests/paired-transfer/sources/pay.move. The CLI check
+    // compares these fixed bytes with the committed two-signer transaction.
+    const PAIRED_TRANSFER: &str = "a11ceb0b0700000a0601000403040c0510100720370857401097011f0102010400030203000101050401000102060c060c0001060c010503060c0503083c53454c463e5f3003706179067369676e65720a616464726573735f6f660e6c69627261325f6163636f756e74087472616e73666572ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000114636f6d70696c6174696f6e5f6d65746164617461090003322e3003322e31000001060b000b011100060900000000000000110102";
     let mut prev: Option<[u64; 3]> = None;
     for (i, (src, dest, value)) in [
         (root, sender, 50_000_000u64),
+        (sender, receiver, 9),
         (sender, receiver, 9),
         (sender, receiver, 9),
     ]
@@ -143,9 +148,28 @@ pub(super) fn run(public: &Path, private: &Path) -> Result<()> {
         let signed = match i {
             0 => raw.sign(&key, key.public_key())?,
             1 => raw.sign(&sender_key, sender_key.public_key())?,
-            _ => raw.sign_fee_payer(&sender_key, vec![], vec![], root, &key)?,
+            2 => raw.sign_fee_payer(&sender_key, vec![], vec![], root, &key)?,
+            _ => RawTransaction::new_script(
+                sender,
+                seq,
+                libra2_types::transaction::Script::new(
+                    hex::decode(PAIRED_TRANSFER)?,
+                    vec![],
+                    vec![],
+                ),
+                200000,
+                100,
+                SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs() + 120,
+                ChainId::test(),
+            )
+            .sign_multi_agent(&sender_key, vec![receiver], vec![&receiver_key])?,
         }
         .into_inner();
+        signed.verify_signature()?;
+        fs::write(
+            public.join(format!("signed-{i}.bcs")),
+            bcs::to_bytes(&signed)?,
+        )?;
         let r = rt
             .block_on(client.submit_and_wait_bcs(&signed))?
             .into_inner();
@@ -175,7 +199,7 @@ pub(super) fn run(public: &Path, private: &Path) -> Result<()> {
                 state
                     == [
                         payer - if i == 2 { fee } else { 0 },
-                        buyer - 9 - if i == 1 { fee } else { 0 },
+                        buyer - 9 - if i != 2 { fee } else { 0 },
                         seller + 9
                     ],
                 "delta"
