@@ -1,0 +1,20 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const root = process.env.ROOT + "/libra2-ts-sdk";
+const sdk = require(root + "/dist/common/index.js");
+const { ed25519 } = require(root + "/node_modules/@noble/curves/ed25519");
+const rows = process.argv.slice(2).map(path => {
+  const data = fs.readFileSync(path);
+  const signed = sdk.SignedTransaction.deserialize(new sdk.Deserializer(data));
+  assert.deepEqual(Buffer.from(signed.bcsToBytes()), data);
+  const m = sdk.genesisNativeMessage(signed.raw_txn);
+  const auth = signed.authenticator;
+  const sig = auth.signature.toUint8Array();
+  const key = auth.public_key.toUint8Array();
+  assert(ed25519.verify(sig, m, key));
+  const changed = m.slice();
+  changed[changed.length-1] ^= 1;
+  assert(!ed25519.verify(sig, changed, key));
+  return Buffer.from(m).toString("hex");
+});
+console.log(JSON.stringify(rows));

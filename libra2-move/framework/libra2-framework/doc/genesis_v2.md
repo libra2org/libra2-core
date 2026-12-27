@@ -9,7 +9,9 @@ compares all six arguments against its computed result before Move execution.
 
 -  [Resource `Profile`](#0x1_genesis_v2_Profile)
 -  [Resource `Committee`](#0x1_genesis_v2_Committee)
+-  [Resource `Factory`](#0x1_genesis_v2_Factory)
 -  [Resource `Agents`](#0x1_genesis_v2_Agents)
+-  [Function `enable_factory`](#0x1_genesis_v2_enable_factory)
 -  [Function `register_agents`](#0x1_genesis_v2_register_agents)
 -  [Function `initialize`](#0x1_genesis_v2_initialize)
 -  [Function `voting_power`](#0x1_genesis_v2_voting_power)
@@ -107,6 +109,34 @@ compares all six arguments against its computed result before Move execution.
 
 </details>
 
+<a id="0x1_genesis_v2_Factory"></a>
+
+## Resource `Factory`
+
+Only genesis can opt a deployment into variable prices.
+
+
+<pre><code><b>struct</b> <a href="genesis_v2.md#0x1_genesis_v2_Factory">Factory</a> <b>has</b> key
+</code></pre>
+
+
+
+<details>
+<summary>Fields</summary>
+
+
+<dl>
+<dt>
+<code>ceiling: u64</code>
+</dt>
+<dd>
+
+</dd>
+</dl>
+
+
+</details>
+
 <a id="0x1_genesis_v2_Agents"></a>
 
 ## Resource `Agents`
@@ -130,6 +160,32 @@ compares all six arguments against its computed result before Move execution.
 
 </dd>
 </dl>
+
+
+</details>
+
+<a id="0x1_genesis_v2_enable_factory"></a>
+
+## Function `enable_factory`
+
+
+
+<pre><code><b>fun</b> <a href="genesis_v2.md#0x1_genesis_v2_enable_factory">enable_factory</a>(framework: &<a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer">signer</a>)
+</code></pre>
+
+
+
+<details>
+<summary>Implementation</summary>
+
+
+<pre><code><b>fun</b> <a href="genesis_v2.md#0x1_genesis_v2_enable_factory">enable_factory</a>(framework: &<a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer">signer</a>) {
+    <a href="chain_status.md#0x1_chain_status_assert_genesis">chain_status::assert_genesis</a>();
+    <b>assert</b>!(<a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer_address_of">signer::address_of</a>(framework) == @libra2_framework, 9);
+    <b>move_to</b>(framework, <a href="genesis_v2.md#0x1_genesis_v2_Factory">Factory</a> { ceiling: 12 });
+}
+</code></pre>
+
 
 
 </details>
@@ -233,7 +289,7 @@ compares all six arguments against its computed result before Move execution.
 <pre><code><b>public</b> entry <b>fun</b> <a href="genesis_v2.md#0x1_genesis_v2_step">step</a>(
     relay: &<a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer">signer</a>, rev: u64, request: <a href="../../libra2-stdlib/../move-stdlib/doc/vector.md#0x1_vector">vector</a>&lt;u8&gt;, raw: <a href="../../libra2-stdlib/../move-stdlib/doc/vector.md#0x1_vector">vector</a>&lt;u8&gt;,
     cash: <a href="../../libra2-stdlib/../move-stdlib/doc/vector.md#0x1_vector">vector</a>&lt;u64&gt;, retained: <a href="../../libra2-stdlib/../move-stdlib/doc/vector.md#0x1_vector">vector</a>&lt;u64&gt;, escrow: u64
-) <b>acquires</b> <a href="genesis_v2.md#0x1_genesis_v2_Profile">Profile</a>, <a href="genesis_v2.md#0x1_genesis_v2_Agents">Agents</a> {
+) <b>acquires</b> <a href="genesis_v2.md#0x1_genesis_v2_Profile">Profile</a>, <a href="genesis_v2.md#0x1_genesis_v2_Agents">Agents</a>, <a href="genesis_v2.md#0x1_genesis_v2_Factory">Factory</a> {
     <b>let</b> book = <b>borrow_global_mut</b>&lt;<a href="genesis_v2.md#0x1_genesis_v2_Profile">Profile</a>&gt;(@libra2_framework);
     <b>let</b> sender = <a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer_address_of">signer::address_of</a>(relay);
     <b>let</b> permitted = <b>if</b> (<b>exists</b>&lt;<a href="genesis_v2.md#0x1_genesis_v2_Agents">Agents</a>&gt;(@libra2_framework)) {
@@ -244,7 +300,11 @@ compares all six arguments against its computed result before Move execution.
     <b>let</b> n = <a href="../../libra2-stdlib/../move-stdlib/doc/vector.md#0x1_vector_length">vector::length</a>(&cash);
     <b>let</b> <b>old</b> = <a href="../../libra2-stdlib/../move-stdlib/doc/vector.md#0x1_vector_length">vector::length</a>(&book.cash);
     <b>assert</b>!(<b>old</b> &lt;= n && n &lt;= <b>old</b> + 1 && n &lt;= 12 && n == <a href="../../libra2-stdlib/../move-stdlib/doc/vector.md#0x1_vector_length">vector::length</a>(&retained), 4);
-    <b>assert</b>!(escrow == 0 || escrow == 9, 5);
+    <b>if</b> (<b>exists</b>&lt;<a href="genesis_v2.md#0x1_genesis_v2_Factory">Factory</a>&gt;(@libra2_framework)) {
+        <b>assert</b>!(escrow &lt;= <b>borrow_global</b>&lt;<a href="genesis_v2.md#0x1_genesis_v2_Factory">Factory</a>&gt;(@libra2_framework).ceiling, 5);
+    } <b>else</b> {
+        <b>assert</b>!(escrow == 0 || escrow == 9, 5);
+    };
     <b>let</b> total = escrow;
     <b>let</b> i = 0;
     <b>while</b> (i &lt; n) {

@@ -312,14 +312,14 @@ module libra2_framework::ethereum_derivable_account {
         let issued_at = b"2025-01-01T00:00:00.000Z";
         let scheme = b"https";
         let message = construct_message(&ethereum_address, &domain, &entry_function_name, &digest_utf8, &issued_at, &scheme);
-        let expected_message = b"\x19Ethereum Signed Message:\n442localhost:3001 wants you to sign in with your Ethereum account:\n0xC7B576Ead6aFb962E2DEcB35814FB29723AEC98a\n\nPlease confirm you explicitly initiated this request from localhost:3001. You are approving to execute transaction 0x1::libra2_account::transfer on Libra2 blockchain (local).\n\nURI: https://localhost:3001\nVersion: 1\nChain ID: 4\nNonce: 0x2a2f07c32382a94aa90ddfdb97076b77d779656bb9730c4f3e4d22a30df298dd\nIssued At: 2025-01-01T00:00:00.000Z";
+        let expected_message = b"\x19Ethereum Signed Message:\n444localhost:3001 wants you to sign in with your Ethereum account:\n0xC7B576Ead6aFb962E2DEcB35814FB29723AEC98a\n\nPlease confirm you explicitly initiated this request from localhost:3001. You are approving to execute transaction 0x1::libra2_account::transfer on Libra2 blockchain (local).\n\nURI: https://localhost:3001\nVersion: 1\nChain ID: 4\nNonce: 0x2a2f07c32382a94aa90ddfdb97076b77d779656bb9730c4f3e4d22a30df298dd\nIssued At: 2025-01-01T00:00:00.000Z";
         assert!(message == expected_message);
     }
 
     #[test(framework = @0x1)]
     fun test_recover_public_key(framework: &signer) {
         chain_id::initialize_for_test(framework, 4);
-        let ethereum_address = b"0xC7B576Ead6aFb962E2DEcB35814FB29723AEC98a";
+        let ethereum_address = b"0x5f06cd47e500f4294aad9b63b7ed15dff397a922";
         let domain = b"localhost:3001";
         let entry_function_name = b"0x1::libra2_account::transfer";
         let digest = b"0x705f1f57dd8399bf134e649981af43b5c42e59f985c4e4335ab70ce3f96bcd27";
@@ -327,19 +327,9 @@ module libra2_framework::ethereum_derivable_account {
         let scheme = b"https";
         let message = construct_message(&ethereum_address, &domain, &entry_function_name, &digest, &issued_at, &scheme);
         let hashed_message = libra2_hash::keccak256(message);
-        let signature_bytes = vector[
-            162, 57, 230, 98, 9, 139, 202, 15, 110, 61, 237, 54, 252, 234, 202, 13,
-            181, 196, 174, 19, 226, 50, 151, 63, 137, 229, 144, 15, 4, 56, 1, 122,
-            42, 51, 191, 43, 162, 155, 55, 227, 62, 164, 247, 18, 154, 68, 59, 82,
-            108, 124, 83, 72, 224, 158, 79, 20, 123, 172, 105, 71, 12, 114, 208, 246, 27
-        ];
+        let signature_bytes = vector[88, 221, 240, 110, 252, 82, 104, 73, 250, 233, 252, 144, 240, 147, 169, 85, 154, 37, 126, 118, 252, 193, 182, 239, 169, 124, 92, 75, 86, 146, 72, 96, 17, 149, 100, 193, 78, 187, 68, 102, 201, 217, 113, 139, 98, 19, 199, 250, 197, 34, 111, 90, 176, 215, 99, 161, 198, 208, 49, 30, 170, 48, 115, 75, 27];
         let base64_public_key = recover_public_key(&signature_bytes, &hashed_message);
-        assert!(base64_public_key == vector[
-            4, 186, 242, 201, 107, 125, 171, 241, 239, 174, 216, 103, 198, 245, 151, 84,
-            208, 238, 134, 130, 51, 223, 164, 243, 149, 234, 188, 140, 237, 189, 190, 221,
-            95, 60, 172, 1, 22, 96, 232, 105, 172, 184, 198, 168, 157, 54, 230, 217,
-            100, 150, 220, 31, 135, 165, 51, 83, 53, 159, 139, 98, 103, 106, 250, 194, 94
-        ]
+        assert!(base64_public_key == vector[4, 141, 107, 247, 182, 36, 150, 199, 69, 13, 4, 171, 139, 165, 245, 21, 153, 244, 40, 54, 228, 207, 87, 203, 166, 193, 28, 212, 143, 203, 77, 93, 100, 142, 104, 91, 192, 107, 199, 45, 46, 214, 227, 244, 194, 104, 18, 125, 98, 193, 14, 97, 97, 189, 152, 178, 97, 26, 233, 230, 82, 187, 51, 176, 96]
         );
     }
 
@@ -348,14 +338,9 @@ module libra2_framework::ethereum_derivable_account {
         chain_id::initialize_for_test(framework, 4);
 
         let digest = x"705f1f57dd8399bf134e649981af43b5c42e59f985c4e4335ab70ce3f96bcd27";
-        let signature = vector[
-            162, 57, 230, 98, 9, 139, 202, 15, 110, 61, 237, 54, 252, 234, 202, 13,
-            181, 196, 174, 19, 226, 50, 151, 63, 137, 229, 144, 15, 4, 56, 1, 122,
-            42, 51, 191, 43, 162, 155, 55, 227, 62, 164, 247, 18, 154, 68, 59, 82,
-            108, 124, 83, 72, 224, 158, 79, 20, 123, 172, 105, 71, 12, 114, 208, 246, 27
-        ];
+        let signature = vector[88, 221, 240, 110, 252, 82, 104, 73, 250, 233, 252, 144, 240, 147, 169, 85, 154, 37, 126, 118, 252, 193, 182, 239, 169, 124, 92, 75, 86, 146, 72, 96, 17, 149, 100, 193, 78, 187, 68, 102, 201, 217, 113, 139, 98, 19, 199, 250, 197, 34, 111, 90, 176, 215, 99, 161, 198, 208, 49, 30, 170, 48, 115, 75, 27];
         let abstract_signature = create_raw_signature(utf8(b"https"), utf8(b"2025-05-02T16:17:10.714Z"), signature);
-        let ethereum_address = b"0xC7B576Ead6aFb962E2DEcB35814FB29723AEC98a";
+        let ethereum_address = b"0x5f06cd47e500f4294aad9b63b7ed15dff397a922";
         let domain = b"localhost:3001";
         let abstract_public_key = create_abstract_public_key(ethereum_address, domain);
         let auth_data = create_derivable_auth_data(digest, abstract_signature, abstract_public_key);

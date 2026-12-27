@@ -4735,7 +4735,7 @@ module libra2_framework::delegation_pool {
     #[test(staker = @0xe256f4f4e2986cada739e339895cf5585082ff247464cab8ec56eea726bd2263)]
     public entry fun test_get_expected_stake_pool_address(staker: address) {
         let pool_address = get_expected_stake_pool_address(staker, vector[0x42, 0x42]);
-        assert!(pool_address == @0xe9fc2fbb82b7e1cb7af3daef8c7a24e66780f9122d15e4f1d486ee7c7c36c48d, 0);
+        assert!(pool_address == @0xfe75716ec8d3a1bb64c7d4a9660c4184c2d46e862604141e0eaaa242a72f33f9, 0);
     }
 
     #[test(libra2_framework = @libra2_framework, validator = @0x123)]

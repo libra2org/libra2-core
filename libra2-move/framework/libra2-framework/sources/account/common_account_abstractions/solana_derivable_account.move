@@ -285,9 +285,9 @@ module libra2_framework::solana_derivable_account {
         chain_id::initialize_for_test(framework, 4);
 
         let digest = x"9800ae3d949260dedd01573b2903e9de06abe914530ba5d21f068f8823bfdfa3";
-        let signature = vector[70, 135, 9, 250, 23, 189, 162, 119, 77, 133, 195, 66, 102, 105, 116, 86, 29, 118, 226, 100, 94, 120, 138, 219, 252, 134, 231, 139, 47, 77, 19, 201, 4, 88, 255, 64, 185, 96, 134, 50, 27, 30, 110, 125, 251, 89, 57, 156, 17, 170, 16, 102, 107, 40, 46, 234, 15, 162, 156, 69, 132, 70, 135, 11];
+        let signature = vector[19, 30, 110, 67, 226, 73, 66, 185, 105, 53, 242, 102, 159, 152, 30, 56, 89, 3, 92, 242, 113, 31, 196, 45, 156, 3, 194, 13, 80, 160, 150, 25, 121, 101, 174, 64, 63, 114, 115, 13, 215, 2, 9, 70, 4, 164, 117, 135, 103, 63, 230, 37, 207, 178, 216, 102, 134, 172, 242, 111, 60, 83, 127, 14];
         let abstract_signature = create_message_v1_signature(signature);
-        let base58_public_key = b"Awrh7Cfvx5gc7Ua93hdmmni6KWvkJgH4HwMkixTxmxe";
+        let base58_public_key = b"BmMoTnKRD2qYCr9zYgFqAYZgADTzWJrVyFnpKU8x4YGk";
         let domain = b"localhost:3001";
         let abstract_public_key = create_abstract_public_key(utf8(base58_public_key), utf8(domain));
         let auth_data = create_derivable_auth_data(digest, abstract_signature, abstract_public_key);

@@ -16,6 +16,15 @@ module libra2_framework::genesis_v2 {
 
     struct Committee has key { power: u64 }
 
+    /// Only genesis can opt a deployment into variable prices.
+    struct Factory has key { ceiling: u64 }
+
+    fun enable_factory(framework: &signer) {
+        chain_status::assert_genesis();
+        assert!(signer::address_of(framework) == @libra2_framework, 9);
+        move_to(framework, Factory { ceiling: 12 });
+    }
+
     struct Agents has key { senders: vector<address> }
 
     fun register_agents(framework: &signer, senders: vector<address>) {
@@ -42,7 +51,7 @@ module libra2_framework::genesis_v2 {
     public entry fun step(
         relay: &signer, rev: u64, request: vector<u8>, raw: vector<u8>,
         cash: vector<u64>, retained: vector<u64>, escrow: u64
-    ) acquires Profile, Agents {
+    ) acquires Profile, Agents, Factory {
         let book = borrow_global_mut<Profile>(@libra2_framework);
         let sender = signer::address_of(relay);
         let permitted = if (exists<Agents>(@libra2_framework)) {
@@ -53,7 +62,11 @@ module libra2_framework::genesis_v2 {
         let n = vector::length(&cash);
         let old = vector::length(&book.cash);
         assert!(old <= n && n <= old + 1 && n <= 12 && n == vector::length(&retained), 4);
-        assert!(escrow == 0 || escrow == 9, 5);
+        if (exists<Factory>(@libra2_framework)) {
+            assert!(escrow <= borrow_global<Factory>(@libra2_framework).ceiling, 5);
+        } else {
+            assert!(escrow == 0 || escrow == 9, 5);
+        };
         let total = escrow;
         let i = 0;
         while (i < n) {
@@ -72,16 +85,25 @@ module libra2_framework::genesis_v2 {
 
     #[test(framework = @libra2_framework, agent = @0x123)]
     #[expected_failure(abort_code = 7, location = Self)]
-    fun inflation(framework: &signer, agent: &signer) acquires Profile, Agents {
+    fun inflation(framework: &signer, agent: &signer) acquires Profile, Agents, Factory {
         initialize(framework, signer::address_of(agent), x"01", 1);
         step(agent, 1, x"01", x"02", vector[292,0,0], vector[0,0,0], 9);
     }
 
     #[test(framework = @libra2_framework, agent = @0x123)]
     #[expected_failure(abort_code = 2, location = Self)]
-    fun duplicate(framework: &signer, agent: &signer) acquires Profile, Agents {
+    fun duplicate(framework: &signer, agent: &signer) acquires Profile, Agents, Factory {
         initialize(framework, signer::address_of(agent), x"01", 1);
         step(agent, 1, x"01", x"02", vector[291,0,0], vector[0,0,0], 9);
         step(agent, 1, x"01", x"02", vector[291,0,0], vector[0,0,0], 9);
+    }
+
+    #[test(framework = @libra2_framework, agent = @0x123)]
+    #[expected_failure(abort_code = 5, location = Self)]
+    fun factory_price_cap(framework: &signer, agent: &signer) acquires Profile, Agents, Factory {
+        initialize(framework, signer::address_of(agent), x"01", 1);
+        enable_factory(framework);
+        step(agent, 1, x"01", x"02", vector[288,0,0], vector[0,0,0], 12);
+        step(agent, 2, x"01", x"02", vector[287,0,0], vector[0,0,0], 13);
     }
 }
