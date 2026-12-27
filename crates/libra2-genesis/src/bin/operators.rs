@@ -158,10 +158,12 @@ fn setup(d: &Path) -> Result<()> {
 fn network(c: &Config) -> Result<String> {
     Ok(hex::encode(hash("deployment", &c.anchor)?))
 }
-fn config(d: &Path) -> Result<Config> {
+fn config(d: &Path, offline: bool) -> Result<Config> {
     let c: Config = read(d.join("deployment.json"))?;
     ensure!(
-        c.anchor.policy == policy()
+        c.anchor.policy == c.charter.policy
+            && (c.anchor.policy == policy()
+                || (offline && c.anchor.policy == inspect::STUDY_POLICY))
             && c.anchor.charter == digest(&c.charter)
             && c.anchor.chain == 4
             && c.anchor.unique == c.charter.nonce
@@ -281,8 +283,10 @@ fn submit(d: &Path, rt: &Runtime, client: &Client, c: &Config) -> Result<()> {
     let req: Packet = read(d.join("proposal.json"))?;
     let payer = req.2 as usize;
     ensure!(
-        payer < 3 && k.identity().roles[2] == c.charter.founders[payer].roles[2]
-        && req.0.0 == network(c)?, "payer or domain"
+        payer < 3
+            && k.identity().roles[2] == c.charter.founders[payer].roles[2]
+            && req.0 .0 == network(c)?,
+        "payer or domain"
     );
     let next = book.next(&req, now)?;
     let args = next.args(&req)?;
@@ -308,10 +312,7 @@ fn submit(d: &Path, rt: &Runtime, client: &Client, c: &Config) -> Result<()> {
         bail!("outbox already exists");
     }
     save(slot, &bcs::to_bytes(&tx)?)?;
-    put(
-        d.join(format!("tx-{}.json", next.rev)),
-        &(req.2, &txid),
-    )?;
+    put(d.join(format!("tx-{}.json", next.rev)), &(req.2, &txid))?;
     rt.block_on(client.submit_bcs(&tx))?;
     println!("{txid}");
     Ok(())
@@ -336,7 +337,7 @@ fn main() -> Result<()> {
         "watch" | "submit" => {
             let lock = File::create(d.join("watch.lock"))?;
             lock.try_lock_exclusive()?;
-            let c = config(d)?;
+            let c = config(d, false)?;
             let rt = Runtime::new()?;
             let client = Client::new(format!("http://{}", c.api).parse()?);
             if args[1] == "submit" {

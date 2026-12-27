@@ -1,0 +1,28 @@
+name: Operator receipt audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/operators-050.yml'
+      - 'crates/genesis-v2/**'
+      - 'crates/libra2-genesis/**'
+      - 'libra2-move/**'
+  pull_request:
+    paths:
+      - 'crates/genesis-v2/**'
+      - 'crates/libra2-genesis/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay disposable commitments and reject altered receipts
+        run: |
+          python3 -m venv "$RUNNER_TEMP/receipts"
+          "$RUNNER_TEMP/receipts/bin/pip" install --only-binary=:all: PyNaCl==1.5.0
+          "$RUNNER_TEMP/receipts/bin/python" -B crates/libra2-genesis/operators/smoke.py

@@ -11,8 +11,15 @@ use libra2_types::{
     transaction::{Transaction, TransactionPayload},
 };
 
+// Digest of the preregistered pilot and scored binary's policy at 2c84eab27572.
+// This is an offline read allowlist, never a second option for VM initialization.
+pub(super) const STUDY_POLICY: [u8; 32] = [
+    209, 104, 27, 192, 80, 236, 218, 22, 229, 214, 208, 36, 45, 39, 83, 75, 243, 58, 29, 93, 195,
+    48, 70, 40, 128, 183, 112, 128, 167, 181, 203, 9,
+];
+
 pub fn audit(d: &Path, pinned: &str) -> Result<()> {
-    let c = config(d)?;
+    let c = config(d, true)?;
     ensure!(c.anchor.waypoint == pinned, "untrusted deployment");
     let pin: Waypoint = pinned.parse()?;
     let book = StateKey::resource(&AccountAddress::ONE, &BOOK.parse()?)?;
@@ -82,7 +89,7 @@ pub fn audit(d: &Path, pinned: &str) -> Result<()> {
             .ensure_state_checkpoint_hash()?;
         let (val, branch) = db.get_state_value_with_proof_by_version(&book, 0)?;
         branch.verify(root, *book.crypto_hash_ref(), val.as_ref())?;
-        let mut m = Book::genesis(&c.charter)?;
+        let mut m = Book::audit_origin(&c.charter)?;
         ensure!(
             val.context("genesis resource")?.bytes() == &bcs::to_bytes(&m.profile()?)?,
             "initial amounts"
@@ -132,10 +139,7 @@ pub fn audit(d: &Path, pinned: &str) -> Result<()> {
                 let request: Packet =
                     serde_json::from_slice(&bcs::from_bytes::<Vec<u8>>(&call.args()[1])?)?;
                 let actor = request.2 as usize;
-                ensure!(
-                    actor < 3 && request.0 .0 == network(&c)?,
-                    "domain"
-                );
+                ensure!(actor < 3 && request.0 .0 == network(&c)?, "domain");
                 let raw = write
                     .context("missing write")?
                     .as_state_value_opt()
@@ -170,8 +174,7 @@ pub fn audit(d: &Path, pinned: &str) -> Result<()> {
                 .context("end")?
                 .bytes()
                 == &bcs::to_bytes(&m.profile()?)?
-                && m.rev >= 1
-                ,
+                && m.rev >= 1,
             "terminal"
         );
         if n == 0 {

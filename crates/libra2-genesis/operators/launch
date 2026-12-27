@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Mac lab. Keep runtime evidence outside of the repository.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/../../.."
+core=$(pwd -P)
+export OP="$core/crates/libra2-genesis/operators" PROD="$core/crates/libra2-genesis/production" FACT="$core/crates/libra2-genesis/factory"
+if [[ -z "${V:-}" ]]; then
+  export V="${LIBRA2_STUDY_DIR:-$HOME/.libra2-operators-050}"
+  mkdir -p "$V"
+  V=$(cd "$V" && pwd -P)
+  export V L="$V/policies" R="$V/runs/main" ROOT="$(dirname "$core")"
+  export BIN="${CARGO_TARGET_DIR:-$core/target}/debug"
+  export PY="${LIBRA2_PYTHON:-$(command -v python3)}" NODE=/usr/bin/false PYCLIENT="$PROD/none" TSCLIENT="$PROD/none"
+  mkdir -p "$L"
+  printf '%s\n' '(version 1)' '(allow default)' '(deny network*)' > "$L/offline.sb"
+  cp "$L/offline.sb" "$L/loopback.sb"
+  echo '(allow network* (local ip "localhost:*") (remote ip "localhost:*") (local unix-socket) (remote unix-socket))' >> "$L/loopback.sb"
+fi
+mkdir -p "$V/private" "$V/active" "$R"
+export LIBRA2_DISABLE_TELEMETRY=1 APTOS_DISABLE_TELEMETRY=1 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2
+ulimit -n 16384
+unset PYTHONOPTIMIZE
+run(){ "$PY" -B "$OP/$1.py" "${@:2}"; }
+pilot(){
+  for kind in direct replicated native; do
+    if ! compgen -G "$R/op-regime-pilot0-${kind}-learn-*/proof.json" >/dev/null; then
+      run trial "$kind" learn pilot0
+    fi
+  done
+}
+cmd=${1:-help}
+if [[ -f "$R/SHA256SUMS" ]];then
+ case "$cmd" in
+   stop|audit|checksums|regression|smoke|build|help) ;;
+   observatory) echo "$R/observatory.html";exit ;;
+   *) echo "Sealed run. Set LIBRA2_STUDY_DIR to a new private path." >&2;exit 2 ;;
+ esac
+fi
+if [[ ${LIBRA2_STRICT_ATTESTATION:-0} != 0 ]];then
+ case "$cmd" in
+   stop|audit|checksums|regression|smoke|build|help|observatory) ;;
+   *) echo "No independent attestation root. Enrollment refused." >&2; exit 3 ;;
+ esac
+fi
+case "$cmd" in
+ build) cargo build --locked -p libra2-node -p libra2-genesis ;;
+ demo|replacement) run drills50 handoff ;;
+ fixtures) run experiment fixtures ;;
+ stress) run drills50 parallel ;;
+ faults) run drills50 parallel lifecycle split quorum ;;
+ pilot) pilot ;;
+ campaign)
+   if [[ ! -s "$R/protocol.json" ]];then pilot;run cohort freeze;fi
+   run cohort run
+   run measure summarize
+   run measure explore ;;
+ audit) run audit_all "${@:2}" ;;
+ observatory) run observatory ;;
+ hosts) run hosts ;;
+ smoke) run smoke ;;
+ regression)
+   run smoke
+   cargo test --locked -p genesis-v2 -p libra2-protos --lib --tests
+   cargo test --locked -p libra2-consensus --features ai --lib ai_smoke
+   "$PY" -B "$FACT/attestation.py" ;;
+ checksums) (cd "$R"; shasum -a 256 -c SHA256SUMS) ;;
+ seal)
+   (cd "$R";test ! -e SHA256SUMS
+    if compgen -G "$V/active/op-*" >/dev/null;then echo "Still running" >&2;exit 1;fi
+    find . -type f ! -name SHA256SUMS -print0 | xargs -0 shasum -a 256 > SHA256SUMS) ;;
+ stop)
+   for path in "$V"/active/op-*;do
+     [[ -f "$path" && ! -L "$path" && "${path##*/}" =~ ^op-[a-z0-9_-]+-[0-9]+$ ]] || continue
+     touch "$path.stop"
+   done ;;
+ *) echo "Genesis 0.5.0    build demo replacement fixtures stress faults hosts pilot campaign audit observatory regression smoke seal checksums stop" ;;
+esac

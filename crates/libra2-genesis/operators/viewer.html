@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Libra2 · Independent operators</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#18372e;font:16px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1080px;margin:auto;padding:32px 5% 60px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,small,th,.tag{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}header{border-bottom:1px solid #95a69b;padding-bottom:16px}h1,h2{font:500 clamp(34px,5vw,60px)/1.09 Georgia;margin:32px 0 14px;letter-spacing:-.035em}h2{font-size:32px;margin-top:42px}p{max-width:760px}button{cursor:pointer;border:1px solid #85988e;padding:9px 15px;border-radius:40px;background:transparent;font:inherit;color:inherit}button[aria-pressed=true],button:hover{background:#173b31;color:white}nav{justify-content:flex-start;margin:22px 0 14px}.panel{padding:24px;background:#143d34;color:#f7f5ef;border-radius:13px}.panel b{color:#e4f29a}.big{font:400 clamp(25px,4vw,40px)/1.35 Georgia}.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:25px 0}.rail div{border-top:4px solid #4e7568;padding-top:10px}.rail .current{border-color:#e4f29a;color:#e4f29a}.panel small{color:#bad4cc}input{width:100%;accent-color:#e4f29a;cursor:pointer;margin:15px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:8px}.grid div{background:#e9ece1;border-radius:8px;padding:13px}.number{display:block;font:500 30px Georgia}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:10px 14px;text-align:right;border-bottom:1px solid #d5dbd1}th{background:#e9ece1}td:first-child,th:first-child{text-align:left}.minus{color:#9b3a22}.plus{color:#146247}code{overflow-wrap:anywhere}footer{margin:44px 0 0;border-top:1px solid #95a69b;padding:20px 0} @media(max-width:640px){.grid,.rail{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}button{padding:8px 12px}td,th{padding:9px}}
+</style>
+<main>
+<header><strong>Libra2 &nbsp; / &nbsp; Genesis 0.5</strong><span>● &nbsp; Offline replay &nbsp; · &nbsp; 7 replicas</span></header>
+<h1>Who can finish the order?</h1>
+<p>One cut sheet, two finishing windows and one payment. Follow a live test from the owner's commitment to the independent consumer's receipt.</p>
+<nav id="tabs" aria-label="Viewpoint"></nav><p id="knowledge"></p>
+<section class="panel" aria-live="polite">
+<div class="row"><small id="stamp"></small><small id="clock"></small></div>
+<div class="big" id="title"></div><div class="rail" id="rail"></div>
+<div id="story"></div>
+<input type="range" aria-label="Replay position" min="0" id="scrub">
+<div class="row"><button id="back">← Previous</button><button id="jump">Planner loss</button><button id="next">Next →</button></div>
+</section>
+<div class="grid" id="cash"></div>
+<p id="receipt"></p>
+<section id="results" hidden><h2>One demand, nine decisions</h2>
+<p id="selected"></p><div class="scroll" id="matched"></div>
+<h2>What was the option worth?</h2>
+<p>Net value per released demand. Each row subtracts the second policy or mechanism from the first. The intervals adjust for twelve comparisons across ten paired worlds. Negative estimates appear in rust.</p>
+<div class="scroll" id="effects"></div></section>
+<footer><small>Simulated material &nbsp; · &nbsp; 300 nonredeemable units &nbsp; · &nbsp; Shared Mac</small>
+<p>The plant signs the material record. The consumer signs use separately. The ledger alone cannot prove either physical act. This page has no credentials, network access or signing controls.</p></footer>
+</main>
+<script>
+"use strict";
+const data=/*EVIDENCE*/null;
+if(data){
+const $=id=>document.getElementById(id), t=data.terms, f=data.frames, cut=f.findIndex(v=>v.name==='loss'),slider=$('scrub');
+const views=['Buyer A','Primary B','Standby C','Auditor'];
+const terms=['A signed for stock '+t[2]+', lane '+t[4]+', a maximum fee of '+t[6]+' and a nonrefundable premium of '+t[8]+'.','B offered lane '+t[4]+' until tick 3 and locked '+t[7]+' as a performance deposit. Silence alone incurs no penalty.','C offered exclusive standby through tick 4 for a premium of '+t[8]+' and a fee of '+t[9]+' if exercised.','All three owners signed the same terms. The audit checks resource versions, authority, payments, stock and separate use.'];
+views.forEach((v,i)=>{const el=document.createElement('button');el.textContent=v;el.onclick=()=>{[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',String(b===el)));$('knowledge').textContent=terms[i]+' The planner received current demand and quoted terms. Future outages and private costs were withheld.'};$('tabs').append(el)});$('tabs').lastChild.click();
+const captions={open:'The buyer has an uncut sheet',reserve:'Both finishing windows are reserved',cut:'The sheet is cut',loss:'The planner and primary stop',restore:'A cold replacement reads the agreement',tick:'The finalized clock advances',handoff:'The plant fences the primary',finish_C:'C finishes and collects once',apply:'The consumer applies the part'};
+function draw(i){
+ i=Math.max(0,Math.min(f.length-1,i));slider.value=i;const x=f[i],k=['free','reserved','primary','backup','accepted'].indexOf(x.phase),stage=x.used?3:k<2?0:k===2?1:2;
+ $('title').textContent=captions[x.name]||x.name;$('stamp').textContent='Revision '+x.rev+' · Tick '+x.tick;$('clock').textContent='Elapsed '+x.time.toFixed(2)+' s';
+ $('rail').replaceChildren();['Uncut stock','Work in progress','Substitution','Consumed'].forEach((v,j)=>{const el=document.createElement('div');el.textContent=v;if(stage===j)el.className='current';$('rail').append(el)});
+ $('story').textContent=(x.name==='loss'?'This process loss makes no ledger change. ':x.name==='restore'?'The stale hint was ignored. ':'')+['No active holds.','Both slots held. Cutting is authorized before tick 2.','Cut stock cannot be refunded. '+(x.tick<3?'Only B may finish.':'B has expired. C needs a signed fence.'),'B recovered its deposit. Only C may finish before tick 5.',x.used?'One separate use receipt. All holds cleared.':'Paid to C. Awaiting downstream proof.'][k];
+ $('cash').replaceChildren();[...views.slice(0,3),'Escrow'].forEach((v,j)=>{const el=document.createElement('div'),a=document.createElement('small'),b=document.createElement('span');a.textContent=v;b.textContent=[...x.cash,x.esc][j];b.className='number';el.append(a,b);$('cash').append(el)});
+ $('receipt').textContent='Total '+(x.cash.reduce((a,b)=>a+b)+x.esc)+' · Transaction '+x.hash+'…'+(x.used?' · Consumer journal '+data.receipt+'…':'');
+}
+slider.max=f.length-1;slider.oninput=()=>draw(+slider.value);$('jump').onclick=()=>draw(cut);$('next').onclick=()=>draw(+slider.value+1);$('back').onclick=()=>draw(+slider.value-1);draw(cut);
+function table(id,cols,rows){const tb=document.createElement('table');[cols,...rows].forEach((row,i)=>{const tr=document.createElement('tr');row.forEach((v,j)=>{const cell=document.createElement(i?'td':'th');cell.textContent=v??'—';if(id==='effects'&&i&&j===1)cell.className=v<0?'minus':'plus';tr.append(cell)});tb.append(tr)});$(id).append(tb)}
+if(data.sample&&data.economy){
+ $('results').hidden=false;$('selected').textContent='World 0, second window, demand '+data.sample[0]+'. First recovered primary loss under fixed native standby. A dash means no completion or no contract. Scores include all ten releases in that window.';
+ table('matched',['Mechanism and policy','Premium','Use time (s)','Window mean'],data.sample[1]);
+ table('effects',['Difference','Estimate','Lower','Upper'],Object.entries(data.economy.intervals).map(([name,a])=>[name,...a]));
+}
+}
+</script></html>
