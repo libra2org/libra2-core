@@ -10,6 +10,7 @@ use super::{
     convert::{deserialize_from_string, standardize_address, truncate_str},
     property_map::{PropertyMap, TokenObjectPropertyMap},
 };
+use bigdecimal::BigDecimal;
 use libra2_protos::transaction::v1::{
     multisig_transaction_payload::Payload as MultisigPayloadType,
     transaction_payload::{self, Payload as PayloadType},
@@ -17,7 +18,6 @@ use libra2_protos::transaction::v1::{
     EntryFunctionId, EntryFunctionPayload, MoveScriptBytecode, MoveType, ScriptPayload,
     TransactionPayload, UserTransactionRequest, WriteSet,
 };
-use bigdecimal::BigDecimal;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
 use sha2::Digest;
@@ -373,14 +373,30 @@ mod tests {
 
     #[test]
     fn test_deserialize_string_from_bcs() {
-        let test_struct = TypeInfoMock {
-            module_name: String::from("0x6170746f735f636f696e"),
-            struct_name: String::from("0x4170746f73436f696e"),
-        };
-        let val = serde_json::to_string(&test_struct).unwrap();
-        let d: TypeInfoMock = serde_json::from_str(val.as_str()).unwrap();
-        assert_eq!(d.module_name.as_str(), "libra2_coin");
-        assert_eq!(d.struct_name.as_str(), "Libra2Coin");
+        // Decoding bytes must preserve both current names and historical data.
+        for (module_hex, struct_hex, module, name) in [
+            (
+                "0x6c69627261325f636f696e",
+                "0x4c6962726132436f696e",
+                "libra2_coin",
+                "Libra2Coin",
+            ),
+            (
+                "0x6170746f735f636f696e",
+                "0x4170746f73436f696e",
+                "aptos_coin",
+                "AptosCoin",
+            ),
+        ] {
+            let test_struct = TypeInfoMock {
+                module_name: String::from(module_hex),
+                struct_name: String::from(struct_hex),
+            };
+            let val = serde_json::to_string(&test_struct).unwrap();
+            let d: TypeInfoMock = serde_json::from_str(val.as_str()).unwrap();
+            assert_eq!(d.module_name.as_str(), module);
+            assert_eq!(d.struct_name.as_str(), name);
+        }
     }
 
     #[test]
