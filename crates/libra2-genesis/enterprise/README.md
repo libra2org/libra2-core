@@ -54,3 +54,17 @@ bash "$run" checksums
 The optional local language-model step occurs before market registration. See SCIENCE.md. No network model service is needed. The strict attestation option deliberately refuses new experiments. Prior sealed runs can be inspected in place. Fresh deployments have independent random pins, timings, balances and new evidence. Never mix output folders. Preserve interrupted trials before starting a separate deployment. Only the stop command targets live study markers. For interactive playback open the generated standalone HTML locally.
 
 The operational study randomizes a legacy batch, its signed direct control, the enterprise, signed direct and replicated enterprise controls and an unbundled enterprise arm within each block. The unbundled arm separates reservation from start and delivery from settlement. This isolates the command optimization within VIII. The earlier workload uses simulated queue effects, while VIII commits real artifacts, changes roles and includes treasury closure. Treat cross-version numbers as descriptive. They do not demonstrate a causal effect of organization or native enforcement. Neither simulated benefits nor successful delivery can promote a policy by themselves.
+
+## Interrupted performance runs
+
+Keep every deployment and interruption record. A recorded transport failure
+before any signed outbox allows one new deployment. Once a transaction was
+signed, or the retry budget was exhausted, the cell stays failed on resume.
+Run the performance command again to finish independent cells. A timeout is
+never evidence of cancellation. Inspect the stopped databases separately.
+Keep the signing directories private and do not restart a stopped network.
+
+Analysis verifies completed cells even in partial blocks. It reports failed
+cells and restricts paired summaries to blocks complete across all mechanisms.
+Fewer than two complete blocks cannot produce a comparison. Any incomplete
+campaign is descriptive only. No retry can confer economic authority.

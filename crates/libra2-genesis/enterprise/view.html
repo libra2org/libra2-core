@@ -1604,7 +1604,7 @@
               ]),
             ) +
             hint(
-              `¹ Escrow unit-seconds per output. ${num(speed.blocks)} matched blocks. The legacy workload uses simulated jobs. The enterprise must verify schedules and close the treasury. These small-sample differences cannot be attributed to batching alone.`,
+              `¹ Escrow unit-seconds per output. ${num(speed.blocks)} matched blocks.${speed.failed_trials?.length ? ` ${speed.failed_trials.length} failed trial(s). Incomplete blocks excluded. No promotion.` : ""} The legacy workload uses simulated jobs. The enterprise must verify schedules and close the treasury. These small-sample differences cannot be attributed to batching alone.`,
             ) +
             more("Reductions and paired intervals", speed.comparisons) +
             more("Trial summary", speed.summary)

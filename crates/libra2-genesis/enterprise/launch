@@ -62,7 +62,7 @@ case "$cmd" in
     run science verify;run goods_test ;;
   project) run goods_projection ;;
   regression)
-    run science_test;run goods_test
+    run science_test;run performance_test;run goods_test
     cargo test --offline --locked -p genesis-v2 -p libra2-protos --lib --tests
     cargo test --offline --locked -p libra2-consensus --features ai --lib ai_smoke ;;
   observatory) run observatory ;;

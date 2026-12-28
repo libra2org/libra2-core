@@ -118,11 +118,29 @@ def operate(c, i, split, lost):
     )
 
 
+def attempts(block, arm):
+    # A timeout after a signed outbox is ambiguous. Never resubmit it on resume.
+    for i in range(2):
+        f = DATA / f"{block}-{arm}.{i}.interruption"
+        if not f.exists():
+            return i
+        prior = load(f)
+        path = R / prior["folder"]
+        assert path.parent == R and path.is_dir() and not path.is_symlink()
+        if prior["signed"] or not prior.get("retryable", True):
+            return None
+    return None
+
+
 def run():
     reg = load(REG)
     for i, arm in reg["schedule"]:
         dest = DATA / f"{i}-{arm}.json"
         if dest.exists():
+            continue
+        first_attempt = attempts(i, arm)
+        if first_attempt is None:
+            print("Retained failed trial", i, arm, flush=True)
             continue
         kind = {
             "legacy_direct": "direct",
@@ -136,7 +154,7 @@ def run():
             if not v["B"]
         )
         assert not list((V / "active").iterdir()), "other lab cell running"
-        for attempt in range(2):
+        for attempt in range(first_attempt, 2):
             print(time.ctime(), i, arm, attempt, flush=True)
             cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
             c = (campaign.Cell if legacy else Cell)("trial", kind)
@@ -157,6 +175,9 @@ def run():
                 signed = any(e["event"] == "outbox" for e in logs) or any(
                     c.d.glob("*/signed-*.bcs")
                 )
+                retryable = isinstance(
+                    err, (RuntimeError, TimeoutError, OSError, ValueError)
+                )
                 put(
                     DATA / f"{i}-{arm}.{attempt}.interruption",
                     dict(
@@ -164,16 +185,14 @@ def run():
                         error=repr(err)[:500],
                         seconds=time.time() - then,
                         signed=signed,
+                        retryable=retryable,
                     ),
                 )
-                if (
-                    signed
-                    or attempt
-                    or not isinstance(
-                        err, (RuntimeError, TimeoutError, OSError, ValueError)
-                    )
-                ):
+                if not retryable:
                     raise
+                if signed or attempt:
+                    print("Trial failed", i, arm, repr(err)[:160], flush=True)
+                    break
                 continue
             finally:
                 c.close()
@@ -198,8 +217,16 @@ def run():
 def analyze(deep=False):
     reg = load(REG)
     groups = {}
+    missing = []
     for i, arm in reg["schedule"]:
-        row = load(DATA / f"{i}-{arm}.json")
+        path = DATA / f"{i}-{arm}.json"
+        if not path.exists():
+            assert attempts(i, arm) is None, "trial has not finished"
+            missing.append([i, arm])
+            continue
+        row = load(path)
+        assert row["attempt"] == attempts(i, arm)
+        assert row["arm"] == arm
         d = R / row["folder"]
         legacy = arm.startswith("legacy")
         if legacy:
@@ -238,6 +265,14 @@ def analyze(deep=False):
             < 1e-6
         )
         groups.setdefault(arm, []).append(row)
+    # Audit every finished deployment. Never impute a timed-out cell as a
+    # completion. Only intact paired blocks contribute to exploratory ratios.
+    excluded = {i for i, _ in missing}
+    included = [i for i in range(reg["worlds"]) if i not in excluded]
+    assert len(included) >= 2, "insufficient complete matched blocks"
+    for arm, rows in groups.items():
+        rows[:] = [r for r in rows if r["world"] not in excluded]
+        assert [r["world"] for r in rows] == included
     for arm, rows in groups.items():
         for i, r in enumerate(rows):
             base = "legacy_direct" if arm.startswith("legacy") else "signed"
@@ -259,7 +294,7 @@ def analyze(deep=False):
             out["steady"] = avg(avg(rows[i]["steady"]) for i in idx)
         return out
 
-    n = range(reg["worlds"])
+    n = range(len(included))
     table = {k: summary(rows, n) for k, rows in groups.items()}
     comparisons = {}
     rng = random.Random(reg["seed"])
@@ -290,6 +325,13 @@ def analyze(deep=False):
         ordered_trials=reg["schedule"],
         interruptions=[load(f) for f in sorted(DATA.glob("*.interruption"))],
     )
+    if missing:
+        data.update(
+            failed_trials=missing,
+            included_blocks=included,
+            scheduled_blocks=reg["worlds"],
+            scope="Incomplete campaign. Complete pairs only. No promotion.",
+        )
     dst = R / "performance.json"
     if dst.exists():
         assert load(dst) == data
