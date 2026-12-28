@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Libra2 • The Vanishing Supply Chain</title>
+<style>
+*{box-sizing:border-box}body{background:#101820;color:#e9f1ed;font:15px/1.45 system-ui;margin:0}main{max-width:1260px;margin:auto;padding:28px}button,select,input{accent-color:#9ee0c1;font:inherit}button,select{background:#203039;color:#e9f1ed;border:1px solid #40535e;border-radius:7px;padding:9px 13px;cursor:pointer}button:hover,button.on{color:#0f2026;background:#9ee0c1}h1{font:clamp(30px,4vw,52px)/1.05 Georgia;margin:20px 0 12px}h2{font:26px/1.15 Georgia;margin:10px 0}h3{font-weight:500;margin:6px 0 12px}small,.tag{font:12px/1.5 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:#abc4ca}.mint,b{color:#a4e6c5}.warn{color:#ffbf78}.blue{color:#a3b7ff}.red{color:#ff9c94}.muted,p{color:#b7c9ce}header,nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #35434d;padding-bottom:16px}nav{margin:22px 0}article,aside,.tile{background:#17232c;border:1px solid #33434b;border-radius:12px;padding:20px;min-width:0}section{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin:14px 0}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile strong{display:block;font-size:29px;font-weight:500;font-variant-numeric:tabular-nums}svg{display:block;width:100%;margin:16px 0}input{flex:1;min-width:70px}aside p{min-height:56px}#track{overflow:auto;max-height:208px}#track button{display:block;border:0;text-align:left;padding:7px;width:100%;border-radius:3px;margin-bottom:2px;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;color:#c4d8dd;font-size:12px}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #31434d;font-variant-numeric:tabular-nums}th{font-weight:500;color:#a9c1ca}table{width:100%;border-collapse:collapse}article{overflow:auto}.graph{height:8px;display:inline-block;background:#95dabc;border-radius:2px}summary{cursor:pointer;color:#9ee0c1}details{margin:15px 0 0}hr{border:0;border-top:1px solid #35434d;margin:15px 0}code{color:#97d0cb}a{color:#a3b7ff}.hide{display:none}footer{font-size:12px;color:#9cb4bd;margin:24px 0}@media(max-width:820px){main{padding:14px}section{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tile{padding:11px}header small{font-size:10px}article,aside{padding:13px}button,select{padding:9px}td{font-size:13px}}
+</style>
+<main>
+<header><span><b>◈ &nbsp; LIBRA2</b> &nbsp; / &nbsp; GENESIS VII</span><small>Local experiment &nbsp;·&nbsp; 0.7.0</small></header>
+<h1>The Vanishing Supply Chain</h1>
+<div class="muted">Can a factory finish an order after its planner, producer and backup disappear?</div>
+<nav><button class="on" data-view="summary">Executive</button><button data-view="operations">Engineering</button><button data-view="proof">Forensic</button><button data-view="study">Economics</button><button data-view="release">Integration</button></nav>
+<div id="replay">
+<div class="row"><select id="case" aria-label="Experiment"><option value="success">01　Authorized rescue</option><option value="uncertain">02　Uncertain execution</option><option value="exchange">03　Capacity exchange</option><option value="delayed">04　Late evidence</option></select><button id="critical">Jump to decision</button><button id="last">Outcome ↗</button></div>
+<p id="intro"></p>
+<div id="metrics" class="tiles"></div>
+<section><article><small>Ownership &nbsp; / &nbsp; native finality</small><svg id="graph" viewBox="0 0 630 278" role="img" aria-label="Active owners and current standby assignments"></svg>
+<div class="row"><button id="prev" aria-label="Step back">‹</button><button id="play" class="on">Play</button><button id="next" aria-label="Step forward">›</button><input id="scrub" type="range" min="0" aria-label="Event position"><span id="index"></span></div><hr><div id="orders"></div></article>
+<aside><small id="stamp"></small><h2 id="title"></h2><p id="explain"></p><div id="auth"></div><hr>
+<div class="row"><small class="mint">Observed</small><small class="blue">Prediction</small><small class="warn">Pending</small><small class="red">Unresolved</small></div><p></p><div id="track"></div></aside></section>
+<article id="ops" class="hide"></article><article id="proof" class="hide"></article>
+</div><article id="extra" class="hide"></article><footer>Offline replay &nbsp; / &nbsp; Synthetic units and simulated machinery &nbsp; / &nbsp; No production or hardware attestation claim</footer>
+</main>
+<script>
+const DATA=/*DATA*/null, $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t,
+esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),
+fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:3}), names=['Buyer','Primary','Standby','Alternate','Specialist'],
+meanings={
+open:['Open deployment','The founding owners and D pin the initial allocation. The seven validator seats remain fixed.'],
+admit:['Admit specialist E','D funds E with five units. D, E and the issuer approve. E has no voting seat.'],
+reserve:['Reserve production','The beneficiary, B and each standby owner approve the same terms. Premiums vest immediately.'],
+cut:['Issue primary permits','B’s work key and the two observation roles authorize a cut. Queue admission records material consumption.'],
+commission:['Reserve and issue','One command combines the complete consent sets for reservation and cutting.'],
+unknown_B:['Hold funds','The clock records a missing result. Neither a timeout nor a planner can prove absence.'],
+tick:['Advance the clock','A distinct timekeeper advances logical time. Execution facts still require two signed observations.'],
+swap:['Exchange capacity','The buyer and both affected suppliers sign. All calendars change atomically. Premiums remain with the original owners.'],
+cancel:['Cancel before cutting','The owners and buyer release unused collateral by mutual consent.'],
+finish_B:['Confirm primary output','Both signed evidence journals identify the permit and execution interval. B receives the fee and bond.'],
+finish_C:['Confirm replacement output','Matching independent observations release only the agreed amount. Any unused balance returns to the buyer.'],
+rescue:['Install D and E','The original reservation explicitly permits D with E. A, D and E agree and both observers certify a drained primary queue.'],
+handoff:['Close primary rights','Two independent fences cover the entire primary interval. Only a still-valid standby can receive a permit.'],
+apply:['Consume the output','The consumer records a durable, unique application of the paid order. A retry cannot consume it again.'],
+rotate:['Rotate owner credential','The old and new keys and issuer authorize a new generation. Old permits cannot start new work.']};
+let trace,idx=0,mode='summary',timer=null;
+function table(head,body){return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function title(e){
+ if(e.event==='final')return (meanings[e.op]||[e.op])[0];
+ if(e.event==='offer')return e.supplier.replace('owner3','D').replace('owner4','E')+' · '+e.quote[0][5];
+ if(e.event==='decision')return 'Planner proposes '+e.proposal.selected;
+ if(e.event==='queue')return 'Queue · '+e.actions.join(' → ');
+ if(e.event==='stopped'||e.event==='started')return e.process+' '+e.event;
+ return e.reason||e.event
+}
+function explanation(e){
+ if(e.event==='final')return (meanings[e.op]||['',e.op])[1];
+ if(e.event==='decision')return 'Order '+e.proposal.job+' · '+e.proposal.observation+'. The proposal must pass the buyer’s checks. A prediction cannot release funds.';
+ if(e.event==='queue')return 'Order '+e.orders.join(', ')+' · attempt '+e.attempt+' · '+e.phases.join(', ')+'. The queue is stored locally by '+e.roles.join(' and ')+'.';
+ if(e.event==='offer')return 'Signed capacity message for order '+e.quote[0][3][0]+'. Requested share '+e.quote[0][6]+', available slots '+e.quote[0][7]+'. A quote alone cannot change ownership.';
+ if(e.event==='reconstructed')return 'The replacement reads finalized obligations without acquiring a key from the original planner.';
+ if(e.event==='stopped')return 'The process disappeared. Existing rights remain in the ledger.';
+ return e.reason?'The proposed action did not change the finalized agreement.':'A separate process starts with only its own permissions.'
+}
+function draw(){
+ const f=trace.frames[idx],e=f.event,t=trace.transactions[f.rev-1],b=t.book;
+ const jobs=b.jobs,paid=jobs.filter(j=>j.applied).length,held=jobs.some(j=>j.phase.startsWith('unknown'));
+ $('metrics').innerHTML=[['Supply',b.cash.reduce((a,v)=>a+v,b.escrow)+' / 300'],['In escrow',b.escrow],['Consumed',paid+' / '+jobs.length],['Revision',f.rev+' / '+trace.transactions.length]].map(([l,v])=>'<div class="tile"><small>'+l+'</small><strong class="'+(held&&l==='In escrow'?'warn':'')+'">'+v+'</strong></div>').join('');
+ const pos=[[90,135],[315,65],[315,210],[541,65],[541,210]];
+ let lines='',nodes='';
+ pos.forEach(([x,y],n)=>{
+ const live=f.peers['owner'+n],open=jobs.filter(j=>!j.applied&&!['uncut','unfinished'].includes(j.phase)),count=open.filter(j=>j.supplier===n||n===4&&j.specialist).length;
+ const col=!live?'#fc928c':n&&count?'#9ee0c1':'#9ab5c8';
+ if(n)lines+='<line x1="90" y1="135" x2="'+x+'" y2="'+y+'" stroke="'+(n===1&&open.length||count?col:'#33434b')+'" stroke-width="2" stroke-dasharray="'+(live?'0':'6 6')+'"/>';
+ nodes+='<g transform="translate('+x+' '+y+')"><rect x="-76" y="-39" width="152" height="78" rx="10" fill="#101a23" stroke="'+col+'"/><text text-anchor="middle" fill="'+col+'" font-size="16" y="-12">'+String.fromCharCode(65+n)+' · '+names[n]+'</text><text text-anchor="middle" font-size="16" fill="#fff" y="13">'+(b.cash[n]??'—')+' units</text><text text-anchor="middle" font-size="11" fill="'+col+'" y="29">'+(!live?'OFFLINE':n===0?'BENEFICIARY':n===1?'PRODUCER':count+' RESERVED')+'</text></g>'});
+ $('graph').innerHTML=lines+nodes+'<text fill="#a3b7ff" x="13" y="21" font-size="14">'+(f.peers.replacement?'Replacement planner':f.peers.planner?'Planner active':'Planner lost')+'</text><text x="12" y="258" font-size="14" fill="#95dabc">5 of 7 required</text>';
+ $('orders').innerHTML=jobs.length?table(['Order','Stock','Standby','State','Paid'],jobs.map(j=>[j.terms[0],j.terms[2],j.supplier?'ABCDE'[j.supplier]+(j.specialist?' + E':''):'—','<span class="'+(j.phase.startsWith('unknown')?'red':j.applied?'mint':'warn')+'">'+(j.applied?'consumed':j.phase)+'</span>',j.paid?'ABCDE'[j.paid]+(j.specialist?' + E':''):'—'])):'No commitments yet.';
+ put('index',(idx+1)+' / '+trace.frames.length);$('scrub').value=idx;put('stamp','+'+e.seconds.toFixed(2)+' s   /   Tick '+b.tick);
+ put('title',title(e));put('explain',explanation(e));
+ $('auth').innerHTML=e.event==='final'?'<b>Finalized</b> · '+t.packet[1].length+' signed records<br><small>7 databases · version '+t.version+'</small>':e.event==='decision'?'<span class="blue">Advisory only · no signing rights</span>':e.event==='offer'?'<b>Signed offer</b> · no settlement':e.event==='refused'||e.event==='rejected'?'<span class="red">Rejected</span>':'<span class="warn">Process observation · latest revision '+b.rev+'</span>';
+ $('track').innerHTML=trace.frames.map((v,i)=>'<button data-step="'+i+'" class="'+(idx===i?'on':'')+'">'+String(i+1).padStart(2,'0')+'　'+esc(title(v.event))+'</button>').join('');
+ const active=$('track').querySelector('.on');$('track').scrollTop=active.offsetTop-$('track').firstChild.offsetTop-66;
+ $('ops').innerHTML='<h2>Execution queues</h2>'+table(['Order / attempt','Latest observation'],Object.entries(f.queue))+'<h2>Authorization</h2><p>Each validator has 10 power. A certificate requires '+trace.threshold+' of '+trace.power+'. Both evidence roles are separate from the planner. An unknown result retains the escrow.</p><pre>'+esc(JSON.stringify(e,null,2))+'</pre>';
+ put('proof','');const pre=document.createElement('pre');pre.textContent=JSON.stringify({observation:e,latestFinalizedTransaction:t},null,2);$('proof').append(pre);
+}
+function stop(){clearInterval(timer);timer=null;put('play','Play')}
+function step(n){stop();idx=Math.min(trace.frames.length-1,Math.max(0,n));draw()}
+function choose(){const k=$('case').value;trace=DATA.traces[k];$('scrub').max=trace.frames.length-1;
+ put('intro',({success:'A preauthorized rescue pays D eight units and E one. Two outputs are consumed. A separate order with no authority to transfer expires.',uncertain:'B started work. No fence proves absence. Eighteen units remain held while another order finishes.',exchange:'A full calendar accepts a simultaneous two-way exchange. A competing sale and stale resale fail.',delayed:'The acknowledged effect predates rotation. The old credential cannot start new work.'})[k]);step(0)}
+function extra(){
+ let s='';if(mode==='study'){
+ const v=DATA.science;if(v){s='<h2>Held-out worlds</h2><p>'+fmt(v.worlds)+' matched worlds · '+fmt(v.demands)+' demands per policy. The measured gain did not reach the 0.5-unit promotion threshold.</p>'+table(['Simulation','On time','Reservations','Net / demand','Delivery rate'],Object.entries(v.cases.all).map(([a,r],i)=>[a+'　'+['None','Fixed','Cost only','Learned initial','Dynamic exchange','Quantity','Fully adaptive','Oracle'][i],fmt(r.counts.on_time),fmt(r.counts.reserved),fmt(r.net_per_demand),'<i class="graph" style="width:'+r.on_time_rate*112+'px"></i> '+fmt(r.on_time_rate*100)+'%']))}
+ if(DATA.speed){s+='<h2>Matched enforcement trials</h2>'+table(['Mechanism / policy','Delivered','Net / demand','Changed rights'],Object.entries(DATA.speed.policy).map(([k,v])=>[k,v.on+' / '+v.orders,fmt(v.net),v.swaps]))+'<h2>Production timing</h2>'+table(['Mode','p95 seconds','Cost','Unit-seconds / completion','Dependencies'],Object.entries(DATA.speed.matched).map(([k,v])=>[k,fmt(v.all_seconds.p95),fmt(v.total_cost.mean),fmt(v.capital_per.mean),fmt(v.dependencies.mean)]))+'<p>'+esc(DATA.speed.note)+'</p>'}
+ }else{s='<h2>Release verification</h2><p>Publication is distinct from main integration. This page is a local snapshot.</p><pre>'+esc(JSON.stringify(DATA.release||"Awaiting verification",null,2))+'</pre>'}
+ $('extra').innerHTML=s
+}
+$('scrub').oninput=e=>step(+e.target.value);$('case').onchange=choose;$('prev').onclick=()=>step(idx-1);$('next').onclick=()=>step(idx+1);$('last').onclick=()=>step(trace.frames.length-1);$('critical').onclick=()=>step(trace.frames.findIndex(v=>v.event.proposal?.job===0||['swap','rotate'].includes(v.event.op)));
+$('track').onclick=e=>{if(e.target.dataset.step)step(+e.target.dataset.step)};
+$('play').onclick=()=>{if(timer)return stop();if(idx===trace.frames.length-1)step(0);put('play','Pause');timer=setInterval(()=>{if(idx<trace.frames.length-1){idx++;draw()}else stop()},1350)};
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{stop();mode=button.dataset.view;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===button));const more=['study','release'].includes(mode);$('extra').classList.toggle('hide',!more);$('replay').classList.toggle('hide',more);$('ops').classList.toggle('hide',mode!=='operations');$('proof').classList.toggle('hide',mode!=='proof');if(more)extra();else draw()});
+choose()
+</script></html>

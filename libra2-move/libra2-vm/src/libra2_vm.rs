@@ -1722,18 +1722,19 @@ impl Libra2VM {
             {
                 return Err(denied());
             }
-            use genesis_v2::lab::{autonomy, evidence, factory, operators, production};
+            use genesis_v2::lab::{autonomy, evidence, exchange, factory, operators, production};
             let sheet = profile.raw.starts_with(factory::PREFIX);
             let joint = profile.raw.starts_with(production::PREFIX);
+            let market = profile.raw.starts_with(exchange::PREFIX);
             let verified = profile.raw.starts_with(evidence::PREFIX);
             let independent = profile.raw.starts_with(operators::PREFIX);
-            if verified || independent || joint || sheet || profile.raw.starts_with(autonomy::PREFIX) {
+            if market || verified || independent || joint || sheet || profile.raw.starts_with(autonomy::PREFIX) {
                 let tag = "0x1::timestamp::CurrentTimeMicroseconds".parse().map_err(|_| denied())?;
                 let (value, _) = session.resolver
                     .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
                     .map_err(|_| denied())?;
                 let now: u64 = bcs::from_bytes(&value.ok_or_else(denied)?).map_err(|_| denied())?;
-                let validate = if verified { evidence::validate } else if independent { operators::validate } else if joint { production::validate } else if sheet { factory::validate } else { autonomy::validate };
+                let validate = if market { exchange::validate } else if verified { evidence::validate } else if independent { operators::validate } else if joint { production::validate } else if sheet { factory::validate } else { autonomy::validate };
                 validate(&profile, transaction.sender().into_bytes(), call.args(), now)
                     .map_err(|_| denied())?;
             } else {

@@ -19,6 +19,17 @@ pub(super) const STUDY_POLICY: [u8; 32] = [
 ];
 
 pub fn audit(d: &Path, pinned: &str) -> Result<()> {
+    audit_state(d, pinned, false)
+}
+
+/// Require genesis and zero successful user operations on all seven replicas.
+/// Never classify a failed launch as an operating deployment.
+#[allow(dead_code)]
+pub fn audit_unopened(d: &Path, pinned: &str) -> Result<()> {
+    audit_state(d, pinned, true)
+}
+
+fn audit_state(d: &Path, pinned: &str, unopened: bool) -> Result<()> {
     let c = config(d, true)?;
     ensure!(c.anchor.waypoint == pinned, "untrusted deployment");
     let pin: Waypoint = pinned.parse()?;
@@ -174,7 +185,7 @@ pub fn audit(d: &Path, pinned: &str) -> Result<()> {
                 .context("end")?
                 .bytes()
                 == &bcs::to_bytes(&m.profile()?)?
-                && m.rev >= 1,
+                && (m.rev == 0) == unopened,
             "terminal"
         );
         if n == 0 {
