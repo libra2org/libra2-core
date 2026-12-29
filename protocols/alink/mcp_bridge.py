@@ -33,13 +33,13 @@ TOOLS = {
 }
 
 
-def tool_list():
+def tool_list(tools=TOOLS):
     return {"tools": [
         {"name": name, "description": description,
          "inputSchema": {"type": "object", "properties": fields,
                          "required": list(fields), "additionalProperties": False},
-         "annotations": {"readOnlyHint": method != "intent.prepare"}}
-        for name, (method, description, fields) in TOOLS.items()
+         "annotations": {"readOnlyHint": method not in ("intent.prepare", "service.quote")}}
+        for name, (method, description, fields) in tools.items()
     ]}
 
 
@@ -76,7 +76,8 @@ def reject_constant(_):
 
 
 class Bridge:
-    def __init__(self, service):
+    def __init__(self, service, *, tools=TOOLS, version="0.1.0"):
+        self.tools, self.version = tools, version
         self.service = service
         self.phase = "new"
 
@@ -113,18 +114,18 @@ class Bridge:
                 return bad
             self.phase = "init"
             result = {"protocolVersion": PROTOCOL, "capabilities": {"tools": {}},
-                      "serverInfo": {"name": "alink", "version": "0.1.0"}}
+                      "serverInfo": {"name": "alink", "version": self.version}}
         elif self.phase != "ready":
             return failure(rid, -32002, "Handshake incomplete")
         elif method == "tools/list":
             if params:
                 return bad
-            result = tool_list()
+            result = tool_list(self.tools)
         elif method == "tools/call":
             name = params.get("name")
-            if type(name) is not str or name not in TOOLS or params.keys() - {"name", "arguments"}:
+            if type(name) is not str or name not in self.tools or params.keys() - {"name", "arguments"}:
                 return bad
-            op, _, fields = TOOLS[name]
+            op, _, fields = self.tools[name]
             args = params.get("arguments", {})
             if not matches(args, fields):
                 return bad

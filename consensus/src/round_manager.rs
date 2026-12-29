@@ -394,6 +394,12 @@ impl RoundManager {
             .proposer_election
             .get_valid_proposer(new_round.saturating_sub(1));
 
+        #[cfg(feature = "agent-bft-lab")]
+        if crate::agent_bft::lab_authorized() {
+            info!("ABFT_ROUND epoch={} round={} proposer={} timeout={}", self.epoch_state.epoch,
+                new_round, self.proposer_election.get_valid_proposer(new_round).to_hex_literal(),
+                matches!(&new_round_event.reason, NewRoundReason::Timeout(_)));
+        }
         counters::CURRENT_ROUND.set(new_round_event.round as i64);
         counters::ROUND_TIMEOUT_MS.set(new_round_event.timeout.as_millis() as i64);
         match new_round_event.reason {

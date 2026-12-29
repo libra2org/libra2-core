@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/libra2org/libra2-core/edit/main/consensus/RE
 
 # AgentBFT (ABFT)
 
-AgentBFT is Libra2's agent consensus architecture. It separates the decisions a validator can optimize locally from the decisions that all validators must verify. The first native implementation adds an optional, adaptive payload polling policy to the Libra2BFT engine. ABFT here means **AgentBFT**. The protocol retains its partial synchrony assumptions.
+AgentBFT is Libra2's agent consensus architecture. It separates the decisions a validator can optimize locally from the decisions that all validators must verify. The [V1 profile](../protocols/sovereign/abft.md) adds a deterministic election from the last closed epoch and an optional local adaptive payload polling policy to the Libra2BFT engine. ABFT here means **AgentBFT**. The protocol retains its partial synchrony assumptions.
 
 ## Decisions that affect an asset
 
@@ -22,7 +22,7 @@ The native validator set and voting power come from epoch state. For 3f + 1 unit
 
 ## Reproduce the proposer experiment
 
-Use the [architecture and activation guide](../protocols/alink/docs/architecture.md#native-pilot) for build flags, deployment pinning and test commands. The feature is off by default. The estimator uses only full-budget polls and periodically returns to the original budget. It has no access to vote keys, account balances or policy configuration for the ledger. Its performance on a live validator network remains to be measured.
+Use the [architecture and activation guide](../protocols/alink/docs/architecture.md#native-pilot) for build flags, deployment pinning and test commands. The feature is off by default. The estimator uses only full-budget polls and periodically returns to the original budget. It has no access to vote keys, account balances or policy configuration for the ledger. For a seven-node test with actual committed transactions see [the experimental setup](../protocols/sovereign/README.md). The native comparator uses the original reputation election with stock polling. No performance advantage is presumed.
 
 ## Implementation Details
 

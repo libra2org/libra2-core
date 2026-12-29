@@ -459,6 +459,12 @@ impl ProposalGenerator {
         }
     }
 
+    #[cfg(feature = "agent-bft-lab")]
+    pub(crate) fn without_poll_model(mut self) -> Self {
+        self.agent_bft = None;
+        self
+    }
+
     pub fn author(&self) -> Author {
         self.author
     }
@@ -692,13 +698,9 @@ impl ProposalGenerator {
         if let Some(policy) = &self.agent_bft {
             let empty = validator_txns.is_empty() && payload.is_empty();
             policy.lock().finish(round, empty);
-            libra2_logger::debug!(
-                round = round,
-                stock_us = self.quorum_store_poll_time.saturating_sub(proposal_delay).as_micros(),
-                selected_us = max_poll_time.as_micros(),
-                empty = empty,
-                "AgentBFT lab payload pull"
-            );
+            libra2_logger::info!("ABFT_PULL round={} stock_us={} selected_us={} empty={}",
+                round, self.quorum_store_poll_time.saturating_sub(proposal_delay).as_micros(),
+                max_poll_time.as_micros(), empty);
         }
 
         if !payload.is_direct()

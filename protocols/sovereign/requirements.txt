@@ -1,0 +1,2 @@
+-r ../alink/requirements.txt
+PyNaCl>=1.5

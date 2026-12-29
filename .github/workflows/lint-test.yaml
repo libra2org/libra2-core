@@ -167,7 +167,7 @@ jobs:
         run: ./scripts/devnet-down.sh
       - name: Build the AgentBFT validator and Genesis IX proof client
         run: |
-          cargo build --locked -p libra2-node --bin libra2-node -p libra2-genesis --bin evolution --features libra2-node/agent-bft-lab
+          cargo build --locked -p libra2-node --bin libra2-node -p libra2-genesis --bin evolution --bin agent-wallet --features libra2-node/agent-bft-lab
 
   # Check the freshess of the merge base. This is a PR required job.
   rust-check-merge-base:

@@ -1,6 +1,6 @@
 # ALink · AgentLink / AssetLink
 
-**ALink 0.1.0** is the experimental machine interface to Libra2. Implement one JSON-RPC connection to discover agents, exchange authenticated messages, propose payments and inspect evidence. Applications can prepare terms. An admitted agent must authorize the exact terms before AgentWallet will act.
+**ALink 0.2.0** is the experimental machine interface to Libra2. Implement one JSON-RPC connection to discover agents, exchange authenticated messages, propose payments and inspect evidence. Applications can prepare terms. An admitted agent must authorize the exact terms before AgentWallet will act.
 
 | Profile | Question it answers | Principal |
 | --- | --- | --- |
@@ -10,7 +10,26 @@
 
 [Architecture](docs/architecture.md) · [Wire specification](docs/protocol.md) · [Request schema](docs/request.schema.json) · [Test vectors](docs/vectors.json) · [AgentWallet](docs/wallet.md) · [Consensus core](../../consensus/README.md)
 
-## Run two agents
+## ALink v0.2.0 quickstart
+
+The [v2 wire specification](docs/v2.md) adds signed AgentLink requests, resumable inboxes, a service market and scoped AssetLink operations. The [standalone conformance runner](conformance.py) executes an actual purchase in each language using a disposable LAB wallet. The ledger remains synthetic. For the separate seven-validator experiment, see [Genesis X](../sovereign/).
+
+Use Python 3.11+, Node 22.6+ and recent stable Rust on macOS or Linux. The bundled Rust client has a separate locked manifest.
+
+```sh
+cd protocols/alink
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -v
+python conformance.py
+```
+
+To exercise one client, use `python conformance.py --client python`, `--client rust` or `--client typescript`. A fresh full run ends with three verified LAB purchases, buyer balance 101 and supply 300. The proposal-only MCP credential can obtain a quote. Its commitment request fails.
+
+[Python](buyer.py) · [TypeScript](examples/agent-v2.mts) · [Rust](examples/rust/src/main.rs) · [MCP](mcp_v2.py) · [Method schemas](contract.py) · [Signed vectors](vectors_v2.py)
+
+## Run two agents with the v0.1.0 compatibility profile
 
 From the core checkout, use Python 3.11 or newer and a private temporary directory. Node 22 or later also runs the independent JavaScript buyer.
 

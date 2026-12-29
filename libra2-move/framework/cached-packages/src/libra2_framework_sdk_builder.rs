@@ -255,6 +255,32 @@ pub enum EntryFunctionCall {
 
     AccountAbstractionRemoveDispatchableAuthenticator {},
 
+    /// Only the principal's administration credential can change the signer.
+    /// Replacing a planner never invokes this path. Rotation preserves the vault
+    /// and spent IDs. Retirement is irreversible. No administrator can raise limits.
+    AgentWalletAdminister {
+        domain: Vec<u8>,
+        generation: u64,
+        state: u8,
+        approver: Vec<u8>,
+    },
+
+    /// Expired permits can only install a zero-principal tombstone. It is
+    /// impossible to prove expiry by silence, a timeout or an untrusted REST 404.
+    AgentWalletSettle {
+        deployment: Vec<u8>,
+        waypoint: Vec<u8>,
+        service: u8,
+        beneficiary: AccountAddress,
+        amount: u64,
+        generation: u64,
+        expiry: u64,
+        id: Vec<u8>,
+        artifact: Vec<u8>,
+        signature: Vec<u8>,
+        cancel: bool,
+    },
+
     /// Same as `publish_package` but as an entry function which can be called as a transaction. Because
     /// of current restrictions for txn parameters, the metadata needs to be passed in serialized form.
     CodePublishPackageTxn {
@@ -1393,6 +1419,37 @@ impl EntryFunctionCall {
             AccountAbstractionRemoveDispatchableAuthenticator {} => {
                 account_abstraction_remove_dispatchable_authenticator()
             },
+            AgentWalletAdminister {
+                domain,
+                generation,
+                state,
+                approver,
+            } => agent_wallet_administer(domain, generation, state, approver),
+            AgentWalletSettle {
+                deployment,
+                waypoint,
+                service,
+                beneficiary,
+                amount,
+                generation,
+                expiry,
+                id,
+                artifact,
+                signature,
+                cancel,
+            } => agent_wallet_settle(
+                deployment,
+                waypoint,
+                service,
+                beneficiary,
+                amount,
+                generation,
+                expiry,
+                id,
+                artifact,
+                signature,
+                cancel,
+            ),
             CodePublishPackageTxn {
                 metadata_serialized,
                 code,
@@ -2530,6 +2587,75 @@ pub fn account_abstraction_remove_dispatchable_authenticator() -> TransactionPay
         ident_str!("remove_dispatchable_authenticator").to_owned(),
         vec![],
         vec![],
+    ))
+}
+
+/// Only the principal's administration credential can change the signer.
+/// Replacing a planner never invokes this path. Rotation preserves the vault
+/// and spent IDs. Retirement is irreversible. No administrator can raise limits.
+pub fn agent_wallet_administer(
+    domain: Vec<u8>,
+    generation: u64,
+    state: u8,
+    approver: Vec<u8>,
+) -> TransactionPayload {
+    TransactionPayload::EntryFunction(EntryFunction::new(
+        ModuleId::new(
+            AccountAddress::new([
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 1,
+            ]),
+            ident_str!("agent_wallet").to_owned(),
+        ),
+        ident_str!("administer").to_owned(),
+        vec![],
+        vec![
+            bcs::to_bytes(&domain).unwrap(),
+            bcs::to_bytes(&generation).unwrap(),
+            bcs::to_bytes(&state).unwrap(),
+            bcs::to_bytes(&approver).unwrap(),
+        ],
+    ))
+}
+
+/// Expired permits can only install a zero-principal tombstone. It is
+/// impossible to prove expiry by silence, a timeout or an untrusted REST 404.
+pub fn agent_wallet_settle(
+    deployment: Vec<u8>,
+    waypoint: Vec<u8>,
+    service: u8,
+    beneficiary: AccountAddress,
+    amount: u64,
+    generation: u64,
+    expiry: u64,
+    id: Vec<u8>,
+    artifact: Vec<u8>,
+    signature: Vec<u8>,
+    cancel: bool,
+) -> TransactionPayload {
+    TransactionPayload::EntryFunction(EntryFunction::new(
+        ModuleId::new(
+            AccountAddress::new([
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                0, 0, 0, 1,
+            ]),
+            ident_str!("agent_wallet").to_owned(),
+        ),
+        ident_str!("settle").to_owned(),
+        vec![],
+        vec![
+            bcs::to_bytes(&deployment).unwrap(),
+            bcs::to_bytes(&waypoint).unwrap(),
+            bcs::to_bytes(&service).unwrap(),
+            bcs::to_bytes(&beneficiary).unwrap(),
+            bcs::to_bytes(&amount).unwrap(),
+            bcs::to_bytes(&generation).unwrap(),
+            bcs::to_bytes(&expiry).unwrap(),
+            bcs::to_bytes(&id).unwrap(),
+            bcs::to_bytes(&artifact).unwrap(),
+            bcs::to_bytes(&signature).unwrap(),
+            bcs::to_bytes(&cancel).unwrap(),
+        ],
     ))
 }
 
@@ -5831,6 +5957,39 @@ mod decoder {
         }
     }
 
+    pub fn agent_wallet_administer(payload: &TransactionPayload) -> Option<EntryFunctionCall> {
+        if let TransactionPayload::EntryFunction(script) = payload {
+            Some(EntryFunctionCall::AgentWalletAdminister {
+                domain: bcs::from_bytes(script.args().get(0)?).ok()?,
+                generation: bcs::from_bytes(script.args().get(1)?).ok()?,
+                state: bcs::from_bytes(script.args().get(2)?).ok()?,
+                approver: bcs::from_bytes(script.args().get(3)?).ok()?,
+            })
+        } else {
+            None
+        }
+    }
+
+    pub fn agent_wallet_settle(payload: &TransactionPayload) -> Option<EntryFunctionCall> {
+        if let TransactionPayload::EntryFunction(script) = payload {
+            Some(EntryFunctionCall::AgentWalletSettle {
+                deployment: bcs::from_bytes(script.args().get(0)?).ok()?,
+                waypoint: bcs::from_bytes(script.args().get(1)?).ok()?,
+                service: bcs::from_bytes(script.args().get(2)?).ok()?,
+                beneficiary: bcs::from_bytes(script.args().get(3)?).ok()?,
+                amount: bcs::from_bytes(script.args().get(4)?).ok()?,
+                generation: bcs::from_bytes(script.args().get(5)?).ok()?,
+                expiry: bcs::from_bytes(script.args().get(6)?).ok()?,
+                id: bcs::from_bytes(script.args().get(7)?).ok()?,
+                artifact: bcs::from_bytes(script.args().get(8)?).ok()?,
+                signature: bcs::from_bytes(script.args().get(9)?).ok()?,
+                cancel: bcs::from_bytes(script.args().get(10)?).ok()?,
+            })
+        } else {
+            None
+        }
+    }
+
     pub fn code_publish_package_txn(payload: &TransactionPayload) -> Option<EntryFunctionCall> {
         if let TransactionPayload::EntryFunction(script) = payload {
             Some(EntryFunctionCall::CodePublishPackageTxn {
@@ -7685,6 +7844,14 @@ static SCRIPT_FUNCTION_DECODER_MAP: once_cell::sync::Lazy<EntryFunctionDecoderMa
         map.insert(
             "account_abstraction_remove_dispatchable_authenticator".to_string(),
             Box::new(decoder::account_abstraction_remove_dispatchable_authenticator),
+        );
+        map.insert(
+            "agent_wallet_administer".to_string(),
+            Box::new(decoder::agent_wallet_administer),
+        );
+        map.insert(
+            "agent_wallet_settle".to_string(),
+            Box::new(decoder::agent_wallet_settle),
         );
         map.insert(
             "code_publish_package_txn".to_string(),

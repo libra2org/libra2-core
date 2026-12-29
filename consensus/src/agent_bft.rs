@@ -20,6 +20,10 @@ pub fn configure_lab(chain_id: u8, waypoint: &str, requested: Option<&str>) {
     ENABLED.get_or_init(|| eligible(chain_id, waypoint, requested));
 }
 
+pub(crate) fn lab_authorized() -> bool {
+    ENABLED.get().copied().unwrap_or(false)
+}
+
 /// The last eight successful, full-budget observations on idle branches.
 /// The Beta(1,1) posterior mean for "empty" is (1 + empty_count) / 10.
 /// Only shorten when that estimate reaches 80%. Ignore the censored
@@ -35,7 +39,7 @@ pub(crate) struct PollPolicy {
 
 impl PollPolicy {
     pub(crate) fn configured() -> Option<Self> {
-        ENABLED.get().copied().unwrap_or(false).then(Self::default)
+        lab_authorized().then(Self::default)
     }
 
     pub(crate) fn begin(&mut self, round: u64, budget: Duration, idle: bool) -> Duration {

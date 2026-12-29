@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-@nonce@'; style-src 'unsafe-inline'; connect-src @connect@; base-uri 'none'; form-action 'none'">
+<title>Libra2 Consensus Intelligence Observatory</title>
+<style>
+:root{--ink:#16212e;--quiet:#526475;--line:#d5dfe2;--main:#006859;--on:#51e6bb;--violet:#b7a6ff;--dark:#101e2c;--paper:#f4f7f6;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font:15px/1.46 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}main,.wrap{max-width:1510px;margin:auto;padding:0 4vw}button,input,select{font:inherit;color:inherit;accent-color:var(--main)}
+button,select{cursor:pointer;border:1px solid var(--line);background:white;border-radius:7px;padding:8px 12px;font-weight:550;font-size:14px}button:disabled{opacity:.35;cursor:default}button:not(:disabled):hover,select:hover{background:#ecf7f4}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f69135;outline-offset:2px}
+header{background:white;border-bottom:1px solid var(--line)}.bar,.flex,.tabs,.controls,.top{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.bar,.top,.spread{justify-content:space-between}.bar{padding-top:18px;padding-bottom:18px}.brand{display:flex;align-items:center;font-weight:760;font-size:21px;gap:10px;letter-spacing:-.7px}.brand span{font-weight:500;color:var(--quiet);font-size:14px;letter-spacing:0;padding-left:12px;border-left:1px solid var(--line)}
+.small,small,.note{font-size:13px;color:var(--quiet)}.tag,.label,code,.time{font:12px var(--mono);letter-spacing:.03em}.label{color:var(--quiet);text-transform:uppercase;letter-spacing:.1em;line-height:1.5}.tag{display:inline-flex;align-items:center;gap:7px;background:#def5ec;color:var(--main);border-radius:5px;padding:6px 9px;letter-spacing:.04em}.tag:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}.amber{color:#884d0e;background:#fff0cf}.bad{color:#983633;background:#fce5e1}.muted{color:#516478;background:#e9eef2}
+.top{margin-top:30px;margin-bottom:20px;align-items:end}h1{font-size:clamp(28px,3vw,41px);font-weight:650;line-height:1.18;letter-spacing:-.04em}.top p{margin-top:6px;color:var(--quiet)}.top label{display:grid;gap:6px;max-width:100%}select{max-width:100%;min-width:0;min-height:39px}
+nav{display:flex;gap:28px;overflow:auto;border-bottom:1px solid var(--line)}nav button{border:0;border-radius:0;background:none;white-space:nowrap;padding:14px 0;color:var(--quiet);border-bottom:3px solid transparent}nav button[aria-selected=true]{color:var(--main);border-bottom-color:var(--main)}nav button:not(:disabled):hover{background:none;color:var(--main)}
+section{min-width:0}.grid{display:grid;gap:18px;margin-top:20px;grid-template-columns:minmax(0,1.45fr) minmax(345px,1fr)}.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 2px 4px #152b3e04}.wide{grid-column:1/-1}.panel h2{font-size:19px;line-height:1.3;letter-spacing:-.4px;font-weight:640}.panel h3{font-size:15px;margin-top:16px}.panel>p{margin-top:10px}code,pre{overflow-wrap:anywhere;white-space:pre-wrap}pre{font:12px/1.65 var(--mono);padding:13px;background:var(--paper);border-radius:8px;max-height:310px;overflow:auto}details{font-size:13px;color:var(--quiet);margin-top:14px}summary{cursor:pointer}.source{display:block;font:11px/1.6 var(--mono);overflow-wrap:anywhere;margin-top:16px;color:var(--quiet)}
+.stats{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:white;border:1px solid var(--line);border-radius:12px;padding:18px 0}.stat{padding:0 22px;min-width:0}.stat+.stat{border-left:1px solid var(--line)}.value{font-size:clamp(20px,2vw,30px);font-weight:610;letter-spacing:-.04em;line-height:1.35;margin:3px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stat small{display:block;font-size:12px}
+.dark{color:white;background:radial-gradient(ellipse at 49% 49%,#193e47 0%,#132636 47%,var(--dark) 77%);border-color:#102534;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.dark .source,.dark small,.dark .label,.dark p{color:#a5bccb}.dark .tag{background:#213c43;color:var(--on)}.dark .amber{color:#ffc474;background:#543b24}.graph{height:315px;display:block;width:100%;margin:4px 0}.legend{display:flex;align-items:center;gap:17px;flex-wrap:wrap;font-size:12px;color:#cfdae4}.legend i{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:5px}.node{cursor:pointer}.node:hover circle:last-of-type,.node:focus circle:last-of-type{stroke:white}.graph text{font-family:var(--mono);user-select:none}
+.controls{margin:16px 0 12px;gap:8px}.controls input{flex:1;min-width:70px}.controls button{padding:6px 11px;min-width:34px}.controls .primary,.primary{background:var(--main);color:white;border-color:var(--main)}button.primary:not(:disabled):hover{background:#005447}.track{overflow:auto;height:270px;margin-right:-8px;padding-right:8px}.track button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;line-height:1.4;border:0;border-radius:6px;background:none;padding:10px 8px;font-size:13px;font-weight:500}.track button[aria-current=true]{color:#005c52;background:#dcf4ea;font-weight:680}.time{color:var(--quiet);font-size:11px;min-width:60px}.track .dot{width:8px;height:8px;border:2px solid #aabac3;border-radius:50%}.track button[aria-current=true] .dot{background:var(--main);border-color:var(--main)}.spot{margin:12px 0;border-left:3px solid var(--main);padding:0 12px;font-size:14px}.spot p{margin-top:4px}
+.meter{margin:13px 0 6px;background:#e8eeef;height:10px;display:flex;border-radius:8px;overflow:hidden}.meter i{height:100%;background:#169980}.meter .purple{background:#7763cb}.meter .honey{background:#eab258}.meter .navy{background:#345068}.scroll{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #e6ebed;padding:11px 9px}th{font-weight:520;color:var(--quiet);background:#f6f8f8;font-size:12px}td:first-child,th:first-child{text-align:left}td button{font-size:12px;padding:4px 8px}.picked{background:#e6f7ef}.row{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #e9eeee;font-size:14px}.row>span{color:var(--quiet)}.row>b{font-weight:570;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}.hash{display:block;font:12px/1.45 var(--mono);overflow-wrap:anywhere;margin-top:5px}.empty{padding:26px 0;color:var(--quiet)}.pad{margin-top:20px}.subtle{background:var(--paper);padding:15px;border-radius:9px}.steps{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:18px 0;font-weight:520;font-size:12px}.steps span{background:#def5ec;color:#006054;padding:6px 10px;border-radius:5px}.steps span.na{background:#eef1f4;color:var(--quiet)}
+footer{font-size:12px;color:var(--quiet);margin:32px 0 40px}.strong{color:var(--main);font-weight:650}footer>div{padding:14px 0;border-top:1px solid var(--line)}
+@media(max-width:950px){.grid,.equal{grid-template-columns:minmax(0,1fr)}.stat{padding:0 15px}.top{margin-top:20px}.stats{grid-template-columns:1fr 1fr;row-gap:18px}.stat:nth-child(3){border:0}.graph{height:min(355px,73vw)}.top label{width:100%}}
+@media(max-width:530px){.brand span{display:none}.panel{padding:16px;border-radius:10px}.stats{margin-top:14px}.panel h2{font-size:17px}.label{font-size:10px}.legend{gap:12px}.top p{font-size:13px}.graph{height:68vw}.bar{padding-top:12px;padding-bottom:12px}.bar small{display:none}nav{gap:2px;justify-content:space-between;flex-wrap:wrap}nav button{font-size:12px;padding:12px 2px}.row{font-size:13px}.tag{font-size:11px}.grid{gap:14px;margin-top:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="0" y="0" width="32" height="32" rx="9" fill="#122b37"/><path d="M7 17l9 5 9-5m-18 5 9 5 9-5" fill="none" stroke="#56eab9" stroke-width="2"/><path fill="#d9fff3" d="M6 11l10-6 10 6-10 6z"/></svg>Libra2 <span>Genesis X &nbsp; / &nbsp; Laboratory</span></div><div class="flex"><small id="stamp">Chain 4 · local evidence</small><span class="tag" id="kind">REPLAY</span></div></div></header>
+<main>
+<div class="top"><div><h1>Consensus intelligence</h1><p>Seven validator processes, one ledger. Trace an agent payment across a loss of quorum.</p></div><label><span class="label">Deployment</span><select id="run" aria-label="Deployment"></select></label></div>
+<nav aria-label="View" id="nav"></nav>
+<div id="view"></div>
+<footer><div id="foot"></div><span>Libra2 Consensus Intelligence Observatory · Read-only · Experimental network · v0.10.0</span></footer>
+</main>
+<script nonce="@nonce@">
+'use strict';
+let data = @snapshot@;
+const live = @live@;
+const get=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+const ms=x=>Number.isFinite(x)?fmt(x*1000)+' ms':'—';
+const hash=x=>x?x.replace(/^0x/,'').slice(0,6)+'…'+x.slice(-4):'—';
+const label=s=>s?s.slice(0,1).toUpperCase()+s.slice(1).replaceAll('_',' '):'—';
+const facts=o=>'<details><summary>Inspect selected evidence</summary><pre>'+JSON.stringify(o,null,2).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre></details>';
+const source=(s)=>'<span class="source">'+s+'</span>';
+const tag=(txt,c='')=>'<span class="tag '+c+'">'+txt+'</span>';
+const line=(k,v)=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>';
+const title=(text,b='')=>'<div class="flex spread"><h2>'+text+'</h2>'+b+'</div>';
+const item=(a,b,c)=>'<div class="stat"><div class="label">'+a+'</div><div class="value">'+b+'</div><small>'+c+'</small></div>';
+const stats=(...args)=>'<div class="stats">'+args.join('')+'</div>';
+const box=(body,classes='',id='')=>'<section class="panel '+classes+'" id="'+id+'">'+body+'</section>';
+const note=t=>'<p class="note">'+t+'</p>';
+const empty=t=>'<p class="empty">'+t+'</p>';
+const row=(cells,head=false,c='')=>'<tr class="'+c+'">'+cells.map(t=>head?'<th>'+t+'</th>':'<td>'+t+'</td>').join('')+'</tr>';
+const table=(cols,rows)=>'<div class="scroll"><table><thead>'+row(cols,true)+'</thead><tbody>'+rows.join('')+'</tbody></table></div>';
+const meter=parts=>'<div class="meter">'+parts.map(([p,t])=>'<i class="'+t+'" style="width:'+Math.min(100,Math.max(0,p))+'%"></i>').join('')+'</div>';
+const modes={native:'Native',reputation:'Reputation',rotation:'Rotation',fixed:'ABFT fixed',adaptive:'ABFT adaptive',explore:'ABFT exploration',inverted:'Inverted',local:'Local compute',central:'Central',replicated:'Replicated',ix:'Genesis IX',alink:'ALink'};
+const tabs=['Replay','AgentWallet','Proposers','Benchmarks','Constitution'];
+let showAll=false,run,tab=0,cursor=0,seat=0,receiptIndex=0,roundIndex=0,play=null;
+const sum=(rows,key)=>rows.length&&rows.every(x=>Number.isFinite(x[key]))?rows.reduce((s,r)=>s+r[key],0):null;
+const milestone=r=>r.events.findIndex(e=>e.event==='boundary'&&same(e.before,e.after));
+const same=(a,b)=>a&&b&&a.length===7&&a.every((v,i)=>b[i]===v);
+const isDrill=r=>r.events.some(e=>['boundary','planner vanished','lost acknowledgement'].includes(e.event));
+const initial=()=>data.runs.find(r=>r.audit.verified&&milestone(r)>=0&&r.receipts.length)||data.runs.find(r=>milestone(r)>=0&&r.receipts.length)||data.runs.find(isDrill)||data.runs.find(r=>r.trial.failed===false)||data.runs.find(r=>r.events.some(e=>e.event==='committee'))||data.runs[0];
+const rate=()=>run.trial.failed===true?'Failed attempt':isDrill(run)?'Recovery':run.trial.failed===false?'Native trial':'Observed';
+function select(r){
+ pause();run=r;showAll=!r||!isDrill(r);seat=0;receiptIndex=0;
+ if(run){
+  roundIndex=Math.max(0,run.consensus.rounds.length-1);
+  cursor=milestone(run);
+  if(cursor<0)cursor=Math.max(0,run.events.findLastIndex(e=>['committee','restart','replacement','applied','payment'].includes(e.event)));
+ }
+ draw();
+}
+function options(){
+ get('run').innerHTML=data.runs.map(r=>'<option value="'+r.name+'">'+modes[r.mode]+' · '+(isDrill(r)?'Recovery':r.phases.length?'Allocation':r.trial.failed?'Failed':r.trial.block!=null?'Trial '+(r.trial.block+1):'Observed')+' · '+r.name.split('-').at(-1).slice(-10,-3)+'</option>').join('');
+ get('run').disabled=!run;
+ if(run)get('run').value=run.name;
+}
+function draw(){
+ options();
+ get('nav').innerHTML=tabs.map((n,i)=>'<button data-tab="'+i+'" aria-selected="'+(tab===i)+'">'+n+'</button>').join('');
+ get('foot').textContent=(run?run.name+' · '+rate()+' · ':'')+data.runs.length+' local deployments · '+data.omitted+' unreadable or incomplete · A dash means unavailable.';
+ get('view').innerHTML=run?[replay,wallet,proposers,benchmarks,rules][tab]():tab===3?benchmarks():tab===4?rules():box(empty('No native evidence available. Load a directory containing Genesis X deployment reports.'),'pad');
+ if(get('track'))focusEvent();
+}
+function pause(){if(play)clearInterval(play);play=null;if(get('play'))get('play').textContent='Play'}
+function steps(){
+ return run.events.map((e,i)=>i).filter(i=>showAll||!['started','stopped'].includes(run.events[i].event));
+}
+function jump(delta){
+ const all=steps();
+ const next=delta>0?all.find(i=>i>cursor):all.findLast(i=>i<cursor);
+ move(next??cursor)
+}
+function move(to){
+ if(!run||tab!==0)return;
+ cursor=Math.max(0,Math.min(to,run.events.length-1));
+ if(cursor>=steps().at(-1))pause();
+ get('stage').innerHTML=stage();
+ get('pos').value=steps().indexOf(cursor);
+ get('counter').textContent=(steps().indexOf(cursor)+1)+' / '+steps().length;
+ get('summary').innerHTML=explain();
+ focusEvent();
+}
+function focusEvent(){
+ const el=get('track');el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',Number(b.dataset.event)===cursor));
+ const active=el.querySelector('[aria-current=true]');if(active)el.scrollTop=active.offsetTop-el.children[0].offsetTop-el.clientHeight*.4;
+}
+function state(){
+ const online=new Set();let split=7,versions=[],held=false;
+ for(const e of run.events.slice(0,cursor+1)){
+  if(/^v[0-6]$/.test(e.process)){
+   const n=Number(e.process[1]);
+   if(e.event==='started')online.add(n);
+   if(e.event==='stopped'){online.delete(n);held=false}
+  }
+  if(e.versions)versions=e.versions;
+  if(e.event==='network'){split=e.connected??7;held=false}
+  if(e.event==='boundary'){held=!!same(e.before,e.after);versions=e.after||versions}
+ }
+ return {online,split,versions,held};
+}
+function stage(){
+ const {online,split,versions,held}=state();
+ const here=[...online].filter(i=>i<split).length,largest=Math.max(here,online.size-here);
+ const divided=split>0&&split<7;
+ const stateTag=held?'HALT OBSERVED':largest>=5?'QUORUM POSSIBLE':'BELOW QUORUM';
+ let edges='',nodes='';
+ const pos=i=>[236+165*Math.sin(2*Math.PI*i/7),171-129*Math.cos(2*Math.PI*i/7)];
+ for(let i=0;i<7;i++){
+  let [x,y]=pos(i),on=online.has(i),color=!on?'#78909e':i<split?'#58edc1':'#baafff';
+  for(let j=0;j<i;j++){
+   const [a,b]=pos(j),linked=on&&online.has(j)&&((i<split)===(j<split));
+   edges+=`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${linked?color:'#577385'}" stroke-opacity="${linked?.38:.2}" stroke-width="1.3" ${linked?'':'stroke-dasharray="3 6"'}/>`
+  }
+  nodes+=`<g class="node" data-seat="${i}" role="button" tabindex="0" aria-label="Inspect validator process V${i}" transform="translate(${x} ${y})">
+  ${i===seat?'<circle r="30" fill="none" stroke="'+color+'" stroke-width="1.5" stroke-dasharray="2 3"/>':''}
+  <circle r="23" stroke="${color}" stroke-width="1.6" fill="#112937"/><text fill="${color}" text-anchor="middle" y="5" font-size="16" font-weight="700">V${i}</text>
+  <text y="39" text-anchor="middle" fill="#b0c4cf" font-size="11">${versions[i]!=null?'v'+versions[i]:on?'UP':'—'}</text></g>`
+ }
+ return title('Validator topology',tag(stateTag,largest<5||held?'amber':''))+`<svg class="graph" viewBox="0 0 472 350" role="group" aria-label="Validator process connectivity model">
+ <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#466578" opacity=".44"/></pattern></defs>
+ <rect width="100%" height="100%" fill="url(#grid)"/><ellipse cx="236" cy="171" rx="204" ry="159" stroke="#315165" stroke-dasharray="2 8" fill="none"/>
+ ${edges}<circle cx="236" cy="171" r="66" fill="#10222f" stroke="#426276"/><circle cx="236" cy="171" r="60" stroke-dasharray="1 5" stroke="#577486" fill="none"/>
+ <text x="236" y="147" text-anchor="middle" fill="#9fb9c8" font-size="10" letter-spacing="1.5">LARGEST SET</text>
+ <text x="236" y="183" text-anchor="middle" fill="${largest<5?'#ffc178':'white'}" font-size="35" font-weight="650">${largest}/7</text>
+ <text x="236" y="203" text-anchor="middle" fill="#aac2cf" font-size="11">5 required</text>${nodes}</svg>
+ <div class="legend"><span><i style="background:#58edc1"></i>${divided?'Group A':'Running'}</span>${divided?'<span><i style="background:#baafff"></i>Group B</span>':''}<span><i style="background:#78909e"></i>Inactive</span><span>V${seat} · ${online.has(seat)?'running':'inactive'} · last version ${fmt(versions[seat])}</span></div>`+source('events.json · process state and configured links · no inferred votes');
+}
+function explain(){
+ const e=run.events[cursor],msg={'committee':'All seven validator APIs responded on the disposable network.','planner vanished':'The original planner exited. Existing obligations remain in force.','lost acknowledgement':'Submission may have succeeded. A missing response leaves execution uncertain.','boundary':same(e.before,e.after)?'All seven reported the same respective versions at both samples. Neither side advanced during this interval.':'Versions changed between samples. A halt has not been established.','network':'A new connection policy is active. The group size alone cannot establish finality.','quorum restored':'Five seats can cooperate. Inspect the subsequent ledger evidence for progress.','replacement':'The successor can inspect outstanding obligations under its recovery mandate.','applied':'The consumer recorded a result. Payment and use are separate effects.','quarantined':'The affected intent awaits trustworthy recovery evidence.','payment':'Inspect the receipt for the native economic write.','verified':'The service output has been checked independently of payment.'}[e.event];
+ return '<div class="spot"><b>'+nameOf(e)+'</b>'+note(msg||'Recorded by the local process supervisor.')+'</div>'+facts(e)
+}
+function nameOf(e){
+ if(e.process)return label(e.process)+' · '+e.event;
+ if(e.event==='network')return e.connected===7?'Full network':e.connected+' / '+(7-e.connected)+' partition';
+ if(e.event==='boundary')return same(e.before,e.after)?'Ledger halt observed':'Ledger advancing';
+ if(e.event==='accepted')return label(e.service)+' · '+e.provider+' at '+fmt(e.price);
+ return label(e.event)+(e.service?' · '+e.service:'')+(e.field?' · '+e.field:'');
+}
+function replay(){
+ const c=run.consensus,t=run.trial,rs=run.receipts.filter(x=>x.status==='FINALIZED'&&x.success);
+ const all=steps(),idx=all.indexOf(cursor);
+ let sidebar=title('Event timeline','<small id="counter">'+(idx+1)+' / '+all.length+'</small>'+(isDrill(run)?'<button id="show">'+(showAll?'Key events':'All events')+'</button>':''))+
+ '<div class="controls"><button id="play" class="primary">Play</button><button id="prev" aria-label="Previous event">‹</button><input id="pos" type="range" aria-label="Event" min="0" max="'+(all.length-1)+'" value="'+Math.max(0,idx)+'"><button id="next" aria-label="Next event">›</button></div>'+
+ '<div id="track" class="track">'+all.map(i=>'<button data-event="'+i+'"><span class="time">'+run.events[i].seconds.toFixed(2)+' s</span><span class="dot"></span>'+nameOf(run.events[i])+'</button>').join('')+
+ '</div><div id="summary">'+explain()+'</div>';
+ const vanished=run.events.find(e=>e.event==='planner vanished'),resumed=run.events.find(e=>e.event==='replacement');
+ const gap=vanished&&resumed?item('Planner absence',fmt(resumed.seconds-vanished.seconds,2)+' s','Disappearance to successor'):item('Proof time · P95',ms(t.p95),'From submission');
+ return stats(item('Election',modes[run.mode],rate()),item('Common rounds',fmt(c.common),'All 7 reported a proposer'),item('Payments',run.receipts.length?fmt(rs.length):'—','Finalized native receipts'),gap)+
+ '<div class="grid">'+box(stage(),'dark','stage')+box(sidebar)+drill()+box(title('Ledger observations',tag('OBSERVED','muted'))+note('Values are ledger versions at each observation. Process timers and API responses cannot establish signatures or absence of a fork.')+boundaries()+source('events.json · versions, before and after · '+run.name),'wide')+'</div>'+source('Run totals · consensus.json, receipts.json and trial.json · topology follows the timeline cursor.');
+}
+function boundaries(){
+ let rows=[];
+ run.events.forEach((e,i)=>{
+  let add=(v,n)=>{if(v)rows.push(row(['<button data-event="'+i+'">'+nameOf(e)+' '+n+'</button>',...v.map(x=>fmt(x))],false,''))};
+  add(e.versions,'');add(e.before,'before');add(e.after,'after')
+ });
+ return rows.length?table(['Event','V0','V1','V2','V3','V4','V5','V6'],rows):empty('No version samples available.');
+}
+function drill(){
+ if(!isDrill(run))return '';
+ const marks=['lost acknowledgement','planner vanished','boundary','quorum restored','replacement','payment','applied','historical receipt'];
+ const buttons=marks.map((name,i)=>{
+  const key=run.events.findIndex(e=>e.event===name);
+  return key<0?'':'<button data-event="'+key+'">'+(i+1)+' · '+name+' <span class="time">'+run.events[key].seconds.toFixed(2)+' s</span></button>'
+ }).join('');
+ const tips=run.audit.tips||[],roots=new Set(tips.map(r=>r.root));
+ return box(title('The payment nobody saw',tag('RECOVERY','muted'))+
+ '<div class="flex pad">'+buttons+'</div>'+note('Jump to the first occurrence of each event. Other reservations, recovery attempts and shutdowns remain in the timeline.')+
+ source('events.json · elapsed time from process launch'),'wide')+
+ box(title('ALink price discovery')+table(['Service','B quote','C quote','Accepted'],run.events.filter(e=>e.event==='discovered').map(e=>{
+  const next=run.events[run.events.indexOf(e)+1];
+  return row([label(e.service),fmt(e.prices?.B),fmt(e.prices?.C),next?.event==='accepted'?next.provider:'—'])
+ }))+source('events.json · provider prices in native base units'))+
+ box(title('Ledger evidence',tag(run.audit.verified?'AUDIT VERIFIED':'UNAVAILABLE',run.audit.verified?'':'muted'))+
+ line('Replica tips reported',fmt(tips.length))+line('Distinct tip roots',fmt(roots.size))+line('Unique intent IDs',fmt(run.audit.unique_ids))+line('Applications recorded',fmt(run.events.filter(e=>e.event==='applied').length))+
+ note('The audit verifies native history. Application events are separate evidence from the consumer.')+facts(tips)+source('audit.json · events.json · summaries, not an in-browser proof check'));
+}
+function wallet(){
+ const w=run.wallet,rs=run.receipts,b=w.balance;
+ const funding=b?meter([[100*w.available/b,''],[100*w.reserved/b,'purple'],[100*w.minimum_reserve/b,'navy']]):'';
+ const mandate=title('Economic mandate',tag(w.state||'UNAVAILABLE',w.state==='ACTIVE'?'':'muted'))+
+  (b!=null?funding+line('Spendable',fmt(w.available))+line('Reserved capital',fmt(w.reserved))+line('Operating reserve',fmt(w.minimum_reserve))+line('Fee budget remaining',fmt(w.fee_budget_remaining))+line('Per operation limit',fmt(w.per_operation))+line('Exposure limit',fmt(w.max_exposure))+line('Delegation depth',fmt(w.delegation_depth))+line('Authorization generation',fmt(w.generation))+line('Uncertain or pending',fmt(w.pending))+line('Gas in wallet summary',fmt(w.gas))+line('Gas in native audit',fmt(run.audit.gas))+line('Vault in native audit',fmt(run.audit.vault))+facts(w):empty('Wallet summary unavailable. A missing summary never releases funds.'))+source('wallet.json or wallet-checks.json · audit.json or wallet-audit.json · 0x1::libra2_coin::Libra2Coin');
+ let outcome=title('Follow one payment',tag('NATIVE'));
+ const r=rs[receiptIndex];
+ if(r){
+  const closed=r.status==='FINALIZED'&&r.success;
+  const checked=run.trial.failed===false||run.audit.verified;
+  const eq=[r.principal,r.amount,r.verification,r.coordination,r.before,r.balance].every(Number.isFinite)&&r.principal===r.amount+r.verification+r.coordination&&r.before-r.principal===r.balance;
+  outcome+='<select id="receipt" aria-label="Receipt" class="pad">'+rs.map((p,i)=>'<option value="'+i+'" '+(receiptIndex===i?'selected':'')+'>v'+p.version+' · '+label(p.service)+' · '+hash(p.tx_hash)+'</option>').join('')+'</select>'+
+  '<div class="steps"><span class="'+(r.permit_digest?'':'na')+'">Permit</span>→<span>Transaction</span>→<span class="'+(closed?'':'na')+'">'+r.status+'</span>→<span class="'+(checked?'':'na')+'">'+(checked?'Reverified':'Check independently')+'</span></div>'+
+  line('Balance before',fmt(r.before))+line('Service · '+({1:'Agent B',2:'Agent C'}[r.provider]||'unassigned'),fmt(r.amount))+line('Verifier',fmt(r.verification))+line('Coordinator',fmt(r.coordination))+line('Balance after',fmt(r.balance))+line('Principal reconciliation',closed?(eq?'Matches':'Mismatch'):'Unconfirmed')+line('Separate gas charge',fmt(r.gas))+line('Storage fee / refund',fmt(r.storage_fee)+' / '+fmt(r.storage_refund))+line('Inclusion / verified proof',ms(r.inclusion)+' / '+ms(r.proof_time))+
+  '<h3>Transaction hash</h3><code class="hash">'+r.tx_hash+'</code><h3>Ledger root · v'+fmt(r.ledger_version)+'</h3><code class="hash">'+(r.ledger_root||'—')+'</code>'+facts(r);
+ }else outcome+=empty('No native receipts exported. Acknowledgement alone does not prove execution.');
+ outcome+=source((run.phases.length?'allocation.json':run.controls!=null?'wallet-checks.json':'receipts.json')+' · trial.json or native audit · native base units');
+ const roles=[['A','Buyer','Evaluate offers, consume work'],['B / C','Providers','Quote, compute or decline'],['D','Verifier','Validate the delivered result'],['E','Coordinator','Discovery and custody of records'],['F','Successor','Reconstruct a bounded intent'],['G','Reconciler','Verify execution evidence']];
+ return stats(item('Wallet balance',fmt(b),'Principal only'),item('Paid out',fmt(w.spent),'Native base units'),item('Transaction fees',fmt(run.audit.gas??w.gas),run.audit.gas!=null?'Native audit · all attempts':'Wallet summary'),item('Authorization count',fmt(w.authorizations),'Durable wallet records'))+
+ '<div class="grid equal">'+box(mandate)+box(outcome)+box(title('Service network',tag('ROLE DESIGN','muted'))+table(['Agent','Role','Capability'],roles.map(x=>row(x)))+source('operator_x.py · capabilities describe responsibilities, not measured activity'))+
+ box(title('Service activity')+table(['Category','Finalized','Provider pay','Verifier pay'],['layout','data','audit'].map(s=>{
+  const arr=rs.filter(x=>x.service===s&&x.status==='FINALIZED'&&x.success);
+  return row([label(s),rs.length?arr.length:'—',fmt(sum(arr,'amount')),fmt(sum(arr,'verification'))])
+ }))+note('Layout optimizes cutting. Data computes a histogram. Audit detects invalid claims. A native receipt cannot prove consumer application.')+source('receipts.json · observed successful payments grouped by service'))+'</div>'
+}
+function proposers(){
+ const c=run.consensus,ro=c.rounds[roundIndex],snapshot=c.epochs[ro?.epoch],polls=c.polls,short=polls.filter(v=>v[3]<v[2]);
+ const voters=ro?Object.entries(ro.replicas):[],leaders=[...new Set(voters.map(([i,v])=>v[0]))],leader=leaders.length===1?leaders[0]:null;
+ let tableA=title('Election reports',tag('OBSERVED','muted'));
+ if(ro){
+  tableA+='<div class="controls"><button id="rprev" aria-label="Previous round">‹</button><input type="range" aria-label="Round" id="round" value="'+roundIndex+'" min="0" max="'+(c.rounds.length-1)+'"><button id="rnext" aria-label="Next round">›</button></div>'+
+  '<b>Epoch '+ro.epoch+' · Round '+ro.round+'</b><code class="hash">'+(leader||'Conflicting proposer observations')+'</code>'+
+  table(['Process','Expected proposer','Timeout report'],Array.from({length:7},(_,i)=>{const v=ro.replicas[i];return row(['V'+i,hash(v?.[0]),v?v[1]?'Yes':'No':'—'])}))+
+  note('A process reports its expected proposer. No individual votes or signatures are inferred.')+facts(ro);
+ }else tableA+=empty('No election observations for this deployment.');
+ let tableB=title('Certified history inputs',snapshot?tag(snapshot.consistent?'MATCHED':'DIVERGENT',snapshot.consistent?'':'bad'):'');
+ if(snapshot){
+  const median=snapshot.inference.slice().sort((a,b)=>a-b)[Math.floor(snapshot.inference.length/2)];
+  tableB+=note('Epoch '+ro.epoch+' · checkpoint '+fmt(snapshot.checkpoint)+' · '+snapshot.count+' process reports · median load '+fmt(median)+' µs')+
+   table(['Seat address','Rank','Wins','Misses','Estimated'],snapshot.seats.map((a,i)=>{
+    const [won,miss]=snapshot.sample[i], rate=Math.floor((won+1)*65536/(won+miss+2))/65536;
+    return row(['<code title="'+a+'">'+hash(a)+'</code>',1+snapshot.rank.indexOf(i),won,miss,fmt(rate*100,2)+'%'],false,leader?.replace(/^0x/,'')===a?'picked':'')
+   }))+note('Posterior estimates use one prior win and one prior miss. Fixed mode ignores the estimates. Each of the seven seats has 10 voting units in the ABFT laboratory profile.')+facts(snapshot);
+ }else tableB+=empty('No ABFT rank snapshot for this mode or epoch.');
+ const counts={};for(const r of c.rounds){const s=new Set(Object.values(r.replicas).map(v=>v[0]));if(s.size===1)counts[[...s][0]]=(counts[[...s][0]]||0)+1}
+ const chart=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([name,n])=>'<div class="row"><code title="'+name+'">'+hash(name)+'</code><div style="width:58%">'+meter([[n*100/Math.max(...Object.values(counts)),'']])+'</div><b>'+n+'</b></div>').join('');
+ const pollView=title('Payload polling')+line('Full budget',polls.length?fmt(polls.length-short.length):'—')+line('Reduced budget',polls.length?fmt(short.length):'—')+line('Empty responses',polls.length?fmt(polls.filter(v=>v[4]).length):'—')+
+ note('A local estimate can reduce an idle poll window. The selected budget does not establish how many transactions entered a block.')+
+ (polls.length?table(['Process','Round','Stock','Chosen','Empty'],polls.slice(-7).map(([v,r,a,b,e])=>row(['V'+v,r,fmt(a/1000,2)+' ms',fmt(b/1000,2)+' ms',e?'Yes':'No']))):empty('No payload-pull reports available.'));
+ return stats(item('Rounds observed',fmt(c.rounds.length),'At least one reporter'),item('All seven',fmt(c.common),'Common round coverage'),item('Proposer conflicts',fmt(c.conflicts),'Across reporting processes'),item('Poll changes',polls.length?fmt(short.length):'—','Shortened windows'))+
+ '<div class="grid equal">'+box(tableA+source('consensus.json · rounds'))+box(tableB+source('consensus.json · snapshots · Q16 estimate'))+box(title('Proposer frequency')+(chart||empty('No observations.'))+source('consensus.json · observed rounds with one reported proposer'))+box(pollView+source('consensus.json · pulls · last seven logged samples'))+'</div>';
+}
+function benchmarks(){
+ const nativeRows=data.runs.filter(r=>r.trial.failed!=null),bench=data.benchmark;
+ const complete=nativeRows.filter(r=>!r.trial.failed);
+ const trials=nativeRows.map(r=>{const t=r.trial;return row(['<button data-trial="'+r.name+'">'+modes[r.mode]+' · '+(t.block+1)+'</button>',t.failed?'Failed':fmt(t.completed),fmt(t.tps,2),ms(t.p50),ms(t.p95),ms(t.p99),fmt(t.gas),ms(t.lock),fmt(t.timeouts),fmt(t.hhi,3),fmt(t.cpu,1)],false,r===run?'picked':'')});
+ const retry=bench.retry;
+ const alternate=retry?box(title('Equal retries change the comparison',tag('POST HOC','amber'))+
+ line('Replicated direct · three attempts',fmt(retry.replicated,3))+line('ALink',fmt(retry.alink,3))+
+ line('Paired difference',fmt(retry.delta,3))+line('95% interval',retry.ci?retry.ci.map(n=>fmt(n,3)).join(' … '):'—')+
+ note('The primary direct controls take one response. Sharing the retry window and reusing setup tests how much that choice affects the result. These values remain conditional on the cost model.')+
+ source('benchmark.sensitivity.json · reuse_setup')):'';
+ const sim=Object.entries(bench.economy||{}).map(([m,x])=>row([modes[m],fmt(x.net,4),x.ci?x.ci.map(n=>fmt(n,4)).join(' … '):'—',fmt(x.completed,4),fmt(x.cost,4)]));
+ return stats(item('Native attempts',fmt(nativeRows.length),'With a trial summary'),item('Successful trials',fmt(complete.length),'Per-deployment results'),item('Failed trials',fmt(nativeRows.length-complete.length),'Retained attempts'),item('Paired histories',fmt(bench.histories),'Simulated separately'))+
+ '<div class="grid">'+box(title('The price of finality',tag('NATIVE'))+note('Select a row to inspect its deployment. Successful throughput measures the whole payment loop. Proof time includes verification. CPU is measured across child processes.')+
+ (trials.length?table(['Mode · trial','Payments','Per sec','Median','P95','P99','Gas','Mean lock','Timeouts','HHI','CPU s'],trials):empty('No native trials reported.'))+source('trial.json · individual runs, including failed attempts · HHI is proposer concentration · network bytes unavailable'),'wide')+
+ box(title('First-response direct controls',tag('SIMULATION','amber'))+(sim.length?table(['Method','Net','95% interval','Completed','Cost'],sim)+note('Per demand, in synthetic economic units. Compare these estimates within the simulation only.'):empty('No simulation summary exported.'))+source('benchmark.json · paired workloads'))+alternate+
+ box(title('Modeled consensus',tag('SIMULATION','amber'))+
+ (bench.consensus?table(['Policy','TPS','P95 ms','Failed rounds','Gap','Messages','Recovery ms'],Object.entries(bench.consensus).map(([m,x])=>row([modes[m],fmt(x.tps,2),fmt(x.p95,1),fmt(x.failed_rounds,2),fmt(x.max_gap,1),fmt(x.messages),fmt(x.recovery_ms,1)]))):empty('No consensus model exported.'))+source('benchmark.json · simulation · separate from native evidence'),alternate?'wide':'')+
+ box(title('Promotion rule')+note('Adoption requires at least 20 independent matched deployment pairs. The paired 95% intervals must clear both thresholds, with no conflicting proofs or fairness breaches.')+line('Useful throughput','At least 10% higher')+line('P95 proof time','At least 10% lower')+line('Recommendation','Keep experimental')+source('registry.md · preregistered thresholds'),'wide')+'</div>';
+}
+function plans(){
+ const a=data.runs.find(r=>r.phases.length===3&&r.audit.verified);
+ if(!a)return box(title('Seven minds, one ledger')+empty('No independently replayed allocation report available.'));
+ const names=['fifo','early','wide','narrow','last','second','short','learned'];
+ const phases=a.phases.map(p=>row([label(p.phase),label(p.winner),p.jobs.join(' + '),fmt(p.realized_proxy),fmt(p.gas),fmt(p.net_proxy),fmt(p.rejected)]));
+ const scores=names.map(k=>row([label(k),...a.phases.map(p=>p.winner===k?'<strong class="strong">'+fmt(p.scores[k])+'</strong>':fmt(p.scores[k]))]));
+ return box(title('Seven minds, one ledger',tag('APPLICATION REPLAY'))+
+ note('Seven controllers propose assignments for two scarce cutting slots. Signed constraints determine feasibility before scoring. The FIFO fallback runs without controllers.')+
+ table(['Phase','Winner','Jobs','Value proxy','Gas','Net proxy','Rejections'],phases)+
+ '<p><button data-trial="'+a.name+'">Inspect allocation deployment</button></p>'+
+ source(a.name+' · allocation-report.json · allocation-audit.json · proxy values are estimates'),'wide')+
+ box(title('Feasible proposals')+table(['Policy','Online','Fallback','Restored'],scores)+
+ source('allocation.json · estimated avoided cost less supplier and verification charges'))+
+ box(title('When the controllers agree on an invalid plan')+
+ note('Each of the seven controllers signs the same nine invalid assignments in the online and restored phases. The selector rejects them before payment. During fallback, deterministic fixtures exercise the same checks.')+
+ line('Signed invalid proposals per active phase','7 × 9')+
+ line('Other challenges per phase','3')+
+ note('These are application proposals. Controllers cannot cast validator votes. A higher value estimate confers no additional authority.')+
+ source('allocation.py · wrong, feasible, challenges and replay'));
+}
+function rules(){
+ const c=run?.consensus,w=run?.wallet;
+ const rules=[
+ ['Voting power','The laboratory committee has 7 seats with 10 voting units each. A quorum requires 47 units. Five seats provide 50 and four provide 40.','consensus/src/epoch_manager.rs'],
+ ['Election policy','The chain selects the election profile. Adaptive rankings use closed-epoch outcomes. Missing required history blocks admission to that election.','consensus/src/liveness/agent_election.rs'],
+ ['Signing authority','Only scoped, versioned economic approvals can spend. A planner cannot supply unrestricted signing bytes. No delegation is available in this profile.','crates/libra2-genesis/src/bin/agent-wallet.rs'],
+ ['Finality and recovery','A response from a gateway cannot release reserved principal. Native proofs and signed delivery evidence serve different purposes.','libra2-move/framework/libra2-framework/sources/agent_wallet.move']];
+ return '<div class="grid equal">'+box(title('Constitutional checks',tag('RUN VIEW','muted'))+line('Observed proposer disagreement',fmt(c?.conflicts))+line('Delegation depth',fmt(w?.delegation_depth))+line('Pending obligations',fmt(w?.pending))+line('Reserved ≤ exposure cap',w?.reserved!=null&&w.max_exposure!=null?w.reserved<=w.max_exposure?'Yes':'No':'—')+
+  note('Only exported observations appear here. Hardware custody, runtime identity and separate physical operators are unqualified.')+source('consensus.json · wallet.json'))+
+ box(title('Economic controls')+
+ line('Modified orders rejected',run?fmt(run.events.filter(e=>e.event==='rejected').length):'—')+
+ line('Wallet denials',fmt(run?.controls))+
+ note('Only this deployment contributes to the control counts. The separate allocation study below identifies the source of its scores.')+
+ source('events.json · wallet-checks.json'))+plans()+
+ rules.map(([a,b,s])=>box(title(a)+note(b)+source(s))).join('')+'</div>';
+}
+get('run').onchange=e=>select(data.runs.find(r=>r.name===e.target.value));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-seat]');if(!b)return;
+ const d=b.dataset;
+ if(d.tab!=null){pause();tab=+d.tab;draw()}
+ if(d.seat!=null){seat=+d.seat;move(cursor)}
+ if(d.event!=null){pause();move(+d.event)}
+ if(d.trial){tab=0;select(data.runs.find(r=>r.name===d.trial))}
+ if(b.id==='show'){pause();showAll=!showAll;if(!steps().includes(cursor))cursor=steps().findLast(i=>i<=cursor)??steps()[0];draw()}
+ if(b.id==='play'){if(play)pause();else{if(cursor>=steps().at(-1))move(steps()[0]);b.textContent='Pause';play=setInterval(()=>jump(1),900)}}
+ if(['prev','next'].includes(b.id)){pause();jump(b.id==='next'?1:-1)}
+ if(['rprev','rnext'].includes(b.id)){roundIndex=Math.max(0,Math.min(run.consensus.rounds.length-1,roundIndex+(b.id==='rnext'?1:-1)));draw()}
+});
+document.addEventListener('keydown',e=>{if(e.target.dataset.seat!=null&&['Enter',' '].includes(e.key)){e.preventDefault();seat=+e.target.dataset.seat;move(cursor);document.querySelector('[data-seat="'+seat+'"]').focus()}});
+document.addEventListener('input',e=>{if(e.target.id==='pos'){pause();move(steps()[+e.target.value])}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='round'){roundIndex=+e.target.value;draw()}
+ if(e.target.id==='receipt'){receiptIndex=+e.target.value;draw()}
+});
+select(initial());
+if(live){
+ get('kind').textContent='LIVE VIEW';
+ async function refresh(){
+  try{
+   const response=await fetch('view',{cache:'no-store',signal:AbortSignal.timeout(3500)});
+   if(!response.ok)throw Error();
+   const next=await response.json();
+   if(!play&&JSON.stringify(next)!==JSON.stringify(data)){
+    const prior=run,atEnd=run&&cursor===run.events.length-1;
+    data=next;run=data.runs.find(r=>r.name===prior?.name);
+    if(!run)select(initial());else{
+     cursor=Math.min(atEnd?run.events.length-1:cursor,run.events.length-1);draw();
+    }
+   }
+   get('stamp').textContent='Last read · '+new Date().toLocaleTimeString();
+   get('kind').className='tag';get('kind').textContent='LIVE VIEW';
+  }catch{get('kind').className='tag amber';get('kind').textContent='STALE'}
+  setTimeout(refresh,4000);
+ }
+ refresh();
+}
+</script>
+</body>
+</html>
