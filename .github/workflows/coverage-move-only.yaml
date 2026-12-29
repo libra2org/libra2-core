@@ -52,7 +52,19 @@ jobs:
         with:
           tool: nextest,cargo-llvm-cov
       - run: docker run --detach -p 5432:5432 cimg/postgres:14.2
-      - name: Run instrumented Move tests
+      # The global budget also controls which duration-estimated procedures
+      # enter the suite. Report the standard scope separately. The expanded
+      # suite below still runs on failure and both steps must pass.
+      - name: Verify instrumented Move prover at standard scope
+        id: standard
+        run: cargo llvm-cov nextest --no-report --no-fail-fast --locked -p libra2-framework --test move_prover_tests
+        env:
+          RUST_MIN_STACK: "33554432"
+          NEXTEST_PROFILE: move-coverage
+          DOTNET_GCHeapHardLimit: "0x100000000"
+          DOTNET_PROCESSOR_COUNT: "4"
+      - name: Run instrumented Move tests including expanded prover scope
+        if: "!cancelled() && steps.standard.outcome != 'skipped'"
         id: suite
         run: cargo llvm-cov nextest --no-report --no-fail-fast --locked -p libra2-framework -p "move*"
         env:
@@ -61,8 +73,13 @@ jobs:
           RUST_MIN_STACK: "33554432"
           # Instrumented proof generation competes with long-running framework
           # tests on hosted CPUs. Bound parallelism and allow longer VCs.
-          NEXTEST_TEST_THREADS: "2"
+          # Separate wall-clock cap for the single whole-framework test.
+          # This retains the original deadline everywhere else.
+          NEXTEST_PROFILE: move-coverage
           MVP_TEST_VC_TIMEOUT: "180"
+          MVP_TEST_DISALLOW_TIMEOUT_OVERWRITE: "1"
+          DOTNET_GCHeapHardLimit: "0x100000000"
+          DOTNET_PROCESSOR_COUNT: "4"
       - name: Generate coverage even if tests fail
         if: "!cancelled() && steps.suite.outcome != 'skipped'"
         run: cargo llvm-cov report --lcov --output-path lcov_unit.info

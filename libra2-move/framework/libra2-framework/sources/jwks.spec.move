@@ -57,6 +57,7 @@ spec libra2_framework::jwks {
         use std::option;
         use std::vector;
         pragma opaque;
+        pragma timeout = 180;
         ensures option::spec_is_none(result) <==> (forall jwk: ProviderJWKs where vector::spec_contains(old(jwks).entries, jwk): jwk.issuer != issuer);
         ensures option::spec_is_none(result) ==> old(jwks) == jwks;
         ensures option::spec_is_some(result) ==> vector::spec_contains(old(jwks).entries, option::spec_borrow(result));

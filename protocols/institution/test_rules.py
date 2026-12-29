@@ -69,6 +69,36 @@ class Controls(unittest.TestCase):
         for bins in ([[1, 5]], [[4], [1]], [[1, 3], [3, 1]], [[4], [2]]):
             self.assertFalse(work("check", dict(pieces=[1, 3], width=4, bins=bins)))
 
+    def test_retry_binding(self):
+        from report import check_recovery
+
+        order = dict(conversation=dict(gateway="rust"), recovered_by="python", reader=2)
+        sale = dict(
+            module="org",
+            function="pay",
+            sender="bob",
+            args=[1],
+            sequence=0,
+            version=9,
+            success=True,
+        )
+        retry = dict(sale, success=False, sequence=1, version=14)
+        check_recovery(order, 1, sale, retry)
+        for changed in [
+            None,
+            sale,
+            dict(retry, success=True),
+            dict(retry, args=[2]),
+            dict(retry, sender="eve"),
+            dict(retry, sequence=2),
+            dict(retry, version=8),
+        ]:
+            with self.assertRaises(ValueError):
+                check_recovery(order, 1, sale, changed)
+        for changed in [dict(order, reader=1), dict(order, recovered_by="rust")]:
+            with self.assertRaises(ValueError):
+                check_recovery(changed, 1, sale, retry)
+
     def test_replay(self):
         if not (R / "cooperative").exists():
             self.skipTest("Run v120-org to obtain signed transactions")

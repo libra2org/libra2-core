@@ -102,6 +102,26 @@ class Link:
         put(self.journal, log)
         self.log = log
 
+    def replay(self, gateway, count):
+        """A fresh implementation must reproduce every persisted reply exactly."""
+        log = json.loads(self.journal.read_bytes())
+        need(
+            log["grant"] == self.log["grant"]
+            and log["client"] == self.c
+            and log["gateway"] == self.log["gateway"]
+            and len(log["steps"]) == count,
+            "journal binding",
+        )
+        for i, (q, sig, tx, height, reply) in enumerate(log["steps"]):
+            need(q[6] == i, "reordered cursor")
+            packet = [q, sig, tx, height]
+            need(invoke(gateway, self.gp, ["serve", *packet, ""]) == reply, "gateway divergence")
+            need(
+                invoke(self.c, self.cp, ["accept", *packet, reply]) == SPEC["statuses"][i],
+                "client divergence",
+            )
+        self.log = log
+
     def settle(self, receipt):
         for i in [6, 7]:
             self.step(i, receipt)

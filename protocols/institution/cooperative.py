@@ -78,7 +78,7 @@ class Company(Lab):
             self.send("relay", "settle", self.org, id)
         return id
 
-    def trade(self, n, c, g, loss=False):
+    def trade(self, n, c, g, procure=False):
         name = "customer" + str(n)
         buyer = self.new(name, "buyer")
         task = self.call("intent")
@@ -93,7 +93,7 @@ class Company(Lab):
             return None
         bid = usable[0]
         decision = None
-        if loss and len(usable) == 2:
+        if procure and len(usable) == 2:
             from planner import recommend
 
             decision = recommend(usable)
@@ -106,7 +106,7 @@ class Company(Lab):
             terms["decision"] = decision
         job = digest([self.pin, terms])
         inputs = {}
-        if loss:
+        if procure:
             need(
                 int(roster["earnings"]["value"])
                 >= bid["price"]
@@ -138,7 +138,9 @@ class Company(Lab):
         home = self.d / ("person-" + name)
         with (home / "permit").open("x") as f:
             json.dump(permit, f)
-        ack = self.send(name, "pay", *permit, seat=n % 4, lost=loss)
+        loss = procure or self.recovery_matrix
+        origin = n % 4
+        ack = self.send(name, "pay", *permit, seat=origin, lost=loss)
         if loss:
             # Suppress the receipt before the client can observe it. Rebuild
             # from the durable request and another validator's transaction data.
@@ -147,11 +149,15 @@ class Company(Lab):
             self.kill("market")
             self.kill("planner")
             self.kill("consumer")
-            recovered = json.loads(link.journal.read_bytes())
-            need(len(recovered["steps"]) == 6, "incorrect cursor")
-            self.until(lambda: int(self.read(2, "/accounts/" + buyer)["sequence_number"]) == 1)
+            # Both implementations recheck the signed prefix before querying
+            # another validator. TS mailboxes keep keys in their own DER format.
+            alternate = {"python": "rust", "rust": "python"}.get(g, g)
+            link.replay(alternate, 6)
+            link.g = alternate
+            reader = (origin + 1) % 5
+            self.until(lambda: int(self.read(reader, "/accounts/" + buyer)["sequence_number"]) == 1)
             pending = json.loads((self.d / ("pending-" + name + ".json")).read_bytes())
-            tx = self.read(2, "/transactions/by_hash/" + pending["hash"])
+            tx = self.read(reader, "/transactions/by_hash/" + pending["hash"])
             payload = tx["payload"]
             publisher, method = payload["function"].split("::", 1)
             arguments = payload["arguments"]
@@ -167,22 +173,13 @@ class Company(Lab):
             )
             ack = dict(hash=tx["hash"], version=int(tx["version"]))
             self.log("recovered", id=job, version=ack["version"], original=g)
-            # New process implementation independently accepts the exact same
-            # signed conversation. Pin and key remain in the gateway mailbox.
-            alt = (
-                next(
-                    lang
-                    for lang in TOOLS
-                    if lang != g and lang != "typescript" and g != "typescript"
-                )
-                if g != "typescript"
-                else None
-            )
-            if alt:
-                link.g = alt
-                record["recovered_by"] = alt
-            self.send(name, "pay", *permit, expected=False)
+            record["recovered_by"] = alternate
+            record["reader"] = reader
+            duplicate = self.send(name, "pay", *permit, expected=False)
+            record["rejected_retry"] = duplicate["version"]
         record["conversation"] = link.settle(ack)
+        if loss:
+            link.replay(g, 8)
         record["tx"] = ack["hash"]
         record["version"] = ack["version"]
         once, slots = self.call("consumer", id=job, bins=layout)
@@ -254,6 +251,7 @@ class Company(Lab):
         return id
 
     def experiment(self):
+        self.recovery_matrix = os.environ.get("LIBRA2_RECOVERY_MATRIX") == "1"
         self.orders = []
         self.form()
         put(self.out / "charter.json", self.charter)
@@ -312,7 +310,7 @@ class Company(Lab):
             "procA", "reserve", self.org, 2, digest("stale"), 0, 1, self.now() + 45, expected=False
         )
         # First new order uses Rust, migrating to Python on lost response.
-        second = self.trade(1, *pairs[1], loss=True)
+        second = self.trade(1, *pairs[1], procure=True)
         need(second and lost < appointment < second["version"], "post-loss engagement")
         self.spend("procB", 2, "maker", 5, second["artifact"])
         for i, pair in enumerate(pairs[2:], 2):
@@ -376,6 +374,7 @@ class Company(Lab):
         put(
             self.out / "outcome.json",
             dict(
+                recovery_matrix=self.recovery_matrix,
                 organization=self.org,
                 loss=lost,
                 appointment=appointment,

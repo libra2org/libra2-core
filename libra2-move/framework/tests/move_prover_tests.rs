@@ -82,7 +82,9 @@ pub fn run_prover_for_pkg(
 
 #[test]
 fn move_framework_prover_tests() {
-    run_prover_for_pkg("libra2-framework", 1, None);
+    // Generate smaller verification programs sequentially. None selects all
+    // shards, so every eligible verification target is still checked once.
+    run_prover_for_pkg("libra2-framework", 4, None);
 }
 
 #[test]
