@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Mac lab. Keep runtime evidence outside of the repository.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/../../.."
+core=$(pwd -P)
+export X="$core/crates/libra2-genesis/exchange" PROD="$core/crates/libra2-genesis/production" FACT="$core/crates/libra2-genesis/factory"
+if [[ -z "${V:-}" ]]; then
+  export V="${LIBRA2_STUDY_DIR:-$HOME/.libra2-exchange-070}"
+  mkdir -p "$V"
+  V=$(cd "$V" && pwd -P)
+  export V L="$V/policies" R="$V/runs/main" ROOT="$(dirname "$core")"
+  export BIN="${CARGO_TARGET_DIR:-$core/target}/debug"
+  export PY="${LIBRA2_PYTHON:-$(command -v python3)}" NODE=/usr/bin/false PYCLIENT="$PROD/none" TSCLIENT="$PROD/none"
+  mkdir -p "$L"
+  printf '%s\n' '(version 1)' '(allow default)' '(deny network*)' > "$L/offline.sb"
+  cp "$L/offline.sb" "$L/loopback.sb"
+  echo '(allow network* (local ip "localhost:*") (remote ip "localhost:*") (local unix-socket) (remote unix-socket))' >> "$L/loopback.sb"
+fi
+mkdir -p "$V/private" "$V/active" "$R"
+export LIBRA2_DISABLE_TELEMETRY=1 APTOS_DISABLE_TELEMETRY=1 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2
+ulimit -n 16384
+unset PYTHONOPTIMIZE
+
+run(){ "$PY" -B "$X/$1.py" "${@:2}"; }
+cmd=${1:-help}
+if [[ -e "$R/checksums.sha256" ]];then
+  case "$cmd" in
+    observatory) echo "$R/observatory.html";exit 0 ;;
+    market) run science verify; run report performance;exit 0 ;;
+    performance) run report performance;exit 0 ;;
+    hosts) cat "$R/hosts/manifest.json";exit 0 ;;
+    seal|register) echo "Use a new LIBRA2_STUDY_DIR";exit 2 ;;
+  esac
+fi
+if [[ ${LIBRA2_STRICT_ATTESTATION:-0} != 0 ]];then
+ case "$cmd" in
+  demo|recovery|vanish|exchange|performance|market|security|smoke) echo "No independent runtime root. Admission denied." >&2;exit 3 ;;
+ esac
+fi
+register(){
+  if [[ ! -s "$R/experiment-registry.json" ]];then run science register;fi
+  if [[ ! -s "$R/native-registry.json" ]];then run campaign register;fi
+}
+case "$cmd" in
+ build) cargo build --offline --locked -p libra2-node -p libra2-genesis ;;
+ smoke) run conformance;run trials smoke ;;
+ demo|vanish) run trials vanish ;;
+ exchange) run trials exchange ;;
+ async) run plant_test;run trials delayed ;;
+ security) run trials exchange;run trials recovery;run security partition;run security mutations ;;
+ recovery) run trials exchange;run trials recovery;run report recovery ;;
+ hosts) run hosts ;;
+ register) register ;;
+ market) if [[ -s "$R/cohort-opening.json" ]];then run science verify;run cohort_audit --verify;exit 0;fi; register; if [[ ! -e "$R/comparison.json" ]];then run science run;fi;run science verify;run campaign policy ;;
+ performance) if [[ ! -s "$R/cohort-opening.json" ]];then register;run campaign speed;fi
+   if [[ -s "$R/cohort-opening.json" ]];then run cohort_audit;run report performance;fi ;;
+ audit) run cohort_audit --verify;run report audit;run science verify;run science_test --audit
+   if [[ -s "$R/model.json" ]];then run model;fi ;;
+ observatory) run observatory ;;
+ regression)
+    run conformance;run science_test;run plant_test
+    cargo test --locked --offline -p genesis-v2 -p libra2-protos --lib --tests
+    cargo test --locked --offline -p libra2-consensus --features ai --lib ai_smoke
+    "$PY" -B "$FACT/attestation.py" ;;
+ checksums) (cd "$R";shasum -a 256 -c checksums.sha256) ;;
+ seal)
+   (cd "$R";test ! -e checksums.sha256
+    if compgen -G "$V/active/x-*" >/dev/null;then echo "Still running" >&2;exit 1;fi
+    find . -type f ! -name checksums.sha256 -print0 | xargs -0 shasum -a 256 > checksums.sha256) ;;
+ stop)
+   for path in "$V"/active/x-*;do
+     [[ -f "$path" && ! -L "$path" && "${path##*/}" =~ ^x-[a-z0-9_-]+-[0-9]+$ ]] || continue
+     touch "$path.stop"
+   done ;;
+ help) echo "Genesis 0.7.0    build smoke demo exchange vanish async security recovery register market performance hosts audit observatory regression seal checksums stop" ;;
+ *) echo "Unknown command" >&2;exit 2 ;;
+esac

@@ -718,6 +718,7 @@ mod tests {
 
 pub mod autonomy;
 pub mod evidence;
+pub mod exchange;
 pub mod factory;
 
 pub mod operators;
