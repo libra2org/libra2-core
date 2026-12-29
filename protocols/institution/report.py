@@ -40,6 +40,24 @@ def check_order(o, pin, org, tx):
     )
 
 
+def check_recovery(order, endpoint, sale, retry):
+    # Both effects must come from the certified export. Routes are lab observations.
+    need(
+        retry is not None
+        and not retry["success"]
+        and retry["version"] > sale["version"]
+        and retry["sequence"] == sale["sequence"] + 1
+        and all(retry[k] == sale[k] for k in ("module", "function", "sender", "args")),
+        "unproven duplicate rejection",
+    )
+    original = order["conversation"]["gateway"]
+    need(
+        order.get("recovered_by") == {"python": "rust", "rust": "python"}.get(original, original)
+        and order.get("reader") == (endpoint + 1) % 5,
+        "recovery route",
+    )
+
+
 def operators(rows, anchor):
     p = rows["packet"]
     need(
@@ -227,7 +245,11 @@ def reconcile(folder, live=True):
         "coverage",
     )
     for o in orders:
-        check_order(o, pin, org, txs[o["version"]])
+        sale = txs[o["version"]]
+        check_order(o, pin, org, sale)
+        if outcome.get("recovery_matrix") or "rejected_retry" in o:
+            original_endpoint = next(x["endpoint"] for x in native if x["hash"] == sale["hash"])
+            check_recovery(o, original_endpoint, sale, txs.get(o.get("rejected_retry")))
     loss = outcome["loss"]
     need(orders[0]["version"] < loss < outcome["appointment"] < orders[1]["version"], "succession")
     need(
