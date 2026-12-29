@@ -8,11 +8,13 @@
 // static MINTER_SCRIPT: &[u8] = include_bytes!(
 //     "../../../../../libra2-move/move-examples/scripts/minter/build/Minter/bytecode_scripts/main.mv"
 // );
-use super::common::{
-    submit_transaction, update_sequence_numbers, ApiConnectionConfig, GasUnitPriceManager,
-    TransactionSubmissionConfig,
+use super::{
+    common::{
+        submit_transaction, update_sequence_numbers, ApiConnectionConfig, GasUnitPriceManager,
+        TransactionSubmissionConfig,
+    },
+    FunderHealthMessage, FunderTrait,
 };
-use super::{FunderHealthMessage, FunderTrait};
 use crate::endpoints::{Libra2TapError, Libra2TapErrorCode};
 use anyhow::{Context, Result};
 use async_trait::async_trait;
