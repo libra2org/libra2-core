@@ -96,6 +96,24 @@ class WalletTests(unittest.TestCase):
         self.assertEqual(r["statement"]["at"], self.now-500)
         self.assertEqual(self.s.call("wallet.balance", {})["settled"], 105)
 
+    def test_real_seat_outages_resume_without_reconfiguration(self):
+        masks = [self.root/"abft"/f"seat-{i}.key" for i in (1, 3, 6)]
+        for key in masks:
+            key.rename(key.with_suffix(".offline"))
+        job = self.prepare()
+        with self.assertRaises(RpcError) as ctx:
+            self.commit(job)
+        self.assertEqual(ctx.exception.code, -32006)
+        self.assertEqual(self.s.call("wallet.balance", {})["locked"], 5)
+        key = masks.pop()
+        key.with_suffix(".offline").rename(key)
+        receipt = self.commit(job, Service(self.root, clock=lambda: self.now))
+        self.assertEqual([v["seat"] for v in receipt["certificate"]["votes"]], [0, 2, 4, 5, 6])
+        for key in masks:
+            key.with_suffix(".offline").rename(key)
+        self.assertEqual(self.commit(job), receipt)
+        self.assertEqual(self.s.call("ledger.audit", {})["height"], 1)
+
     def test_crash_after_vote_before_receipt(self):
         job = self.prepare()
         real = abft.certify

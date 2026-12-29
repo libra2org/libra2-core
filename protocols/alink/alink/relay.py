@@ -61,7 +61,7 @@ class Relay:
                 if response.status == 202 and response.getheader("X-Libra2-Chain-Id") == "4":
                     reply = decode(response.read(65537))
                     if (isinstance(reply, dict) and reply.get("hash") == args["tx_hash"]
-                            and reply.get("type") == "pending_transaction"):
+                            and reply.get("type", "pending_transaction") == "pending_transaction"):
                         status = "SUBMITTED"
         except (OSError, HTTPException, ValueError, RecursionError):
             pass  # Sending bytes and receiving the response are independent events.

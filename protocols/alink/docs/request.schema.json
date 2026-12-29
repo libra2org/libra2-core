@@ -108,6 +108,22 @@
     {
       "required": ["params"],
       "properties": {
+        "method": {"const": "native.verify"},
+        "params": {
+          "description": "Optional read-only verification against an independently pinned deployment.",
+          "type": "object", "additionalProperties": false,
+          "required": ["revision", "tx_hash", "native_pin"],
+          "properties": {
+            "revision": {"type": "integer", "minimum": 1, "maximum": 256},
+            "tx_hash": {"$ref": "#/$defs/transaction"},
+            "native_pin": {"$ref": "#/$defs/digest"}
+          }
+        }
+      }
+    },
+    {
+      "required": ["params"],
+      "properties": {
         "method": {"const": "native.relay"},
         "params": {
           "description": "Optional retransmission of operator-pinned pre-signed IX bytes. No client-supplied endpoint, pathname or transaction bytes.",

@@ -80,6 +80,28 @@ For relay also supply `--outbox /absolute/private/outbox --native-pin HEX`. Moun
 
 The operator must independently authenticate the outbox and bind its metadata to the intended native deployment. The relay checks consistency and the BCS digest. It does not decode native signatures, derive the native transaction hash or verify a ledger proof. It can only retransmit already signed bytes. SUBMITTED means a matching 202 pending response. Treat UNKNOWN, timeouts and missing observations as unresolved. Reconcile with a trusted native verifier before releasing goods, paying again or refunding. A LAB receipt never authorizes native spending.
 
+### Verify a specific native execution
+
+Build the [Genesis IX proof client](../../../crates/libra2-genesis/src/bin/support/agent_market.rs) from the trusted core checkout. Use a separate private watch directory containing deployment.json and pin.json from that deployment, plus a sibling public directory containing tx-N.json. Never copy payer keys to the watcher. Keep the verifier binary and both directories under supervisor control. Supply the deployment pin and waypoint from an independent trusted source. The lab wallet deployment hash and the native deployment pin serve different purposes.
+
+```sh
+cargo build --locked -p libra2-genesis --bin evolution
+EVOLUTION="$(pwd)/target/debug/evolution"
+cd protocols/alink
+python -m alink --state "$STATE" --evolution "$EVOLUTION" --watch "$WATCH" \
+  --native-pin "$NATIVE_PIN" --waypoint "$WAYPOINT"
+```
+
+The watcher uses the configured loopback REST and backup services. No outbox or signing key is required. The same gateway can enable the relay separately. The supervisor must provision the verifier executable as a trusted file without group or public write access. The watch directory requires mode 0700. Neither path can come from an RPC request.
+
+| Optional method | Exact parameters | Evidence |
+|---|---|---|
+| `native.verify` | revision, tx_hash, native_pin | VERIFIED_EXECUTION, chain_id, version, waypoint, selectors, assurance, verified_by and finality_verified=true |
+
+Use the observed Genesis IX profile revision (1–256) and independently expected transaction hash. The native command is `evolution verify-receipt /ABS/WATCH PIN WAYPOINT REVISION TX_HASH`. It checks the deployment and waypoint, committee signatures, transaction inclusion, expected hash, successful execution, payer sequence and exact profile write. It persists a checkpoint and revision high-water mark. The helper checks the profile revision returned by the configured node. It cannot query an arbitrary older revision. A later revision, missing proof or mismatched hash leaves the request unresolved.
+
+The reply reports a local verifier's result for that specific committed write. It does not prove current chain-tip freshness, delivery of goods or the amount of any LBT transfer. Recipients needing independent assurance must run their own verifier. The [proof reader](../../../crates/libra2-genesis/src/bin/support/live.rs) supports the initial epoch and first reconfiguration with an unchanged committee. The adapter's tests use a stand-in executable. Qualify the integrated client against a running pinned Genesis IX network before using it to release value.
+
 ## Errors and conformance
 
 Standard parse, envelope, method, parameter and internal errors use -32700, -32600, -32601, -32602 and -32603. Application codes are stable for this profile.
@@ -93,6 +115,6 @@ Standard parse, envelope, method, parameter and internal errors use -32700, -326
 | -32005 | Ineligible intent state |
 | -32006 | Outstanding lock or insufficient votes, recover the same intent |
 | -32008 | State cannot be verified, stop and reconcile |
-| -32010 | Outbox or native observation check failed |
+| -32010 | Outbox, native observation or execution verification failed |
 
-The [schema](request.schema.json) covers request shape. Enforce the byte limits, trust pins, credentials, time, budget and state rules separately. The [vectors](vectors.json) include 17 request examples and 15 rejections. Verify historical signatures at the fixture time. Use fresh keys and expiries for a live lab. The [conformance tests](../tests/test_vectors.py) demonstrate both approaches.
+The [schema](request.schema.json) covers request shape. Enforce the byte limits, trust pins, credentials, time, budget and state rules separately. The [vectors](vectors.json) include 18 request examples and 16 rejections. Verify historical signatures at the fixture time. Use fresh keys and expiries for a live lab. The [conformance tests](../tests/test_vectors.py) demonstrate both approaches.

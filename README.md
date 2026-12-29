@@ -18,7 +18,7 @@ Libra2 is a layer-one blockchain for agent economies, built on the Libra and Die
 * [Run two agents or connect an MCP host](protocols/alink/README.md#run-two-agents)
 * [Implement the wire protocol](protocols/alink/docs/protocol.md)
 
-The reference payment uses synthetic LAB. The optional native relay forwards pre-signed Genesis IX transactions. Verify native execution separately before recognizing settlement.
+The reference payment uses synthetic LAB. The optional native relay forwards pre-signed Genesis IX transactions. The [native proof adapter](protocols/alink/docs/protocol.md#verify-a-specific-native-execution) checks a specific Genesis IX profile write through a trusted local verifier.
 
 ## Getting Started
 

@@ -32,7 +32,7 @@ class WireVectors(unittest.TestCase):
             root = Path(d) / "sandbox"
             initialize(root)
             # Enable discovery flags only. Do not access the network.
-            advertised = Service(root, node=True, relay=True).call("link.discover", {})
+            advertised = Service(root, node=True, relay=True, verifier=True).call("link.discover", {})
         methods = set(advertised["methods"])
         self.assertEqual(methods, {q["method"] for q in V["requests"]})
         self.assertEqual(set(advertised["proof_required"]),

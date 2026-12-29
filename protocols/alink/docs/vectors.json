@@ -203,9 +203,19 @@
           "signature": "0bfc8ae0cddde7d3b1265f38f5ef42a662a313380dce8345870c2551e4abf9c584340b73f155f01f3129ae75f1e259db70348f3b4cc373a1c102ce46f864a005"
         }
       }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.verify",
+      "id": "v18",
+      "params": {
+        "revision": 3,
+        "tx_hash": "0x5959595959595959595959595959595959595959595959595959595959595959",
+        "native_pin": "fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe"
+      }
     }
   ],
-  "requests_sha256": "7abf038d7f4d4c0eba8cf01c3e10546f3b8e88d30d54e63c7d234e036aad29ab",
+  "requests_sha256": "de15f9a79f49d1c47dd1a789b4bba8d6bce67534c8283007648562ad1e89636e",
   "lab_receipt": {
     "status": "LAB_COMMITTED",
     "statement": {
@@ -446,6 +456,17 @@
       "id": "v11",
       "params": {
         "intent_id": "9DA40D116B19BE232094F9295172ABF2E69D2CE4DCA59F87682A8783305BD7C3"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.verify",
+      "id": "v18",
+      "params": {
+        "revision": 3,
+        "tx_hash": "0x5959595959595959595959595959595959595959595959595959595959595959",
+        "native_pin": "fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe",
+        "proof": {}
       }
     }
   ]

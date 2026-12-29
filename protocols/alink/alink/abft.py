@@ -106,6 +106,26 @@ def _message(header, seat):
     return canonical([DOMAIN + "vote/v1", header, seat])
 
 
+def available(root: Path, registry: dict, voters):
+    """Identify responsive local seats without replacing lost credentials."""
+    if (not _valid_registry(registry)
+            or any(type(i) is not int or not 0 <= i < SEATS for i in voters)
+            or len(set(voters)) != len(voters)):
+        raise ValueError("invalid local seats")
+    ready = []
+    for seat in voters:
+        path = Path(root) / "abft" / f"seat-{seat}.key"
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o077:
+                continue
+            key = Ed25519PrivateKey.from_private_bytes(path.read_bytes())
+            if key.public_key().public_bytes_raw().hex() == registry["keys"][seat]:
+                ready.append(seat)
+        except (OSError, ValueError):
+            continue
+    return ready
+
+
 def certify(root: Path, statement: dict, voters=range(SEATS)) -> dict:
     """Reserve votes durably before signing. Same-statement retries are safe."""
     seats = list(voters)

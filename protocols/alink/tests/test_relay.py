@@ -34,13 +34,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         self.server.calls.append((self.path, self.headers["Content-Type"],
                                   self.rfile.read(int(self.headers["Content-Length"]))))
-        self.send_json(self.server.code, {"type": "pending_transaction", "hash": self.server.digest})
+        self.send_json(self.server.code, {"hash": self.server.digest, **self.server.extra})
 
 
 class TestRelay(unittest.TestCase):
     def setUp(self):
         self.s = s = HTTPServer(("127.0.0.1", 0), Handler)
-        s.calls, s.net, s.digest, s.code = [], "4", TX, 202
+        s.calls, s.net, s.digest, s.code, s.extra = [], "4", TX, 202, {}
         worker = Thread(target=s.serve_forever, args=(0.01,), daemon=True)
         worker.start()
         self.addCleanup(s.server_close)
@@ -81,6 +81,13 @@ class TestRelay(unittest.TestCase):
         self.assertEqual(self.s.calls, [("/v1/transactions",
                          "application/x.libra2.signed_transaction+bcs", self.data)]*3)
         self.assertEqual(self.api.call("ledger.audit", {})["height"], 0)
+
+    def test_typed_and_bare_acknowledgements(self):
+        self.assertEqual(self.submit()["status"], "SUBMITTED")
+        self.s.extra = {"type": "pending_transaction"}
+        self.assertEqual(self.submit()["status"], "SUBMITTED")
+        self.s.extra = {"type": "user_transaction"}
+        self.assertEqual(self.submit()["status"], "UNKNOWN")
 
     def test_no_implicit_authority(self):
         self.assertRaises(RpcError, self.api.call, "native.relay", self.args)

@@ -80,12 +80,13 @@ def _proof(trust, op, raw, now, actor=None):
 
 
 class Service:
-    def __init__(self, root, *, node=None, relay=None, clock=time.time, voters=range(7)):
+    def __init__(self, root, *, node=None, relay=None, verifier=None, clock=time.time, voters=range(7)):
         self.root, self.clock = Path(root), clock
         if self.root.is_symlink() or self.root.stat().st_mode & 0o077:
             raise ValueError("unsafe state directory")
         self.trust = decode((self.root/"trust.json").read_bytes())
         self.pin = wallet.deployment(self.trust)
+        self.verifier = verifier
         self.node, self.voters, self.relay = node, tuple(voters), relay
         if self.trust["policy"] != wallet.POLICY or self.trust["opening"] != wallet.INITIAL:
             raise ValueError("unsupported wallet policy")
@@ -94,6 +95,11 @@ class Service:
         try:
             require(type(method) is str and type(params) is dict)
             require(len(canonical(params)) <= 65536)
+            if self.verifier and method == "native.verify":
+                try:
+                    return self.verifier.verify(params)
+                except (OSError, KeyError, TypeError, ValueError, RecursionError):
+                    raise RpcError(-32010, "No verified native execution. Keep unresolved.") from None
             if self.relay and method == "native.relay":
                 args, _ = _proof(self.trust, method, params, int(self.clock()), "buyer")
                 try:
@@ -128,10 +134,11 @@ class Service:
             require(not args)
         if op == "link.discover":
             relay_ops = ["native.relay"] if self.relay else []
+            verify_ops = ["native.verify"] if self.verifier else []
             return {"protocol": "ALink", "version": "0.1.0", "deployment": self.pin,
                     "profiles": ["AgentLink", "AssetLink"], "scope": wallet.SCOPE,
-                    "methods": NAMES + relay_ops + (["native.network", "native.observe"] if self.node else []),
-                    "proof_required": PROTECTED + relay_ops, "asset": "LAB", "native_finality": False,
+                    "methods": NAMES + relay_ops + verify_ops + (["native.network", "native.observe"] if self.node else []),
+                    "proof_required": PROTECTED + relay_ops, "asset": "LAB", "native_finality": bool(self.verifier),
                     "receipt_scheme": abft.SCHEME, "consensus_target": "AgentBFT"}
         if op in ("agent.resolve", "agent.describe"):
             if op == "agent.resolve":
@@ -257,7 +264,8 @@ class Service:
                 and abft.load_committee(self.root) == self.trust["committee"],
                 "Invalid signed outbox", -32008)
         try:
-            cert = abft.certify(self.root, step, self.voters)
+            available = abft.available(self.root, self.trust["committee"], self.voters)
+            cert = abft.certify(self.root, step, available)
         except ValueError:
             raise RpcError(-32006, "Pending quorum. Retry the same intent only.") from None
         result = {"status": "LAB_COMMITTED", "statement": step, "certificate": cert}

@@ -20,6 +20,7 @@ flowchart TD
   C --> V[VM and Move execution]
   V --> F[Executed ledger proof]
   F --> O[Independent native verifier]
+  L -->|native.verify| O
 ```
 
 ### Which decision belongs where?
@@ -69,8 +70,8 @@ sequenceDiagram
   end
 ```
 
-The Python lab runs seven local signing fixtures on a trusted host. Its certificate is a test object. The independent JavaScript verifier checks the signatures, while the Python ledger verifier also checks transitions and parent links. No lab vote is submitted as a native validator vote. The [native observation and relay path](protocol.md#native-adapter) keeps these trust domains separate.
+The Python lab runs seven local signing fixtures on a trusted host. Its certificate is a test object. The independent JavaScript verifier checks the signatures, while the Python ledger verifier also checks transitions and parent links. Unavailable or mismatched seat credentials are excluded without changing the threshold. The lab exercise removes three credentials, observes a lock, restores one and recovers the same receipt. No lab vote is submitted as a native validator vote. The [native observation and relay path](protocol.md#native-adapter) keeps these trust domains separate.
 
 ### Remaining qualification
 
-Distributed mailbox transport, independent hardware-backed agent signers, unbiased learned proposer elections, general native LBT spending, remote attestation and automatic native proof consumption require further work. Do not infer those properties from the local adapter. Preserve the original controls for comparison.
+Distributed mailbox transport, independent hardware-backed agent signers, unbiased learned proposer elections, general native LBT spending, remote attestation and live qualification of the native proof adapter require further work. Do not infer those properties from the local adapter. Preserve the original controls for comparison.

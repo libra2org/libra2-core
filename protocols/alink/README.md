@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | AgentLink | Who is this peer, and who sent this message? | A named agent with a deployment-scoped credential |
 | AssetLink | What can I spend, which obligation is signed, and what evidence exists? | A bounded wallet and its authorized agent |
-| Native adapter | Did the configured node see these signed bytes? | A read-only observer or a separately authorized relay |
+| Native adapter | Which native transaction was submitted or verified? | A read-only observer, authorized relay or pinned proof client |
 
 [Architecture](docs/architecture.md) · [Wire specification](docs/protocol.md) · [Request schema](docs/request.schema.json) · [Test vectors](docs/vectors.json) · [AgentWallet](docs/wallet.md) · [Consensus core](../../consensus/README.md)
 
@@ -66,4 +66,4 @@ The seven tools are `alink_discover`, `alink_agent`, `alink_resolve`, `alink_bal
 
 Add `--node http://127.0.0.1:PORT/v1` to the stdio service for chain-4 observations. The optional [Genesis IX outbox relay](docs/protocol.md#native-adapter) accepts references to previously signed BCS bytes. This adapter cannot originate arbitrary transactions or hold a native spending key.
 
-**Evidence boundary.** LAB is synthetic. A local committee certificate, HTTP acceptance and a certified native ledger write have different meanings. This preview does not convert LAB to LBT. It never reports native finality. Use the native Genesis verifier and trusted deployment pins for native settlement.
+**Evidence boundary.** LAB is synthetic. A local committee certificate, HTTP acceptance and a certified native ledger write have different meanings. This preview does not convert LAB to LBT. Only the optional [native.verify adapter](docs/protocol.md#verify-a-specific-native-execution) can report a verified Genesis IX profile write. It requires a trusted local verifier, independent pins and a live deployment. The demo uses LAB only.
