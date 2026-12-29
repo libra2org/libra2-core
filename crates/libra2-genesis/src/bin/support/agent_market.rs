@@ -107,11 +107,21 @@ struct Config {
     api: SocketAddr,
     backup: SocketAddr,
 }
-fn setup(d: &Path, experiment: Option<&str>) -> Result<()> {
+fn setup(d: &Path, experiment: Option<&str>, institution: bool) -> Result<()> {
     use libra2_types::on_chain_config::{AgentBftMode, ConsensusAlgorithmConfig, OnChainConsensusConfig, ProposerElectionType};
     let mode = experiment.map(|name| serde_json::from_value::<AgentBftMode>(serde_json::json!(name))).transpose()?;
     let dir = d.join("nodes");
-    fs::create_dir(&dir)?;
+    if institution {
+        ensure!(dir.is_dir() && !dir.is_symlink(), "missing operator public manifests");
+        for n in 0..7 {
+            let seat = dir.join(n.to_string());
+            ensure!(seat.is_dir() && !seat.is_symlink() && fs::read_dir(&seat)?.count() == 1);
+            let public = seat.join("public-identity.yaml");
+            ensure!(!public.is_symlink() && public.is_file() && public.metadata()?.len() <= 4096);
+        }
+    } else {
+        fs::create_dir(&dir)?;
+    }
     let additional = ["clock", "custody", "agent3", "agent4"]
         .iter()
         .map(|name| read::<Identity>(d.join(format!("{name}.json"))))
@@ -140,9 +150,14 @@ fn setup(d: &Path, experiment: Option<&str>) -> Result<()> {
         max_orders: 32,
     };
     let address = AccountAddress::new(c.founders[0].roles[2]);
-    let (root, genesis, pin, configs) = Builder::new(&dir, head_release_bundle().clone())?
-        .with_num_validators(NonZeroUsize::new(7).unwrap())
-        .with_agent_market(c, address)
+    let builder = Builder::new(&dir, head_release_bundle().clone())?
+        .with_num_validators(NonZeroUsize::new(7).unwrap());
+    let builder = if institution {
+        builder.with_institution_lab(c)
+    } else {
+        builder.with_agent_market(c, address)
+    };
+    let (root, genesis, pin, configs) = builder
         .with_init_genesis_config(mode.map(|policy| -> libra2_genesis::builder::InitGenesisConfigFn {
             std::sync::Arc::new(move |config| {
                 let OnChainConsensusConfig::V4 { alg: ConsensusAlgorithmConfig::JolteonV2 { main, .. }, .. } = &mut config.consensus_config else {
@@ -374,8 +389,9 @@ fn main() -> Result<()> {
             Ok(())
         },
         "keys" => Keys::provision(d),
-        "setup" => setup(d, None),
-        "setup-x" => setup(d, Some(args.get(3).context("explicit ABFT profile")?)),
+        "setup" => setup(d, None, false),
+        "setup-org" => setup(d, Some("e2p1c1"), true),
+        "setup-x" => setup(d, Some(args.get(3).context("explicit ABFT profile")?), false),
         "audit-unopened" => inspect::audit_unopened(d, args.get(3).context("pin")?),
         "audit" => inspect::audit(d, args.get(3).context("pin")?),
         "watch" | "submit" | "verify-receipt" => {

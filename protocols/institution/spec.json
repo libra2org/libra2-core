@@ -1,0 +1,92 @@
+{
+  "protocol": "ALink",
+  "version": "0.4.0",
+  "profiles": [
+    "AgentLink",
+    "AssetLink"
+  ],
+  "transport": "Private LF-framed subprocess, maximum 8192 bytes. UTF-8 compact canonical arrays only.",
+  "request": [
+    "0.4.0",
+    "deployment:hex32",
+    "intent:hex32",
+    "generation:u32",
+    "client:hex32",
+    "gateway:hex32",
+    "cursor:u8",
+    "method",
+    "expires:unix_s",
+    "terms:hex32",
+    "price:octas",
+    "artifact:hex32"
+  ],
+  "response": [
+    "request",
+    "request_signature:hex64",
+    "status",
+    "transaction:hex32",
+    "version:u53"
+  ],
+  "envelope": [
+    "body",
+    "Ed25519 signature over compact JSON body:hex64"
+  ],
+  "methods": [
+    "link.discover",
+    "agent.authenticate",
+    "org.describe",
+    "service.quote",
+    "intent.prepare",
+    "intent.submit",
+    "intent.reconcile",
+    "receipt.verify"
+  ],
+  "statuses": [
+    "DISCOVERED",
+    "AUTHENTICATED",
+    "ACTIVE",
+    "QUOTED",
+    "PREPARED",
+    "RESERVED",
+    "COMMITTED",
+    "VERIFIED"
+  ],
+  "permission": "Pinned peer pair per generation and order. All requests require a signature. Submit delivers a typed proposal to the local wallet. Committed responses require a matching native transaction. Only a separate certificate audit can establish finality.",
+  "grant": [
+    "version",
+    "deployment",
+    "intent",
+    "generation",
+    "client",
+    "gateway",
+    "expires",
+    "terms",
+    "price",
+    "artifact"
+  ],
+  "frame": [
+    "mode",
+    "request",
+    "request_signature",
+    "transaction",
+    "version",
+    "response_signature"
+  ],
+  "rules": [
+    "Initialize once with [\"init\"]. Issue, serve and accept only the pinned method in cursor order. Use an empty string for each absent signature.",
+    "Each Ed25519 signature covers the compact UTF-8 JSON array, without whitespace. Hex fields are lowercase, no prefix. Signatures have 64 bytes. Amounts and counters are safe integers.",
+    "Cursors 0 through 5 have a zero transaction and version. Cursor 6 and 7 must agree on one nonzero receipt. Neither proves finality.",
+    "A local owner preinstalls the grant on both peers. Serve requires the pinned gateway. Issue and accept require the client. Changing a committed response, cursor gap or expired grant fails closed. Retry the identical command only.",
+    "Terms hash the sorted compact order object with SHA-256. Intent hashes [deployment, terms_object]. Artifact hashes the ordered list of cut rows. Deployment comes from the independently provisioned genesis anchor."
+  ],
+  "semantics": [
+    "Select the privately installed deployment.",
+    "Prove possession of the client key.",
+    "Bind the organization generation in the terms.",
+    "Confirm the exact quoted price.",
+    "Stage an immutable offer.",
+    "Hand a proposal to a separate wallet. RESERVED refers to the conversation only.",
+    "Compare the signed settlement claim to the requested intent.",
+    "Repeat the claim for offline proof verification. VERIFIED is a peer statement."
+  ]
+}

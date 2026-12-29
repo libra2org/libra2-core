@@ -59,6 +59,10 @@ jobs:
           INDEXER_DATABASE_URL: postgresql://postgres@localhost/postgres
           # Instrumentation increases stack usage on deeply nested Move expressions.
           RUST_MIN_STACK: "33554432"
+          # Instrumented proof generation competes with long-running framework
+          # tests on hosted CPUs. Bound parallelism and allow longer VCs.
+          NEXTEST_TEST_THREADS: "2"
+          MVP_TEST_VC_TIMEOUT: "180"
       - name: Generate coverage even if tests fail
         if: "!cancelled() && steps.suite.outcome != 'skipped'"
         run: cargo llvm-cov report --lcov --output-path lcov_unit.info

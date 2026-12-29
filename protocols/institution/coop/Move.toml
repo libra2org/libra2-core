@@ -1,0 +1,10 @@
+[package]
+name = "AgentOrg"
+version = "0.12.0"
+upgrade_policy = "immutable"
+
+[addresses]
+institution = "_"
+
+[dependencies]
+Libra2Framework = { local = "../../../libra2-move/framework/libra2-framework" }

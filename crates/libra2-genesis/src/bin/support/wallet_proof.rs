@@ -649,3 +649,101 @@ pub(super) fn audit(d: &Path, c: &Config) -> Result<Value> {
         json!({"status":"VERIFIED","tips":tips,"history":golden,"initial":300_000_000_002u64,"asset":ASSET}),
     )
 }
+
+// XII: export observations independently of the election implementation.
+// No signer access, REST reads or schedule log inputs. Only open stopped lab DBs.
+pub(super) fn observations(d: &Path, c: &Config, seat: usize) -> Result<Value> {
+    use libra2_config::config::{
+        StorageDirPaths, BUFFERED_STATE_TARGET_ITEMS, DEFAULT_MAX_NUM_NODES_PER_LRU_CACHE_SHARD,
+        NO_OP_STORAGE_PRUNER_CONFIG,
+    };
+    use libra2_db::Libra2DB;
+    use libra2_storage_interface::DbReader;
+    ensure!(seat < 7);
+    let db = Libra2DB::open(
+        StorageDirPaths::from_path(d.join(format!("nodes/{seat}/db"))),
+        true,
+        NO_OP_STORAGE_PRUNER_CONFIG,
+        Default::default(),
+        false,
+        BUFFERED_STATE_TARGET_ITEMS,
+        DEFAULT_MAX_NUM_NODES_PER_LRU_CACHE_SHARD,
+        None,
+    )?;
+    let head = db.get_latest_ledger_info()?;
+    let li = head.ledger_info();
+    let end = li.version();
+    ensure!(end < 100_000, "lab history limit");
+    let epochs = db.get_epoch_ending_ledger_infos(0, li.epoch())?;
+    ensure!(!epochs.more);
+    let chain = epochs.ledger_info_with_sigs;
+    committee(c, &chain, &head)?;
+    let mut boundaries = vec![];
+    for entry in &chain {
+        let b = entry.ledger_info();
+        let roster = &b.next_epoch_state().context("closed epoch")?.verifier;
+        let seats = roster
+            .get_ordered_account_addresses()
+            .iter()
+            .map(|a| hex::encode(a.into_bytes()))
+            .collect::<Vec<_>>();
+        boundaries.push(json!([b.version(), seats]));
+    }
+    let key = libra2_types::account_config::new_block_event_key();
+    let mut blocks = vec![];
+    let mut users = vec![];
+    for version in 0..=end {
+        let tx = db.get_transaction_by_version(version, end, true)?;
+        tx.verify(li)?;
+        ensure!(tx.version == version);
+        if version == 0 {
+            ensure!(digest(&tx.transaction) == c.anchor.genesis);
+        }
+        let events = tx.events.as_ref().context("events")?;
+        let info = tx.proof.transaction_info();
+        let hashes = events.iter().map(CryptoHash::hash).collect::<Vec<_>>();
+        ensure!(
+            info.event_root_hash() == InMemoryEventAccumulator::from_leaves(&hashes).root_hash()
+        );
+        for ev in events.iter().filter(|e| e.event_key() == Some(&key)) {
+            let (first, _, b) = db.get_block_info_by_version(version)?;
+            ensure!(
+                first == version && bcs::to_bytes(&b)? == ev.event_data(),
+                "block binding"
+            );
+            blocks.push(json!([
+                version,
+                b.epoch,
+                b.height,
+                hex::encode(b.proposer.into_bytes()),
+                b.failed_proposer_indices
+            ]));
+        }
+        if let Transaction::UserTransaction(user) = &tx.transaction {
+            user.verify_signature()?;
+            ensure!(user.chain_id() == ChainId::test());
+            let fee_events = events
+                .iter()
+                .filter(|ev| ev.type_tag() == &*FEE_STATEMENT_EVENT_TYPE)
+                .collect::<Vec<_>>();
+            ensure!(fee_events.len() == 1);
+            let fee: FeeStatement = bcs::from_bytes(fee_events[0].event_data())?;
+            ensure!(fee.gas_used() == info.gas_used());
+            let gas = fee
+                .gas_used()
+                .checked_mul(user.gas_unit_price())
+                .context("gas")?;
+            let TransactionPayload::EntryFunction(call) = user.payload() else {
+                bail!("unrecognized lab payload")
+            };
+            users.push(json!({"version":version,"sender":hex::encode(user.sender().into_bytes()),
+                "sequence":user.sequence_number(),"gas":gas,"refund":fee.storage_fee_refund(),
+                "hash":tx.transaction.hash().to_hex_literal(),"success":info.status()==&ExecutionStatus::Success,
+                "module":call.module().to_string(),"function":call.function().as_str(),
+                "args":call.args().iter().map(hex::encode).collect::<Vec<_>>()}));
+        }
+    }
+    Ok(
+        json!({"waypoint":c.anchor.waypoint,"end":end,"boundaries":boundaries,"blocks":blocks,"users":users}),
+    )
+}
