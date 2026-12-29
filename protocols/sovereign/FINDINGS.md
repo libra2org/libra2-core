@@ -44,3 +44,16 @@ python3 sensitivity.py "$OUT/benchmark.json"
 ```
 
 The first command exercises all 128 binary seat masks for four ABFT schedules and five cycles, then validates 24 disjoint histories. The second produces a summary and compressed per-history records. The third verifies archive identity and direct baselines before writing a separate sensitivity report. Numeric rounding in the tables is for presentation only.
+
+## Native follow-up
+
+All 20 [matched deployment pairs](FOLLOWUP.md) completed on one Mac with two concurrent workers. Across 40 independent local genesis configurations the verifier checked 480 purchases. Intervals below use the paired difference across deployments, adaptive minus stock. Each cell includes twelve sequential purchases and the fault schedule. An end-to-end verified purchase rate includes proof collection and is unsuitable as a network capacity estimate.
+
+| Measure | Stock | Adaptive | Difference with 95% paired interval |
+|---|---:|---:|---:|
+| Verified purchases per second | 1.103 | 1.054 | −0.049 [−0.172, 0.074] |
+| Mean within-deployment P95, seconds | 1.446 | 1.626 | 0.180 [−0.094, 0.454] |
+| CPU seconds including startup | 191.77 | 171.17 | −20.60 [−31.10, −10.11] |
+| Observed timeout rounds | 7.25 | 19.60 | 12.35 [10.70, 14.00] |
+
+Both policies spent 659,000 test octas per cell. The CPU reduction came with more timeouts. Neither primary performance target was met. The stock profile remains the default. With twelve observations per deployment the nearest-rank P95 and P99 coincide. No public-network, independent-operator or transaction inclusion fairness conclusion follows from these runs.

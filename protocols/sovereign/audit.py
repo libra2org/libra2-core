@@ -8,6 +8,7 @@ import argparse
 import json
 import os
 import sqlite3
+import tempfile
 import subprocess
 import sys
 
@@ -67,7 +68,34 @@ def verify_rows(history, receipts, summary):
     assert "MoveAbort" in failure["status"] and failure["principal"] is None
 
 
-def review(folder):
+def certified_receipt(row, verified):
+    # A later fetch may certify the same transaction at a different checkpoint.
+    # Never expose either checkpoint field from the application journal.
+    receipt = dict(row)
+    for key in ("ledger_root", "ledger_version"):
+        receipt[key] = verified[key]
+    if canonical(receipt) != canonical(verified):
+        raise ValueError("receipt differs from certified execution")
+    return verified
+
+
+def expiry_proof(private, pin, waypoint, tx, ident):
+    # The cancelling signer archived this proof. Give the offline reader only
+    # the public origin and the evidence, never a path to signing credentials.
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in ("deployment.json", "pin.json", tx + ".proof"):
+            source = private / "owner0" / name
+            if source.is_symlink() or not source.is_file():
+                raise ValueError("invalid proof file")
+            with source.open("rb") as f:
+                data = f.read(8_388_608)
+            if len(data) == 8_388_608:
+                raise ValueError("evidence budget")
+            (Path(tmp) / name).write_bytes(data)
+        return attest("offline", Path(tmp), pin, waypoint, tx, ident)
+
+
+def review(folder, *, certified=None):
     assert folder.parent == ROOT and not folder.is_symlink()
     private = STATE / "private" / folder.name
     pin = read(folder / "pin.json")
@@ -104,24 +132,20 @@ def review(folder):
         order = terms_by_id[ident]
         assert digest(order) == row["artifact"] and order["category"] == row["service"]
         assert order["provider"] == {1: "B", 2: "C"}[row["provider"]]
-        if row["status"] == "EXPIRED":
-            assert row["principal"] == 0
-            continue
         tx = row["tx_hash"]
-        assert order["price"] == row["amount"]
-        proof = attest("offline", reader, pin, waypoint, tx, ident)
-        assert all(
-            row[k] == proof[k]
-            for k in (
-                "version",
-                "artifact",
-                "amount",
-                "principal",
-                "gas",
-                "permit_digest",
-                "write_hash",
-            )
+        expired = row["status"] == "EXPIRED"
+        proof = (
+            expiry_proof(private, pin, waypoint, tx, ident)
+            if expired
+            else attest("offline", reader, pin, waypoint, tx, ident)
         )
+        checked = certified_receipt(row, proof)
+        if certified is not None:
+            certified.append((checked, order["price"] + 150_000))
+        if expired:
+            assert checked["principal"] == 0
+            continue
+        assert order["price"] == checked["amount"]
         effect = consume(row["service"], order["job"], order["artifact"])
         expected[ident] = dict(tx=tx, artifact=row["artifact"], effect=effect)
     assert actual == expected and len(actual) == 5

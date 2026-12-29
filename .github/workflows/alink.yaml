@@ -65,6 +65,8 @@ jobs:
           python3 -m unittest discover -v
           python3 demo.py
           python3 conformance.py
+      - name: Verify intent recovery and receipt projection
+        run: python3 -m unittest discover -s protocols/sovereign -p test_intent.py -v
       - name: Matched workload invariants
         run: python3 protocols/sovereign/research.py --test
       - name: AgentBFT isolated polling policy
