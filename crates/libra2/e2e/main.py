@@ -103,6 +103,10 @@ def parse_args():
         ),
     )
     parser.add_argument(
+        "--base-image-repo",
+        help="Registry path for independently published network images. Defaults to the CLI registry.",
+    )
+    parser.add_argument(
         "--base-network",
         required=True,
         type=Network,
@@ -217,7 +221,9 @@ async def main():
 
     # Run a node + faucet and wait for them to start up.
     container_name = run_node(
-        args.base_network, args.image_repo_with_project, not args.no_pull_always
+        args.base_network,
+        args.base_image_repo or args.image_repo_with_project,
+        not args.no_pull_always,
     )
 
     # We run these in a try finally so that if something goes wrong, such as the

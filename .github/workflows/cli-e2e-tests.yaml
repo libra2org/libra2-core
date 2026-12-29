@@ -26,6 +26,8 @@ jobs:
   # based on the tests in the test suite.
   run-cli-tests:
     runs-on: ubuntu-24.04
+    env:
+      BASE_IMAGE_REPO: ${{ vars.GCP_DOCKER_ARTIFACT_REPO }}
     permissions:
       contents: read
       id-token: write
@@ -67,7 +69,7 @@ jobs:
         with:
           max_attempts: 5
           timeout_minutes: 20
-          command: cd ./crates/libra2/e2e && poetry run python main.py -d --base-network devnet --image-repo-with-project ${{ (github.event_name == 'pull_request' || !vars.GCP_DOCKER_ARTIFACT_REPO) && 'libra2-core' || vars.GCP_DOCKER_ARTIFACT_REPO }} --test-cli-tag ${{ inputs.GIT_SHA }} --working-directory ${{ runner.temp }}/libra2-e2e-tests-devnet
+          command: cd ./crates/libra2/e2e && poetry run python main.py -d --base-network devnet --image-repo-with-project ${{ (github.event_name == 'pull_request' || !vars.GCP_DOCKER_ARTIFACT_REPO) && 'libra2-core' || vars.GCP_DOCKER_ARTIFACT_REPO }} --base-image-repo "$BASE_IMAGE_REPO" --test-cli-tag ${{ inputs.GIT_SHA }} --working-directory ${{ runner.temp }}/libra2-e2e-tests-devnet
 
       # Run CLI tests against local testnet built from testnet branch.
       - uses: nick-fields/retry@7f8f3d9f0f62fe5925341be21c2e8314fd4f7c7c # pin@v2
@@ -76,7 +78,7 @@ jobs:
         with:
           max_attempts: 5
           timeout_minutes: 20
-          command: cd ./crates/libra2/e2e && poetry run python main.py -d --base-network testnet --image-repo-with-project ${{ (github.event_name == 'pull_request' || !vars.GCP_DOCKER_ARTIFACT_REPO) && 'libra2-core' || vars.GCP_DOCKER_ARTIFACT_REPO }} --test-cli-tag ${{ inputs.GIT_SHA }} --working-directory ${{ runner.temp }}/libra2-e2e-tests-testnet
+          command: cd ./crates/libra2/e2e && poetry run python main.py -d --base-network testnet --image-repo-with-project ${{ (github.event_name == 'pull_request' || !vars.GCP_DOCKER_ARTIFACT_REPO) && 'libra2-core' || vars.GCP_DOCKER_ARTIFACT_REPO }} --base-image-repo "$BASE_IMAGE_REPO" --test-cli-tag ${{ inputs.GIT_SHA }} --working-directory ${{ runner.temp }}/libra2-e2e-tests-testnet
 
       # Run CLI tests against local testnet built from mainnet branch.
       - uses: nick-fields/retry@7f8f3d9f0f62fe5925341be21c2e8314fd4f7c7c # pin@v2
@@ -85,7 +87,7 @@ jobs:
         with:
           max_attempts: 5
           timeout_minutes: 20
-          command: cd ./crates/libra2/e2e && poetry run python main.py -d --base-network mainnet --image-repo-with-project ${{ (github.event_name == 'pull_request' || !vars.GCP_DOCKER_ARTIFACT_REPO) && 'libra2-core' || vars.GCP_DOCKER_ARTIFACT_REPO }} --test-cli-tag ${{ inputs.GIT_SHA }} --working-directory ${{ runner.temp }}/libra2-e2e-tests-mainnet
+          command: cd ./crates/libra2/e2e && poetry run python main.py -d --base-network mainnet --image-repo-with-project ${{ (github.event_name == 'pull_request' || !vars.GCP_DOCKER_ARTIFACT_REPO) && 'libra2-core' || vars.GCP_DOCKER_ARTIFACT_REPO }} --base-image-repo "$BASE_IMAGE_REPO" --test-cli-tag ${{ inputs.GIT_SHA }} --working-directory ${{ runner.temp }}/libra2-e2e-tests-mainnet
 
       - name: Print local testnet logs on failure
         if: ${{ !inputs.SKIP_JOB && failure() }}

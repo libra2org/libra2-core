@@ -9,17 +9,24 @@ on:
 
 jobs:
   check-dynamic-deps:
-    # ARM runners failed allocation before checkout on main. This job
-    # reads the locked aarch64-apple-darwin graph, independent of host CPU.
-    runs-on: macos-26-intel
+    # This checks the locked Apple Silicon runtime dependency graph, not a binary.
+    # The explicit cargo tree target is independent of the runner's host.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v4
-        if: ${{ !inputs.SKIP_JOB }}
         with:
-          ref: ${{ inputs.GIT_SHA }}
           persist-credentials: false
+
+      - name: Prepare the pinned toolchain with bounded download retries
+        shell: bash
+        run: |
+          for delay in 0 10 30; do
+            sleep "$delay"
+            if cargo --version; then exit 0; fi
+          done
+          exit 1
 
       # This will exit with failure if any of the banned dynamic deps are found.
       - run: ./crates/libra2/scripts/check_dynamic_deps.sh

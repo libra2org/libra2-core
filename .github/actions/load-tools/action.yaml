@@ -16,5 +16,7 @@ runs:
         SHA: ${{ inputs.sha }}
       run: |
         set -euo pipefail
+        [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
         zstd -dc "$RUNNER_TEMP/candidate-tools/tools.tar.zst" | docker load
         docker image inspect "libra2-core/tools:$SHA" --format '{{ index .Config.Labels "org.label-schema.git-sha" }}' | grep -Fx -- "$SHA"
+        echo "LIBRA2_LOCAL_TOOLS_IMAGE=libra2-core/tools:$SHA" >> "$GITHUB_ENV"

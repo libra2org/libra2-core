@@ -16,3 +16,7 @@ runs:
         sudo apt-get install shellcheck --assume-yes --no-install-recommends
         shellcheck scripts/dev_setup.sh
       shell: bash
+
+    - name: Verify candidate and network image selection
+      run: python3 scripts/test_ci_tools.py
+      shell: bash
