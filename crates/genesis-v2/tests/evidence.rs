@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use ed25519_dalek::{Keypair, Signer};
 use genesis_v2::lab::{evidence::*, keypair, Agents};
 
@@ -15,8 +18,8 @@ impl Harness {
             32,
         );
         let keys: Vec<_> = (0..13).map(|_| keypair()).collect();
-        for j in 0..6 {
-            charter.founders[j % 3].roles[j / 3] = keys[j].public.to_bytes();
+        for (j, key) in keys[..6].iter().enumerate() {
+            charter.founders[j % 3].roles[j / 3] = key.public.to_bytes();
         }
         charter.policy = policy();
         charter.gate = keys[6].public.to_bytes();

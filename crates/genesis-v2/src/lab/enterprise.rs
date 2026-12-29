@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Opt-in 080. Only admitted keys can authorize a bounded resource transition.
 //! Every authorization binds to a single finalized revision. Economic rights
 //! cannot be detached from their beneficiary, stock, term or escrow.
@@ -201,13 +204,13 @@ impl Book {
                 | "uncertain"
         );
         ensure!(
-            business == !rows.is_empty()
+            business != rows.is_empty()
                 && rows.len() <= 2
                 && rows.windows(2).all(|x| x[0][0] < x[1][0]),
             "basket"
         );
         ensure!(
-            matches!(op, "propose" | "deliver" | "complete") == !data.is_empty(),
+            matches!(op, "propose" | "deliver" | "complete") != data.is_empty(),
             "payload"
         );
         let mut need = std::collections::BTreeSet::<usize>::new();

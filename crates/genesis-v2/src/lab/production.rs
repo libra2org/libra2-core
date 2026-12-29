@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Private strip.kit.v1. Closed integer-only JSON, fixed declaration order.
 //! User arguments are untrusted. All economic changes are recomputed by the VM.
 use crate::{digest, verify, Charter, Key, Profile};
@@ -22,9 +25,9 @@ pub fn hash<T: Serialize>(tag: &str, x: &T) -> Result<Key> {
     Ok(h.finalize().into())
 }
 pub fn unhex(k: &str) -> Result<Key> {
-    Ok(hex::decode(k)?
+    hex::decode(k)?
         .try_into()
-        .map_err(|_| anyhow::anyhow!("key width"))?)
+        .map_err(|_| anyhow::anyhow!("key width"))
 }
 fn sig(key: &str, h: &Key, s: &str) -> Result<()> {
     verify(&unhex(key)?, h, &hex::decode(s)?)

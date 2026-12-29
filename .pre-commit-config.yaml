@@ -21,6 +21,12 @@ repos:
         files: ^(?!third_party/).*\.rs$
         args:
           - --license-filepath
+          - devtools/assets/libra2_2026.txt
+          - --license-filepath
+          - devtools/assets/aptos_foundation.txt
+          - --license-filepath
+          - devtools/assets/generated_sdk.txt
+          - --license-filepath
           - devtools/assets/license_header.txt
           - --license-filepath
           - devtools/assets/shared_license_header.txt

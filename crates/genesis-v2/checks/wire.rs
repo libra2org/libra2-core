@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use libra2_crypto::signing_message;
 use libra2_types::{
     chain_id::ChainId,

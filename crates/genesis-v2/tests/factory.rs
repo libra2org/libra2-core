@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use ed25519_dalek::{Keypair, Signer};
 use genesis_v2::{
     lab::{factory::*, keypair},

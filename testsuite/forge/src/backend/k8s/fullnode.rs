@@ -55,8 +55,8 @@ const GENESIS_CONFIG_VOLUME_PATH: &str = "/opt/libra2/genesis";
 const GENESIS_CONFIG_WRITABLE_VOLUME_NAME: &str = "writable-genesis";
 
 // the path where the config file is mounted in the fullnode
-const libra2_config_VOLUME_NAME: &str = "libra2-config";
-const libra2_config_VOLUME_PATH: &str = "/opt/libra2/etc";
+const LIBRA2_CONFIG_VOLUME_NAME: &str = "libra2-config";
+const LIBRA2_CONFIG_VOLUME_PATH: &str = "/opt/libra2/etc";
 
 // the path where the data volume is mounted in the fullnode
 const LIBRA2_DATA_VOLUME_NAME: &str = "libra2-data";
@@ -179,8 +179,8 @@ fn create_fullnode_container(
         ]),
         volume_mounts: Some(vec![
             VolumeMount {
-                mount_path: libra2_config_VOLUME_PATH.to_string(),
-                name: libra2_config_VOLUME_NAME.to_string(),
+                mount_path: LIBRA2_CONFIG_VOLUME_PATH.to_string(),
+                name: LIBRA2_CONFIG_VOLUME_NAME.to_string(),
                 ..VolumeMount::default()
             },
             VolumeMount {
@@ -214,7 +214,7 @@ fn create_fullnode_volumes(
             ..Volume::default()
         },
         Volume {
-            name: libra2_config_VOLUME_NAME.to_string(),
+            name: LIBRA2_CONFIG_VOLUME_NAME.to_string(),
             config_map: Some(ConfigMapVolumeSource {
                 name: Some(fullnode_node_config_config_map_name),
                 ..ConfigMapVolumeSource::default()
@@ -593,8 +593,8 @@ mod tests {
                             ]),
                             volume_mounts: Some(vec![
                                 VolumeMount {
-                                    mount_path: libra2_config_VOLUME_PATH.to_string(),
-                                    name: libra2_config_VOLUME_NAME.to_string(),
+                                    mount_path: LIBRA2_CONFIG_VOLUME_PATH.to_string(),
+                                    name: LIBRA2_CONFIG_VOLUME_NAME.to_string(),
                                     ..VolumeMount::default()
                                 },
                                 VolumeMount {

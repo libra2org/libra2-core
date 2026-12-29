@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 #![forbid(unsafe_code)]
 //! Genesis v0.2.0. Validation and reduction share no ambient settings, I/O or clock.
 pub mod policy;

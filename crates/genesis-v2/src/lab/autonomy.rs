@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Closed three-principal software profile. All effects validated during VM execution.
 use crate::{digest, verify, Charter, Key, Profile, Status};
 use anyhow::{ensure, Context, Result};

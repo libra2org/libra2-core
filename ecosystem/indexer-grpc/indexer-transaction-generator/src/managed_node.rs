@@ -61,6 +61,7 @@ impl ManagedNode {
             Ipv4Addr::LOCALHOST,
             node_dir.clone(),
             true,
+            Ipv4Addr::LOCALHOST,
             DEFAULT_GRPC_STREAM_PORT,
             false,
         )

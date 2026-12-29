@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Independent read-only verification against stopped validator databases.
 #![forbid(unsafe_code)]
 use anyhow::{bail, ensure, Context, Result};
@@ -69,7 +72,7 @@ fn main() -> Result<()> {
             conf.storage.get_dir_paths(),
             true,
             NO_OP_STORAGE_PRUNER_CONFIG,
-            conf.storage.rocksdb_configs.clone(),
+            conf.storage.rocksdb_configs,
             false,
             BUFFERED_STATE_TARGET_ITEMS,
             DEFAULT_MAX_NUM_NODES_PER_LRU_CACHE_SHARD,

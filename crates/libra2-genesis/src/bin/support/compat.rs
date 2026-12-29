@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Disposable unprofiled network. Never move this test key into the closed market.
 use super::*;
 use genesis_v2::digest;

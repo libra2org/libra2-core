@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Opt-in 060. Only admitted keys can authorize a bounded resource transition.
 //! Every intent covers a single stage. Resource versions, not a global revision,
 //! determine whether two disjoint reservations can be serialized.

@@ -3324,6 +3324,19 @@ pub(crate) fn should_create_account_resource(
     Ok(false)
 }
 
+fn genesis_profile(resolver: &impl Libra2MoveResolver) -> Result<Option<genesis_v2::Profile>, VMStatus> {
+    let tag = move_core_types::language_storage::StructTag {
+        address: AccountAddress::ONE,
+        module: Identifier::new("genesis_v2").unwrap(),
+        name: Identifier::new("Profile").unwrap(),
+        type_args: vec![],
+    };
+    let (raw, _) = resolver
+        .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
+        .map_err(|e| e.finish(Location::Undefined).into_vm_status())?;
+    raw.map(|v| bcs::from_bytes(&v).map_err(|_| VMStatus::error(StatusCode::STORAGE_ERROR, None))).transpose()
+}
+
 #[cfg(test)]
 mod tests {
     use crate::{move_vm_ext::MoveVmExt, Libra2VM};
@@ -3365,17 +3378,4 @@ mod tests {
             None
         )]));
     }
-}
-
-fn genesis_profile(resolver: &impl Libra2MoveResolver) -> Result<Option<genesis_v2::Profile>, VMStatus> {
-    let tag = move_core_types::language_storage::StructTag {
-        address: AccountAddress::ONE,
-        module: Identifier::new("genesis_v2").unwrap(),
-        name: Identifier::new("Profile").unwrap(),
-        type_args: vec![],
-    };
-    let (raw, _) = resolver
-        .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
-        .map_err(|e| e.finish(Location::Undefined).into_vm_status())?;
-    raw.map(|v| bcs::from_bytes(&v).map_err(|_| VMStatus::error(StatusCode::STORAGE_ERROR, None))).transpose()
 }

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Opt-in 070. Only admitted keys can authorize a bounded resource transition.
 //! Every authorization binds to a single finalized revision. Economic rights
 //! cannot be detached from their beneficiary, stock, term or escrow.

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Integer policy VM. Only these two programs are selected by governance.
 use anyhow::{anyhow, bail, ensure, Result};
 use sha2::{Digest, Sha256};

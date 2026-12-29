@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Offline driver. A signed host checkpoint is explicitly not a BFT ledger proof.
 use super::*;
 use ed25519_dalek::{Keypair, Signer};
@@ -659,9 +662,7 @@ mod tests {
     fn quota_survives_restart_and_refunds_have_reserve() {
         let (a, _, mut s) = world();
         let x = s.purchase().unwrap().1;
-        for limit in [&mut s.families[0].0[0]] {
-            *limit = 1800;
-        }
+        s.families[0].0[0] = 1800;
         let restored = bcs::from_bytes::<State>(&bcs::to_bytes(&s).unwrap()).unwrap();
         assert!(a.request(&restored, 0, x, None).is_err());
         s.families[0].0[0] = 1791;

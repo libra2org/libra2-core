@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Opt-in, foreground, local seven-validator laboratory.
 #![forbid(unsafe_code)]
 use anyhow::{anyhow, bail, ensure, Context, Result};
