@@ -557,6 +557,36 @@ impl Builder {
             .map(|i| self.generate_validator_config(i, &mut rng, &template))
             .collect::<anyhow::Result<Vec<ValidatorNodeConfig>>>()?;
 
+        // IX embeds peer addresses in genesis. Darwin's ephemeral allocator
+        // can reuse a port between config generation and node startup. Hold
+        // all peer listeners together, outside both ephemeral and service
+        // ranges, until their addresses have been committed and serialized.
+        let mut reserved = Vec::new();
+        if self.profile.as_ref().is_some_and(|(c, _)| {
+            c.policy == genesis_v2::lab::evolution::policy()
+        }) {
+            use std::net::{Ipv4Addr, TcpListener};
+
+            for validator in &mut validators {
+                let config = validator.config.override_config_mut();
+                for network in config
+                    .full_node_networks
+                    .iter_mut()
+                    .chain(config.validator_network.iter_mut())
+                {
+                    let socket = (0..64)
+                        .find_map(|_| {
+                            let port = rng.gen_range(38_000u16, 48_000);
+                            TcpListener::bind((Ipv4Addr::LOCALHOST, port)).ok()
+                        })
+                        .ok_or_else(|| anyhow::anyhow!("no free IX loopback peer port"))?;
+                    let port = socket.local_addr()?.port();
+                    network.listen_address = format!("/ip4/127.0.0.1/tcp/{port}").parse()?;
+                    reserved.push(socket);
+                }
+            }
+        }
+
         // Build genesis
         let (genesis, waypoint) = self.genesis_ceremony(&mut validators, root_key.public_key())?;
 

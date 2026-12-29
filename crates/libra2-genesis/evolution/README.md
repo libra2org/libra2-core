@@ -40,3 +40,13 @@ The launcher disables telemetry. Native experiments require a loopback network a
 * The observatory embeds private replay data in a local HTML file. Keep its evidence files adjacent. Do not publish its exports.
 
 The unit and conformance tests cover a bounded set of states. A valid run is evidence about that deployment and its explicit conditions. General autonomy, economic advantage and independently administered runtime qualification require separate tests.
+
+### Local port check
+
+With the study environment loaded, run the following check before starting a new timing series.
+
+```sh
+"$PY" -B "$Z/ports_test.py"
+```
+
+IX reserves all 21 peer listeners on loopback during genesis generation. The range 38000 through 47999 is separate from the study's service ports and below the default Darwin dynamic port range. The check builds a fresh deployment, verifies the three peer endpoints per node and binds all of them together. It does not launch a validator. A different process could still take a port after setup releases its listeners. Count such a startup as an unsuccessful attempt. Do not replace a registered trial.
