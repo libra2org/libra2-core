@@ -4,8 +4,8 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 use crate::{RemoteKVRequest, RemoteKVResponse};
-use libra2_secure_net::network_controller::{Message, NetworkController};
 use crossbeam_channel::{Receiver, Sender};
+use libra2_secure_net::network_controller::{Message, NetworkController};
 use std::{
     net::SocketAddr,
     sync::{Arc, RwLock},
@@ -13,9 +13,9 @@ use std::{
 
 extern crate itertools;
 use crate::metrics::REMOTE_EXECUTOR_TIMER;
+use itertools::Itertools;
 use libra2_logger::trace;
 use libra2_types::state_store::{StateView, TStateView};
-use itertools::Itertools;
 
 pub struct RemoteStateViewService<S: StateView + Sync + Send + 'static> {
     kv_rx: Receiver<Message>,

@@ -14,6 +14,7 @@ use crate::{
         utils::{MempoolProxy, TimeExpirations},
     },
 };
+use futures_channel::mpsc::Sender;
 use libra2_config::config::QuorumStoreConfig;
 use libra2_consensus_types::{
     common::{TransactionInProgress, TransactionSummary},
@@ -23,7 +24,6 @@ use libra2_experimental_runtimes::thread_manager::optimal_min_len;
 use libra2_logger::prelude::*;
 use libra2_mempool::QuorumStoreRequest;
 use libra2_types::{quorum_store::BatchId, transaction::SignedTransaction, PeerId};
-use futures_channel::mpsc::Sender;
 use rayon::prelude::*;
 use std::{
     collections::{btree_map::Entry, BTreeMap, HashMap},

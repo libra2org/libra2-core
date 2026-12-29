@@ -19,8 +19,6 @@ use crate::natives::cryptography::algebra::{
     pairing::{multi_pairing_internal, pairing_internal},
     serialization::{deserialize_internal, serialize_internal},
 };
-use libra2_native_interface::{RawSafeNative, SafeNativeBuilder};
-use libra2_types::on_chain_config::FeatureFlag;
 use arithmetics::{
     div::div_internal,
     inv::inv_internal,
@@ -29,6 +27,8 @@ use arithmetics::{
 use ark_ff::{BigInteger, PrimeField};
 use ark_serialize::CanonicalDeserialize;
 use better_any::{Tid, TidAble};
+use libra2_native_interface::{RawSafeNative, SafeNativeBuilder};
+use libra2_types::on_chain_config::FeatureFlag;
 use move_binary_format::errors::PartialVMError;
 use move_core_types::{language_storage::TypeTag, vm_status::StatusCode};
 use move_vm_runtime::native_functions::NativeFunction;

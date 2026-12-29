@@ -36,6 +36,7 @@ use crate::{
     transaction_store::TransactionStore,
     utils::get_progress,
 };
+use claims::assert_ge;
 use libra2_crypto::hash::CryptoHash;
 use libra2_jellyfish_merkle::{node_type::NodeKey, StaleNodeIndex};
 use libra2_logger::info;
@@ -46,7 +47,6 @@ use libra2_schemadb::{
 };
 use libra2_storage_interface::Result;
 use libra2_types::{proof::position::Position, transaction::Version};
-use claims::assert_ge;
 use rayon::prelude::*;
 use status_line::StatusLine;
 use std::{

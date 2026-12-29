@@ -12,6 +12,9 @@ use crate::{
     ledger_info::SignatureWithStatus, on_chain_config::ValidatorSet,
 };
 use anyhow::{ensure, Result};
+use dashmap::DashSet;
+use derivative::Derivative;
+use itertools::Itertools;
 use libra2_bitvec::BitVec;
 use libra2_crypto::{
     bls12381,
@@ -19,9 +22,6 @@ use libra2_crypto::{
     hash::CryptoHash,
     Signature, VerifyingKey,
 };
-use dashmap::DashSet;
-use derivative::Derivative;
-use itertools::Itertools;
 #[cfg(any(test, feature = "fuzzing"))]
 use proptest_derive::Arbitrary;
 use rayon::iter::{IndexedParallelIterator, IntoParallelIterator, ParallelIterator};

@@ -6,8 +6,8 @@
 
 use crate::models::{move_resources::MoveResource, token_models::token_utils::Table};
 use anyhow::{Context, Result};
-use libra2_api_types::{deserialize_from_string, WriteResource};
 use bigdecimal::BigDecimal;
+use libra2_api_types::{deserialize_from_string, WriteResource};
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

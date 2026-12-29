@@ -28,6 +28,7 @@ impl Worker {
     fn new() -> Self {
         Self(std::array::from_fn(|_| keypair()))
     }
+
     fn identity(&self, generation: u64) -> Identity {
         Identity {
             roles: self.0.each_ref().map(public),
@@ -63,6 +64,7 @@ impl Agents {
         };
         (agents, charter)
     }
+
     fn request(&self, s: &State, i: Id, action: Action, new: Option<&Worker>) -> Result<Request> {
         let intent = s.intent(i, action)?;
         let keys = s.keys(&intent)?;
@@ -245,6 +247,7 @@ impl Gate {
             key,
         })
     }
+
     fn call(&mut self, s: &State, job: Key, observer: &Keypair) -> Result<Output> {
         let proof = sign(observer, &digest(&("LOCAL-ONLY", digest(s), job)));
         let work = Work {
@@ -320,11 +323,13 @@ fn project(before: &State, after: &State, event: usize, r: &Request) -> Option<V
                 x["result"] = json!(output);
                 ("deliver", x)
             } else {
-                x["outcome"] = json!(if after.pending.is_none() {
-                    "refunded"
-                } else {
-                    "pending"
-                });
+                x["outcome"] = json!(
+                    if after.pending.is_none() {
+                        "refunded"
+                    } else {
+                        "pending"
+                    }
+                );
                 ("pulse", x)
             }
         },
@@ -361,6 +366,7 @@ impl<F: FnMut(&State, &Request, &State) -> Result<()>> Driver<F> {
         self.s = next;
         Ok(())
     }
+
     fn order(&mut self) -> Result<()> {
         let (b, action) = self.s.purchase()?;
         self.step(b, action, None)?;
@@ -685,16 +691,11 @@ mod tests {
         let d = std::env::temp_dir().join(hex::encode(job));
         fs::create_dir(&d).unwrap();
         let call = || {
-            execute(
-                &d,
-                &g,
-                public(&a.observer),
-                Work {
-                    state: s.clone(),
-                    job,
-                    proof: sign(&a.observer, &digest(&("LOCAL-ONLY", digest(&s), job))),
-                },
-            )
+            execute(&d, &g, public(&a.observer), Work {
+                state: s.clone(),
+                job,
+                proof: sign(&a.observer, &digest(&("LOCAL-ONLY", digest(&s), job))),
+            })
         };
         let original = std::thread::scope(|scope| {
             let other = scope.spawn(call);
@@ -718,8 +719,8 @@ mod tests {
 }
 
 pub mod autonomy;
-pub mod evidence;
 pub mod enterprise;
+pub mod evidence;
 pub mod exchange;
 pub mod factory;
 

@@ -4,6 +4,9 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use arr_macro::arr;
+use criterion::{criterion_group, criterion_main, Criterion};
+use itertools::Itertools;
 use libra2_types::{
     account_address::AccountAddress,
     account_config::AccountResource,
@@ -12,9 +15,6 @@ use libra2_types::{
     transaction::Version,
     write_set::{WriteOp, WriteSet},
 };
-use arr_macro::arr;
-use criterion::{criterion_group, criterion_main, Criterion};
-use itertools::Itertools;
 use rayon::prelude::*;
 use std::collections::HashMap;
 

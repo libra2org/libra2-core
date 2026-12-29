@@ -72,7 +72,10 @@ fn main() -> Result<()> {
         );
         println!(
             "cargo:rerun-if-changed={}",
-            prev_dir.join("libra2-framework").join("Move.toml").display()
+            prev_dir
+                .join("libra2-framework")
+                .join("Move.toml")
+                .display()
         );
         println!(
             "cargo:rerun-if-changed={}",

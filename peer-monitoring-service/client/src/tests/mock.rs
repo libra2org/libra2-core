@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{PeerMonitorState, PeerMonitoringServiceClient, StreamExt};
+use futures::FutureExt;
 use libra2_channels::{libra2_channel, libra2_channel::Receiver, message_queues::QueueStyle};
 use libra2_config::{
     config::PeerRole,
@@ -24,7 +25,6 @@ use libra2_peer_monitoring_service_server::network::{NetworkRequest, ResponseSen
 use libra2_peer_monitoring_service_types::PeerMonitoringServiceMessage;
 use libra2_time_service::TimeService;
 use libra2_types::account_address::{AccountAddress as PeerId, AccountAddress};
-use futures::FutureExt;
 use std::{collections::HashMap, sync::Arc};
 
 /// A simple mock of the peer monitoring server for test purposes

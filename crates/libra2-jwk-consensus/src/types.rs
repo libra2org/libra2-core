@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use futures_util::future::AbortHandle;
 use libra2_crypto::bls12381::Signature;
 use libra2_enum_conversion_derive::EnumConversion;
 use libra2_reliable_broadcast::RBMessage;
@@ -12,7 +13,6 @@ use libra2_types::{
     jwks::{Issuer, KeyLevelUpdate, ProviderJWKs, QuorumCertifiedUpdate, KID},
 };
 use libra2_validator_transaction_pool::TxnGuard;
-use futures_util::future::AbortHandle;
 use serde::{Deserialize, Serialize};
 use std::fmt::Debug;
 

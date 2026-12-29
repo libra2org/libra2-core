@@ -17,11 +17,11 @@ use crate::{
     },
     test_utils::{consensus_runtime, timed_block_on},
 };
+use futures::StreamExt;
 use libra2_config::config::ConsensusConfig;
 use libra2_consensus_types::{
     common::Payload, opt_block_data::OptBlockData, opt_proposal_msg::OptProposalMsg,
 };
-use futures::StreamExt;
 
 fn config_with_opt_proposal_enabled() -> ConsensusConfig {
     ConsensusConfig {

@@ -5,9 +5,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 mod helper;
+use clap::Parser;
 use libra2_framework::{BuildOptions, BuiltPackage};
 use libra2_language_e2e_tests::executor::FakeExecutor;
-use clap::Parser;
 use move_binary_format::CompiledModule;
 use std::{fs::read_dir, path::PathBuf};
 

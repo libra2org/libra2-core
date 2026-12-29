@@ -28,20 +28,20 @@ use crate::{
     },
 };
 use anyhow::format_err;
+use claims::assert_matches;
+use futures::StreamExt;
 use libra2_config::config::StateSyncDriverConfig;
 use libra2_data_streaming_service::data_notification::NotificationId;
 use libra2_event_notifications::EventSubscriptionService;
 use libra2_executor_types::ChunkCommitNotification;
 use libra2_infallible::{Mutex, RwLock};
 use libra2_mempool_notifications::MempoolNotificationListener;
-use libra2_storage_interface::{Libra2DbError, DbReaderWriter};
+use libra2_storage_interface::{DbReaderWriter, Libra2DbError};
 use libra2_storage_service_notifications::StorageServiceNotificationListener;
 use libra2_types::{
     ledger_info::LedgerInfoWithSignatures,
     transaction::{TransactionOutputListWithProofV2, Version},
 };
-use claims::assert_matches;
-use futures::StreamExt;
 use mockall::predicate::always;
 use std::{sync::Arc, time::Duration};
 use tokio::time::timeout;

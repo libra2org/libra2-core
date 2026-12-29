@@ -6,6 +6,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{bail, Error, Ok, Result};
+use clap::Parser;
 use libra2_backup_cli::utils::{ReplayConcurrencyLevelOpt, RocksdbOpt};
 use libra2_block_executor::txn_provider::default::DefaultTxnProvider;
 use libra2_config::config::{
@@ -15,7 +16,7 @@ use libra2_config::config::{
 use libra2_db::{backup::backup_handler::BackupHandler, Libra2DB};
 use libra2_logger::prelude::*;
 use libra2_storage_interface::{
-    state_store::state_view::db_state_view::DbStateViewAtVersion, Libra2DbError, DbReader,
+    state_store::state_view::db_state_view::DbStateViewAtVersion, DbReader, Libra2DbError,
 };
 use libra2_types::{
     contract_event::ContractEvent,
@@ -26,7 +27,6 @@ use libra2_types::{
     write_set::WriteSet,
 };
 use libra2_vm::{libra2_vm::Libra2VMBlockExecutor, Libra2VM, VMBlockExecutor};
-use clap::Parser;
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 use std::{
     panic,
@@ -309,7 +309,9 @@ impl Verifier {
 
         let db_end = libra2_db
             .get_synced_version()?
-            .ok_or(Libra2DbError::NotFound("Synced version is None".to_string()))?;
+            .ok_or(Libra2DbError::NotFound(
+                "Synced version is None".to_string(),
+            ))?;
         let end = std::cmp::min(end_version, db_end);
 
         let limit = if start <= end {

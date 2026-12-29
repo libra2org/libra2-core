@@ -6,10 +6,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::util::time_service::{ScheduledTask, TimeService};
-use libra2_infallible::Mutex;
-use libra2_logger::prelude::*;
 use async_trait::async_trait;
 use futures::future::AbortHandle;
+use libra2_infallible::Mutex;
+use libra2_logger::prelude::*;
 use std::{sync::Arc, time::Duration};
 
 /// SimulatedTimeService implements TimeService, however it does not depend on actual time

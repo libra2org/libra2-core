@@ -10,6 +10,7 @@ use crate::{
     middleware::NUM_OUTSTANDING_TRANSACTIONS,
 };
 use anyhow::{anyhow, Context, Result};
+use clap::Parser;
 use libra2_config::keys::ConfigKey;
 use libra2_logger::{
     error, info,
@@ -24,7 +25,6 @@ use libra2_sdk::{
         LocalAccount,
     },
 };
-use clap::Parser;
 use reqwest::Url;
 use serde::{Deserialize, Serialize};
 use std::{

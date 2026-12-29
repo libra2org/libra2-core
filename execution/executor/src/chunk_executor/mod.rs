@@ -19,6 +19,10 @@ use crate::{
     },
 };
 use anyhow::{anyhow, ensure, Result};
+use chunk_commit_queue::{ChunkCommitQueue, ChunkToUpdateLedger};
+use chunk_result_verifier::{ChunkResultVerifier, ReplayChunkVerifier, StateSyncChunkVerifier};
+use fail::fail_point;
+use itertools::{multizip, Itertools};
 use libra2_executor_types::{
     ChunkCommitNotification, ChunkExecutorTrait, TransactionReplayer, VerifyExecutionMode,
 };
@@ -51,10 +55,6 @@ use libra2_types::{
     write_set::WriteSet,
 };
 use libra2_vm::VMBlockExecutor;
-use chunk_commit_queue::{ChunkCommitQueue, ChunkToUpdateLedger};
-use chunk_result_verifier::{ChunkResultVerifier, ReplayChunkVerifier, StateSyncChunkVerifier};
-use fail::fail_point;
-use itertools::{multizip, Itertools};
 use std::{
     iter::once,
     marker::PhantomData,

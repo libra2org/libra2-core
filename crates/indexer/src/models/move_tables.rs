@@ -9,8 +9,8 @@ use crate::{
     schema::{current_table_items, table_items, table_metadatas},
     util::{hash_str, standardize_address},
 };
-use libra2_api_types::{DeleteTableItem, WriteTableItem};
 use field_count::FieldCount;
+use libra2_api_types::{DeleteTableItem, WriteTableItem};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, FieldCount, Identifiable, Insertable, Serialize)]

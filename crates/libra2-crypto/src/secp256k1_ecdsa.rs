@@ -12,8 +12,8 @@ use crate::{
     traits::{CryptoMaterialError, ValidCryptoMaterial, ValidCryptoMaterialStringExt},
 };
 use anyhow::{anyhow, Result};
-use libra2_crypto_derive::{key_name, DeserializeKey, SerializeKey, SilentDebug, SilentDisplay};
 use core::convert::TryFrom;
+use libra2_crypto_derive::{key_name, DeserializeKey, SerializeKey, SilentDebug, SilentDisplay};
 use serde::Serialize;
 
 /// libsecp256k1 expects pre-hashed messages of 32-bytes.

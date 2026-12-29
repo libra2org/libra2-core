@@ -6,6 +6,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{bail, format_err, Result};
+use clap::Parser;
+use codespan_reporting::{diagnostic::Severity, term::termcolor::Buffer};
 use libra2_api_types::AsConverter;
 use libra2_block_executor::txn_provider::default::DefaultTxnProvider;
 use libra2_crypto::{
@@ -34,11 +36,11 @@ use libra2_types::{
     },
 };
 use libra2_vm::{libra2_vm::Libra2VMBlockExecutor, VMBlockExecutor};
-use libra2_vm_environment::{environment::Libra2Environment, prod_configs::set_paranoid_type_checks};
+use libra2_vm_environment::{
+    environment::Libra2Environment, prod_configs::set_paranoid_type_checks,
+};
 use libra2_vm_genesis::GENESIS_KEYPAIR;
 use libra2_vm_types::module_and_script_storage::AsLibra2CodeStorage;
-use clap::Parser;
-use codespan_reporting::{diagnostic::Severity, term::termcolor::Buffer};
 use move_binary_format::file_format::{CompiledModule, CompiledScript};
 use move_bytecode_verifier::verify_module;
 use move_command_line_common::{

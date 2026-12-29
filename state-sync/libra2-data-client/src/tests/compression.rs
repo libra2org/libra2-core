@@ -11,6 +11,7 @@ use crate::{
     priority::PeerPriority,
     tests::{mock::MockNetwork, utils},
 };
+use claims::assert_matches;
 use libra2_config::{config::Libra2DataClientConfig, network_id::NetworkId};
 use libra2_network::protocols::wire::handshake::v1::ProtocolId;
 use libra2_storage_service_types::{
@@ -18,7 +19,6 @@ use libra2_storage_service_types::{
     responses::{CompleteDataRange, DataResponse, StorageServiceResponse},
 };
 use libra2_types::transaction::TransactionListWithProofV2;
-use claims::assert_matches;
 
 #[tokio::test]
 async fn compression_mismatch_disabled() {

@@ -4,6 +4,7 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use claims::{assert_ok, assert_some};
 use libra2_types::{
     account_config::CoinStoreResource,
     contract_event::ContractEvent,
@@ -13,7 +14,6 @@ use libra2_types::{
     write_set::{WriteOp, WriteSet, TOTAL_SUPPLY_STATE_KEY},
     Libra2CoinType,
 };
-use claims::{assert_ok, assert_some};
 use move_core_types::{
     account_address::AccountAddress, language_storage::TypeTag, move_resource::MoveStructType,
 };

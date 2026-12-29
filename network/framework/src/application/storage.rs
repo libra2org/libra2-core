@@ -15,6 +15,7 @@ use crate::{
     transport::{ConnectionId, ConnectionMetadata},
     ProtocolId,
 };
+use arc_swap::ArcSwap;
 use libra2_config::{
     config::{Peer, PeerSet},
     network_id::{NetworkId, PeerNetworkId},
@@ -23,7 +24,6 @@ use libra2_infallible::{Mutex, RwLock};
 use libra2_logger::{sample, sample::SampleRate, warn};
 use libra2_peer_monitoring_service_types::PeerMonitoringMetadata;
 use libra2_types::{account_address::AccountAddress, PeerId};
-use arc_swap::ArcSwap;
 use std::{
     collections::{hash_map::Entry, HashMap},
     ops::Deref,

@@ -29,6 +29,7 @@ use crate::{
     },
     util::{mock_time_service::SimulatedTimeService, time_service::TimeService},
 };
+use futures::{channel::mpsc, executor::block_on};
 use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{BlockTransactionFilterConfig, ConsensusConfig},
@@ -55,7 +56,6 @@ use libra2_types::{
     validator_signer::ValidatorSigner,
     validator_verifier::ValidatorVerifier,
 };
-use futures::{channel::mpsc, executor::block_on};
 use maplit::hashmap;
 use once_cell::sync::Lazy;
 use std::{sync::Arc, time::Duration};

@@ -6,8 +6,8 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_telemetry_service::Libra2TelemetryServiceArgs;
 use clap::Parser;
+use libra2_telemetry_service::Libra2TelemetryServiceArgs;
 
 #[tokio::main]
 async fn main() {

@@ -11,6 +11,10 @@ use crate::{
     native::{native_config::NATIVE_EXECUTOR_POOL, native_transaction::NativeTransaction},
 };
 use anyhow::{bail, Result};
+use dashmap::{
+    mapref::one::{Ref, RefMut},
+    DashMap,
+};
 use libra2_block_executor::{
     counters::BLOCK_EXECUTOR_INNER_EXECUTE_BLOCK, txn_provider::default::DefaultTxnProvider,
 };
@@ -40,10 +44,6 @@ use libra2_types::{
     Libra2CoinType,
 };
 use libra2_vm::VMBlockExecutor;
-use dashmap::{
-    mapref::one::{Ref, RefMut},
-    DashMap,
-};
 use once_cell::sync::OnceCell;
 use rayon::iter::{IntoParallelIterator, IntoParallelRefIterator, ParallelIterator};
 use std::{
@@ -924,9 +924,11 @@ impl CommonNativeRawTransactionExecutor for NativeValueCacheRawTransactionExecut
             let entry =
                 self.cache_get_mut_or_init(&self.db_util.common.apt_coin_info_resource, |key| {
                     CachedResource::AptCoinInfo(
-                        DbAccessUtil::get_value::<CoinInfoResource<Libra2CoinType>>(key, state_view)
-                            .unwrap()
-                            .unwrap(),
+                        DbAccessUtil::get_value::<CoinInfoResource<Libra2CoinType>>(
+                            key, state_view,
+                        )
+                        .unwrap()
+                        .unwrap(),
                     )
                 });
 

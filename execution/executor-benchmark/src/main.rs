@@ -5,6 +5,7 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
+use clap::{Parser, Subcommand, ValueEnum};
 use libra2_block_partitioner::{
     pre_partition::{
         connected_component::config::ConnectedComponentPartitionerConfig,
@@ -42,7 +43,6 @@ use libra2_transaction_workloads_lib::args::TransactionTypeArg;
 use libra2_types::on_chain_config::{FeatureFlag, Features};
 use libra2_vm::{libra2_vm::Libra2VMBlockExecutor, Libra2VM, VMBlockExecutor};
 use libra2_vm_environment::prod_configs::set_paranoid_type_checks;
-use clap::{Parser, Subcommand, ValueEnum};
 use once_cell::sync::Lazy;
 use std::{
     net::SocketAddr,

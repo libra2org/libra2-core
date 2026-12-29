@@ -11,15 +11,6 @@ use crate::{
     VALIDATOR_0_STATEFUL_SET_NAME,
 };
 use anyhow::Context;
-use libra2_config::{
-    config::{
-        ApiConfig, BaseConfig, DiscoveryMethod, ExecutionConfig, NetworkConfig, NodeConfig,
-        OverrideNodeConfig, RoleType, WaypointConfig,
-    },
-    network_id::NetworkId,
-};
-use libra2_sdk::types::PeerId;
-use libra2_short_hex_str::AsShortHexStr;
 use k8s_openapi::{
     api::{
         apps::v1::{StatefulSet, StatefulSetSpec},
@@ -32,6 +23,15 @@ use k8s_openapi::{
     apimachinery::pkg::apis::meta::v1::LabelSelector,
 };
 use kube::api::{ObjectMeta, PostParams};
+use libra2_config::{
+    config::{
+        ApiConfig, BaseConfig, DiscoveryMethod, ExecutionConfig, NetworkConfig, NodeConfig,
+        OverrideNodeConfig, RoleType, WaypointConfig,
+    },
+    network_id::NetworkId,
+};
+use libra2_sdk::types::PeerId;
+use libra2_short_hex_str::AsShortHexStr;
 use log::info;
 use std::{
     collections::BTreeMap,
@@ -517,9 +517,9 @@ pub async fn install_public_fullnode<'a>(
 mod tests {
     use super::*;
     use crate::MockK8sResourceApi;
+    use k8s_openapi::apimachinery::pkg::api::resource::Quantity;
     use libra2_config::config::Identity;
     use libra2_sdk::crypto::{x25519::PrivateKey, Uniform};
-    use k8s_openapi::apimachinery::pkg::api::resource::Quantity;
 
     /// Get a dummy validator persistent volume claim that looks like one created by terraform/helm/libra2-node/templates/validator.yaml
     fn get_dummy_validator_persistent_volume_claim() -> PersistentVolumeClaim {

@@ -28,13 +28,13 @@ mod stateful_set;
 mod swarm;
 
 use super::{ForgeDeployerManager, FORGE_INDEXER_DEPLOYER_DOCKER_IMAGE_REPO};
-use libra2_sdk::crypto::ed25519::ED25519_PRIVATE_KEY_LENGTH;
 pub use cluster_helper::*;
 pub use constants::*;
 pub use fullnode::*;
 #[cfg(test)]
 pub use kube_api::mocks::*;
 pub use kube_api::*;
+use libra2_sdk::crypto::ed25519::ED25519_PRIVATE_KEY_LENGTH;
 pub use node::K8sNode;
 pub use stateful_set::*;
 pub use swarm::*;

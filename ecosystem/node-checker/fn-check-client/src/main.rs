@@ -12,10 +12,10 @@ mod helpers;
 
 use crate::big_query::write_to_big_query;
 use anyhow::{Context, Result};
-use libra2_logger::info;
 use big_query::BigQueryArgs;
 use check::NodeHealthCheckerArgs;
 use clap::{Parser, Subcommand};
+use libra2_logger::info;
 
 #[derive(Debug, Parser)]
 #[clap(author, version, about)]

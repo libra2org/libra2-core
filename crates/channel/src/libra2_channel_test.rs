@@ -6,13 +6,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{libra2_channel, libra2_channel::ElementStatus, message_queues::QueueStyle};
-use libra2_types::account_address::AccountAddress;
 use futures::{
     channel::oneshot,
     executor::block_on,
     future::{join, FutureExt},
     stream::{FusedStream, StreamExt},
 };
+use libra2_types::account_address::AccountAddress;
 use std::time::Duration;
 use tokio::{runtime::Runtime, time::sleep};
 

@@ -13,16 +13,16 @@ use crate::natives::cryptography::{
         pop_64_byte_slice, pop_scalar_from_bytes, scalar_from_struct, COMPRESSED_POINT_NUM_BYTES,
     },
 };
-use libra2_gas_schedule::gas_params::natives::libra2_framework::*;
-use libra2_native_interface::{
-    safely_assert_eq, safely_pop_arg, safely_pop_type_arg, SafeNativeContext, SafeNativeError,
-    SafeNativeResult,
-};
 use better_any::{Tid, TidAble};
 use curve25519_dalek::{
     constants::RISTRETTO_BASEPOINT_TABLE,
     ristretto::{CompressedRistretto, RistrettoPoint},
     traits::{Identity, VartimeMultiscalarMul},
+};
+use libra2_gas_schedule::gas_params::natives::libra2_framework::*;
+use libra2_native_interface::{
+    safely_assert_eq, safely_pop_arg, safely_pop_type_arg, SafeNativeContext, SafeNativeError,
+    SafeNativeResult,
 };
 use move_core_types::gas_algebra::{NumArgs, NumBytes};
 use move_vm_types::{

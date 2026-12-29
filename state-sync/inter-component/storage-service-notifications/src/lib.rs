@@ -6,9 +6,9 @@
 
 #![forbid(unsafe_code)]
 
-use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
 use async_trait::async_trait;
 use futures::{stream::FusedStream, Stream};
+use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
 use serde::{Deserialize, Serialize};
 use std::{
     fmt,

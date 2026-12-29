@@ -9,11 +9,11 @@ use crate::{
     logging::{LogEntry, LogEvent, LogSchema},
     metrics,
 };
+use futures::StreamExt;
 use libra2_config::config::Libra2DataClientConfig;
 use libra2_logger::{info, sample, sample::SampleRate, warn};
 use libra2_storage_interface::DbReader;
 use libra2_time_service::{TimeService, TimeServiceTrait};
-use futures::StreamExt;
 use std::{
     collections::BTreeMap,
     sync::Arc,

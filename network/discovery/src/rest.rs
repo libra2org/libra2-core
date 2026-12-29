@@ -5,11 +5,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{validator_set::extract_validator_set_updates, DiscoveryError};
+use futures::{executor::block_on, Stream};
 use libra2_config::{config::PeerSet, network_id::NetworkContext};
 use libra2_logger::info;
 use libra2_time_service::{Interval, TimeService, TimeServiceTrait};
 use libra2_types::{account_address::AccountAddress, on_chain_config::ValidatorSet};
-use futures::{executor::block_on, Stream};
 use std::{
     pin::Pin,
     task::{Context, Poll},

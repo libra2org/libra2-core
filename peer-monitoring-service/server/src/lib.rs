@@ -12,6 +12,8 @@ use crate::{
     network::PeerMonitoringServiceNetworkEvents,
     storage::StorageReaderInterface,
 };
+use error::Error;
+use futures::stream::StreamExt;
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_config::{
     config::{BaseConfig, NodeConfig},
@@ -28,8 +30,6 @@ use libra2_peer_monitoring_service_types::{
     PeerMonitoringServiceError, Result, MAX_DISTANCE_FROM_VALIDATORS,
 };
 use libra2_time_service::{TimeService, TimeServiceTrait};
-use error::Error;
-use futures::stream::StreamExt;
 use std::{cmp::min, sync::Arc, time::Instant};
 use tokio::runtime::Handle;
 

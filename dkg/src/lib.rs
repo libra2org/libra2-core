@@ -38,7 +38,8 @@ pub fn start_dkg_runtime(
     randomness_override_seq_num: u64,
 ) -> Runtime {
     let runtime = libra2_runtimes::spawn_named_runtime("dkg".into(), Some(4));
-    let (self_sender, self_receiver) = libra2_channels::new(1_024, &counters::PENDING_SELF_MESSAGES);
+    let (self_sender, self_receiver) =
+        libra2_channels::new(1_024, &counters::PENDING_SELF_MESSAGES);
     let dkg_network_client = DKGNetworkClient::new(network_client);
 
     let dkg_epoch_manager = EpochManager::new(

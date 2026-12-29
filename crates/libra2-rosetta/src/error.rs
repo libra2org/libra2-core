@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{types, types::ErrorDetails};
-use libra2_rest_client::{libra2_api_types::Libra2ErrorCode, error::RestError};
 use hex::FromHexError;
+use libra2_rest_client::{error::RestError, libra2_api_types::Libra2ErrorCode};
 use move_core_types::account_address::AccountAddressParseError;
 use serde::{Deserialize, Serialize};
 use std::fmt::Formatter;
@@ -279,7 +279,9 @@ impl From<RestError> for ApiError {
                 Libra2ErrorCode::ResourceNotFound => {
                     ApiError::ResourceNotFound(Some(err.error.message))
                 },
-                Libra2ErrorCode::ModuleNotFound => ApiError::ModuleNotFound(Some(err.error.message)),
+                Libra2ErrorCode::ModuleNotFound => {
+                    ApiError::ModuleNotFound(Some(err.error.message))
+                },
                 Libra2ErrorCode::StructFieldNotFound => {
                     ApiError::StructFieldNotFound(Some(err.error.message))
                 },

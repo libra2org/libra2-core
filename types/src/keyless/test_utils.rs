@@ -24,12 +24,12 @@ use crate::{
     },
     transaction::{authenticator::EphemeralSignature, RawTransaction, SignedTransaction},
 };
-use libra2_crypto::{
-    ed25519::Ed25519PrivateKey, poseidon_bn254::keyless::fr_to_bytes_le, SigningKey, Uniform,
-};
 use ark_bn254::Bn254;
 use ark_groth16::{prepare_verifying_key, PreparedVerifyingKey};
 use base64::{encode_config, URL_SAFE_NO_PAD};
+use libra2_crypto::{
+    ed25519::Ed25519PrivateKey, poseidon_bn254::keyless::fr_to_bytes_le, SigningKey, Uniform,
+};
 use move_core_types::account_address::AccountAddress;
 use once_cell::sync::Lazy;
 use ring::{signature, signature::RsaKeyPair};
@@ -410,8 +410,8 @@ mod test {
         },
         transaction::authenticator::EphemeralPublicKey,
     };
-    use libra2_crypto::PrivateKey;
     use ark_ff::PrimeField;
+    use libra2_crypto::PrivateKey;
     use reqwest::Client;
     use serde_json::{json, to_string_pretty, Value};
     use std::ops::Deref;

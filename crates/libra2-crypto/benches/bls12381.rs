@@ -7,6 +7,10 @@
 #[macro_use]
 extern crate criterion;
 
+use criterion::{
+    measurement::Measurement, AxisScale, BatchSize, BenchmarkGroup, BenchmarkId, Criterion,
+    PlotConfiguration, Throughput,
+};
 use libra2_crypto::{
     bls12381,
     bls12381::ProofOfPossession,
@@ -15,10 +19,6 @@ use libra2_crypto::{
     PrivateKey,
 };
 use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
-use criterion::{
-    measurement::Measurement, AxisScale, BatchSize, BenchmarkGroup, BenchmarkId, Criterion,
-    PlotConfiguration, Throughput,
-};
 use rand::{distributions, rngs::ThreadRng, thread_rng, Rng};
 use serde::{Deserialize, Serialize};
 

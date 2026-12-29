@@ -15,6 +15,7 @@ mod metrics;
 pub mod utils;
 
 use crate::db::INDEX_DB_NAME;
+use bytes::Bytes;
 use libra2_config::config::RocksdbConfig;
 use libra2_db_indexer_schemas::{
     metadata::{MetadataKey, MetadataValue},
@@ -28,7 +29,7 @@ use libra2_rocksdb_options::gen_rocksdb_options;
 use libra2_schemadb::{batch::SchemaBatch, DB};
 use libra2_storage_interface::{
     db_ensure, db_other_bail, state_store::state_view::db_state_view::DbStateViewAtVersion,
-    Libra2DbError, DbReader, Result,
+    DbReader, Libra2DbError, Result,
 };
 use libra2_types::{
     access_path::Path,
@@ -41,7 +42,6 @@ use libra2_types::{
     transaction::{AtomicVersion, Version},
     write_set::{WriteOp, WriteSet},
 };
-use bytes::Bytes;
 use move_core_types::{
     ident_str,
     language_storage::{StructTag, TypeTag},

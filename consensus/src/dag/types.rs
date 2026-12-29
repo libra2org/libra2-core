@@ -14,6 +14,7 @@ use crate::{
     network_interface::ConsensusMsg,
 };
 use anyhow::{bail, ensure};
+use futures_channel::oneshot;
 use libra2_bitvec::BitVec;
 use libra2_consensus_types::common::{Author, Payload, Round};
 use libra2_crypto::{
@@ -34,7 +35,6 @@ use libra2_types::{
     validator_txn::ValidatorTransaction,
     validator_verifier::ValidatorVerifier,
 };
-use futures_channel::oneshot;
 use serde::{Deserialize, Serialize};
 use std::{
     cmp::min,

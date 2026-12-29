@@ -6,8 +6,8 @@
 #![allow(clippy::extra_unused_lifetimes)]
 use super::transactions::TransactionQuery;
 use crate::{models::transactions::Transaction, schema::events, util::standardize_address};
-use libra2_api_types::Event as APIEvent;
 use field_count::FieldCount;
+use libra2_api_types::Event as APIEvent;
 use serde::{Deserialize, Serialize};
 
 #[derive(Associations, Debug, Deserialize, FieldCount, Identifiable, Insertable, Serialize)]

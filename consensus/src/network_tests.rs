@@ -10,6 +10,7 @@ use crate::{
     network_interface::{ConsensusMsg, ConsensusNetworkClient},
     test_utils::{self, consensus_runtime, placeholder_ledger_info, timed_block_on},
 };
+use futures::{channel::mpsc, SinkExt, StreamExt};
 use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
 use libra2_config::network_id::{NetworkId, PeerNetworkId};
 use libra2_consensus_types::{
@@ -35,7 +36,6 @@ use libra2_network::{
     ProtocolId,
 };
 use libra2_types::{block_info::BlockInfo, PeerId};
-use futures::{channel::mpsc, SinkExt, StreamExt};
 use std::{
     collections::{HashMap, HashSet},
     iter::FromIterator,
@@ -535,6 +535,8 @@ mod tests {
         network::{IncomingRpcRequest, NetworkTask},
         network_interface::{DIRECT_SEND, RPC},
     };
+    use bytes::Bytes;
+    use futures::{channel::oneshot, future};
     use libra2_config::network_id::{NetworkId, PeerNetworkId};
     use libra2_consensus_types::{
         block_retrieval::{
@@ -556,8 +558,6 @@ mod tests {
         transport::ConnectionMetadata,
     };
     use libra2_types::validator_verifier::random_validator_verifier;
-    use bytes::Bytes;
-    use futures::{channel::oneshot, future};
     use maplit::hashmap;
 
     #[test]

@@ -6,8 +6,8 @@
 
 use crate::{errors::FilterError, filters::MoveStructTagFilter, traits::Filterable};
 use anyhow::Error;
-use libra2_protos::transaction::v1::{move_type::Content, Event};
 use derivative::Derivative;
+use libra2_protos::transaction::v1::{move_type::Content, Event};
 use memchr::memmem::Finder;
 use once_cell::sync::OnceCell;
 use serde::{Deserialize, Serialize};

@@ -7,6 +7,7 @@
 use crate::{
     counters, hot_state_op_accumulator::BlockHotStateOpAccumulator, types::ReadWriteSummary,
 };
+use claims::{assert_le, assert_none};
 use libra2_logger::{info, warn};
 use libra2_types::{
     fee_statement::FeeStatement,
@@ -17,7 +18,6 @@ use libra2_types::{
         BlockExecutableTransaction as Transaction,
     },
 };
-use claims::{assert_le, assert_none};
 use once_cell::sync::Lazy;
 use std::{collections::BTreeMap, env, time::Instant};
 

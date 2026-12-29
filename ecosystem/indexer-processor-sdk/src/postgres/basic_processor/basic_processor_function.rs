@@ -6,11 +6,11 @@
 
 use super::basic_processor_step::BasicProcessorStep;
 use crate::{
-    libra2_indexer_transaction_stream::TransactionStreamConfig,
     builder::ProcessorBuilder,
     common_steps::{
         TransactionStreamStep, VersionTrackerStep, DEFAULT_UPDATE_PROCESSOR_STATUS_SECS,
     },
+    libra2_indexer_transaction_stream::TransactionStreamConfig,
     postgres::{
         subconfigs::postgres_config::PostgresConfig,
         utils::{
@@ -29,9 +29,9 @@ use crate::{
     utils::{chain_id_check::check_or_update_chain_id, errors::ProcessorError},
 };
 use anyhow::Result;
-use libra2_protos::transaction::v1::Transaction;
 use clap::Parser;
 use diesel_migrations::EmbeddedMigrations;
+use libra2_protos::transaction::v1::Transaction;
 use serde::{Deserialize, Serialize};
 use tracing::info;
 

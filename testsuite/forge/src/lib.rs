@@ -17,10 +17,10 @@ mod runner;
 pub use runner::*;
 
 mod backend;
+pub use backend::*;
 pub use libra2_transaction_emitter_lib::*;
 pub use libra2_transaction_generator_lib::*;
 pub use libra2_transaction_workloads_lib::*;
-pub use backend::*;
 
 mod report;
 pub use report::*;

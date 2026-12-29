@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
+use clap::Parser;
 use libra2_backup_cli::{
     coordinators::replay_verify::{ReplayError, ReplayVerifyCoordinator},
     metadata::cache::MetadataCacheOpt,
@@ -19,7 +20,6 @@ use libra2_db::{get_restore_handler::GetRestoreHandler, Libra2DB};
 use libra2_executor_types::VerifyExecutionMode;
 use libra2_logger::info;
 use libra2_types::transaction::Version;
-use clap::Parser;
 use std::{path::PathBuf, process, sync::Arc};
 
 /// Read the backup files, replay them and verify the modules

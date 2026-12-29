@@ -4,9 +4,9 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use clap::Parser;
 use libra2_executor_service::process_executor_service::ProcessExecutorService;
 use libra2_logger::info;
-use clap::Parser;
 use std::net::SocketAddr;
 
 #[derive(Debug, Parser)]

@@ -12,10 +12,10 @@ use crate::{
     },
 };
 use anyhow::Result;
-use libra2_crypto::{hash::CryptoHasher, HashValue};
-use libra2_infallible::RwLock;
 use bytes::Bytes;
 use hashbrown::HashMap;
+use libra2_crypto::{hash::CryptoHasher, HashValue};
+use libra2_infallible::RwLock;
 use move_core_types::{
     account_address::AccountAddress,
     identifier::{IdentStr, Identifier},

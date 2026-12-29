@@ -82,6 +82,7 @@ impl Keys {
         save(dir.join("keys"), &bytes)?;
         put(dir.join("public.json"), &k.identity())
     }
+
     fn load(dir: &Path) -> Result<Self> {
         let b = fs::read(dir.join("keys"))?;
         ensure!(b.len() == 160, "key continuity");
@@ -91,6 +92,7 @@ impl Keys {
             gas: Ed25519PrivateKey::try_from(&b[128..])?,
         })
     }
+
     fn identity(&self) -> Identity {
         Identity {
             roles: [

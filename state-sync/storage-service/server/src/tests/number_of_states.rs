@@ -6,12 +6,12 @@
 
 use crate::tests::{mock, mock::MockClient, utils};
 use anyhow::format_err;
+use claims::assert_matches;
 use libra2_storage_interface::Libra2DbError;
 use libra2_storage_service_types::{
     responses::{DataResponse, StorageServiceResponse},
     StorageServiceError,
 };
-use claims::assert_matches;
 use mockall::predicate::eq;
 
 #[tokio::test]

@@ -16,13 +16,13 @@
 
 use crate::schema::{ensure_slice_len_eq, TRANSACTION_ACCUMULATOR_CF_NAME};
 use anyhow::Result;
+use byteorder::{BigEndian, ReadBytesExt};
 use libra2_crypto::HashValue;
 use libra2_schemadb::{
     define_schema,
     schema::{KeyCodec, ValueCodec},
 };
 use libra2_types::proof::position::Position;
-use byteorder::{BigEndian, ReadBytesExt};
 use std::mem::size_of;
 
 define_schema!(

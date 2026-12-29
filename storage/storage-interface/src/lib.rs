@@ -51,10 +51,10 @@ use crate::{
     chunk_to_commit::ChunkToCommit,
     state_store::{state::State, state_summary::StateSummary},
 };
-pub use libra2_types::block_info::BlockHeight;
-use libra2_types::state_store::state_key::prefix::StateKeyPrefix;
 pub use errors::Libra2DbError;
 pub use ledger_summary::LedgerSummary;
+pub use libra2_types::block_info::BlockHeight;
+use libra2_types::state_store::state_key::prefix::StateKeyPrefix;
 
 pub type Result<T, E = Libra2DbError> = std::result::Result<T, E>;
 // This is last line of defense against large queries slipping through external facing interfaces,

@@ -25,6 +25,10 @@ use crate::{
     move_tool::{ArgWithType, FunctionArgType, MemberId},
 };
 use anyhow::{bail, Context};
+use async_trait::async_trait;
+use clap::{Parser, ValueEnum};
+use hex::FromHexError;
+use indoc::indoc;
 use libra2_api_types::ViewFunction;
 use libra2_crypto::{
     ed25519::{Ed25519PrivateKey, Ed25519PublicKey, Ed25519Signature},
@@ -39,9 +43,9 @@ use libra2_keygen::KeyGen;
 use libra2_logger::Level;
 use libra2_move_debugger::libra2_debugger::Libra2Debugger;
 use libra2_rest_client::{
-    libra2_api_types::{EntryFunctionId, HashValue, MoveType, ViewRequest},
     error::RestError,
-    Libra2BaseUrl, Client, Transaction,
+    libra2_api_types::{EntryFunctionId, HashValue, MoveType, ViewRequest},
+    Client, Libra2BaseUrl, Transaction,
 };
 use libra2_sdk::{
     transaction_builder::TransactionFactory,
@@ -56,10 +60,6 @@ use libra2_types::{
     },
 };
 use libra2_vm_types::output::VMOutput;
-use async_trait::async_trait;
-use clap::{Parser, ValueEnum};
-use hex::FromHexError;
-use indoc::indoc;
 use move_compiler_v2::Experiment;
 use move_core_types::{
     account_address::AccountAddress, language_storage::TypeTag, vm_status::VMStatus,
@@ -1928,11 +1928,7 @@ impl TransactionOptions {
         //
         // NOTE: We use saturating subtraction here to avoid u64 underflow when the
         // on-chain timestamp is very close to 0 (e.g., right after genesis).
-        if state
-            .timestamp_usecs
-            .saturating_sub(now_usecs)
-            > ACCEPTED_CLOCK_SKEW_US
-        {
+        if state.timestamp_usecs.saturating_sub(now_usecs) > ACCEPTED_CLOCK_SKEW_US {
             let skew_secs = (state.timestamp_usecs.saturating_sub(now_usecs)) / US_IN_SECS;
             eprintln!(
                 "Local clock is skewed from blockchain clock. Clock is more than {} seconds behind the blockchain (skew: {}s, chain_time: {}s)",

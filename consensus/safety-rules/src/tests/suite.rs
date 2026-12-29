@@ -9,6 +9,7 @@ use crate::{
     test_utils::{self, make_timeout_cert},
     Error, TSafetyRules,
 };
+use claims::assert_err;
 use libra2_consensus_types::{
     block::block_test_utils::random_payload,
     common::{Payload, Round},
@@ -26,7 +27,6 @@ use libra2_types::{
     validator_signer::ValidatorSigner,
     validator_verifier::ValidatorVerifier,
 };
-use claims::assert_err;
 use std::sync::Arc;
 
 type Proof = test_utils::Proof;

@@ -16,13 +16,13 @@ use crate::{
     },
     versioned_node_cache::VersionedNodeCache,
 };
+use itertools::Itertools;
 use libra2_experimental_runtimes::thread_manager::THREAD_MANAGER;
 use libra2_logger::trace;
 use libra2_metrics_core::TimerHelper;
 use libra2_storage_interface::{
     jmt_update_refs, state_store::state_with_summary::StateWithSummary, Result,
 };
-use itertools::Itertools;
 use rayon::prelude::*;
 use static_assertions::const_assert;
 use std::{

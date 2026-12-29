@@ -26,6 +26,8 @@ use crate::{
         consensus_runtime, timed_block_on, MockStorage, RandomComputeResultStateComputer,
     },
 };
+use futures::{channel::oneshot, FutureExt, SinkExt, StreamExt};
+use itertools::enumerate;
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{config::ConsensusObserverConfig, network_id::NetworkId};
@@ -53,8 +55,6 @@ use libra2_types::{
     validator_verifier::{random_validator_verifier, ValidatorVerifier},
     waypoint::Waypoint,
 };
-use futures::{channel::oneshot, FutureExt, SinkExt, StreamExt};
-use itertools::enumerate;
 use maplit::hashmap;
 use std::sync::Arc;
 use tokio::runtime::Runtime;

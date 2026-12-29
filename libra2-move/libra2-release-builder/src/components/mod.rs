@@ -6,13 +6,15 @@
 
 use self::framework::FrameworkReleaseConfig;
 use crate::{
-    libra2_core_path, libra2_framework_path,
     components::{
         feature_flags::Features, oidc_providers::OidcProviderOp,
         randomness_config::ReleaseFriendlyRandomnessConfig,
     },
+    libra2_core_path, libra2_framework_path,
 };
 use anyhow::{anyhow, bail, Context, Result};
+use futures::executor::block_on;
+use handlebars::Handlebars;
 use libra2::governance::GenerateExecutionHash;
 use libra2_crypto::HashValue;
 use libra2_gas_schedule::LATEST_GAS_FEATURE_VERSION;
@@ -22,13 +24,11 @@ use libra2_temppath::TempPath;
 use libra2_types::{
     account_config::CORE_CODE_ADDRESS,
     on_chain_config::{
-        Libra2Version, ExecutionConfigV1, FeatureFlag as Libra2FeatureFlag, GasScheduleV2,
+        ExecutionConfigV1, FeatureFlag as Libra2FeatureFlag, GasScheduleV2, Libra2Version,
         OnChainConfig, OnChainConsensusConfig, OnChainExecutionConfig, OnChainJWKConsensusConfig,
         OnChainRandomnessConfig, RandomnessConfigMoveStruct, TransactionShufflerType,
     },
 };
-use futures::executor::block_on;
-use handlebars::Handlebars;
 use move_binary_format::file_format_common::VERSION_DEFAULT_LANG_V2;
 use once_cell::sync::Lazy;
 use serde::{de::Visitor, Deserialize, Deserializer, Serialize, Serializer};

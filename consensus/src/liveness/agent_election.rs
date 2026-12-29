@@ -87,16 +87,26 @@ impl Schedule {
                 witness.verify(end.ledger_info())?;
                 let key = libra2_types::account_config::new_block_event_key();
                 let encoded = bcs::to_bytes(&block)?;
-                ensure!(witness.events.context("missing events")?.iter().any(|event|
-                    event.event_key() == Some(&key) && event.event_data() == encoded
-                ), "block event proof");
+                ensure!(
+                    witness
+                        .events
+                        .context("missing events")?
+                        .iter()
+                        .any(|event| event.event_key() == Some(&key)
+                            && event.event_data() == encoded),
+                    "block event proof"
+                );
                 if let Some(height) = next_height {
                     ensure!(block.height.checked_add(1) == Some(height), "history gap");
                 }
                 next_height = Some(block.height);
                 // Recent 16 blocks count twice. The remainder retain a unit vote
                 // in the estimator only. No floating point or local time inputs.
-                let weight = if policy.factors().0 == 2 && offset < 16 { 2 } else { 1 };
+                let weight = if policy.factors().0 == 2 && offset < 16 {
+                    2
+                } else {
+                    1
+                };
                 if let Some(i) = seats.iter().position(|p| *p == block.proposer) {
                     sample[i].0 += weight;
                 }
@@ -171,7 +181,13 @@ mod tests {
     use super::*;
     #[test]
     fn certified_outcomes_change_proposers_but_not_eligibility() {
-        for mode in [Mode::Fixed, Mode::Adaptive, Mode::Explore, Mode::Inverted, Mode::E2p1c1] {
+        for mode in [
+            Mode::Fixed,
+            Mode::Adaptive,
+            Mode::Explore,
+            Mode::Inverted,
+            Mode::E2p1c1,
+        ] {
             for mask in 0u32..128 {
                 let samples = std::array::from_fn(|i| {
                     if mask & (1 << i) == 0 {

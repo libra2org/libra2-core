@@ -5,6 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{error::Error, logging::LogEntry, metrics, utils, LogSchema};
+use arc_swap::ArcSwap;
+use dashmap::DashMap;
 use libra2_config::{
     config::{Libra2DataClientConfig, StorageServiceConfig},
     network_id::{NetworkId, PeerNetworkId},
@@ -15,8 +17,6 @@ use libra2_storage_service_types::{
     requests::StorageServiceRequest, responses::StorageServerSummary,
 };
 use libra2_time_service::{TimeService, TimeServiceTrait};
-use arc_swap::ArcSwap;
-use dashmap::DashMap;
 use std::{
     sync::Arc,
     time::{Duration, Instant},

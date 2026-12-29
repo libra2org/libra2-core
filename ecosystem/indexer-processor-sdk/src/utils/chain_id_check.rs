@@ -6,8 +6,8 @@
 
 use super::errors::ProcessorError;
 use anyhow::Result;
-use libra2_indexer_transaction_stream::{TransactionStream, TransactionStreamConfig};
 use async_trait::async_trait;
+use libra2_indexer_transaction_stream::{TransactionStream, TransactionStreamConfig};
 use tracing::info;
 
 #[async_trait]

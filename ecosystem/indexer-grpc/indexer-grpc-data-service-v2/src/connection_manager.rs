@@ -8,13 +8,13 @@ use crate::{
     config::{LIVE_DATA_SERVICE, MAX_MESSAGE_SIZE},
     metrics::NUM_CONNECTED_STREAMS,
 };
+use dashmap::DashMap;
 use libra2_indexer_grpc_utils::{system_time_to_proto, timestamp_now_proto};
 use libra2_protos::indexer::v1::{
     grpc_manager_client::GrpcManagerClient, service_info::Info, ActiveStream, HeartbeatRequest,
     HistoricalDataServiceInfo, LiveDataServiceInfo, ServiceInfo, StreamInfo, StreamProgress,
     StreamProgressSampleProto,
 };
-use dashmap::DashMap;
 use rand::prelude::*;
 use std::{
     collections::VecDeque,

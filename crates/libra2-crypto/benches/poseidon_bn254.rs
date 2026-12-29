@@ -7,9 +7,9 @@
 #[macro_use]
 extern crate criterion;
 
-use libra2_crypto::{poseidon_bn254, test_utils::random_bytes};
 use ark_ff::PrimeField;
 use criterion::{measurement::Measurement, BenchmarkGroup, BenchmarkId, Criterion, Throughput};
+use libra2_crypto::{poseidon_bn254, test_utils::random_bytes};
 use poseidon_ark::Poseidon;
 use rand::thread_rng;
 

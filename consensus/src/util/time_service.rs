@@ -6,12 +6,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::counters;
-use libra2_logger::prelude::*;
 use async_trait::async_trait;
 use futures::{
     future::{AbortHandle, Abortable},
     Future, FutureExt, SinkExt,
 };
+use libra2_logger::prelude::*;
 use std::{pin::Pin, time::Duration};
 use tokio::{runtime::Handle, time::sleep};
 

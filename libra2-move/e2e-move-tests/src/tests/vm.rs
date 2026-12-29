@@ -5,13 +5,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::MoveHarness;
+use claims::{assert_ok_eq, assert_some};
 use libra2_cached_packages::libra2_stdlib::libra2_account_transfer;
 use libra2_types::{
     state_store::state_key::StateKey, transaction::ExecutionStatus, write_set::WriteOp,
 };
 use libra2_vm::Libra2VM;
 use libra2_vm_environment::environment::Libra2Environment;
-use claims::{assert_ok_eq, assert_some};
 use move_core_types::vm_status::{StatusCode, VMStatus};
 use test_case::test_case;
 

@@ -17,11 +17,11 @@ use crate::{
     transaction_metadata::TransactionMetadata,
     Libra2VM,
 };
+use derive_more::{Deref, DerefMut};
 use libra2_vm_types::{
     change_set::VMChangeSet, module_and_script_storage::module_storage::Libra2ModuleStorage,
     storage::change_set_configs::ChangeSetConfigs,
 };
-use derive_more::{Deref, DerefMut};
 use move_core_types::vm_status::VMStatus;
 
 #[derive(Deref, DerefMut)]

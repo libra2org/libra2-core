@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{anyhow, Result};
+use either::Either;
 use libra2_backup_service::start_backup_service;
 use libra2_config::{config::NodeConfig, utils::get_genesis_txn};
 use libra2_db::{fast_sync_storage_wrapper::FastSyncStorageWrapper, Libra2DB};
@@ -17,7 +18,6 @@ use libra2_types::{
     ledger_info::LedgerInfoWithSignatures, transaction::Version, waypoint::Waypoint,
 };
 use libra2_vm::libra2_vm::Libra2VMBlockExecutor;
-use either::Either;
 use std::{fs, path::Path, sync::Arc, time::Instant};
 use tokio::{
     runtime::Runtime,

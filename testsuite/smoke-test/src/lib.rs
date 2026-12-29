@@ -10,10 +10,6 @@ extern crate core;
 #[cfg(test)]
 mod account_abstraction;
 #[cfg(test)]
-mod libra2;
-#[cfg(test)]
-mod libra2_cli;
-#[cfg(test)]
 mod client;
 #[cfg(test)]
 mod consensus;
@@ -37,6 +33,10 @@ mod inspection_service;
 mod jwks;
 #[cfg(test)]
 mod keyless;
+#[cfg(test)]
+mod libra2;
+#[cfg(test)]
+mod libra2_cli;
 #[cfg(test)]
 mod network;
 #[cfg(test)]

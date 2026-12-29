@@ -10,6 +10,8 @@
 mod genesis_context;
 
 use crate::genesis_context::GenesisStateView;
+use bytes::Bytes;
+use claims::assert_ok;
 use libra2_crypto::{
     bls12381,
     ed25519::{Ed25519PrivateKey, Ed25519PublicKey},
@@ -17,11 +19,11 @@ use libra2_crypto::{
 };
 use libra2_framework::{ReleaseBundle, ReleasePackage};
 use libra2_gas_schedule::{
-    Libra2GasParameters, InitialGasSchedule, ToOnChainGasSchedule, LATEST_GAS_FEATURE_VERSION,
+    InitialGasSchedule, Libra2GasParameters, ToOnChainGasSchedule, LATEST_GAS_FEATURE_VERSION,
 };
 use libra2_types::{
     account_config::{
-        self, libra2_test_root_address, events::NewEpochEvent, CORE_CODE_ADDRESS,
+        self, events::NewEpochEvent, libra2_test_root_address, CORE_CODE_ADDRESS,
         EXPERIMENTAL_CODE_ADDRESS,
     },
     chain_id::ChainId,
@@ -49,7 +51,7 @@ use libra2_types::{
 use libra2_vm::{
     data_cache::AsMoveResolver,
     move_vm_ext::{
-        convert_modules_into_write_ops, Libra2MoveResolver, GenesisMoveVm, GenesisRuntimeBuilder,
+        convert_modules_into_write_ops, GenesisMoveVm, GenesisRuntimeBuilder, Libra2MoveResolver,
         SessionExt,
     },
 };
@@ -58,8 +60,6 @@ use libra2_vm_types::{
     module_and_script_storage::{module_storage::Libra2ModuleStorage, AsLibra2CodeStorage},
     module_write_set::{ModuleWrite, ModuleWriteSet},
 };
-use bytes::Bytes;
-use claims::assert_ok;
 use move_binary_format::errors::{Location, VMResult};
 use move_core_types::{
     account_address::AccountAddress,
@@ -133,7 +133,8 @@ pub static GENESIS_KEYPAIR: Lazy<(Ed25519PrivateKey, Ed25519PublicKey)> = Lazy::
 pub fn default_gas_schedule() -> GasScheduleV2 {
     GasScheduleV2 {
         feature_version: LATEST_GAS_FEATURE_VERSION,
-        entries: Libra2GasParameters::initial().to_on_chain_gas_schedule(LATEST_GAS_FEATURE_VERSION),
+        entries: Libra2GasParameters::initial()
+            .to_on_chain_gas_schedule(LATEST_GAS_FEATURE_VERSION),
     }
 }
 
@@ -274,8 +275,17 @@ pub fn encode_genesis_change_set(
     execution_config: &OnChainExecutionConfig,
     gas_schedule: &GasScheduleV2,
 ) -> ChangeSet {
-    encode_profile_change_set(core_resources_key, validators, framework, chain_id, genesis_config,
-        consensus_config, execution_config, gas_schedule, None)
+    encode_profile_change_set(
+        core_resources_key,
+        validators,
+        framework,
+        chain_id,
+        genesis_config,
+        consensus_config,
+        execution_config,
+        gas_schedule,
+        None,
+    )
 }
 
 /// Only a genesis builder may opt into this profile. The gas relay cannot choose
@@ -409,9 +419,14 @@ pub fn encode_profile_change_set(
         assert_eq!(validators.len(), 7);
         let power = validators[0].stake_amount;
         assert!(power > 0 && validators.iter().all(|v| v.stake_amount == power));
-        let seats: Vec<_> = validators.iter().map(|v| genesis_v2::digest(&v.consensus_pubkey)).collect();
+        let seats: Vec<_> = validators
+            .iter()
+            .map(|v| genesis_v2::digest(&v.consensus_pubkey))
+            .collect();
         assert_eq!(seats, charter.seats);
-        use genesis_v2::lab::{autonomy, enterprise, evidence, evolution, exchange, factory, operators, production};
+        use genesis_v2::lab::{
+            autonomy, enterprise, evidence, evolution, exchange, factory, operators, production,
+        };
         let sheet = charter.policy == factory::policy();
         let joint = charter.policy == production::policy();
         let continuous = charter.policy == evolution::policy();
@@ -421,72 +436,204 @@ pub fn encode_profile_change_set(
         let independent = charter.policy == operators::policy();
         let wallet = if consensus_config.agent_bft_lab() && continuous {
             assert_eq!(chain_id.id(), 4);
-            Some((genesis_v2::digest(&charter), charter.founders.each_ref().map(|a| a.roles),
-                  AccountAddress::new(charter.issuer), AccountAddress::new(charter.gate)))
-        } else { None };
-        let raw = if continuous || firm || market || verified || independent || joint || sheet || charter.policy == autonomy::policy() {
-            let senders = charter.founders.each_ref().map(|a| AccountAddress::new(a.roles[2]));
+            Some((
+                genesis_v2::digest(&charter),
+                charter.founders.each_ref().map(|a| a.roles),
+                AccountAddress::new(charter.issuer),
+                AccountAddress::new(charter.gate),
+            ))
+        } else {
+            None
+        };
+        let raw = if continuous
+            || firm
+            || market
+            || verified
+            || independent
+            || joint
+            || sheet
+            || charter.policy == autonomy::policy()
+        {
+            let senders = charter
+                .founders
+                .each_ref()
+                .map(|a| AccountAddress::new(a.roles[2]));
             assert_eq!(relay, senders[0]);
             for addr in &senders[1..] {
-                exec_function(&mut session, &module_storage, &mut traversal_context,
-                    "libra2_account", "transfer", vec![], serialize_values(&vec![
-                        MoveValue::Signer(libra2_test_root_address()), MoveValue::Address(*addr),
+                exec_function(
+                    &mut session,
+                    &module_storage,
+                    &mut traversal_context,
+                    "libra2_account",
+                    "transfer",
+                    vec![],
+                    serialize_values(&vec![
+                        MoveValue::Signer(libra2_test_root_address()),
+                        MoveValue::Address(*addr),
                         MoveValue::U64(100_000_000_000),
-                    ]));
+                    ]),
+                );
             }
-            exec_function(&mut session, &module_storage, &mut traversal_context,
-                "genesis_v2", "register_agents", vec![], serialize_values(&vec![
+            exec_function(
+                &mut session,
+                &module_storage,
+                &mut traversal_context,
+                "genesis_v2",
+                "register_agents",
+                vec![],
+                serialize_values(&vec![
                     MoveValue::Signer(CORE_CODE_ADDRESS),
                     MoveValue::Vector(senders.into_iter().map(MoveValue::Address).collect()),
-                ]));
+                ]),
+            );
             if continuous || firm || market || verified || independent {
-                exec_function(&mut session, &module_storage, &mut traversal_context,
-                    "genesis_v2", "enable_operators", vec![], serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]));
-                if continuous { evolution::Book::genesis(&charter).unwrap().profile().unwrap().raw } else if firm { enterprise::Book::genesis(&charter).unwrap().profile().unwrap().raw } else if market { exchange::Book::genesis(&charter).unwrap().profile().unwrap().raw } else if verified { evidence::Book::genesis(&charter).unwrap().profile().unwrap().raw } else { operators::Book::genesis(&charter).unwrap().profile().unwrap().raw }
+                exec_function(
+                    &mut session,
+                    &module_storage,
+                    &mut traversal_context,
+                    "genesis_v2",
+                    "enable_operators",
+                    vec![],
+                    serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]),
+                );
+                if continuous {
+                    evolution::Book::genesis(&charter)
+                        .unwrap()
+                        .profile()
+                        .unwrap()
+                        .raw
+                } else if firm {
+                    enterprise::Book::genesis(&charter)
+                        .unwrap()
+                        .profile()
+                        .unwrap()
+                        .raw
+                } else if market {
+                    exchange::Book::genesis(&charter)
+                        .unwrap()
+                        .profile()
+                        .unwrap()
+                        .raw
+                } else if verified {
+                    evidence::Book::genesis(&charter)
+                        .unwrap()
+                        .profile()
+                        .unwrap()
+                        .raw
+                } else {
+                    operators::Book::genesis(&charter)
+                        .unwrap()
+                        .profile()
+                        .unwrap()
+                        .raw
+                }
             } else if joint {
-                exec_function(&mut session, &module_storage, &mut traversal_context,
-                    "genesis_v2", "enable_production", vec![], serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]));
-                production::Book::genesis(&charter).unwrap().profile().unwrap().raw
+                exec_function(
+                    &mut session,
+                    &module_storage,
+                    &mut traversal_context,
+                    "genesis_v2",
+                    "enable_production",
+                    vec![],
+                    serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]),
+                );
+                production::Book::genesis(&charter)
+                    .unwrap()
+                    .profile()
+                    .unwrap()
+                    .raw
             } else if sheet {
-                exec_function(&mut session, &module_storage, &mut traversal_context,
-                    "genesis_v2", "enable_factory", vec![], serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]));
-                factory::Book::genesis(&charter).unwrap().profile().unwrap().raw
+                exec_function(
+                    &mut session,
+                    &module_storage,
+                    &mut traversal_context,
+                    "genesis_v2",
+                    "enable_factory",
+                    vec![],
+                    serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]),
+                );
+                factory::Book::genesis(&charter)
+                    .unwrap()
+                    .profile()
+                    .unwrap()
+                    .raw
             } else {
-                autonomy::Market::genesis(charter, false).unwrap().profile().unwrap().raw
+                autonomy::Market::genesis(charter, false)
+                    .unwrap()
+                    .profile()
+                    .unwrap()
+                    .raw
             }
         } else {
-            bcs::to_bytes(&genesis_v2::State::genesis(charter, false).expect("invalid Genesis v2 charter")).unwrap()
+            bcs::to_bytes(
+                &genesis_v2::State::genesis(charter, false).expect("invalid Genesis v2 charter"),
+            )
+            .unwrap()
         };
         let framework_signer = MoveValue::Signer(CORE_CODE_ADDRESS);
-        exec_function(&mut session, &module_storage, &mut traversal_context,
-            "libra2_account", "transfer", vec![], serialize_values(&vec![
-                MoveValue::Signer(libra2_test_root_address()), MoveValue::Address(relay),
+        exec_function(
+            &mut session,
+            &module_storage,
+            &mut traversal_context,
+            "libra2_account",
+            "transfer",
+            vec![],
+            serialize_values(&vec![
+                MoveValue::Signer(libra2_test_root_address()),
+                MoveValue::Address(relay),
                 MoveValue::U64(100_000_000_000),
-            ]));
+            ]),
+        );
         if let Some((domain, parties, verifier, coordinator)) = wallet {
             // Provision the independent verifier and coordinator with one octa each.
             for payee in [verifier, coordinator] {
-                exec_function(&mut session, &module_storage, &mut traversal_context,
-                    "libra2_account", "transfer", vec![], serialize_values(&vec![
-                        MoveValue::Signer(libra2_test_root_address()), MoveValue::Address(payee),
+                exec_function(
+                    &mut session,
+                    &module_storage,
+                    &mut traversal_context,
+                    "libra2_account",
+                    "transfer",
+                    vec![],
+                    serialize_values(&vec![
+                        MoveValue::Signer(libra2_test_root_address()),
+                        MoveValue::Address(payee),
                         MoveValue::U64(1),
-                    ]));
+                    ]),
+                );
             }
-            exec_function(&mut session, &module_storage, &mut traversal_context,
-                "agent_wallet", "initialize", vec![], serialize_values(&vec![
-                    MoveValue::Signer(CORE_CODE_ADDRESS), MoveValue::Signer(relay),
+            exec_function(
+                &mut session,
+                &module_storage,
+                &mut traversal_context,
+                "agent_wallet",
+                "initialize",
+                vec![],
+                serialize_values(&vec![
+                    MoveValue::Signer(CORE_CODE_ADDRESS),
+                    MoveValue::Signer(relay),
                     MoveValue::vector_u8(domain.to_vec()),
                     MoveValue::Address(AccountAddress::new(parties[1][2])),
                     MoveValue::Address(AccountAddress::new(parties[2][2])),
-                    MoveValue::Address(verifier), MoveValue::Address(coordinator),
+                    MoveValue::Address(verifier),
+                    MoveValue::Address(coordinator),
                     MoveValue::vector_u8(parties[0][0].to_vec()),
-                ]));
+                ]),
+            );
         }
-        exec_function(&mut session, &module_storage, &mut traversal_context,
-            "genesis_v2", "initialize", vec![], serialize_values(&vec![
-                framework_signer, MoveValue::Address(relay),
-                MoveValue::vector_u8(raw), MoveValue::U64(power)
-            ]));
+        exec_function(
+            &mut session,
+            &module_storage,
+            &mut traversal_context,
+            "genesis_v2",
+            "initialize",
+            vec![],
+            serialize_values(&vec![
+                framework_signer,
+                MoveValue::Address(relay),
+                MoveValue::vector_u8(raw),
+                MoveValue::U64(power),
+            ]),
+        );
     }
     set_genesis_end(&mut session, &module_storage, &mut traversal_context);
 
@@ -1579,7 +1726,7 @@ fn mainnet_genesis_config() -> GenesisConfiguration {
         // 400M LBT
         min_voting_threshold: (400_000_000 * LIBRA2_COINS_BASE_WITH_DECIMALS as u128),
         max_stake: 50_000_000 * LIBRA2_COINS_BASE_WITH_DECIMALS, // 50M LBT.
-        recurring_lockup_duration_secs: 30 * 24 * 3600,         // 1 month
+        recurring_lockup_duration_secs: 30 * 24 * 3600,          // 1 month
         required_proposer_stake: 1_000_000 * LIBRA2_COINS_BASE_WITH_DECIMALS, // 1M LBT
         rewards_apy_percentage: 10,
         voting_duration_secs: 7 * 24 * 3600, // 7 days

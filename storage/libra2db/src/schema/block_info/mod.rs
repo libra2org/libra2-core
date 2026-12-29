@@ -13,13 +13,13 @@
 
 use crate::schema::{ensure_slice_len_eq, BLOCK_INFO_CF_NAME};
 use anyhow::Result;
+use byteorder::{BigEndian, ReadBytesExt};
 use libra2_schemadb::{
     define_schema,
     schema::{KeyCodec, ValueCodec},
 };
 use libra2_storage_interface::block_info::BlockInfo;
 use libra2_types::block_info::BlockHeight;
-use byteorder::{BigEndian, ReadBytesExt};
 use std::mem::size_of;
 
 type Key = BlockHeight;

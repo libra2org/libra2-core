@@ -7,7 +7,7 @@
 use crate::{error::Error, metrics::increment_network_frame_overflow};
 use libra2_config::config::StorageServiceConfig;
 use libra2_logger::debug;
-use libra2_storage_interface::{Libra2DbError, DbReader, Result as StorageResult};
+use libra2_storage_interface::{DbReader, Libra2DbError, Result as StorageResult};
 use libra2_storage_service_types::{
     requests::{GetTransactionDataWithProofRequest, TransactionDataRequestType},
     responses::{
@@ -89,8 +89,10 @@ pub trait StorageReaderInterface: Clone + Send + 'static {
     ) -> libra2_storage_service_types::Result<TransactionDataWithProofResponse, Error>;
 
     /// Returns the number of states in the state tree at the specified version.
-    fn get_number_of_states(&self, version: u64)
-        -> libra2_storage_service_types::Result<u64, Error>;
+    fn get_number_of_states(
+        &self,
+        version: u64,
+    ) -> libra2_storage_service_types::Result<u64, Error>;
 
     /// Returns a chunk holding a list of state values starting at the
     /// specified `start_index` and ending at `end_index` (inclusive). In

@@ -22,7 +22,10 @@ enum Language {
 }
 
 #[derive(Debug, Parser)]
-#[clap(name = "Libra2 SDK Builder", about = "Generate boilerplate Libra2 SDKs")]
+#[clap(
+    name = "Libra2 SDK Builder",
+    about = "Generate boilerplate Libra2 SDKs"
+)]
 struct Options {
     /// Path to the directory containing ABI files in BCS encoding.
     abi_directories: Vec<PathBuf>,
@@ -130,18 +133,19 @@ fn main() {
     }
 
     // Transaction builders
-    let installer: Box<dyn libra2_sdk_builder::SourceInstaller<Error = Box<dyn std::error::Error>>> =
-        match options.language {
-            Language::Rust => Box::new(libra2_sdk_builder::rust::Installer::new(
-                install_dir,
-                options.libra2_version_number,
-            )),
-            Language::Go => Box::new(libra2_sdk_builder::golang::Installer::new(
-                install_dir,
-                options.serde_package_name,
-                options.package_name,
-            )),
-        };
+    let installer: Box<
+        dyn libra2_sdk_builder::SourceInstaller<Error = Box<dyn std::error::Error>>,
+    > = match options.language {
+        Language::Rust => Box::new(libra2_sdk_builder::rust::Installer::new(
+            install_dir,
+            options.libra2_version_number,
+        )),
+        Language::Go => Box::new(libra2_sdk_builder::golang::Installer::new(
+            install_dir,
+            options.serde_package_name,
+            options.package_name,
+        )),
+    };
 
     if let Some(ref name) = options.module_name {
         installer

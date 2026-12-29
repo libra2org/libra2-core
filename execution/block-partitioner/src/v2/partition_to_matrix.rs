@@ -11,9 +11,9 @@ use crate::v2::{
     types::{PrePartitionedTxnIdx, SenderIdx},
     PartitionerV2,
 };
+use dashmap::DashMap;
 use libra2_logger::trace;
 use libra2_types::block_executor::partitioner::{RoundId, TxnIndex};
-use dashmap::DashMap;
 use rayon::{
     iter::ParallelIterator,
     prelude::{IntoParallelIterator, IntoParallelRefIterator},

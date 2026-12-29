@@ -13,12 +13,12 @@
 #[macro_use]
 extern crate criterion;
 
+use criterion::{Criterion, Throughput};
 use libra2_crypto::{
     noise::{handshake_init_msg_len, handshake_resp_msg_len, NoiseConfig, AES_GCM_TAGLEN},
     test_utils::TEST_SEED,
     x25519, Uniform as _, ValidCryptoMaterial as _,
 };
-use criterion::{Criterion, Throughput};
 use rand::SeedableRng;
 use std::convert::TryFrom as _;
 

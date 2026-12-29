@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::tests::{mock, mock::MockClient, utils};
+use claims::assert_matches;
 use libra2_bitvec::BitVec;
 use libra2_config::config::StorageServiceConfig;
 use libra2_crypto::HashValue;
@@ -19,7 +20,6 @@ use libra2_types::{
     epoch_change::EpochChangeProof,
     ledger_info::{LedgerInfo, LedgerInfoWithSignatures},
 };
-use claims::assert_matches;
 use mockall::{predicate::eq, Sequence};
 use rand::Rng;
 

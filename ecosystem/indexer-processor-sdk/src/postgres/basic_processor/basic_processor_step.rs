@@ -11,8 +11,8 @@ use crate::{
     utils::errors::ProcessorError,
 };
 use anyhow::Result;
-use libra2_protos::transaction::v1::Transaction;
 use async_trait::async_trait;
+use libra2_protos::transaction::v1::Transaction;
 
 // Basic process step that runs a process function on each transaction
 pub struct BasicProcessorStep<F, Fut>

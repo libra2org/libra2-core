@@ -5,11 +5,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::transaction_shuffler::TransactionShuffler;
+use iterator::ShuffledTransactionIterator;
 use libra2_types::transaction::{
     signature_verified_transaction::SignatureVerifiedTransaction, use_case::UseCaseKey,
     SignedTransaction,
 };
-use iterator::ShuffledTransactionIterator;
 use std::fmt::Debug;
 
 pub(crate) mod iterator;

@@ -10,6 +10,8 @@ use crate::common::types::{
     ExtractEd25519PublicKey, HardwareWalletOptions, ParseEd25519PrivateKey, ProfileConfig,
     ProfileOptions, PublicKeyInputOptions, RestOptions, TransactionOptions, TransactionSummary,
 };
+use async_trait::async_trait;
+use clap::{Args, Parser};
 use libra2_cached_packages::libra2_stdlib;
 use libra2_crypto::{
     ed25519::{Ed25519PrivateKey, Ed25519PublicKey},
@@ -23,8 +25,6 @@ use libra2_types::{
     account_config::{RotationProofChallenge, CORE_CODE_ADDRESS},
     transaction::authenticator::AuthenticationKey,
 };
-use async_trait::async_trait;
-use clap::{Args, Parser};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};
 
@@ -172,7 +172,10 @@ impl CliCommand<RotateSummary> for RotateKey {
         let (new_private_key, new_public_key) = if new_derivation_path.is_some() {
             (
                 None,
-                libra2_ledger::get_public_key(new_derivation_path.clone().unwrap().as_str(), false)?,
+                libra2_ledger::get_public_key(
+                    new_derivation_path.clone().unwrap().as_str(),
+                    false,
+                )?,
             )
         } else {
             let new_private_key = self

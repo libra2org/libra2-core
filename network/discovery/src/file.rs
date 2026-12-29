@@ -6,11 +6,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::DiscoveryError;
+use futures::Stream;
 use libra2_config::config::PeerSet;
 #[cfg(test)]
 use libra2_logger::spawn_named;
 use libra2_time_service::{Interval, TimeService, TimeServiceTrait};
-use futures::Stream;
 use std::{
     path::{Path, PathBuf},
     pin::Pin,
@@ -60,6 +60,7 @@ fn load_file(path: &Path) -> Result<PeerSet, DiscoveryError> {
 mod tests {
     use super::*;
     use crate::DiscoveryChangeListener;
+    use futures::StreamExt;
     use libra2_channels::Receiver;
     use libra2_config::{
         config::{Peer, PeerRole},
@@ -69,7 +70,6 @@ mod tests {
     use libra2_network::connectivity_manager::{ConnectivityRequest, DiscoverySource};
     use libra2_temppath::TempPath;
     use libra2_types::{network_address::NetworkAddress, PeerId};
-    use futures::StreamExt;
     use std::{collections::HashSet, str::FromStr, sync::Arc};
     use tokio::time::sleep;
 

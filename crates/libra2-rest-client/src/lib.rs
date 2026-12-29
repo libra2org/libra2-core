@@ -7,9 +7,9 @@
 
 extern crate core;
 
-pub mod libra2;
 pub mod error;
 pub mod faucet;
+pub mod libra2;
 use error::Libra2ErrorResponse;
 pub use faucet::FaucetClient;
 pub mod response;
@@ -18,8 +18,8 @@ pub mod client_builder;
 pub mod state;
 pub mod types;
 
-pub use crate::client_builder::{Libra2BaseUrl, ClientBuilder};
-use crate::{libra2::Libra2Version, error::RestError};
+pub use crate::client_builder::{ClientBuilder, Libra2BaseUrl};
+use crate::{error::RestError, libra2::Libra2Version};
 use anyhow::{anyhow, Result};
 pub use libra2_api_types::{
     self, IndexResponseBcs, MoveModuleBytecode, PendingTransaction, Transaction,
@@ -27,7 +27,7 @@ pub use libra2_api_types::{
 use libra2_api_types::{
     deserialize_from_string,
     mime_types::{BCS, BCS_SIGNED_TRANSACTION, BCS_VIEW_FUNCTION, JSON},
-    Libra2Error, Libra2ErrorCode, BcsBlock, Block, GasEstimation, HexEncodedBytes, IndexResponse,
+    BcsBlock, Block, GasEstimation, HexEncodedBytes, IndexResponse, Libra2Error, Libra2ErrorCode,
     MoveModuleId, TransactionData, TransactionOnChainData, TransactionsBatchSubmissionResult,
     UserTransaction, VersionedEvent, ViewFunction, ViewRequest,
 };

@@ -13,4 +13,4 @@ mod traits;
 
 pub use algebra::StandardGasAlgebra;
 pub use meter::StandardGasMeter;
-pub use traits::{Libra2GasMeter, GasAlgebra};
+pub use traits::{GasAlgebra, Libra2GasMeter};

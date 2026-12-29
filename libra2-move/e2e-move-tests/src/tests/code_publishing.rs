@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{assert_abort, assert_success, assert_vm_status, tests::common, MoveHarness};
+use claims::assert_ok;
 use libra2_framework::{
     natives::code::{PackageRegistry, UpgradePolicy},
     BuiltPackage,
@@ -17,7 +18,6 @@ use libra2_types::{
     on_chain_config::FeatureFlag,
     transaction::{ExecutionStatus, TransactionPayload, TransactionStatus},
 };
-use claims::assert_ok;
 use move_core_types::{
     identifier::Identifier,
     language_storage::ModuleId,

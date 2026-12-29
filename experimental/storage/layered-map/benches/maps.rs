@@ -5,6 +5,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
+use criterion::{
+    criterion_group, criterion_main, measurement::WallTime, BatchSize, BenchmarkGroup, Criterion,
+};
+use itertools::Itertools;
 use libra2_crypto::HashValue;
 use libra2_experimental_layered_map::{LayeredMap, MapLayer};
 use libra2_schemadb::{
@@ -14,10 +18,6 @@ use libra2_schemadb::{
     DB, DEFAULT_COLUMN_FAMILY_NAME,
 };
 use libra2_temppath::TempPath;
-use criterion::{
-    criterion_group, criterion_main, measurement::WallTime, BatchSize, BenchmarkGroup, Criterion,
-};
-use itertools::Itertools;
 use once_cell::sync::OnceCell;
 use rand::random;
 use std::{

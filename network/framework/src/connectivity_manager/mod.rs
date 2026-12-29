@@ -38,6 +38,13 @@ use crate::{
     peer_manager::{self, conn_notifs_channel, ConnectionRequestSender, PeerManagerError},
     transport::ConnectionMetadata,
 };
+use futures::{
+    channel::oneshot,
+    future::{BoxFuture, FutureExt},
+    stream::{FuturesUnordered, StreamExt},
+};
+use futures_util::future::join_all;
+use itertools::Itertools;
 use libra2_config::{
     config::{Peer, PeerRole, PeerSet},
     network_id::NetworkContext,
@@ -50,13 +57,6 @@ use libra2_num_variants::NumVariants;
 use libra2_short_hex_str::AsShortHexStr;
 use libra2_time_service::{TimeService, TimeServiceTrait};
 use libra2_types::{account_address::AccountAddress, network_address::NetworkAddress, PeerId};
-use futures::{
-    channel::oneshot,
-    future::{BoxFuture, FutureExt},
-    stream::{FuturesUnordered, StreamExt},
-};
-use futures_util::future::join_all;
-use itertools::Itertools;
 use ordered_float::OrderedFloat;
 use rand_latest::Rng;
 use serde::Serialize;

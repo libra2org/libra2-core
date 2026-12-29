@@ -6,10 +6,10 @@
 
 use crate::indexer_api::confirm_metadata_applied;
 use anyhow::{anyhow, Context, Result};
-use libra2_protos::indexer::v1::GetTransactionsRequest;
 use diesel::{ExpressionMethods, OptionalExtension, QueryDsl};
 use diesel_async::{pg::AsyncPgConnection, AsyncConnection, RunQueryDsl};
 use futures::StreamExt;
+use libra2_protos::indexer::v1::GetTransactionsRequest;
 use processor::schema::processor_status;
 use reqwest::Url;
 use serde::Serialize;

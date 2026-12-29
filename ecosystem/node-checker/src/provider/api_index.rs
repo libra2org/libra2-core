@@ -10,9 +10,9 @@ use super::{
     CommonProviderConfig,
 };
 use anyhow::Result;
-use libra2_rest_client::{libra2_api_types::IndexResponse, Client};
 use async_trait::async_trait;
 use futures::TryFutureExt;
+use libra2_rest_client::{libra2_api_types::IndexResponse, Client};
 use serde::{Deserialize, Serialize};
 use std::{sync::Arc, time::Duration};
 

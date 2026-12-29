@@ -8,6 +8,7 @@ use crate::{
     fullnode_data_service::FullnodeDataService, localnet_data_service::LocalnetDataService,
     ServiceContext,
 };
+use futures::channel::oneshot;
 use libra2_api::context::Context;
 use libra2_config::config::NodeConfig;
 use libra2_logger::info;
@@ -22,7 +23,6 @@ use libra2_protos::{
 };
 use libra2_storage_interface::DbReader;
 use libra2_types::{chain_id::ChainId, indexer::indexer_db_reader::IndexerReader};
-use futures::channel::oneshot;
 use std::sync::Arc;
 use tokio::{net::TcpListener, runtime::Runtime};
 use tonic::{

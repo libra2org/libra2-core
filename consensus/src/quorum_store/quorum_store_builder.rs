@@ -30,6 +30,8 @@ use crate::{
     },
     round_manager::VerifiedEvent,
 };
+use futures::StreamExt;
+use futures_channel::mpsc::{Receiver, Sender};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::config::{BatchTransactionFilterConfig, QuorumStoreConfig};
 use libra2_consensus_types::{
@@ -43,8 +45,6 @@ use libra2_types::{
     account_address::AccountAddress, validator_signer::ValidatorSigner,
     validator_verifier::ValidatorVerifier,
 };
-use futures::StreamExt;
-use futures_channel::mpsc::{Receiver, Sender};
 use std::{sync::Arc, time::Duration};
 
 pub enum QuorumStoreBuilder {

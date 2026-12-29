@@ -21,6 +21,8 @@ use crate::{
     },
 };
 use anyhow::Result;
+use block_tree::BlockTree;
+use fail::fail_point;
 use libra2_crypto::HashValue;
 use libra2_executor_types::{
     state_compute_result::StateComputeResult, BlockExecutorTrait, ExecutorError, ExecutorResult,
@@ -44,8 +46,6 @@ use libra2_types::{
     state_store::StateViewId,
 };
 use libra2_vm::VMBlockExecutor;
-use block_tree::BlockTree;
-use fail::fail_point;
 use std::sync::Arc;
 
 pub mod block_tree;

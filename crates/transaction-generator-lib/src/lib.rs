@@ -7,6 +7,8 @@
 #![forbid(unsafe_code)]
 
 use anyhow::Result;
+use async_trait::async_trait;
+use clap::{Parser, ValueEnum};
 use libra2_infallible::{RwLock, RwLockWriteGuard};
 use libra2_logger::{sample, sample::SampleRate};
 use libra2_sdk::{
@@ -14,8 +16,6 @@ use libra2_sdk::{
     transaction_builder::{libra2_stdlib, TransactionFactory},
     types::{transaction::SignedTransaction, LocalAccount},
 };
-use async_trait::async_trait;
-use clap::{Parser, ValueEnum};
 use log::{info, warn};
 use publishing::{
     entry_point_trait::{EntryPointTrait, PreBuiltPackages},

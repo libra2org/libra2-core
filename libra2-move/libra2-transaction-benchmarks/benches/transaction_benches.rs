@@ -5,11 +5,11 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
+use criterion::{criterion_group, criterion_main, measurement::Measurement, Criterion};
 use libra2_language_e2e_tests::account_universe::P2PTransferGen;
 use libra2_transaction_benchmarks::{
     measurement::wall_time_measurement, transactions::TransactionBencher,
 };
-use criterion::{criterion_group, criterion_main, measurement::Measurement, Criterion};
 use proptest::prelude::*;
 
 //

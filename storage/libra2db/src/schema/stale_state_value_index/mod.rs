@@ -23,6 +23,7 @@
 
 use crate::schema::{ensure_slice_len_eq, ensure_slice_len_gt, STALE_STATE_VALUE_INDEX_CF_NAME};
 use anyhow::Result;
+use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
 use libra2_schemadb::{
     define_schema,
     schema::{KeyCodec, SeekKeyCodec, ValueCodec},
@@ -31,7 +32,6 @@ use libra2_types::{
     state_store::{state_key::StateKey, state_value::StaleStateValueIndex},
     transaction::Version,
 };
-use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
 use std::{io::Write, mem::size_of};
 
 define_schema!(

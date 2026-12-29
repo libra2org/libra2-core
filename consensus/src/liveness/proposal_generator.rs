@@ -21,6 +21,7 @@ use crate::{
     util::time_service::TimeService,
 };
 use anyhow::{bail, ensure, format_err, Context};
+use itertools::Itertools;
 use libra2_config::config::{
     ChainHealthBackoffValues, ExecutionBackpressureConfig, ExecutionBackpressureMetric,
     PipelineBackpressureValues,
@@ -42,7 +43,6 @@ use libra2_types::{
     block_info::BlockInfo, on_chain_config::ValidatorTxnConfig, validator_txn::ValidatorTransaction,
 };
 use libra2_validator_transaction_pool as vtxn_pool;
-use itertools::Itertools;
 use std::{
     collections::{BTreeMap, HashSet},
     sync::Arc,
@@ -698,15 +698,26 @@ impl ProposalGenerator {
 
         #[cfg(feature = "agent-bft-lab")]
         if crate::agent_bft::lab_authorized() {
-            libra2_logger::info!("ABFT_ACQUIRE round={} us={} txns={}",round,pull_start.elapsed().as_micros(),payload.len());
+            libra2_logger::info!(
+                "ABFT_ACQUIRE round={} us={} txns={}",
+                round,
+                pull_start.elapsed().as_micros(),
+                payload.len()
+            );
         }
         #[cfg(feature = "agent-bft-lab")]
         if let Some(policy) = &self.agent_bft {
             let empty = validator_txns.is_empty() && payload.is_empty();
             policy.lock().finish(round, empty);
-            libra2_logger::info!("ABFT_PULL round={} stock_us={} selected_us={} empty={}",
-                round, self.quorum_store_poll_time.saturating_sub(proposal_delay).as_micros(),
-                max_poll_time.as_micros(), empty);
+            libra2_logger::info!(
+                "ABFT_PULL round={} stock_us={} selected_us={} empty={}",
+                round,
+                self.quorum_store_poll_time
+                    .saturating_sub(proposal_delay)
+                    .as_micros(),
+                max_poll_time.as_micros(),
+                empty
+            );
         }
 
         if !payload.is_direct()

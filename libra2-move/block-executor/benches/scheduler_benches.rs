@@ -6,8 +6,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Run this bencher via `cargo bench --features fuzzing`.
-use libra2_block_executor::combinatorial_tests::bencher::Bencher;
 use criterion::{criterion_group, criterion_main, Criterion};
+use libra2_block_executor::combinatorial_tests::bencher::Bencher;
 use proptest::prelude::*;
 
 //

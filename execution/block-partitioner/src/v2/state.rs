@@ -17,6 +17,7 @@ use crate::{
     },
     Sender,
 };
+use dashmap::DashMap;
 use libra2_types::{
     block_executor::partitioner::{
         CrossShardDependencies, RoundId, ShardId, ShardedTxnIndex, SubBlock,
@@ -25,7 +26,6 @@ use libra2_types::{
     state_store::state_key::StateKey,
     transaction::analyzed_transaction::{AnalyzedTransaction, StorageLocation},
 };
-use dashmap::DashMap;
 use rayon::{
     iter::{IntoParallelIterator, ParallelIterator},
     ThreadPool,

@@ -6,12 +6,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::transport::Transport;
+use futures::{future, stream::Stream};
 use libra2_memsocket::{MemoryListener, MemorySocket};
 use libra2_types::{
     network_address::{parse_memory, NetworkAddress, Protocol},
     PeerId,
 };
-use futures::{future, stream::Stream};
 use std::{
     io,
     pin::Pin,
@@ -105,13 +105,13 @@ impl Stream for Listener {
 #[cfg(test)]
 mod test {
     use crate::transport::{memory::MemoryTransport, Transport};
-    use libra2_types::PeerId;
     use futures::{
         executor::block_on,
         future::join,
         io::{AsyncReadExt, AsyncWriteExt},
         stream::StreamExt,
     };
+    use libra2_types::PeerId;
 
     #[test]
     fn simple_listen_and_dial() -> Result<(), ::std::io::Error> {

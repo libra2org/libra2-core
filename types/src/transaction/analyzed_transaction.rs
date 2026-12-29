@@ -13,7 +13,7 @@ use crate::{
         signature_verified_transaction::SignatureVerifiedTransaction, EntryFunction, Transaction,
         TransactionExecutableRef,
     },
-    Libra2CoinType, CoinType,
+    CoinType, Libra2CoinType,
 };
 use libra2_crypto::HashValue;
 pub use move_core_types::abi::{

@@ -62,6 +62,7 @@ impl Inventory {
             products: vec![],
         }
     }
+
     fn reserve(&mut self, lot: &Lot) -> Result<()> {
         let Lot(sheet, x, t, parts) = lot;
         ensure!(
@@ -107,12 +108,14 @@ impl Inventory {
         self.cutter |= 1 << t;
         Ok(())
     }
+
     fn cut(&mut self, lot: &Lot) {
         for p in &lot.3 {
             self.stock[lot.0 as usize] += p[2];
             self.wip.push(*p);
         }
     }
+
     fn accept(&mut self, id: u8, f: u8, width: u8) -> Result<Part> {
         let j = self
             .wip
@@ -249,6 +252,7 @@ impl Book {
             preference: 0,
         })
     }
+
     pub fn profile(&self) -> Result<Profile> {
         let mut raw = PREFIX.to_vec();
         raw.extend(encode(self)?);
@@ -262,11 +266,13 @@ impl Book {
             escrow: self.escrow,
         })
     }
+
     pub fn decode(p: &Profile) -> Result<Self> {
         let b: Self = serde_json::from_slice(p.raw.strip_prefix(PREFIX).context("profile")?)?;
         ensure!(b.profile()? == *p, "profile binding");
         Ok(b)
     }
+
     pub fn args(&self, r: &Packet) -> Result<Vec<Vec<u8>>> {
         let p = self.profile()?;
         Ok(vec![
@@ -278,6 +284,7 @@ impl Book {
             bcs::to_bytes(&p.escrow)?,
         ])
     }
+
     fn lock(&mut self, i: usize, value: u64) -> Result<u64> {
         ensure!(self.cash[i] >= value, "budget");
         let retained = value.min(self.retained[i]);
@@ -286,12 +293,14 @@ impl Book {
         self.escrow += value;
         Ok(retained)
     }
+
     fn pay(&mut self, i: usize, value: u64) -> Result<()> {
         self.escrow = self.escrow.checked_sub(value).context("escrow")?;
         self.cash[i] += value;
         self.retained[i] += value;
         Ok(())
     }
+
     pub fn next(&self, p: &Packet, now: u64) -> Result<Self> {
         let Packet(cmd, proofs) = p;
         let Command(network, rev, a, g, payer, until, action) = cmd;
@@ -317,13 +326,15 @@ impl Book {
             ensure!(network == &self.deployment, "deployment");
         }
         ensure!(admin || live(m), "credential");
-        let mut keys = vec![if admin {
-            self.issuer.as_str()
-        } else if matches!(action, Action::Finish(..) | Action::Cut(..)) {
-            &m.work
-        } else {
-            &m.buy
-        }];
+        let mut keys = vec![
+            if admin {
+                self.issuer.as_str()
+            } else if matches!(action, Action::Finish(..) | Action::Cut(..)) {
+                &m.work
+            } else {
+                &m.buy
+            },
+        ];
         let operation = hash("intent", cmd)?;
         match action {
             Action::Activate(id) => {

@@ -5,8 +5,8 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use futures::{executor::block_on, stream::StreamExt};
+use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use std::{
     io::{Cursor, Write},
     sync::atomic::{AtomicBool, AtomicUsize, Ordering},

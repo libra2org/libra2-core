@@ -13,6 +13,8 @@ use crate::{
     },
     node::{get_stake_pools, StakePoolType},
 };
+use async_trait::async_trait;
+use clap::Parser;
 use libra2_cached_packages::libra2_stdlib;
 use libra2_types::{
     account_address::{
@@ -20,8 +22,6 @@ use libra2_types::{
     },
     vesting::VestingAdminStore,
 };
-use async_trait::async_trait;
-use clap::Parser;
 
 /// Tool for manipulating stake and stake pools
 ///

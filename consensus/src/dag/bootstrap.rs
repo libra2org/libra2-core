@@ -38,6 +38,12 @@ use crate::{
     payload_manager::TPayloadManager,
     pipeline::{buffer_manager::OrderedBlocks, execution_client::TExecutionClient},
 };
+use async_trait::async_trait;
+use enum_dispatch::enum_dispatch;
+use futures_channel::{
+    mpsc::{UnboundedReceiver, UnboundedSender},
+    oneshot,
+};
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_channels::{
     libra2_channel::{self, Receiver},
@@ -57,12 +63,6 @@ use libra2_types::{
         ValidatorTxnConfig,
     },
     validator_signer::ValidatorSigner,
-};
-use async_trait::async_trait;
-use enum_dispatch::enum_dispatch;
-use futures_channel::{
-    mpsc::{UnboundedReceiver, UnboundedSender},
-    oneshot,
 };
 use std::{fmt, ops::Deref, sync::Arc, time::Duration};
 use tokio::{

@@ -10,8 +10,8 @@ use crate::{
     endpoints::{Libra2TapError, RejectionReason, RejectionReasonCode},
 };
 use anyhow::Result;
-use libra2_logger::info;
 use async_trait::async_trait;
+use libra2_logger::info;
 use poem::http::header::REFERER;
 
 pub struct RefererBlocklistChecker {

@@ -6,11 +6,11 @@
 
 use crate::counters::OBSERVATION_SECONDS;
 use anyhow::{anyhow, Result};
+use futures::{FutureExt, StreamExt};
 use libra2_channels::libra2_channel;
 use libra2_jwk_utils::{fetch_jwks_from_jwks_uri, fetch_jwks_uri_from_openid_config};
 use libra2_logger::{debug, info};
 use libra2_types::jwks::{jwk::JWK, Issuer};
-use futures::{FutureExt, StreamExt};
 use move_core_types::account_address::AccountAddress;
 use std::time::{Duration, Instant};
 use tokio::{sync::oneshot, task::JoinHandle, time::MissedTickBehavior};

@@ -7,12 +7,12 @@
 use crate::{
     transcript_aggregation::TranscriptAggregationState, types::DKGTranscriptRequest, DKGMessage,
 };
+use futures::future::AbortHandle;
+use futures_util::future::Abortable;
 use libra2_channels::libra2_channel::Sender;
 use libra2_logger::info;
 use libra2_reliable_broadcast::ReliableBroadcast;
 use libra2_types::{dkg::DKGTrait, epoch_state::EpochState};
-use futures::future::AbortHandle;
-use futures_util::future::Abortable;
 use move_core_types::account_address::AccountAddress;
 use std::{sync::Arc, time::Duration};
 use tokio_retry::strategy::ExponentialBackoff;

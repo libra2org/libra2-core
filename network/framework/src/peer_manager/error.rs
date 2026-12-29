@@ -8,8 +8,8 @@
 //! Errors that originate from the PeerManager module
 
 use crate::protocols::wire::messaging::v1 as wire;
-use libra2_types::{network_address::NetworkAddress, PeerId};
 use futures::channel::{mpsc, oneshot};
+use libra2_types::{network_address::NetworkAddress, PeerId};
 use thiserror::Error;
 
 #[derive(Debug, Error)]

@@ -4,11 +4,11 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 use anyhow::Result;
+use clap::{Parser, Subcommand};
 use libra2_backup_cli::{
     coordinators::backup::BackupCompactor, metadata::cache::MetadataCacheOpt,
     storage::DBToolStorageOpt, utils::ConcurrentDownloadsOpt,
 };
-use clap::{Parser, Subcommand};
 
 /// Support compacting and cleaning obsolete metadata files
 #[derive(Subcommand)]

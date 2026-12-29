@@ -6,6 +6,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
+use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
 use libra2_schemadb::{
     define_schema,
     iterator::SchemaIterator,
@@ -13,7 +14,6 @@ use libra2_schemadb::{
     DB,
 };
 use libra2_storage_interface::Libra2DbError;
-use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
 use rocksdb::{ColumnFamilyDescriptor, SliceTransform, DEFAULT_COLUMN_FAMILY_NAME};
 
 define_schema!(TestSchema, TestKey, TestValue, "TestCF");

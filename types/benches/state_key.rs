@@ -6,6 +6,9 @@
 
 #![allow(clippy::non_canonical_partial_ord_impl)]
 
+use criterion::{criterion_group, criterion_main, Criterion};
+use derivative::Derivative;
+use fxhash::FxHasher;
 use libra2_crypto::HashValue;
 use libra2_proptest_helpers::ValueGenerator;
 use libra2_types::{
@@ -13,9 +16,6 @@ use libra2_types::{
     account_config::AccountResource,
     state_store::state_key::{inner::StateKeyInner, registry::StateKeyRegistry, StateKey},
 };
-use criterion::{criterion_group, criterion_main, Criterion};
-use derivative::Derivative;
-use fxhash::FxHasher;
 use move_core_types::{
     account_address::AccountAddress, language_storage::StructTag, move_resource::MoveStructType,
 };

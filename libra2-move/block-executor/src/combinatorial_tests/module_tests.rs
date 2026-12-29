@@ -19,8 +19,8 @@ use crate::{
     task::ExecutorTask,
     txn_provider::default::DefaultTxnProvider,
 };
-use libra2_types::state_store::MockStateView;
 use fail::FailScenario;
+use libra2_types::state_store::MockStateView;
 use move_core_types::language_storage::ModuleId;
 use proptest::{collection::vec, prelude::*, strategy::ValueTree, test_runner::TestRunner};
 use test_case::test_matrix;

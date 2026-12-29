@@ -13,11 +13,11 @@ use crate::{
         get_current_version_in_state_merkle_db, get_state_kv_commit_progress,
     },
 };
+use claims::assert_le;
+use clap::Parser;
 use libra2_config::config::{RocksdbConfigs, StorageDirPaths};
 use libra2_schemadb::batch::SchemaBatch;
 use libra2_storage_interface::{db_ensure as ensure, Libra2DbError, Result};
-use claims::assert_le;
-use clap::Parser;
 use std::{fs, path::PathBuf, sync::Arc};
 
 #[derive(Parser)]

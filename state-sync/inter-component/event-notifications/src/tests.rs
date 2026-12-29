@@ -11,6 +11,8 @@ use crate::{
     DbBackedOnChainConfig, Error, EventNotificationListener, EventNotificationSender,
     EventSubscriptionService, ReconfigNotificationListener,
 };
+use claims::{assert_lt, assert_matches, assert_ok};
+use futures::{FutureExt, StreamExt};
 use libra2_db::Libra2DB;
 use libra2_executor_test_helpers::bootstrap_genesis;
 use libra2_infallible::RwLock;
@@ -25,8 +27,6 @@ use libra2_types::{
     transaction::{Transaction, Version, WriteSetPayload},
 };
 use libra2_vm::libra2_vm::Libra2VMBlockExecutor;
-use claims::{assert_lt, assert_matches, assert_ok};
-use futures::{FutureExt, StreamExt};
 use move_core_types::language_storage::TypeTag;
 use serde::{Deserialize, Serialize};
 use std::{convert::TryInto, str::FromStr, sync::Arc};

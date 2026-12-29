@@ -4,11 +4,11 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use futures::Stream;
 use libra2_protos::indexer::v1::{
     raw_data_server::{RawData, RawDataServer},
     GetTransactionsRequest, ProcessedRange, TransactionsResponse,
 };
-use futures::Stream;
 use std::{collections::HashMap, pin::Pin};
 use tokio::time::{timeout, Duration};
 use tokio_stream::wrappers::TcpListenerStream;

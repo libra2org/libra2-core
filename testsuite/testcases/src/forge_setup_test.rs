@@ -6,9 +6,9 @@
 
 use crate::generate_traffic;
 use anyhow::Context;
+use async_trait::async_trait;
 use libra2_config::config::OverrideNodeConfig;
 use libra2_forge::{NetworkContextSynchronizer, NetworkTest, Result, Test};
-use async_trait::async_trait;
 use log::info;
 use rand::{
     rngs::{OsRng, StdRng},

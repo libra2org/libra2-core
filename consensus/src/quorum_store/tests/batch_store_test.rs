@@ -9,6 +9,7 @@ use crate::quorum_store::{
     quorum_store_db::QuorumStoreDB,
     types::{PersistedValue, StorageMode},
 };
+use claims::{assert_err, assert_ok, assert_ok_eq};
 use libra2_consensus_types::proof_of_store::BatchInfo;
 use libra2_crypto::HashValue;
 use libra2_temppath::TempPath;
@@ -16,7 +17,6 @@ use libra2_types::{
     account_address::AccountAddress, quorum_store::BatchId, transaction::SignedTransaction,
     validator_verifier::random_validator_verifier,
 };
-use claims::{assert_err, assert_ok, assert_ok_eq};
 use once_cell::sync::Lazy;
 use std::sync::{
     atomic::{AtomicBool, AtomicUsize, Ordering},

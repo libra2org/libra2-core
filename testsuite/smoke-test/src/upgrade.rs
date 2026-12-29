@@ -11,7 +11,7 @@ use crate::{
 use libra2_crypto::ValidCryptoMaterialStringExt;
 use libra2_forge::Swarm;
 use libra2_gas_algebra::GasQuantity;
-use libra2_gas_schedule::{Libra2GasParameters, InitialGasSchedule, ToOnChainGasSchedule};
+use libra2_gas_schedule::{InitialGasSchedule, Libra2GasParameters, ToOnChainGasSchedule};
 use libra2_release_builder::{
     components::{
         feature_flags::{FeatureFlag, Features},

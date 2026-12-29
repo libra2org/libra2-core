@@ -25,6 +25,8 @@ use crate::{
     ProtocolId,
 };
 use anyhow::anyhow;
+use bytes::Bytes;
+use futures::{channel::oneshot, io::AsyncWriteExt, stream::StreamExt};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{PeerRole, MAX_INBOUND_CONNECTIONS},
@@ -36,8 +38,6 @@ use libra2_netcore::transport::{
 };
 use libra2_time_service::TimeService;
 use libra2_types::{network_address::NetworkAddress, PeerId};
-use bytes::Bytes;
-use futures::{channel::oneshot, io::AsyncWriteExt, stream::StreamExt};
 use std::error::Error;
 use tokio::runtime::Handle;
 use tokio_util::compat::{

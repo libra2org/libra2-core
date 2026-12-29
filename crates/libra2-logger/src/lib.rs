@@ -139,18 +139,19 @@
 
 pub mod prelude {
     pub use crate::{
+        debug, error, info,
         libra2_logger::FileWriter,
-        debug, error, info, sample,
+        sample,
         sample::{SampleRate, Sampling},
         security::SecurityEvent,
         spawn_named, trace, warn,
     };
 }
 
-pub mod libra2_logger;
 mod event;
 mod filter;
 mod kv;
+pub mod libra2_logger;
 mod logger;
 mod macros;
 mod metadata;
@@ -163,10 +164,10 @@ mod security;
 pub use crate::libra2_logger::{
     Libra2Data as Logger, Libra2DataBuilder, LoggerFilterUpdater, Writer, CHANNEL_SIZE,
 };
-pub use libra2_log_derive::Schema;
 pub use event::Event;
 pub use filter::{Filter, LevelFilter};
 pub use kv::{Key, KeyValue, Schema, Value, Visitor};
+pub use libra2_log_derive::Schema;
 pub use logger::flush;
 pub use metadata::{Level, Metadata};
 pub use security::SecurityEvent;

@@ -7,7 +7,6 @@
 #[macro_use]
 extern crate criterion;
 
-use libra2_crypto::{bls12381::DST_BLS_SIG_IN_G2_WITH_POP, test_utils::random_bytes};
 use blake2::{
     digest::{Update, VariableOutput},
     Blake2bVar,
@@ -18,6 +17,7 @@ use criterion::{
     Throughput,
 };
 use digest::Digest;
+use libra2_crypto::{bls12381::DST_BLS_SIG_IN_G2_WITH_POP, test_utils::random_bytes};
 use rand::thread_rng;
 use sha2::{Sha256, Sha512};
 use std::ptr::null;

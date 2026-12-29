@@ -13,16 +13,16 @@ use crate::{
     no_panic_println,
 };
 use anyhow::{anyhow, Context, Result};
-use libra2_localnet::{
-    health_checker::HealthChecker,
-    indexer_api::{post_metadata, HASURA_IMAGE, HASURA_METADATA},
-};
 use bollard::{
     container::{CreateContainerOptions, WaitContainerOptions},
     secret::{ContainerInspectResponse, HostConfig, PortBinding},
     Docker,
 };
 use futures::TryStreamExt;
+use libra2_localnet::{
+    health_checker::HealthChecker,
+    indexer_api::{post_metadata, HASURA_IMAGE, HASURA_METADATA},
+};
 use maplit::hashmap;
 use std::{future::Future, sync::Arc};
 use tokio::{sync::Mutex, try_join};

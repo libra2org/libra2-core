@@ -9,6 +9,7 @@ use crate::{
     metrics::{CONNECTED_INSTANCES, COUNTER, KNOWN_LATEST_VERSION, TIMER},
 };
 use anyhow::{bail, Result};
+use dashmap::DashMap;
 use libra2_indexer_grpc_utils::timestamp_now_proto;
 use libra2_protos::{
     indexer::v1::{
@@ -23,7 +24,6 @@ use libra2_protos::{
     },
     util::timestamp::Timestamp,
 };
-use dashmap::DashMap;
 use rand::{prelude::*, thread_rng};
 use std::{
     collections::{HashMap, VecDeque},

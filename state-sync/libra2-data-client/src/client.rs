@@ -22,8 +22,11 @@ use crate::{
     priority::PeerPriority,
     utils,
 };
+use arc_swap::ArcSwap;
+use async_trait::async_trait;
+use futures::{stream::FuturesUnordered, StreamExt};
 use libra2_config::{
-    config::{Libra2DataClientConfig, BaseConfig},
+    config::{BaseConfig, Libra2DataClientConfig},
     network_id::PeerNetworkId,
 };
 use libra2_id_generator::{IdGenerator, U64IdGenerator};
@@ -55,9 +58,6 @@ use libra2_types::{
     state_store::state_value::StateValueChunkWithProof,
     transaction::{TransactionListWithProofV2, TransactionOutputListWithProofV2, Version},
 };
-use arc_swap::ArcSwap;
-use async_trait::async_trait;
-use futures::{stream::FuturesUnordered, StreamExt};
 use maplit::hashset;
 use std::{
     cmp::min,

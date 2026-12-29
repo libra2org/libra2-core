@@ -12,8 +12,8 @@ use crate::{
     CryptoStorage, Error, GetResponse, InMemoryStorage, KVStorage, Namespaced, OnDiskStorage,
     PublicKeyResponse, VaultStorage,
 };
-use libra2_crypto::ed25519::{Ed25519PrivateKey, Ed25519PublicKey, Ed25519Signature};
 use enum_dispatch::enum_dispatch;
+use libra2_crypto::ed25519::{Ed25519PrivateKey, Ed25519PublicKey, Ed25519Signature};
 use serde::{de::DeserializeOwned, Serialize};
 
 /// This is a hack that allows us to convert from SecureBackend into a useable

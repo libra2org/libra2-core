@@ -18,9 +18,9 @@ mod tests;
 mod utils;
 
 use anyhow::Result;
+use clap::Parser;
 use libra2_db::db_debugger;
 use libra2_logger::info;
-use clap::Parser;
 
 #[derive(Parser)]
 #[clap(name = "Libra2 db tool", author, disable_version_flag = true)]

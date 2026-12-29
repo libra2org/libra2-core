@@ -14,9 +14,6 @@ use super::{
     RunLocalnet,
 };
 use anyhow::{anyhow, Context, Result};
-pub use libra2_localnet::indexer_api::{
-    make_hasura_metadata_request, post_metadata, HASURA_IMAGE, HASURA_METADATA,
-};
 use async_trait::async_trait;
 use bollard::{
     container::{Config, CreateContainerOptions, StartContainerOptions, WaitContainerOptions},
@@ -24,6 +21,9 @@ use bollard::{
 };
 use clap::Parser;
 use futures::TryStreamExt;
+pub use libra2_localnet::indexer_api::{
+    make_hasura_metadata_request, post_metadata, HASURA_IMAGE, HASURA_METADATA,
+};
 use maplit::{hashmap, hashset};
 use reqwest::Url;
 use std::{collections::HashSet, path::PathBuf, time::Duration};

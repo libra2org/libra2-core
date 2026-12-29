@@ -16,9 +16,9 @@ use crate::{
     schema::{coin_balances, current_coin_balances},
     util::standardize_address,
 };
-use libra2_api_types::WriteResource as APIWriteResource;
 use bigdecimal::BigDecimal;
 use field_count::FieldCount;
+use libra2_api_types::WriteResource as APIWriteResource;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

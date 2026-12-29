@@ -18,12 +18,12 @@
 
 use crate::schema::{ensure_slice_len_eq, TRANSACTION_AUXILIARY_DATA_CF_NAME};
 use anyhow::Result;
+use byteorder::{BigEndian, ReadBytesExt};
 use libra2_schemadb::{
     define_schema,
     schema::{KeyCodec, ValueCodec},
 };
 use libra2_types::transaction::{TransactionAuxiliaryData, Version};
-use byteorder::{BigEndian, ReadBytesExt};
 use std::mem::size_of;
 
 define_schema!(

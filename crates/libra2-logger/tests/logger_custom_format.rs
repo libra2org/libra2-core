@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use libra2_infallible::RwLock;
-use libra2_logger::{libra2_logger::Libra2Data, info, Writer};
+use libra2_logger::{info, libra2_logger::Libra2Data, Writer};
 use std::sync::Arc;
 
 #[derive(Default)]

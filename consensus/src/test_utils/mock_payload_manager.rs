@@ -9,6 +9,7 @@ use crate::{
     payload_client::{user::quorum_store_client::QuorumStoreClient, PayloadClient},
 };
 use anyhow::Result;
+use futures::channel::mpsc;
 use libra2_consensus_types::{
     block::block_test_utils::random_payload, common::Payload,
     payload_pull_params::PayloadPullParameters, request_response::GetPayloadCommand,
@@ -19,7 +20,6 @@ use libra2_types::{
     vm_status::StatusCode,
 };
 use libra2_validator_transaction_pool as vtxn_pool;
-use futures::channel::mpsc;
 use rand::Rng;
 
 #[allow(dead_code)]

@@ -16,10 +16,10 @@ pub use self::{
 use self::{fake::FakeFunderConfig, transfer::TransferFunderConfig};
 use crate::endpoints::Libra2TapError;
 use anyhow::{Context, Result};
-use libra2_sdk::types::{account_address::AccountAddress, transaction::SignedTransaction};
 use async_trait::async_trait;
 use enum_dispatch::enum_dispatch;
 pub use fake::FakeFunder;
+use libra2_sdk::types::{account_address::AccountAddress, transaction::SignedTransaction};
 pub use mint::MintFunder;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;

@@ -22,6 +22,9 @@ mod tests;
 
 use crate::utils::ensure_max_open_files_limit;
 use anyhow::{anyhow, Context};
+use clap::Parser;
+use futures::channel::{mpsc, oneshot};
+use hex::{FromHex, FromHexError};
 use libra2_admin_service::AdminService;
 use libra2_api::bootstrap as bootstrap_api;
 use libra2_build_info::build_information;
@@ -33,9 +36,6 @@ use libra2_state_sync_driver::driver_factory::StateSyncRuntimes;
 use libra2_types::{
     chain_id::ChainId, keyless::Groth16VerificationKey, on_chain_config::OnChainJWKConsensusConfig,
 };
-use clap::Parser;
-use futures::channel::{mpsc, oneshot};
-use hex::{FromHex, FromHexError};
 use rand::{rngs::StdRng, SeedableRng};
 use serde_json::Value;
 use std::{
@@ -718,7 +718,9 @@ pub fn setup_environment_and_start_node(
     libra2_consensus::agent_bft::configure_lab(
         chain_id.id(),
         &genesis_waypoint.to_string(),
-        std::env::var("LIBRA2_AGENTBFT_LAB_WAYPOINT").ok().as_deref(),
+        std::env::var("LIBRA2_AGENTBFT_LAB_WAYPOINT")
+            .ok()
+            .as_deref(),
     );
 
     // Start the telemetry service (as early as possible and before any blocking calls)

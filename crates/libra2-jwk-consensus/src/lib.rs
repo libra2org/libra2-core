@@ -10,6 +10,7 @@ use crate::{
     network_interface::JWKConsensusNetworkClient,
     types::JWKConsensusMsg,
 };
+use futures_channel::oneshot;
 use libra2_channels::libra2_channel;
 use libra2_config::config::SafetyRulesConfig;
 use libra2_event_notifications::{
@@ -21,7 +22,6 @@ use libra2_types::{
     jwks::{ObservedJWKs, ObservedJWKsUpdated, SupportedOIDCProviders},
 };
 use libra2_validator_transaction_pool::VTxnPoolState;
-use futures_channel::oneshot;
 use tokio::runtime::Runtime;
 
 #[allow(clippy::let_and_return)]
@@ -35,7 +35,8 @@ pub fn start_jwk_consensus_runtime(
     vtxn_pool_writer: VTxnPoolState,
 ) -> Runtime {
     let runtime = libra2_runtimes::spawn_named_runtime("jwk".into(), Some(4));
-    let (self_sender, self_receiver) = libra2_channels::new(1_024, &counters::PENDING_SELF_MESSAGES);
+    let (self_sender, self_receiver) =
+        libra2_channels::new(1_024, &counters::PENDING_SELF_MESSAGES);
     let jwk_consensus_network_client = JWKConsensusNetworkClient::new(network_client);
     let epoch_manager = EpochManager::new(
         my_addr,

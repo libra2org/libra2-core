@@ -10,6 +10,8 @@ use crate::{
     view::{LatestView, ViewState},
 };
 use ambassador::delegate_to_methods;
+#[cfg(test)]
+use fail::fail_point;
 use libra2_mvhashmap::types::TxnIndex;
 #[cfg(test)]
 use libra2_types::on_chain_config::CurrentTimeMicroseconds;
@@ -20,8 +22,6 @@ use libra2_types::{
     vm::modules::Libra2ModuleExtension,
 };
 use libra2_vm_types::module_and_script_storage::module_storage::Libra2ModuleStorage;
-#[cfg(test)]
-use fail::fail_point;
 use move_binary_format::{
     errors::{Location, PartialVMResult, VMResult},
     file_format::CompiledScript,

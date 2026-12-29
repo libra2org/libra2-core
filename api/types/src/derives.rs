@@ -26,8 +26,8 @@ use crate::{
     Address, AssetType, EntryFunctionId, HashValue, HexEncodedBytes, IdentifierWrapper,
     MoveModuleId, MoveStructTag, MoveType, StateKeyWrapper, U128, U256, U64,
 };
-use libra2_openapi::{impl_poem_parameter, impl_poem_type};
 use indoc::indoc;
+use libra2_openapi::{impl_poem_parameter, impl_poem_type};
 use serde_json::json;
 
 impl_poem_type!(

@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use diesel::RunQueryDsl;
 use libra2_cached_packages::libra2_stdlib::libra2_token_stdlib;
 use libra2_forge::{Libra2PublicInfo, Result, Swarm};
 use libra2_indexer::{
@@ -11,7 +12,6 @@ use libra2_indexer::{
     models::transactions::TransactionQuery,
 };
 use libra2_sdk::types::LocalAccount;
-use diesel::RunQueryDsl;
 use std::sync::Arc;
 
 pub fn wipe_database(conn: &mut PgPoolConnection) {

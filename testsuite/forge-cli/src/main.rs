@@ -8,10 +8,10 @@
 #![allow(clippy::field_reassign_with_default)]
 
 use anyhow::{bail, format_err, Context, Result};
-use libra2_forge::{config::ForgeConfig, Options, *};
-use libra2_logger::Level;
 use clap::{Parser, Subcommand};
 use futures::{future, FutureExt};
+use libra2_forge::{config::ForgeConfig, Options, *};
+use libra2_logger::Level;
 use rand::{rngs::ThreadRng, seq::SliceRandom, Rng};
 use serde_json::{json, Value};
 use std::{self, num::NonZeroUsize, process, time::Duration};

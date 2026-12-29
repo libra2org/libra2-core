@@ -12,8 +12,8 @@
 #[global_allocator]
 static ALLOC: jemallocator::Jemalloc = jemallocator::Jemalloc;
 
-use libra2::{move_tool, Tool};
 use clap::Parser;
+use libra2::{move_tool, Tool};
 use std::{process::exit, time::Duration};
 
 fn main() {

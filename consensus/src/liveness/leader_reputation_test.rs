@@ -14,6 +14,8 @@ use crate::liveness::{
     },
     proposer_election::{choose_index, ProposerElection},
 };
+use claims::assert_err;
+use itertools::Itertools;
 use libra2_bitvec::BitVec;
 use libra2_consensus_types::common::{Author, Round};
 use libra2_crypto::{bls12381, HashValue};
@@ -28,8 +30,6 @@ use libra2_types::{
     transaction::Version,
     validator_verifier::{ValidatorConsensusInfo, ValidatorVerifier},
 };
-use claims::assert_err;
-use itertools::Itertools;
 use move_core_types::{language_storage::TypeTag, move_resource::MoveStructType};
 use num_traits::Pow;
 use std::{collections::HashMap, sync::Arc};

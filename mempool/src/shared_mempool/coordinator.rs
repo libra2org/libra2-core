@@ -22,6 +22,11 @@ use crate::{
     },
     MempoolEventsReceiver, QuorumStoreRequest,
 };
+use futures::{
+    channel::mpsc,
+    stream::{select_all, FuturesUnordered},
+    FutureExt, StreamExt,
+};
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_config::network_id::{NetworkId, PeerNetworkId};
 use libra2_event_notifications::ReconfigNotificationListener;
@@ -41,11 +46,6 @@ use libra2_types::{
     PeerId,
 };
 use libra2_vm_validator::vm_validator::TransactionValidation;
-use futures::{
-    channel::mpsc,
-    stream::{select_all, FuturesUnordered},
-    FutureExt, StreamExt,
-};
 use std::{
     sync::{
         atomic::{AtomicU64, Ordering},

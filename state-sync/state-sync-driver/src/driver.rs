@@ -23,6 +23,7 @@ use crate::{
     utils,
     utils::{OutputFallbackHandler, PENDING_DATA_LOG_FREQ_SECS},
 };
+use futures::StreamExt;
 use libra2_config::config::{ConsensusObserverConfig, RoleType, StateSyncDriverConfig};
 use libra2_consensus_notifications::{
     ConsensusCommitNotification, ConsensusNotification, ConsensusSyncDurationNotification,
@@ -40,7 +41,6 @@ use libra2_storage_interface::DbReader;
 use libra2_storage_service_notifications::StorageServiceNotificationSender;
 use libra2_time_service::{TimeService, TimeServiceTrait};
 use libra2_types::{contract_event::ContractEvent, waypoint::Waypoint};
-use futures::StreamExt;
 use std::{sync::Arc, time::Instant};
 use tokio::{
     task::yield_now,

@@ -12,8 +12,8 @@ use crate::util::{
     standardize_address, truncate_str,
 };
 use anyhow::{Context, Result};
-use libra2_api_types::deserialize_from_string;
 use bigdecimal::BigDecimal;
+use libra2_api_types::deserialize_from_string;
 use serde::{Deserialize, Serialize};
 use std::fmt::{self, Formatter};
 

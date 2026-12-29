@@ -5,13 +5,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::DKGMessage;
+use bytes::Bytes;
 use libra2_config::network_id::{NetworkId, PeerNetworkId};
 use libra2_network::{
     application::{error::Error, interface::NetworkClientInterface},
     ProtocolId,
 };
 use libra2_types::PeerId;
-use bytes::Bytes;
 use std::{collections::HashMap, time::Duration};
 
 pub const RPC: &[ProtocolId] = &[

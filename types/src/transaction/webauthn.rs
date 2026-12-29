@@ -234,13 +234,13 @@ mod tests {
         },
     };
     use anyhow::anyhow;
+    use coset::CoseKey;
     use libra2_crypto::{
         secp256r1_ecdsa,
         secp256r1_ecdsa::{PrivateKey, PublicKey, Signature},
         signing_message, HashValue, PrivateKey as PrivateKeyTrait, Uniform,
         ValidCryptoMaterialStringExt,
     };
-    use coset::CoseKey;
     use move_core_types::account_address::AccountAddress;
     use p256::pkcs8::DecodePublicKey;
     use passkey_authenticator::{

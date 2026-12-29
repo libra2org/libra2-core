@@ -13,6 +13,7 @@ use crate::{
     priority::PeerPriority,
     tests::{mock::MockNetwork, utils},
 };
+use claims::{assert_err, assert_matches, assert_ok};
 use libra2_config::{
     config::{Libra2DataClientConfig, Libra2DataMultiFetchConfig},
     network_id::{NetworkId, PeerNetworkId},
@@ -24,7 +25,6 @@ use libra2_storage_service_types::{
     StorageServiceError,
 };
 use libra2_types::transaction::{TransactionListWithProof, TransactionListWithProofV2};
-use claims::{assert_err, assert_matches, assert_ok};
 use maplit::hashset;
 use rand::{rngs::OsRng, Rng};
 use std::{collections::HashSet, time::Duration};

@@ -7,7 +7,6 @@
 #[macro_use]
 extern crate criterion;
 
-use libra2_crypto::test_utils::random_bytes;
 use criterion::{measurement::Measurement, BenchmarkGroup, BenchmarkId, Criterion, Throughput};
 use curve25519_dalek::{
     constants::RISTRETTO_BASEPOINT_TABLE,
@@ -15,6 +14,7 @@ use curve25519_dalek::{
     scalar::Scalar,
     traits::{Identity, VartimeMultiscalarMul},
 };
+use libra2_crypto::test_utils::random_bytes;
 use rand::{distributions::Uniform, prelude::ThreadRng, thread_rng, Rng};
 use std::ops::{Add, Mul, Neg, Sub};
 

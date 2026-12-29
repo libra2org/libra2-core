@@ -23,10 +23,10 @@ use crate::{
     },
     schema,
 };
-use libra2_api_types::Transaction as APITransaction;
 use async_trait::async_trait;
 use diesel::{pg::upsert::excluded, result::Error, ExpressionMethods, PgConnection};
 use field_count::FieldCount;
+use libra2_api_types::Transaction as APITransaction;
 use std::{collections::HashMap, fmt::Debug};
 
 pub const NAME: &str = "stake_processor";

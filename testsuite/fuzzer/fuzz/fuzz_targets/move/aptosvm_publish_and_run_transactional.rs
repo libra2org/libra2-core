@@ -6,6 +6,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use libfuzzer_sys::{fuzz_target, Corpus};
 use libra2_language_e2e_tests::{account::Account, executor::FakeExecutor};
 use libra2_transaction_simulation::GENESIS_CHANGE_SET_HEAD;
 use libra2_types::{
@@ -19,7 +20,6 @@ use libra2_types::{
 };
 use libra2_vm::Libra2VM;
 use libra2_vm_environment::{prod_configs, prod_configs::LATEST_GAS_FEATURE_VERSION};
-use libfuzzer_sys::{fuzz_target, Corpus};
 use move_binary_format::{
     access::ModuleAccess,
     deserializer::DeserializerConfig,

@@ -52,7 +52,10 @@ pub struct GenesisInfo {
     framework: ReleaseBundle,
     /// The genesis transaction, once it's been generated
     genesis: Option<Transaction>,
-    profile: Option<(genesis_v2::Charter, libra2_types::account_address::AccountAddress)>,
+    profile: Option<(
+        genesis_v2::Charter,
+        libra2_types::account_address::AccountAddress,
+    )>,
 
     /// Whether to allow new validators to join the set after genesis
     pub allow_new_validators: bool,
@@ -143,36 +146,37 @@ impl GenesisInfo {
     fn generate_genesis_txn(&self) -> Transaction {
         Transaction::GenesisTransaction(libra2_types::transaction::WriteSetPayload::Direct(
             libra2_vm_genesis::encode_profile_change_set(
-            &self.root_key,
-            &self.validators,
-            &self.framework,
-            self.chain_id,
-            &libra2_vm_genesis::GenesisConfiguration {
-                allow_new_validators: self.allow_new_validators,
-                epoch_duration_secs: self.epoch_duration_secs,
-                is_test: true,
-                min_stake: self.min_stake,
-                min_voting_threshold: self.min_voting_threshold,
-                max_stake: self.max_stake,
-                recurring_lockup_duration_secs: self.recurring_lockup_duration_secs,
-                required_proposer_stake: self.required_proposer_stake,
-                rewards_apy_percentage: self.rewards_apy_percentage,
-                voting_duration_secs: self.voting_duration_secs,
-                voting_power_increase_limit: self.voting_power_increase_limit,
-                employee_vesting_start: 1663456089,
-                employee_vesting_period_duration: 5 * 60, // 5 minutes
-                initial_features_override: self.initial_features_override.clone(),
-                randomness_config_override: self.randomness_config_override.clone(),
-                jwk_consensus_config_override: self.jwk_consensus_config_override.clone(),
-                initial_jwks: self.initial_jwks.clone(),
-                keyless_groth16_vk: self.keyless_groth16_vk.clone(),
-                accounts: self.accounts.clone(),
-            },
-            &self.consensus_config,
-            &self.execution_config,
-            &self.gas_schedule,
-            self.profile.clone(),
-        )))
+                &self.root_key,
+                &self.validators,
+                &self.framework,
+                self.chain_id,
+                &libra2_vm_genesis::GenesisConfiguration {
+                    allow_new_validators: self.allow_new_validators,
+                    epoch_duration_secs: self.epoch_duration_secs,
+                    is_test: true,
+                    min_stake: self.min_stake,
+                    min_voting_threshold: self.min_voting_threshold,
+                    max_stake: self.max_stake,
+                    recurring_lockup_duration_secs: self.recurring_lockup_duration_secs,
+                    required_proposer_stake: self.required_proposer_stake,
+                    rewards_apy_percentage: self.rewards_apy_percentage,
+                    voting_duration_secs: self.voting_duration_secs,
+                    voting_power_increase_limit: self.voting_power_increase_limit,
+                    employee_vesting_start: 1663456089,
+                    employee_vesting_period_duration: 5 * 60, // 5 minutes
+                    initial_features_override: self.initial_features_override.clone(),
+                    randomness_config_override: self.randomness_config_override.clone(),
+                    jwk_consensus_config_override: self.jwk_consensus_config_override.clone(),
+                    initial_jwks: self.initial_jwks.clone(),
+                    keyless_groth16_vk: self.keyless_groth16_vk.clone(),
+                    accounts: self.accounts.clone(),
+                },
+                &self.consensus_config,
+                &self.execution_config,
+                &self.gas_schedule,
+                self.profile.clone(),
+            ),
+        ))
     }
 
     pub fn generate_waypoint(&mut self) -> anyhow::Result<Waypoint> {
@@ -189,6 +193,8 @@ impl GenesisInfo {
             None,
         )?;
         let db_rw = DbReaderWriter::new(libra2db);
-        libra2_executor::db_bootstrapper::generate_waypoint::<Libra2VMBlockExecutor>(&db_rw, genesis)
+        libra2_executor::db_bootstrapper::generate_waypoint::<Libra2VMBlockExecutor>(
+            &db_rw, genesis,
+        )
     }
 }

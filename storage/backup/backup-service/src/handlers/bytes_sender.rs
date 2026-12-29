@@ -6,9 +6,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::handlers::utils::THROUGHPUT_COUNTER;
+use bytes::{BufMut, Bytes, BytesMut};
 use libra2_metrics_core::IntCounterHelper;
 use libra2_storage_interface::{Libra2DbError, Result as DbResult};
-use bytes::{BufMut, Bytes, BytesMut};
 use serde::Serialize;
 
 type BoxError = Box<dyn std::error::Error + Send + Sync>;

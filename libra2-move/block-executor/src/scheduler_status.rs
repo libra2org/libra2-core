@@ -5,10 +5,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::scheduler_v2::ExecutionQueueManager;
+use crossbeam::utils::CachePadded;
 use libra2_infallible::Mutex;
 use libra2_mvhashmap::types::{Incarnation, TxnIndex};
 use libra2_types::error::{code_invariant_error, PanicError};
-use crossbeam::utils::CachePadded;
 use move_core_types::language_storage::ModuleId;
 use std::{
     cmp,

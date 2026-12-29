@@ -11,14 +11,6 @@ use crate::{
     zip_metadata, zip_metadata_str,
 };
 use anyhow::bail;
-use libra2_types::{
-    account_address::AccountAddress,
-    transaction::EntryABI,
-    vm::module_metadata::{
-        RuntimeModuleMetadataV1, LIBRA2_METADATA_KEY, LIBRA2_METADATA_KEY_V1,
-        METADATA_V1_MIN_FILE_FORMAT_VERSION,
-    },
-};
 use clap::Parser;
 use codespan_reporting::{
     diagnostic::Severity,
@@ -28,6 +20,14 @@ use itertools::Itertools;
 use legacy_move_compiler::{
     compiled_unit::{CompiledUnit, NamedCompiledModule},
     shared::NumericalAddress,
+};
+use libra2_types::{
+    account_address::AccountAddress,
+    transaction::EntryABI,
+    vm::module_metadata::{
+        RuntimeModuleMetadataV1, LIBRA2_METADATA_KEY, LIBRA2_METADATA_KEY_V1,
+        METADATA_V1_MIN_FILE_FORMAT_VERSION,
+    },
 };
 use move_binary_format::{file_format_common, file_format_common::VERSION_DEFAULT, CompiledModule};
 use move_command_line_common::files::MOVE_COMPILED_EXTENSION;

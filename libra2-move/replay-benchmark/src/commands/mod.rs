@@ -4,15 +4,15 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_logger::{Level, Logger};
-use libra2_move_debugger::libra2_debugger::Libra2Debugger;
-use libra2_push_metrics::MetricsPusher;
-use libra2_rest_client::{Libra2BaseUrl, Client};
 pub use benchmark::BenchmarkCommand;
 use clap::Parser;
 pub use diff::DiffCommand;
 pub use download::DownloadCommand;
 pub use initialize::InitializeCommand;
+use libra2_logger::{Level, Logger};
+use libra2_move_debugger::libra2_debugger::Libra2Debugger;
+use libra2_push_metrics::MetricsPusher;
+use libra2_rest_client::{Client, Libra2BaseUrl};
 use url::Url;
 
 mod benchmark;

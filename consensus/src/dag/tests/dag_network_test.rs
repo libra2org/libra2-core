@@ -10,15 +10,15 @@ use crate::dag::{
     DAGRpcResult,
 };
 use anyhow::{anyhow, bail};
+use async_trait::async_trait;
+use bytes::Bytes;
+use claims::{assert_err, assert_ok};
+use futures::StreamExt;
 use libra2_consensus_types::common::Author;
 use libra2_infallible::Mutex;
 use libra2_reliable_broadcast::RBNetworkSender;
 use libra2_time_service::{TimeService, TimeServiceTrait};
 use libra2_types::validator_verifier::random_validator_verifier;
-use async_trait::async_trait;
-use bytes::Bytes;
-use claims::{assert_err, assert_ok};
-use futures::StreamExt;
 use std::{collections::HashMap, sync::Arc, time::Duration};
 
 #[derive(Clone)]

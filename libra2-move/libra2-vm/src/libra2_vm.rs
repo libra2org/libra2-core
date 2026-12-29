@@ -32,6 +32,10 @@ use crate::{
     },
     VMBlockExecutor, VMValidator,
 };
+use ark_bn254::Bn254;
+use ark_groth16::PreparedVerifyingKey;
+use claims::assert_err;
+use fail::fail_point;
 use libra2_block_executor::{
     code_cache_global_manager::Libra2ModuleCacheManager,
     txn_commit_hook::NoOpTransactionCommitHook,
@@ -40,7 +44,7 @@ use libra2_block_executor::{
 use libra2_crypto::HashValue;
 use libra2_framework::natives::code::PublishRequest;
 use libra2_gas_algebra::{Gas, GasQuantity, NumBytes, Octa};
-use libra2_gas_meter::{Libra2GasMeter, GasAlgebra};
+use libra2_gas_meter::{GasAlgebra, Libra2GasMeter};
 use libra2_gas_schedule::{
     gas_feature_versions,
     gas_feature_versions::{RELEASE_V1_10, RELEASE_V1_27},
@@ -110,10 +114,6 @@ use libra2_vm_types::{
     },
     storage::{change_set_configs::ChangeSetConfigs, StorageGasParameters},
 };
-use ark_bn254::Bn254;
-use ark_groth16::PreparedVerifyingKey;
-use claims::assert_err;
-use fail::fail_point;
 use move_binary_format::{
     access::ModuleAccess,
     compatibility::Compatibility,
@@ -1714,7 +1714,10 @@ impl Libra2VM {
             };
             if call.module().address() != &AccountAddress::ONE
                 || !call.ty_args().is_empty()
-                || !matches!(transaction.authenticator_ref(), TransactionAuthenticator::Ed25519 { .. })
+                || !matches!(
+                    transaction.authenticator_ref(),
+                    TransactionAuthenticator::Ed25519 { .. }
+                )
                 || transaction.max_gas_amount() > 200_000
                 || transaction.gas_unit_price() > 100
             {
@@ -1724,8 +1727,14 @@ impl Libra2VM {
                 // Only explicitly initialized X deployments expose either entry.
                 // Keep the regular transaction prologue, Move checks and gas metering.
                 let tag = "0x1::agent_wallet::Mandate".parse().map_err(|_| denied())?;
-                let (resource, _) = session.resolver
-                    .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
+                let (resource, _) = session
+                    .resolver
+                    .get_resource_bytes_with_metadata_and_layout(
+                        &AccountAddress::ONE,
+                        &tag,
+                        &[],
+                        None,
+                    )
                     .map_err(|_| denied())?;
                 if resource.is_none()
                     || !matches!(call.function().as_str(), "settle" | "administer")
@@ -1735,10 +1744,15 @@ impl Libra2VM {
                     return Err(denied());
                 }
             } else {
-                if call.module().name().as_str() != "genesis_v2" || call.function().as_str() != "step" {
+                if call.module().name().as_str() != "genesis_v2"
+                    || call.function().as_str() != "step"
+                {
                     return Err(denied());
                 }
-                use genesis_v2::lab::{autonomy, enterprise, evidence, evolution, exchange, factory, operators, production};
+                use genesis_v2::lab::{
+                    autonomy, enterprise, evidence, evolution, exchange, factory, operators,
+                    production,
+                };
                 let sheet = profile.raw.starts_with(factory::PREFIX);
                 let joint = profile.raw.starts_with(production::PREFIX);
                 let continuous = profile.raw.starts_with(evolution::PREFIX);
@@ -1746,17 +1760,57 @@ impl Libra2VM {
                 let market = profile.raw.starts_with(exchange::PREFIX);
                 let verified = profile.raw.starts_with(evidence::PREFIX);
                 let independent = profile.raw.starts_with(operators::PREFIX);
-                if continuous || firm || market || verified || independent || joint || sheet || profile.raw.starts_with(autonomy::PREFIX) {
-                    let tag = "0x1::timestamp::CurrentTimeMicroseconds".parse().map_err(|_| denied())?;
-                    let (value, _) = session.resolver
-                        .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
+                if continuous
+                    || firm
+                    || market
+                    || verified
+                    || independent
+                    || joint
+                    || sheet
+                    || profile.raw.starts_with(autonomy::PREFIX)
+                {
+                    let tag = "0x1::timestamp::CurrentTimeMicroseconds"
+                        .parse()
                         .map_err(|_| denied())?;
-                    let now: u64 = bcs::from_bytes(&value.ok_or_else(denied)?).map_err(|_| denied())?;
-                    let validate = if continuous { evolution::validate } else if firm { enterprise::validate } else if market { exchange::validate } else if verified { evidence::validate } else if independent { operators::validate } else if joint { production::validate } else if sheet { factory::validate } else { autonomy::validate };
-                    validate(&profile, transaction.sender().into_bytes(), call.args(), now)
+                    let (value, _) = session
+                        .resolver
+                        .get_resource_bytes_with_metadata_and_layout(
+                            &AccountAddress::ONE,
+                            &tag,
+                            &[],
+                            None,
+                        )
                         .map_err(|_| denied())?;
+                    let now: u64 =
+                        bcs::from_bytes(&value.ok_or_else(denied)?).map_err(|_| denied())?;
+                    let validate = if continuous {
+                        evolution::validate
+                    } else if firm {
+                        enterprise::validate
+                    } else if market {
+                        exchange::validate
+                    } else if verified {
+                        evidence::validate
+                    } else if independent {
+                        operators::validate
+                    } else if joint {
+                        production::validate
+                    } else if sheet {
+                        factory::validate
+                    } else {
+                        autonomy::validate
+                    };
+                    validate(
+                        &profile,
+                        transaction.sender().into_bytes(),
+                        call.args(),
+                        now,
+                    )
+                    .map_err(|_| denied())?;
                 } else {
-                    profile.validate(transaction.sender().into_bytes(), call.args()).map_err(|_| denied())?;
+                    profile
+                        .validate(transaction.sender().into_bytes(), call.args())
+                        .map_err(|_| denied())?;
                 }
             }
         }
@@ -2961,12 +3015,15 @@ impl Libra2VMBlockExecutor {
         config: BlockExecutorConfig,
         transaction_slice_metadata: TransactionSliceMetadata,
     ) -> Result<BlockOutput<StateKey, TransactionOutput>, VMStatus> {
-        fail_point!("libra2_vm_block_executor::execute_block_with_config", |_| {
-            Err(VMStatus::error(
-                StatusCode::UNKNOWN_INVARIANT_VIOLATION_ERROR,
-                None,
-            ))
-        });
+        fail_point!(
+            "libra2_vm_block_executor::execute_block_with_config",
+            |_| {
+                Err(VMStatus::error(
+                    StatusCode::UNKNOWN_INVARIANT_VIOLATION_ERROR,
+                    None,
+                ))
+            }
+        );
 
         let log_context = AdapterLogSchema::new(state_view.id(), 0);
         let num_txns = txn_provider.num_txns();
@@ -3324,7 +3381,9 @@ pub(crate) fn should_create_account_resource(
     Ok(false)
 }
 
-fn genesis_profile(resolver: &impl Libra2MoveResolver) -> Result<Option<genesis_v2::Profile>, VMStatus> {
+fn genesis_profile(
+    resolver: &impl Libra2MoveResolver,
+) -> Result<Option<genesis_v2::Profile>, VMStatus> {
     let tag = move_core_types::language_storage::StructTag {
         address: AccountAddress::ONE,
         module: Identifier::new("genesis_v2").unwrap(),
@@ -3334,7 +3393,8 @@ fn genesis_profile(resolver: &impl Libra2MoveResolver) -> Result<Option<genesis_
     let (raw, _) = resolver
         .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
         .map_err(|e| e.finish(Location::Undefined).into_vm_status())?;
-    raw.map(|v| bcs::from_bytes(&v).map_err(|_| VMStatus::error(StatusCode::STORAGE_ERROR, None))).transpose()
+    raw.map(|v| bcs::from_bytes(&v).map_err(|_| VMStatus::error(StatusCode::STORAGE_ERROR, None)))
+        .transpose()
 }
 
 #[cfg(test)]

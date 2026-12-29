@@ -9,6 +9,8 @@ use crate::{
     optimistic_fetch::OptimisticFetchRequest, storage::StorageReaderInterface,
     subscription::SubscriptionStreamRequests,
 };
+use arc_swap::ArcSwap;
+use dashmap::DashMap;
 use libra2_config::network_id::PeerNetworkId;
 use libra2_metrics_core::HistogramVec;
 use libra2_storage_service_types::{
@@ -20,8 +22,6 @@ use libra2_storage_service_types::{
 };
 use libra2_time_service::TimeService;
 use libra2_types::ledger_info::LedgerInfoWithSignatures;
-use arc_swap::ArcSwap;
-use dashmap::DashMap;
 use mini_moka::sync::Cache;
 use once_cell::sync::Lazy;
 use std::{sync::Arc, time::Instant};

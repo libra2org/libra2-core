@@ -19,6 +19,7 @@ use crate::{
         ShardedStateKvSchemaBatch,
     },
 };
+use arr_macro::arr;
 use libra2_config::config::{RocksdbConfig, RocksdbConfigs, StorageDirPaths};
 use libra2_crypto::hash::CryptoHash;
 use libra2_experimental_runtimes::thread_manager::THREAD_MANAGER;
@@ -34,7 +35,6 @@ use libra2_types::{
     state_store::{state_key::StateKey, state_value::StateValue, NUM_STATE_SHARDS},
     transaction::Version,
 };
-use arr_macro::arr;
 use rayon::prelude::*;
 use std::{
     path::{Path, PathBuf},

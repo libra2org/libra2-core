@@ -6,8 +6,8 @@
 
 use super::database::{execute_with_better_error, execute_with_better_error_conn, ArcDbPool};
 use crate::{
-    libra2_indexer_transaction_stream::{utils::time::parse_timestamp, TransactionStreamConfig},
     common_steps::ProcessorStatusSaver,
+    libra2_indexer_transaction_stream::{utils::time::parse_timestamp, TransactionStreamConfig},
     postgres::{
         models::{
             ledger_info::LedgerInfo,

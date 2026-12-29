@@ -15,18 +15,18 @@ use crate::{
     },
 };
 use anyhow::bail;
-use libra2_consensus_types::proof_of_store::{BatchInfo, SignedBatchInfo};
-use libra2_crypto::{CryptoMaterialError, HashValue};
-use libra2_executor_types::{ExecutorError, ExecutorResult};
-use libra2_infallible::Mutex;
-use libra2_logger::prelude::*;
-use libra2_types::{transaction::SignedTransaction, validator_signer::ValidatorSigner, PeerId};
 use dashmap::{
     mapref::entry::Entry::{Occupied, Vacant},
     DashMap,
 };
 use fail::fail_point;
 use futures::{future::Shared, FutureExt};
+use libra2_consensus_types::proof_of_store::{BatchInfo, SignedBatchInfo};
+use libra2_crypto::{CryptoMaterialError, HashValue};
+use libra2_executor_types::{ExecutorError, ExecutorResult};
+use libra2_infallible::Mutex;
+use libra2_logger::prelude::*;
+use libra2_types::{transaction::SignedTransaction, validator_signer::ValidatorSigner, PeerId};
 use once_cell::sync::OnceCell;
 use std::{
     collections::{BTreeSet, HashMap},

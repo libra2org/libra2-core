@@ -11,6 +11,7 @@ use crate::{
     },
     Error,
 };
+use enum_dispatch::enum_dispatch;
 use libra2_config::{config::NodeConfig, network_id::PeerNetworkId};
 use libra2_infallible::RwLock;
 use libra2_network::application::metadata::PeerMetadata;
@@ -19,7 +20,6 @@ use libra2_peer_monitoring_service_types::{
     response::PeerMonitoringServiceResponse,
 };
 use libra2_time_service::TimeService;
-use enum_dispatch::enum_dispatch;
 use std::{fmt::Display, sync::Arc};
 
 /// A simple enum representing the different types of

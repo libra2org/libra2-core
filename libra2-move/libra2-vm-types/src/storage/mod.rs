@@ -7,12 +7,12 @@
 use crate::storage::{
     change_set_configs::ChangeSetConfigs, io_pricing::IoPricing, space_pricing::DiskSpacePricing,
 };
-use libra2_gas_schedule::{Libra2GasParameters, InitialGasSchedule, LATEST_GAS_FEATURE_VERSION};
+use bytes::Bytes;
+use libra2_gas_schedule::{InitialGasSchedule, Libra2GasParameters, LATEST_GAS_FEATURE_VERSION};
 use libra2_types::{
     on_chain_config::{ConfigStorage, Features},
     state_store::state_key::StateKey,
 };
-use bytes::Bytes;
 use std::fmt::Debug;
 
 pub mod change_set_configs;

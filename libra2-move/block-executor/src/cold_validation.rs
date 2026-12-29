@@ -5,10 +5,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{explicit_sync_wrapper::ExplicitSyncWrapper, scheduler_status::ExecutionStatuses};
+use crossbeam::utils::CachePadded;
 use libra2_infallible::Mutex;
 use libra2_mvhashmap::types::{Incarnation, TxnIndex};
 use libra2_types::error::{code_invariant_error, PanicError};
-use crossbeam::utils::CachePadded;
 use std::{
     collections::{BTreeMap, BTreeSet},
     sync::atomic::{AtomicU32, Ordering},

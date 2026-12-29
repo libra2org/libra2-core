@@ -28,6 +28,15 @@ use crate::{
     },
 };
 use anyhow::{anyhow, ensure, Result};
+use clap::Parser;
+use futures::{
+    future,
+    future::TryFutureExt,
+    stream,
+    stream::{Peekable, Stream, TryStreamExt},
+    StreamExt,
+};
+use itertools::{izip, Itertools};
 use libra2_db::backup::restore_handler::RestoreHandler;
 use libra2_executor::chunk_executor::ChunkExecutor;
 use libra2_executor_types::{ChunkExecutorTrait, TransactionReplayer, VerifyExecutionMode};
@@ -45,15 +54,6 @@ use libra2_types::{
     write_set::WriteSet,
 };
 use libra2_vm::{libra2_vm::Libra2VMBlockExecutor, Libra2VM};
-use clap::Parser;
-use futures::{
-    future,
-    future::TryFutureExt,
-    stream,
-    stream::{Peekable, Stream, TryStreamExt},
-    StreamExt,
-};
-use itertools::{izip, Itertools};
 use std::{
     cmp::{max, min},
     path::PathBuf,

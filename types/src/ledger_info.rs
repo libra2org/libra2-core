@@ -15,12 +15,12 @@ use crate::{
     transaction::Version,
     validator_verifier::{ValidatorVerifier, VerifyError},
 };
+use derivative::Derivative;
 use libra2_crypto::{
     bls12381,
     hash::{CryptoHash, HashValue},
 };
 use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
-use derivative::Derivative;
 #[cfg(any(test, feature = "fuzzing"))]
 use proptest_derive::Arbitrary;
 use serde::{Deserialize, Serialize};
@@ -553,8 +553,8 @@ use crate::aggregate_signature::{AggregateSignature, PartialSignatures};
 use crate::validator_verifier::generate_validator_verifier;
 #[cfg(any(test, feature = "fuzzing"))]
 use crate::validator_verifier::random_validator_verifier;
-use libra2_bitvec::BitVec;
 use itertools::Itertools;
+use libra2_bitvec::BitVec;
 #[cfg(any(test, feature = "fuzzing"))]
 use proptest::prelude::*;
 

@@ -11,12 +11,12 @@
 //! gas schedule in a human readable format.
 
 use anyhow::Result;
+use clap::Parser;
 use libra2_gas_schedule::{
-    Libra2GasParameters, InitialGasSchedule, ToOnChainGasSchedule, LATEST_GAS_FEATURE_VERSION,
+    InitialGasSchedule, Libra2GasParameters, ToOnChainGasSchedule, LATEST_GAS_FEATURE_VERSION,
 };
 use libra2_package_builder::PackageBuilder;
 use libra2_types::on_chain_config::GasScheduleV2;
-use clap::Parser;
 use move_core_types::account_address::AccountAddress;
 use move_model::{code_writer::CodeWriter, emit, emitln, model::Loc};
 use std::path::{Path, PathBuf};
@@ -136,7 +136,10 @@ pub fn generate_update_proposal(args: &GenArgs) -> Result<()> {
         &generate_script(&current_gas_schedule(feature_version))?,
     );
     // TODO: use relative path here
-    pack.add_local_dep("Libra2Framework", &libra2_framework_path().to_string_lossy());
+    pack.add_local_dep(
+        "Libra2Framework",
+        &libra2_framework_path().to_string_lossy(),
+    );
 
     pack.write_to_disk(args.output.as_deref().unwrap_or("./proposal"))?;
 

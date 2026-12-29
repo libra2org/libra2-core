@@ -19,6 +19,7 @@ use crate::{
         ExecutorShardCommand,
     },
 };
+use futures::{channel::oneshot, executor::block_on};
 use libra2_block_executor::{
     code_cache_global_manager::Libra2ModuleCacheManager, txn_provider::default::DefaultTxnProvider,
 };
@@ -37,7 +38,6 @@ use libra2_types::{
     },
 };
 use libra2_vm_logging::disable_speculative_logging;
-use futures::{channel::oneshot, executor::block_on};
 use move_core_types::vm_status::VMStatus;
 use std::sync::Arc;
 

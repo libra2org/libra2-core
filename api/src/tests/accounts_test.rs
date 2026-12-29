@@ -13,7 +13,7 @@ use libra2_sdk::types::LIBRA2_COIN_TYPE_STR;
 use libra2_types::{
     account_config::{primary_apt_store, ObjectCoreResource},
     transaction::{EntryFunction, TransactionPayload},
-    Libra2CoinType, CoinType,
+    CoinType, Libra2CoinType,
 };
 use move_core_types::{
     account_address::AccountAddress,
@@ -528,7 +528,9 @@ async fn test_get_core_account_data_not_found() {
     let resp = context.expect_status_code(200).get("/accounts/0xf").await;
     context.check_golden_output(resp);
     context
-        .disable_feature(libra2_types::on_chain_config::FeatureFlag::DEFAULT_ACCOUNT_RESOURCE as u64)
+        .disable_feature(
+            libra2_types::on_chain_config::FeatureFlag::DEFAULT_ACCOUNT_RESOURCE as u64,
+        )
         .await;
     context.expect_status_code(404).get("/accounts/0xf").await;
 }

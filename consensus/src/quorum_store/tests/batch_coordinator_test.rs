@@ -13,6 +13,7 @@ use crate::{
         quorum_store_db::MockQuorumStoreDB, types::Batch,
     },
 };
+use futures::FutureExt;
 use libra2_config::config::BatchTransactionFilterConfig;
 use libra2_consensus_types::common::Author;
 use libra2_crypto::{ed25519::Ed25519PrivateKey, PrivateKey, SigningKey, Uniform};
@@ -26,7 +27,6 @@ use libra2_types::{
     validator_verifier::ValidatorVerifier,
     PeerId,
 };
-use futures::FutureExt;
 use move_core_types::account_address::AccountAddress;
 use std::{collections::HashMap, sync::Arc, time::Duration};
 use tokio::{

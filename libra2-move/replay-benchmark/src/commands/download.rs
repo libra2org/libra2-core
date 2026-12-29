@@ -9,8 +9,8 @@ use crate::{
     workload::TransactionBlock,
 };
 use anyhow::{anyhow, bail};
-use libra2_types::transaction::{Transaction, Version};
 use clap::Parser;
+use libra2_types::transaction::{Transaction, Version};
 use std::path::PathBuf;
 use tokio::fs;
 

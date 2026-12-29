@@ -11,12 +11,12 @@ use crate::{
     priority::PeerPriority,
     tests::{mock::MockNetwork, utils, utils::NUM_SELECTION_ITERATIONS},
 };
+use claims::assert_matches;
 use libra2_config::{
     config::{Libra2DataClientConfig, Libra2DataPollerConfig},
     network_id::PeerNetworkId,
 };
 use libra2_storage_service_types::StorageServiceError;
-use claims::assert_matches;
 use maplit::hashset;
 use std::{
     cmp::Reverse,

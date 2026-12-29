@@ -16,6 +16,8 @@ use crate::{
     governance::CompileScriptFunction,
     CliCommand,
 };
+use async_trait::async_trait;
+use clap::Parser;
 use libra2_genesis::{
     config::{HostAndPort, Layout, OperatorConfiguration, OwnerConfiguration},
     keys::{generate_key_objects, PublicIdentity},
@@ -24,8 +26,6 @@ use libra2_types::{
     account_address::AccountAddress,
     transaction::{Script, Transaction, WriteSetPayload},
 };
-use async_trait::async_trait;
-use clap::Parser;
 use std::path::{Path, PathBuf};
 
 const PRIVATE_KEYS_FILE: &str = "private-keys.yaml";

@@ -5,13 +5,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{assert_success, assert_vm_status, tests::common, MoveHarness};
+use claims::assert_ok;
 use libra2_framework::{BuildOptions, BuiltPackage};
 use libra2_package_builder::PackageBuilder;
 use libra2_types::{
     account_address::AccountAddress, move_utils::MemberId, on_chain_config::FeatureFlag,
     transaction::ExecutionStatus,
 };
-use claims::assert_ok;
 use move_core_types::{language_storage::TypeTag, vm_status::StatusCode};
 use serde::{Deserialize, Serialize};
 use std::str::FromStr;

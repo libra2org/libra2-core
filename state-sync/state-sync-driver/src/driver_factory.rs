@@ -15,6 +15,10 @@ use crate::{
     },
     storage_synchronizer::StorageSynchronizer,
 };
+use futures::{
+    channel::{mpsc, mpsc::UnboundedSender},
+    executor::block_on,
+};
 use libra2_config::config::NodeConfig;
 use libra2_consensus_notifications::ConsensusNotificationListener;
 use libra2_data_client::client::Libra2DataClient;
@@ -27,10 +31,6 @@ use libra2_storage_interface::DbReaderWriter;
 use libra2_storage_service_notifications::StorageServiceNotificationSender;
 use libra2_time_service::TimeService;
 use libra2_types::waypoint::Waypoint;
-use futures::{
-    channel::{mpsc, mpsc::UnboundedSender},
-    executor::block_on,
-};
 use std::sync::Arc;
 use tokio::runtime::Runtime;
 

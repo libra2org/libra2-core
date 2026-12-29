@@ -24,6 +24,7 @@ use crate::{
     util::time_service::TimeService,
 };
 use anyhow::{bail, ensure, format_err, Context};
+use futures::executor::block_on;
 use libra2_bitvec::BitVec;
 use libra2_config::config::BlockTransactionFilterConfig;
 use libra2_consensus_types::{
@@ -42,7 +43,6 @@ use libra2_logger::prelude::*;
 use libra2_types::{
     ledger_info::LedgerInfoWithSignatures, proof::accumulator::InMemoryTransactionAccumulator,
 };
-use futures::executor::block_on;
 #[cfg(any(test, feature = "fuzzing"))]
 use std::collections::VecDeque;
 #[cfg(any(test, feature = "fuzzing"))]

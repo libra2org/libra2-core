@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::payload_manager::TPayloadManager;
+use async_trait::async_trait;
 use libra2_bitvec::BitVec;
 use libra2_config::config::BlockTransactionFilterConfig;
 use libra2_consensus_types::{
@@ -13,7 +14,6 @@ use libra2_consensus_types::{
 };
 use libra2_executor_types::*;
 use libra2_types::transaction::SignedTransaction;
-use async_trait::async_trait;
 
 /// A payload manager that directly returns the transactions in a block's payload.
 pub struct DirectMempoolPayloadManager {}

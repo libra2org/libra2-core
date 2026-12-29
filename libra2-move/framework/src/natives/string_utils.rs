@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use ark_std::iterable::Iterable;
 use libra2_gas_algebra::NumBytes;
 use libra2_gas_schedule::gas_params::natives::libra2_framework::*;
 use libra2_native_interface::{
@@ -11,7 +12,6 @@ use libra2_native_interface::{
     SafeNativeResult,
 };
 use libra2_types::on_chain_config::FeatureFlag;
-use ark_std::iterable::Iterable;
 use move_binary_format::errors::PartialVMError;
 use move_core_types::{
     account_address::AccountAddress,

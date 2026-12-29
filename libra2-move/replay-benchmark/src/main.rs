@@ -4,10 +4,10 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use clap::Parser;
 use libra2_replay_benchmark::commands::{
     BenchmarkCommand, DiffCommand, DownloadCommand, InitializeCommand,
 };
-use clap::Parser;
 
 #[derive(Parser)]
 #[command(about)]

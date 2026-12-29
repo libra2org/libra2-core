@@ -460,7 +460,10 @@ fn recompute_merge_base_metadata(
     }
 
     // Delete the libra2-core clone
-    debug!("Deleting libra2-core clone directory: {:?}", clone_directory);
+    debug!(
+        "Deleting libra2-core clone directory: {:?}",
+        clone_directory
+    );
     if let Err(error) = fs::remove_dir_all(clone_directory.clone()) {
         warn!(
             "Error deleting libra2-core clone directory: {:?}. Error: {:?}",

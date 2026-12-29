@@ -17,10 +17,10 @@ use crate::{
     schema::{collection_datas, current_collection_datas},
     util::standardize_address,
 };
-use libra2_api_types::WriteTableItem as APIWriteTableItem;
 use bigdecimal::BigDecimal;
 use diesel::{prelude::*, ExpressionMethods};
 use field_count::FieldCount;
+use libra2_api_types::WriteTableItem as APIWriteTableItem;
 use serde::{Deserialize, Serialize};
 
 pub const QUERY_RETRIES: u32 = 5;

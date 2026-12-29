@@ -10,6 +10,8 @@ use crate::{
     DataManager, IndexReader, PackageInfo, TxnIndex, LIBRA2_COMMONS,
 };
 use anyhow::Result;
+use clap::ValueEnum;
+use itertools::Itertools;
 use libra2_framework::LIBRA2_PACKAGES;
 use libra2_language_e2e_tests::executor::FakeExecutor;
 use libra2_transaction_simulation::{InMemoryStateStore, SimulationStateStore};
@@ -21,8 +23,6 @@ use libra2_types::{
     write_set::WriteSet,
 };
 use libra2_validator_interface::Libra2ValidatorInterface;
-use clap::ValueEnum;
-use itertools::Itertools;
 use move_binary_format::file_format_common::VERSION_6;
 use move_core_types::{account_address::AccountAddress, language_storage::ModuleId};
 use move_model::metadata::CompilerVersion;

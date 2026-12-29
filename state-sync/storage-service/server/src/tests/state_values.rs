@@ -9,6 +9,8 @@ use crate::tests::{
     mock::{MockClient, MockDatabaseReader},
     utils,
 };
+use bytes::Bytes;
+use claims::assert_matches;
 use libra2_config::config::StorageServiceConfig;
 use libra2_crypto::hash::HashValue;
 use libra2_storage_service_types::{
@@ -23,8 +25,6 @@ use libra2_types::{
         state_value::{StateValue, StateValueChunkWithProof},
     },
 };
-use bytes::Bytes;
-use claims::assert_matches;
 use mockall::{predicate::eq, Sequence};
 use rand::Rng;
 

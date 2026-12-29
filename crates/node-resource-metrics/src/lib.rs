@@ -5,13 +5,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::collectors::BasicNodeInfoCollector;
-use libra2_infallible::Mutex;
-use libra2_logger::warn;
 use cfg_if::cfg_if;
 use collectors::{
     CollectorLatencyCollector, CpuMetricsCollector, DiskMetricsCollector, LoadAvgCollector,
     MemoryMetricsCollector, NetworkMetricsCollector, ProcessMetricsCollector,
 };
+use libra2_infallible::Mutex;
+use libra2_logger::warn;
 use once_cell::sync::Lazy;
 use prometheus::core::Collector;
 use std::collections::BTreeMap;

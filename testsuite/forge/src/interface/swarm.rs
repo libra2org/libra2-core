@@ -6,16 +6,16 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{
-    Libra2PublicInfo, ChainInfo, FullNode, NodeExt, Result, SwarmChaos, Validator, Version,
+    ChainInfo, FullNode, Libra2PublicInfo, NodeExt, Result, SwarmChaos, Validator, Version,
 };
 use anyhow::{anyhow, bail};
+use futures::future::{join_all, try_join_all};
 use libra2_config::{
     config::{NodeConfig, OverrideNodeConfig},
     network_id::NetworkId,
 };
 use libra2_rest_client::Client as RestClient;
 use libra2_sdk::types::PeerId;
-use futures::future::{join_all, try_join_all};
 use log::info;
 use prometheus_http_query::response::{PromqlResult, Sample};
 use std::time::{Duration, Instant};

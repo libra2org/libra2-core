@@ -9,8 +9,8 @@ use crate::{
     token_workflow::TokenWorkflowKind,
     EntryPoints, OrderBookState,
 };
-use libra2_transaction_generator_lib::{TransactionType, WorkflowProgress};
 use clap::{Parser, ValueEnum};
+use libra2_transaction_generator_lib::{TransactionType, WorkflowProgress};
 use serde::{Deserialize, Serialize};
 
 /// Utility class for specifying transaction type with predefined configurations through CLI

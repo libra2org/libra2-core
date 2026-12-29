@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
-use libra2_node_checker_lib::{configuration, server};
 use clap::{Parser, Subcommand};
+use libra2_node_checker_lib::{configuration, server};
 
 #[derive(Clone, Debug, Subcommand)]
 pub enum Command {

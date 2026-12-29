@@ -16,6 +16,8 @@ use crate::{
     middleware::middleware_log,
 };
 use anyhow::{anyhow, Context, Result};
+use clap::Parser;
+use futures::{channel::oneshot::Sender as OneShotSender, lock::Mutex};
 use libra2_config::keys::ConfigKey;
 use libra2_faucet_metrics_server::{run_metrics_server, MetricsServerConfig};
 use libra2_logger::info;
@@ -23,8 +25,6 @@ use libra2_sdk::{
     crypto::ed25519::Ed25519PrivateKey,
     types::{account_config::libra2_test_root_address, chain_id::ChainId},
 };
-use clap::Parser;
-use futures::{channel::oneshot::Sender as OneShotSender, lock::Mutex};
 use poem::{http::Method, listener::TcpAcceptor, middleware::Cors, EndpointExt, Route, Server};
 use reqwest::Url;
 use serde::{Deserialize, Serialize};
@@ -383,7 +383,7 @@ mod test {
     use super::*;
     use crate::{
         endpoints::{
-            Libra2TapError, Libra2TapErrorCode, FundRequest, FundResponse, RejectionReasonCode,
+            FundRequest, FundResponse, Libra2TapError, Libra2TapErrorCode, RejectionReasonCode,
         },
         helpers::get_current_time_secs,
     };

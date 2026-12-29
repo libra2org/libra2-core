@@ -30,6 +30,7 @@ impl Rig {
         rig.b = rig.apply(0, Action::Activate(dep), &[0, 2, 4], 1).unwrap();
         rig
     }
+
     fn packet(&self, i: u8, action: Action, ids: &[usize]) -> Packet {
         let net = if let Action::Activate(d) = &action {
             d.clone()
@@ -51,6 +52,7 @@ impl Rig {
             .collect();
         Packet(cmd, sigs)
     }
+
     fn apply(&self, i: u8, a: Action, ids: &[usize], t: u64) -> anyhow::Result<Book> {
         self.b.next(&self.packet(i, a, ids), t)
     }

@@ -21,6 +21,9 @@ use crate::{
     util::is_vtxn_expected,
 };
 use anyhow::{bail, ensure, Context};
+use async_trait::async_trait;
+use claims::assert_some;
+use dashmap::DashSet;
 use libra2_config::config::DagPayloadConfig;
 use libra2_consensus_types::common::{Author, Round};
 use libra2_infallible::Mutex;
@@ -31,9 +34,6 @@ use libra2_types::{
     validator_signer::ValidatorSigner,
     validator_txn::ValidatorTransaction,
 };
-use async_trait::async_trait;
-use claims::assert_some;
-use dashmap::DashSet;
 use std::{collections::BTreeMap, mem, sync::Arc};
 
 pub(crate) struct NodeBroadcastHandler {

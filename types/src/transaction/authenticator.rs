@@ -375,7 +375,8 @@ impl TransactionAuthenticator {
                         .iter()
                         .map(|sig| AnySignature::ed25519(sig.clone()))
                         .collect();
-                    let signatures_bitmap = libra2_bitvec::BitVec::from(signature.bitmap().to_vec());
+                    let signatures_bitmap =
+                        libra2_bitvec::BitVec::from(signature.bitmap().to_vec());
                     let authenticator = MultiKeyAuthenticator {
                         public_keys,
                         signatures,
@@ -1472,13 +1473,13 @@ mod tests {
         },
         transaction::{webauthn::AssertionSignature, SignedTransaction},
     };
+    use hex::FromHex;
     use libra2_crypto::{
         ed25519::Ed25519PrivateKey,
         secp256k1_ecdsa,
         secp256r1_ecdsa::{PublicKey, Signature},
         PrivateKey, SigningKey, Uniform,
     };
-    use hex::FromHex;
 
     #[test]
     fn test_from_str_should_not_panic_by_given_empty_string() {

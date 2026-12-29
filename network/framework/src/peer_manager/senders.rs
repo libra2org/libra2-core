@@ -14,10 +14,10 @@ use crate::{
     },
     ProtocolId,
 };
-use libra2_channels::{self, libra2_channel};
-use libra2_types::{network_address::NetworkAddress, PeerId};
 use bytes::Bytes;
 use futures::channel::oneshot;
+use libra2_channels::{self, libra2_channel};
+use libra2_types::{network_address::NetworkAddress, PeerId};
 use std::time::Duration;
 
 /// Convenience wrapper which makes it easy to issue communication requests and await the responses

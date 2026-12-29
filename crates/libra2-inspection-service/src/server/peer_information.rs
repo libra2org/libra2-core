@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::server::utils::CONTENT_TYPE_TEXT;
+use hyper::{Body, StatusCode};
 use libra2_config::{
     config::NodeConfig,
     network_id::{NetworkId, PeerNetworkId},
@@ -13,7 +14,6 @@ use libra2_data_client::{
     client::Libra2DataClient, interface::Libra2DataClientInterface, peer_states,
 };
 use libra2_network::application::storage::PeersAndMetadata;
-use hyper::{Body, StatusCode};
 use std::{collections::BTreeMap, ops::Deref, sync::Arc};
 
 // The message to display when the peer information endpoint is disabled

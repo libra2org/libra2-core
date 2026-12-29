@@ -5,10 +5,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::utils::random::random_scalar;
-use libra2_crypto::Uniform;
-use libra2_crypto_derive::{SilentDebug, SilentDisplay};
 use blstrs::Scalar;
 use ff::Field;
+use libra2_crypto::Uniform;
+use libra2_crypto_derive::{SilentDebug, SilentDisplay};
 use num_traits::Zero;
 use rand_core::{CryptoRng, RngCore};
 use std::ops::{Add, AddAssign};

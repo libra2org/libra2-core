@@ -13,6 +13,7 @@ use crate::consensus_observer::{
         },
     },
 };
+use futures::StreamExt;
 use libra2_channels::{
     libra2_channel,
     libra2_channel::{Receiver, Sender},
@@ -20,7 +21,6 @@ use libra2_channels::{
 };
 use libra2_config::{config::ConsensusObserverConfig, network_id::PeerNetworkId};
 use libra2_logger::{error, info, warn};
-use futures::StreamExt;
 
 /// A simple struct that holds a message to be sent to the consensus observer
 pub struct ConsensusObserverNetworkMessage {
@@ -248,6 +248,7 @@ mod test {
             ConsensusObserverDirectSend, ConsensusObserverMessage, ConsensusObserverRequest,
         },
     };
+    use futures::{FutureExt, StreamExt};
     use libra2_channels::{libra2_channel, libra2_channel::Receiver, message_queues::QueueStyle};
     use libra2_config::{
         config::ConsensusObserverConfig,
@@ -277,7 +278,6 @@ mod test {
         ledger_info::{LedgerInfo, LedgerInfoWithSignatures},
         PeerId,
     };
-    use futures::{FutureExt, StreamExt};
     use std::{collections::HashMap, hash::Hash, sync::Arc, time::Duration};
     use tokio::time::timeout;
 

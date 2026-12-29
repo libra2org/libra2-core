@@ -216,6 +216,7 @@ impl Book {
             preference: 0,
         })
     }
+
     pub fn profile(&self) -> Result<Profile> {
         let mut raw = PREFIX.to_vec();
         raw.extend(encode(self)?);
@@ -229,11 +230,13 @@ impl Book {
             escrow: self.escrow,
         })
     }
+
     pub fn decode(p: &Profile) -> Result<Self> {
         let b: Self = serde_json::from_slice(p.raw.strip_prefix(PREFIX).context("profile")?)?;
         ensure!(b.profile()? == *p, "profile binding");
         Ok(b)
     }
+
     pub fn args(&self, r: &Packet) -> Result<Vec<Vec<u8>>> {
         let p = self.profile()?;
         Ok(vec![
@@ -245,6 +248,7 @@ impl Book {
             bcs::to_bytes(&p.escrow)?,
         ])
     }
+
     pub fn next(&self, p: &Packet, now: u64) -> Result<Self> {
         let Packet(cmd, proofs) = p;
         let Command(network, rev, a, g, payer, until, action) = cmd;
@@ -270,13 +274,15 @@ impl Book {
             ensure!(network == &self.deployment, "deployment");
         }
         ensure!(admin || live(m), "credential");
-        let mut keys = vec![if admin {
-            self.issuer.as_str()
-        } else if matches!(action, Action::Deliver(..)) {
-            &m.work
-        } else {
-            &m.buy
-        }];
+        let mut keys = vec![
+            if admin {
+                self.issuer.as_str()
+            } else if matches!(action, Action::Deliver(..)) {
+                &m.work
+            } else {
+                &m.buy
+            },
+        ];
         let operation = hash("intent", cmd)?;
         match action {
             Action::Activate(id) => {

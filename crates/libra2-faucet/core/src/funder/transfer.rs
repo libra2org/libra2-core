@@ -16,10 +16,11 @@ use crate::{
     middleware::TRANSFER_FUNDER_ACCOUNT_BALANCE,
 };
 use anyhow::{Context, Result};
+use async_trait::async_trait;
 use libra2_logger::info;
 use libra2_sdk::{
     crypto::{ed25519::Ed25519PrivateKey, PrivateKey},
-    rest_client::{Libra2BaseUrl, Client},
+    rest_client::{Client, Libra2BaseUrl},
     transaction_builder::{libra2_stdlib, TransactionFactory},
     types::{
         account_address::AccountAddress,
@@ -28,7 +29,6 @@ use libra2_sdk::{
         LocalAccount,
     },
 };
-use async_trait::async_trait;
 use reqwest::Url;
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, str::FromStr, time::Duration};

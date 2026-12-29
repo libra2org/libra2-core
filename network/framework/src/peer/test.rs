@@ -27,13 +27,6 @@ use crate::{
     transport::{Connection, ConnectionId, ConnectionMetadata},
     ProtocolId,
 };
-use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
-use libra2_config::{config::PeerRole, network_id::NetworkContext};
-use libra2_logger::info;
-use libra2_memsocket::MemorySocket;
-use libra2_netcore::transport::ConnectionOrigin;
-use libra2_time_service::{MockTimeService, TimeService};
-use libra2_types::{network_address::NetworkAddress, PeerId};
 use bytes::Bytes;
 use futures::{
     channel::oneshot,
@@ -42,6 +35,13 @@ use futures::{
     stream::{StreamExt, TryStreamExt},
     SinkExt,
 };
+use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
+use libra2_config::{config::PeerRole, network_id::NetworkContext};
+use libra2_logger::info;
+use libra2_memsocket::MemorySocket;
+use libra2_netcore::transport::ConnectionOrigin;
+use libra2_time_service::{MockTimeService, TimeService};
+use libra2_types::{network_address::NetworkAddress, PeerId};
 use std::{
     collections::{HashMap, HashSet},
     str::FromStr,

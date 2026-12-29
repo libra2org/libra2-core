@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::models::property_map::{PropertyMap, TokenObjectPropertyMap};
-use libra2_api_types::Address;
 use bigdecimal::{BigDecimal, Signed, ToPrimitive, Zero};
+use libra2_api_types::Address;
 use serde::{Deserialize, Deserializer};
 use serde_json::Value;
 use sha2::Digest;

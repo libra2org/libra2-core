@@ -29,8 +29,8 @@ use crate::{
     ValidCryptoMaterialStringExt,
 };
 use anyhow::{anyhow, Result};
-use libra2_crypto_derive::{DeserializeKey, SerializeKey};
 use blst::BLST_ERROR;
+use libra2_crypto_derive::{DeserializeKey, SerializeKey};
 use serde::Serialize;
 use std::{convert::TryFrom, fmt};
 

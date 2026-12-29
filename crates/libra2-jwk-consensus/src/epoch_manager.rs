@@ -14,6 +14,8 @@ use crate::{
     TConsensusManager,
 };
 use anyhow::{anyhow, Result};
+use futures::StreamExt;
+use futures_channel::oneshot;
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::config::SafetyRulesConfig;
@@ -37,8 +39,6 @@ use libra2_types::{
     },
 };
 use libra2_validator_transaction_pool::VTxnPoolState;
-use futures::StreamExt;
-use futures_channel::oneshot;
 use std::{sync::Arc, time::Duration};
 use tokio_retry::strategy::ExponentialBackoff;
 

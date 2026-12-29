@@ -33,7 +33,7 @@
 // TODO: https://github.com/libra2org/libra2-core/issues/2279
 
 use super::{accept_type::AcceptType, bcs_payload::Bcs};
-use libra2_api_types::{Address, Libra2Error, Libra2ErrorCode, HashValue, LedgerInfo};
+use libra2_api_types::{Address, HashValue, LedgerInfo, Libra2Error, Libra2ErrorCode};
 use move_core_types::{
     identifier::{IdentStr, Identifier},
     language_storage::StructTag,

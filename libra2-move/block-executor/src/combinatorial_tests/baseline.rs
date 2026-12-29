@@ -19,6 +19,8 @@ use crate::{
         serialize_from_delayed_field_u128,
     },
 };
+use bytes::Bytes;
+use claims::{assert_gt, assert_matches, assert_none, assert_some, assert_some_eq};
 use libra2_aggregator::delta_change_set::{serialize, DeltaOp};
 use libra2_mvhashmap::types::TxnIndex;
 use libra2_types::{
@@ -29,8 +31,6 @@ use libra2_vm_types::{
     module_write_set::ModuleWrite, resolver::ResourceGroupSize,
     resource_group_adapter::group_size_as_sum,
 };
-use bytes::Bytes;
-use claims::{assert_gt, assert_matches, assert_none, assert_some, assert_some_eq};
 use move_core_types::language_storage::ModuleId;
 use move_vm_types::delayed_values::delayed_field_id::DelayedFieldID;
 use std::{

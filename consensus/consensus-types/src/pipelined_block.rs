@@ -15,6 +15,8 @@ use crate::{
     wrapped_ledger_info::WrappedLedgerInfo,
 };
 use anyhow::Error;
+use derivative::Derivative;
+use futures::future::{join5, BoxFuture, Shared};
 use libra2_crypto::hash::{HashValue, ACCUMULATOR_PLACEHOLDER_HASH};
 use libra2_executor_types::{
     state_compute_result::StateComputeResult, ExecutorError, ExecutorResult,
@@ -32,8 +34,6 @@ use libra2_types::{
     },
     validator_txn::ValidatorTransaction,
 };
-use derivative::Derivative;
-use futures::future::{join5, BoxFuture, Shared};
 use once_cell::sync::OnceCell;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::{

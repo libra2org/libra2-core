@@ -17,7 +17,7 @@ use crate::{
 };
 use anyhow::Context as AnyhowContext;
 use libra2_api_types::{
-    verify_module_identifier, Address, Libra2ErrorCode, AsConverter, IdentifierWrapper,
+    verify_module_identifier, Address, AsConverter, IdentifierWrapper, Libra2ErrorCode,
     MoveModuleBytecode, MoveResource, MoveStructTag, MoveValue, RawStateValueRequest,
     RawTableItemRequest, TableItemRequest, VerifyInput, VerifyInputWithRecursion, U64,
 };

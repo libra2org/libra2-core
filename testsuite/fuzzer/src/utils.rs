@@ -12,15 +12,15 @@ pub mod cli {
         Authenticator, ExecVariant, FundAmount, RunnableState, RunnableStateWithOperations,
         UserAccount,
     };
+    // Import traits for their methods
+    use arbitrary::Arbitrary;
+    use base64::{engine::general_purpose::STANDARD, Engine as _};
+    use dearbitrary::Dearbitrary;
     use libra2_framework::{BuildOptions, BuiltPackage};
     use libra2_types::{
         account_address::AccountAddress,
         transaction::{EntryFunction, Script, TransactionPayload},
     };
-    // Import traits for their methods
-    use arbitrary::Arbitrary;
-    use base64::{engine::general_purpose::STANDARD, Engine as _};
-    use dearbitrary::Dearbitrary;
     use move_binary_format::{
         access::ModuleAccess,
         file_format::{CompiledModule, CompiledScript, FunctionDefinitionIndex, SignatureToken},

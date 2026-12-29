@@ -11,16 +11,17 @@ use crate::{
     account::{Account, AccountData},
     golden_outputs::GoldenOutputs,
 };
+use bytes::Bytes;
 use libra2_abstract_gas_usage::CalibrationAlgebra;
 use libra2_bitvec::BitVec;
 use libra2_block_executor::{
-    code_cache_global_manager::Libra2ModuleCacheManager, txn_commit_hook::NoOpTransactionCommitHook,
-    txn_provider::default::DefaultTxnProvider,
+    code_cache_global_manager::Libra2ModuleCacheManager,
+    txn_commit_hook::NoOpTransactionCommitHook, txn_provider::default::DefaultTxnProvider,
 };
 use libra2_crypto::HashValue;
 use libra2_framework::ReleaseBundle;
 use libra2_gas_algebra::DynamicExpression;
-use libra2_gas_meter::{Libra2GasMeter, GasAlgebra, StandardGasAlgebra, StandardGasMeter};
+use libra2_gas_meter::{GasAlgebra, Libra2GasMeter, StandardGasAlgebra, StandardGasMeter};
 use libra2_gas_profiling::{GasProfiler, TransactionGasLog};
 use libra2_keygen::KeyGen;
 use libra2_rest_client::Libra2BaseUrl;
@@ -46,7 +47,7 @@ use libra2_types::{
     contract_event::ContractEvent,
     move_utils::MemberId,
     on_chain_config::{
-        Libra2Version, CurrentTimeMicroseconds, FeatureFlag, Features, OnChainConfig, ValidatorSet,
+        CurrentTimeMicroseconds, FeatureFlag, Features, Libra2Version, OnChainConfig, ValidatorSet,
     },
     state_store::{state_key::StateKey, state_value::StateValue, StateView, TStateView},
     transaction::{
@@ -58,7 +59,7 @@ use libra2_types::{
     },
     vm_status::VMStatus,
     write_set::{WriteOp, WriteSet, WriteSetMut},
-    Libra2CoinType, CoinType,
+    CoinType, Libra2CoinType,
 };
 use libra2_validator_interface::{DebuggerStateView, RestDebuggerInterface};
 use libra2_vm::{
@@ -77,7 +78,6 @@ use libra2_vm_types::{
     resolver::NoopBlockSynchronizationKillSwitch,
     storage::change_set_configs::ChangeSetConfigs,
 };
-use bytes::Bytes;
 use move_core_types::{
     account_address::AccountAddress,
     identifier::Identifier,

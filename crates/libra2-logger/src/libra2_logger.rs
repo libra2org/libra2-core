@@ -21,10 +21,10 @@ use crate::{
     Event, Filter, Key, Level, LevelFilter, Metadata, ERROR_LOG_COUNT, INFO_LOG_COUNT,
     WARN_LOG_COUNT,
 };
-use libra2_infallible::RwLock;
 use backtrace::Backtrace;
 use chrono::{SecondsFormat, Utc};
 use futures::channel;
+use libra2_infallible::RwLock;
 use once_cell::sync::Lazy;
 use serde::{ser::SerializeStruct, Serialize, Serializer};
 use std::{
@@ -829,11 +829,11 @@ impl LoggerFilterUpdater {
 mod tests {
     use super::{text_format, Libra2Data, LogEntry};
     use crate::{
-        libra2_logger::{json_format, TruncatedLogString, RUST_LOG_TELEMETRY},
         debug, error, info,
+        libra2_logger::{json_format, TruncatedLogString, RUST_LOG_TELEMETRY},
         logger::Logger,
         telemetry_log_writer::TelemetryLog,
-        trace, warn, Libra2DataBuilder, Event, Key, KeyValue, Level, LoggerFilterUpdater, Metadata,
+        trace, warn, Event, Key, KeyValue, Level, Libra2DataBuilder, LoggerFilterUpdater, Metadata,
         Schema, Value, Visitor, Writer,
     };
     use chrono::{DateTime, Utc};

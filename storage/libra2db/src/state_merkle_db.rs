@@ -17,6 +17,7 @@ use crate::{
     utils::truncation_helper::{get_state_merkle_commit_progress, truncate_state_merkle_db_shards},
     versioned_node_cache::VersionedNodeCache,
 };
+use arr_macro::arr;
 use libra2_config::config::{RocksdbConfig, RocksdbConfigs, StorageDirPaths};
 use libra2_crypto::HashValue;
 use libra2_experimental_runtimes::thread_manager::THREAD_MANAGER;
@@ -39,7 +40,6 @@ use libra2_types::{
     state_store::{state_key::StateKey, NUM_STATE_SHARDS},
     transaction::Version,
 };
-use arr_macro::arr;
 use rayon::prelude::*;
 use std::{
     collections::HashMap,

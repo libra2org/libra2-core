@@ -8,11 +8,11 @@ use crate::{
     create_buffered_load, LoadDestination, NetworkLoadTest, COOLDOWN_DURATION_FRACTION,
     WARMUP_DURATION_FRACTION,
 };
+use async_trait::async_trait;
 use libra2_forge::{
     success_criteria::{SuccessCriteria, SuccessCriteriaChecker},
     EmitJobRequest, NetworkContextSynchronizer, NetworkTest, Result, Swarm, Test, TestReport,
 };
-use async_trait::async_trait;
 use log::info;
 use std::{sync::Arc, time::Duration};
 

@@ -21,8 +21,8 @@ use crate::{
     },
 };
 use anyhow::{Context, Result};
-use libra2_api_types::{deserialize_from_string, Event, WriteResource};
 use bigdecimal::BigDecimal;
+use libra2_api_types::{deserialize_from_string, Event, WriteResource};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{HashMap, HashSet},
@@ -484,9 +484,8 @@ impl V2TokenResource {
             "0x4::collection::UnlimitedSupply" => {
                 serde_json::from_value(data.clone()).map(|inner| Some(Self::UnlimitedSupply(inner)))
             },
-            "0x4::libra2_token::Libra2Collection" => {
-                serde_json::from_value(data.clone()).map(|inner| Some(Self::Libra2Collection(inner)))
-            },
+            "0x4::libra2_token::Libra2Collection" => serde_json::from_value(data.clone())
+                .map(|inner| Some(Self::Libra2Collection(inner))),
             "0x4::token::Token" => {
                 serde_json::from_value(data.clone()).map(|inner| Some(Self::TokenV2(inner)))
             },

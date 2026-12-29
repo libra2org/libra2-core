@@ -12,11 +12,11 @@ use crate::{
     },
     round_manager::VerifiedEvent,
 };
+use futures::StreamExt;
 use libra2_channels::libra2_channel;
 use libra2_consensus_types::{common::Author, proof_of_store::BatchInfo};
 use libra2_logger::prelude::*;
 use libra2_types::{account_address::AccountAddress, PeerId};
-use futures::StreamExt;
 use tokio::sync::{mpsc, oneshot};
 
 pub enum CoordinatorCommand {

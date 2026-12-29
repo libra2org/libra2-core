@@ -14,6 +14,7 @@ use crate::{
     tests::common::{self, TestTransaction},
     MempoolClientRequest, MempoolClientSender, MempoolSyncMsg, QuorumStoreRequest,
 };
+use futures::{channel::oneshot, SinkExt};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::NodeConfig,
@@ -55,7 +56,6 @@ use libra2_types::{
     transaction::{ReplayProtector, SignedTransaction},
 };
 use libra2_vm_validator::mocks::mock_vm_validator::MockVMValidator;
-use futures::{channel::oneshot, SinkExt};
 use maplit::btreemap;
 use std::{collections::HashMap, hash::Hash, sync::Arc};
 use tokio::{runtime::Handle, time::Duration};

@@ -11,6 +11,8 @@ use crate::{
     testutils,
     transport::*,
 };
+use bytes::{Bytes, BytesMut};
+use futures::{future, io::AsyncWriteExt, stream::StreamExt};
 use libra2_config::config::{Peer, PeerRole, PeerSet, HANDSHAKE_VERSION};
 use libra2_crypto::{test_utils::TEST_SEED, traits::Uniform, x25519, x25519::PrivateKey};
 use libra2_netcore::{
@@ -24,8 +26,6 @@ use libra2_types::{
     network_address::{NetworkAddress, Protocol::*},
     PeerId,
 };
-use bytes::{Bytes, BytesMut};
-use futures::{future, io::AsyncWriteExt, stream::StreamExt};
 use rand::{rngs::StdRng, SeedableRng};
 use std::{io, iter::FromIterator, sync::Arc};
 use tokio::runtime::Runtime;

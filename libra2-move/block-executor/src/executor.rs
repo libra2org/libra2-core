@@ -28,6 +28,10 @@ use crate::{
     types::ReadWriteSummary,
     view::{LatestView, ParallelState, SequentialState, ViewState},
 };
+use bytes::Bytes;
+use claims::assert_none;
+use core::panic;
+use fail::fail_point;
 use libra2_aggregator::{
     delayed_change::{ApplyBase, DelayedChange},
     delta_change_set::serialize,
@@ -61,10 +65,6 @@ use libra2_vm_types::{
     change_set::randomly_check_layout_matches, module_write_set::ModuleWrite,
     resolver::ResourceGroupSize,
 };
-use bytes::Bytes;
-use claims::assert_none;
-use core::panic;
-use fail::fail_point;
 use move_binary_format::CompiledModule;
 use move_core_types::{language_storage::ModuleId, value::MoveTypeLayout, vm_status::StatusCode};
 use move_vm_runtime::{Module, RuntimeEnvironment, WithRuntimeEnvironment};

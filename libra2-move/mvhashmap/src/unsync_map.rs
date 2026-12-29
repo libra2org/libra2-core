@@ -47,8 +47,13 @@ pub struct UnsyncMap<
     delayed_field_map: RefCell<HashMap<I, DelayedFieldValue>>,
 
     // Code caches for modules and scripts.
-    module_cache:
-        UnsyncModuleCache<ModuleId, CompiledModule, Module, Libra2ModuleExtension, Option<TxnIndex>>,
+    module_cache: UnsyncModuleCache<
+        ModuleId,
+        CompiledModule,
+        Module,
+        Libra2ModuleExtension,
+        Option<TxnIndex>,
+    >,
     script_cache: UnsyncScriptCache<[u8; 32], CompiledScript, Script>,
 
     total_base_resource_size: AtomicU64,

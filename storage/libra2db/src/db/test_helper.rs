@@ -8,6 +8,7 @@
 //! This module provides reusable helpers in tests.
 
 use crate::Libra2DB;
+use itertools::Itertools;
 use libra2_crypto::{
     hash::{CryptoHash, SPARSE_MERKLE_PLACEHOLDER_HASH},
     HashValue,
@@ -29,7 +30,6 @@ use libra2_types::{
     },
     write_set::TransactionWrite,
 };
-use itertools::Itertools;
 use proptest::{
     collection::{hash_set, vec},
     prelude::*,

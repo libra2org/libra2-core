@@ -23,7 +23,7 @@ use libra2_types::{
         authenticator::{AuthenticationKey, TransactionAuthenticator},
         EntryFunction, ReplayProtector, Script, SignedTransaction,
     },
-    utility_coin::{Libra2CoinType, CoinType},
+    utility_coin::{CoinType, Libra2CoinType},
 };
 use move_core_types::{
     identifier::Identifier,

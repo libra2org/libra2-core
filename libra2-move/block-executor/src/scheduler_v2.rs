@@ -10,13 +10,13 @@ use crate::{
     scheduler::ArmedLock,
     scheduler_status::ExecutionStatuses,
 };
+use concurrent_queue::{ConcurrentQueue, PopError};
+use crossbeam::utils::CachePadded;
+use fail::fail_point;
 use libra2_infallible::Mutex;
 use libra2_mvhashmap::types::{Incarnation, TxnIndex};
 use libra2_types::error::{code_invariant_error, PanicError};
 use libra2_vm_logging::clear_speculative_txn_logs;
-use concurrent_queue::{ConcurrentQueue, PopError};
-use crossbeam::utils::CachePadded;
-use fail::fail_point;
 use move_core_types::language_storage::ModuleId;
 use std::{
     collections::{BTreeMap, BTreeSet},

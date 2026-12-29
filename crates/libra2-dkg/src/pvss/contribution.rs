@@ -9,10 +9,10 @@ use crate::{
     utils::HasMultiExp,
 };
 use anyhow::bail;
-use libra2_crypto::bls12381;
-use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use blstrs::Scalar;
 use group::Group;
+use libra2_crypto::bls12381;
+use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use serde::{Deserialize, Serialize};
 use std::{fmt::Display, ops::Mul};
 

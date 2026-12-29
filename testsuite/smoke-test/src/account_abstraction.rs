@@ -5,17 +5,17 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::smoke_test_environment::SwarmBuilder;
-use libra2_cached_packages::libra2_stdlib;
-use libra2_crypto::SigningKey;
-use libra2_forge::Swarm;
-use libra2_sdk::types::{AccountKey, LocalAccount};
-use libra2_types::function_info::FunctionInfo;
 use ethers::{
     core::rand::rngs::OsRng,
     signers::{LocalWallet, Signer},
     types::{Address, H256},
     utils::keccak256,
 };
+use libra2_cached_packages::libra2_stdlib;
+use libra2_crypto::SigningKey;
+use libra2_forge::Swarm;
+use libra2_sdk::types::{AccountKey, LocalAccount};
+use libra2_types::function_info::FunctionInfo;
 use move_core_types::account_address::AccountAddress;
 use rand::thread_rng;
 use serde::Serialize;

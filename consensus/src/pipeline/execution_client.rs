@@ -30,6 +30,12 @@ use crate::{
     transaction_shuffler::create_transaction_shuffler,
 };
 use anyhow::{anyhow, Result};
+use fail::fail_point;
+use futures::{
+    channel::{mpsc::UnboundedSender, oneshot},
+    SinkExt,
+};
+use futures_channel::mpsc::unbounded;
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::config::{ConsensusConfig, ConsensusObserverConfig};
@@ -49,12 +55,6 @@ use libra2_types::{
     on_chain_config::{OnChainConsensusConfig, OnChainExecutionConfig, OnChainRandomnessConfig},
     validator_signer::ValidatorSigner,
 };
-use fail::fail_point;
-use futures::{
-    channel::{mpsc::UnboundedSender, oneshot},
-    SinkExt,
-};
-use futures_channel::mpsc::unbounded;
 use move_core_types::account_address::AccountAddress;
 use std::{sync::Arc, time::Duration};
 

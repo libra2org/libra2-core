@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{ensure, Context, Result};
+use futures::StreamExt;
 use libra2_indexer_grpc_utils::{
     compression_util::StorageFormat, config::IndexerGrpcFileStoreConfig, create_grpc_client,
     file_store_operator::FileStoreOperator,
@@ -16,7 +17,6 @@ use libra2_protos::{
     },
     transaction::v1::Transaction,
 };
-use futures::StreamExt;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{BTreeMap, BTreeSet},

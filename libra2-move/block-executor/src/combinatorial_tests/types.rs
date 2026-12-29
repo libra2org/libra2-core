@@ -6,6 +6,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::types::delayed_field_mock_serialization::serialize_delayed_field_tuple;
+use bytes::Bytes;
+use claims::{assert_ge, assert_le};
 use libra2_aggregator::delta_change_set::{delta_add, delta_sub, serialize, DeltaOp};
 use libra2_types::{
     account_address::AccountAddress,
@@ -22,8 +24,6 @@ use libra2_types::{
     write_set::{TransactionWrite, WriteOpKind},
 };
 use libra2_vm_types::module_write_set::ModuleWrite;
-use bytes::Bytes;
-use claims::{assert_ge, assert_le};
 use move_core_types::{
     identifier::{IdentStr, Identifier},
     language_storage::ModuleId,

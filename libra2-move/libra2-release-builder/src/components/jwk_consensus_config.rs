@@ -25,7 +25,10 @@ pub fn generate_jwk_consensus_config_update_proposal(
         is_testnet,
         next_execution_hash,
         is_multi_step,
-        &["libra2_framework::jwk_consensus_config", "std::string::utf8"],
+        &[
+            "libra2_framework::jwk_consensus_config",
+            "std::string::utf8",
+        ],
         |writer| {
             match config {
                 OnChainJWKConsensusConfig::Off => {

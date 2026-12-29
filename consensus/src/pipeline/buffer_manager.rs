@@ -26,6 +26,16 @@ use crate::{
         signing_phase::{SigningRequest, SigningResponse},
     },
 };
+use bytes::Bytes;
+use fail::fail_point;
+use futures::{
+    channel::{
+        mpsc::{unbounded, UnboundedReceiver, UnboundedSender},
+        oneshot,
+    },
+    future::{AbortHandle, Abortable},
+    FutureExt, SinkExt, StreamExt,
+};
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_config::config::ConsensusObserverConfig;
 use libra2_consensus_types::{
@@ -41,16 +51,6 @@ use libra2_reliable_broadcast::{DropGuard, ReliableBroadcast};
 use libra2_time_service::TimeService;
 use libra2_types::{
     account_address::AccountAddress, epoch_state::EpochState, ledger_info::LedgerInfoWithSignatures,
-};
-use bytes::Bytes;
-use fail::fail_point;
-use futures::{
-    channel::{
-        mpsc::{unbounded, UnboundedReceiver, UnboundedSender},
-        oneshot,
-    },
-    future::{AbortHandle, Abortable},
-    FutureExt, SinkExt, StreamExt,
 };
 use once_cell::sync::OnceCell;
 use std::{

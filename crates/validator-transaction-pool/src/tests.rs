@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{TransactionFilter, VTxnPoolState};
+use futures_util::StreamExt;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_crypto::hash::CryptoHash;
 use libra2_types::{
@@ -12,7 +13,6 @@ use libra2_types::{
     jwks::{dummy_issuer, QuorumCertifiedUpdate},
     validator_txn::{Topic, ValidatorTransaction},
 };
-use futures_util::StreamExt;
 use std::{
     collections::HashSet,
     ops::Add,

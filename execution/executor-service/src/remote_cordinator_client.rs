@@ -7,6 +7,7 @@ use crate::{
     metrics::REMOTE_EXECUTOR_TIMER, remote_state_view::RemoteStateViewClient, ExecuteBlockCommand,
     RemoteExecutionRequest, RemoteExecutionResult,
 };
+use crossbeam_channel::{Receiver, Sender};
 use libra2_secure_net::network_controller::{Message, NetworkController};
 use libra2_types::{
     block_executor::partitioner::ShardId, state_store::state_key::StateKey,
@@ -15,7 +16,6 @@ use libra2_types::{
 use libra2_vm::sharded_block_executor::{
     coordinator_client::CoordinatorClient, ExecutorShardCommand,
 };
-use crossbeam_channel::{Receiver, Sender};
 use rayon::prelude::*;
 use std::{net::SocketAddr, sync::Arc};
 

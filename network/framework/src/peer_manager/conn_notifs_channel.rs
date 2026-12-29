@@ -27,8 +27,8 @@ pub fn new() -> (Sender, Receiver) {
 mod test {
     use super::*;
     use crate::transport::ConnectionMetadata;
-    use libra2_config::network_id::NetworkId;
     use futures::{executor::block_on, future::FutureExt, stream::StreamExt};
+    use libra2_config::network_id::NetworkId;
 
     fn send_new_peer(sender: &mut Sender, connection: ConnectionMetadata) {
         let peer_id = connection.remote_peer_id;

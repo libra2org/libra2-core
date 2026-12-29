@@ -5,12 +5,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::metrics::{BIG_QUERY_REQUEST_FAILURES_TOTAL, BIG_QUERY_REQUEST_TOTAL};
-use libra2_infallible::RwLock;
-use libra2_types::{chain_id::ChainId, PeerId};
 use gcp_bigquery_client::{
     model::{query_request::QueryRequest, query_response::ResultSet},
     Client as BigQueryClient,
 };
+use libra2_infallible::RwLock;
+use libra2_types::{chain_id::ChainId, PeerId};
 use std::{collections::HashMap, env, str::FromStr, sync::Arc, time::Duration};
 
 const ANALYTICS_PROJECT_ID: &str = "analytics-test-345723";

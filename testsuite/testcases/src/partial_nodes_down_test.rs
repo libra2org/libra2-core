@@ -6,8 +6,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::generate_traffic;
-use libra2_forge::{NetworkContextSynchronizer, NetworkTest, Result, Test};
 use async_trait::async_trait;
+use libra2_forge::{NetworkContextSynchronizer, NetworkTest, Result, Test};
 use std::{ops::DerefMut, thread};
 use tokio::{runtime::Runtime, time::Duration};
 

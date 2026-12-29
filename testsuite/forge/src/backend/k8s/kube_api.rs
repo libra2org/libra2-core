@@ -76,7 +76,6 @@ where
 pub mod mocks {
     use super::ReadWrite;
     use crate::Result;
-    use libra2_infallible::Mutex;
     use async_trait::async_trait;
     use hyper::StatusCode;
     use k8s_openapi::Metadata;
@@ -85,6 +84,7 @@ pub mod mocks {
         error::ErrorResponse,
         Error as KubeError,
     };
+    use libra2_infallible::Mutex;
     use std::{collections::BTreeMap, sync::Arc};
 
     /// Generic k8s resource mock API where resource names are unique. Use it to mock namespaced resources or cluster-wide resources, but

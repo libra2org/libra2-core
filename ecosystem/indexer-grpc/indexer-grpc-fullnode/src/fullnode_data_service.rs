@@ -9,6 +9,7 @@ use crate::{
     stream_coordinator::IndexerStreamCoordinator,
     ServiceContext,
 };
+use futures::Stream;
 use libra2_indexer_grpc_utils::{
     counters::{log_grpc_step_fullnode, IndexerGrpcStep},
     timestamp_now_proto,
@@ -23,7 +24,6 @@ use libra2_protos::{
         PingFullnodeResponse, StreamStatus, TransactionsFromNodeResponse,
     },
 };
-use futures::Stream;
 use std::{
     pin::Pin,
     time::{Duration, SystemTime, UNIX_EPOCH},

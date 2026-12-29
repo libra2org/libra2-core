@@ -634,10 +634,14 @@ impl BatchProofQueue {
             if self.fair_packing {
                 // Consider at most one head per author on a sweep. Preserve
                 // intra-author order, existing exclusions and all native caps.
-                for it in &mut iters { it.peek(); }
-                iters.sort_by_cached_key(|it| it.clone().next().map(|(b, _)| {
-                    (b.expiration(), b.num_bytes(), b.author())
-                }));
+                for it in &mut iters {
+                    it.peek();
+                }
+                iters.sort_by_cached_key(|it| {
+                    it.clone()
+                        .next()
+                        .map(|(b, _)| (b.expiration(), b.num_bytes(), b.author()))
+                });
             } else {
                 iters.shuffle(&mut thread_rng());
             }
@@ -709,7 +713,12 @@ impl BatchProofQueue {
             })
         }
         if self.fair_packing && (!result.is_empty() || deferred > 0) {
-            info!("ABFT_PACK selected={} deferred={} unique={}", result.len(), deferred, cur_unique_txns);
+            info!(
+                "ABFT_PACK selected={} deferred={} unique={}",
+                result.len(),
+                deferred,
+                cur_unique_txns
+            );
             full |= deferred > 0 && !result.is_empty();
         }
         info!(

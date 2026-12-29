@@ -15,6 +15,7 @@ use crate::{
     helpers::extract_network_address,
 };
 use anyhow::{Context, Result};
+use clap::Parser;
 use libra2_logger::info;
 use libra2_sdk::{
     rest_client::Client as Libra2Client,
@@ -23,7 +24,6 @@ use libra2_sdk::{
         on_chain_config::ValidatorSet, validator_info::ValidatorInfo,
     },
 };
-use clap::Parser;
 use reqwest::Url;
 use std::collections::HashMap;
 

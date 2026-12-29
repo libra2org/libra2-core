@@ -18,9 +18,9 @@ use crate::{
     },
 };
 use anyhow::bail;
+use blstrs::{G2Projective, Scalar};
 use libra2_crypto::{bls12381, CryptoMaterialError, ValidCryptoMaterial};
 use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
-use blstrs::{G2Projective, Scalar};
 use rand::thread_rng;
 use serde::{Deserialize, Serialize};
 use std::ops::Mul;

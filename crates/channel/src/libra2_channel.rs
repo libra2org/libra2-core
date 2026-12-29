@@ -13,12 +13,12 @@
 //! Internally, it uses the `PerKeyQueue` to store messages
 use crate::message_queues::{PerKeyQueue, QueueStyle};
 use anyhow::{ensure, Result};
-use libra2_infallible::{Mutex, NonZeroUsize};
-use libra2_metrics_core::IntCounterVec;
 use futures::{
     channel::oneshot,
     stream::{FusedStream, Stream},
 };
+use libra2_infallible::{Mutex, NonZeroUsize};
+use libra2_metrics_core::IntCounterVec;
 use std::{
     fmt::{Debug, Formatter},
     hash::Hash,

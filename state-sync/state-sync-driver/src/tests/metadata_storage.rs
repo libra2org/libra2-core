@@ -11,9 +11,9 @@ use crate::{
     },
     tests::utils::{create_epoch_ending_ledger_info, create_ledger_info_at_version},
 };
+use claims::{assert_err, assert_none};
 use libra2_schemadb::schema::fuzzing::assert_encode_decode;
 use libra2_temppath::TempPath;
-use claims::{assert_err, assert_none};
 
 #[test]
 fn test_create_then_open() {

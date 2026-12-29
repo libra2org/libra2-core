@@ -5,9 +5,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{bail, format_err, Result};
+use futures::future::join_all;
 use libra2_sdk::transaction_builder::TransactionFactory;
 use libra2_transaction_emitter_lib::{query_sequence_number, Cluster, TxnEmitter};
-use futures::future::join_all;
 use rand::{rngs::StdRng, SeedableRng};
 use std::{
     cmp::min,

@@ -11,11 +11,11 @@ use crate::{
     test_utils::{consensus_runtime, timed_block_on},
     twins::twins_node::SMRNode,
 };
+use futures::StreamExt;
 use libra2_consensus_types::{block::Block, common::Round};
 use libra2_types::on_chain_config::ProposerElectionType::{
     FixedProposer, RotatingProposer, RoundProposer,
 };
-use futures::StreamExt;
 use std::collections::HashMap;
 
 #[test]

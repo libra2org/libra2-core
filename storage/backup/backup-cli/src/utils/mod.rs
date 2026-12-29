@@ -14,6 +14,7 @@ pub(crate) mod stream;
 #[cfg(any(test, feature = "testing"))]
 pub mod test_utils;
 
+use clap::Parser;
 use libra2_config::config::{
     RocksdbConfig, RocksdbConfigs, StorageDirPaths, BUFFERED_STATE_TARGET_ITEMS,
     DEFAULT_MAX_NUM_NODES_PER_LRU_CACHE_SHARD, NO_OP_STORAGE_PRUNER_CONFIG,
@@ -40,7 +41,6 @@ use libra2_types::{
     transaction::Version,
     waypoint::Waypoint,
 };
-use clap::Parser;
 use std::{
     collections::HashMap,
     convert::TryFrom,

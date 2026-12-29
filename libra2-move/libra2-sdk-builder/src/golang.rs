@@ -6,10 +6,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::common;
+use heck::ToUpperCamelCase;
 use libra2_types::transaction::{
     ArgumentABI, EntryABI, EntryFunctionABI, TransactionScriptABI, TypeArgumentABI,
 };
-use heck::ToUpperCamelCase;
 use move_core_types::{
     account_address::AccountAddress,
     language_storage::{ModuleId, StructTag, TypeTag},

@@ -11,6 +11,7 @@ use crate::{
     metrics::NUM_TXNS,
     OverallMeasurement, TransactionCommitter, TransactionExecutor,
 };
+use derivative::Derivative;
 use libra2_block_partitioner::v2::config::PartitionerV2Config;
 use libra2_crypto::HashValue;
 use libra2_executor::block_executor::BlockExecutor;
@@ -22,7 +23,6 @@ use libra2_types::{
     transaction::{Transaction, TransactionPayload, Version},
 };
 use libra2_vm::VMBlockExecutor;
-use derivative::Derivative;
 use move_core_types::language_storage::StructTag;
 use std::{
     collections::{BTreeMap, HashMap},

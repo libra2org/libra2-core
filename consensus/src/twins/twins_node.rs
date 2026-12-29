@@ -18,6 +18,7 @@ use crate::{
     test_utils::{mock_execution_client::MockExecutionClient, MockStorage},
     util::time_service::ClockTimeService,
 };
+use futures::{channel::mpsc, StreamExt};
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
@@ -52,7 +53,6 @@ use libra2_types::{
     waypoint::Waypoint,
 };
 use libra2_validator_transaction_pool::VTxnPoolState;
-use futures::{channel::mpsc, StreamExt};
 use maplit::hashmap;
 use std::{collections::HashMap, iter::FromIterator, sync::Arc};
 use tokio::runtime::Runtime;

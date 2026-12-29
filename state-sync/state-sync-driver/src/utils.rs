@@ -16,6 +16,7 @@ use crate::{
     },
     storage_synchronizer::{NotificationMetadata, StorageSynchronizerInterface},
 };
+use futures::StreamExt;
 use libra2_data_streaming_service::{
     data_notification::DataNotification,
     data_stream::{DataStreamId, DataStreamListener},
@@ -34,7 +35,6 @@ use libra2_types::{
     ledger_info::LedgerInfoWithSignatures,
     transaction::{TransactionListWithProofV2, TransactionOutputListWithProofV2, Version},
 };
-use futures::StreamExt;
 use std::{
     sync::Arc,
     time::{Duration, Instant},

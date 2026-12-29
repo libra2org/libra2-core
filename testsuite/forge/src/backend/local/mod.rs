@@ -63,10 +63,11 @@ impl LocalFactory {
 
     pub fn from_workspace(swarm_dir: Option<String>) -> Result<Self> {
         let mut versions = HashMap::new();
-        let new_version = cargo::get_libra2_node_binary_from_worktree().map(|(revision, bin)| {
-            let version = Version::new(usize::MAX, revision);
-            LocalVersion { bin, version }
-        })?;
+        let new_version =
+            cargo::get_libra2_node_binary_from_worktree().map(|(revision, bin)| {
+                let version = Version::new(usize::MAX, revision);
+                LocalVersion { bin, version }
+            })?;
 
         versions.insert(new_version.version.clone(), new_version);
         Ok(Self::new(versions, swarm_dir))

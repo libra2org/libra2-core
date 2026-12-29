@@ -27,8 +27,8 @@ mod construction;
 mod network;
 
 use crate::common::{ErrorWrapper, RosettaCliArgs};
-use libra2_logger::Level;
 use clap::Parser;
+use libra2_logger::Level;
 use std::process::exit;
 
 #[tokio::main]

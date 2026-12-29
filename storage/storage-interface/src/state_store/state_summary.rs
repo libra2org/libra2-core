@@ -13,12 +13,12 @@ use crate::{
     DbReader,
 };
 use anyhow::Result;
+use derive_more::Deref;
+use itertools::Itertools;
 use libra2_crypto::{hash::CORRUPTION_SENTINEL, HashValue};
 use libra2_metrics_core::TimerHelper;
 use libra2_scratchpad::{ProofRead, SparseMerkleTree};
 use libra2_types::{proof::SparseMerkleProofExt, transaction::Version};
-use derive_more::Deref;
-use itertools::Itertools;
 use rayon::prelude::*;
 
 /// The data structure through which the entire state at a given

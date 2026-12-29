@@ -10,8 +10,8 @@ use crate::{
     wrapped_ledger_info::WrappedLedgerInfo,
 };
 use anyhow::{ensure, Context};
-use libra2_types::{block_info::BlockInfo, validator_verifier::ValidatorVerifier};
 use fail::fail_point;
+use libra2_types::{block_info::BlockInfo, validator_verifier::ValidatorVerifier};
 use serde::{Deserialize, Serialize};
 use std::fmt::{Debug, Display, Formatter};
 

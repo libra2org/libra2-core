@@ -12,15 +12,15 @@ use crate::{
     NODE_METRIC_PORT, REST_API_HAPROXY_SERVICE_PORT, REST_API_SERVICE_PORT,
 };
 use anyhow::{anyhow, format_err};
+use futures::try_join;
+use k8s_openapi::api::core::v1::Pod;
+use kube::Api;
 use libra2_config::config::NodeConfig;
 use libra2_db::common::{LEDGER_DB_NAME, STATE_MERKLE_DB_NAME};
 use libra2_logger::info;
 use libra2_rest_client::Client as RestClient;
 use libra2_sdk::types::PeerId;
 use libra2_state_sync_driver::metadata_storage::STATE_SYNC_DB_NAME;
-use futures::try_join;
-use k8s_openapi::api::core::v1::Pod;
-use kube::Api;
 use reqwest::Url;
 use serde_json::Value;
 use std::{

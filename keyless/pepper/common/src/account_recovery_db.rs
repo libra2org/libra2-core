@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{Deserialize, Serialize};
-use libra2_crypto::compat::Sha3_256;
 use ed25519_dalek::Digest;
+use libra2_crypto::compat::Sha3_256;
 
 /// The schema used in the account recovery DB.
 #[derive(Debug, Serialize, Deserialize)]

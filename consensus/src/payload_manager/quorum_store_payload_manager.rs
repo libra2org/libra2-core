@@ -13,6 +13,9 @@ use crate::{
     payload_manager::TPayloadManager,
     quorum_store::{batch_store::BatchReader, quorum_store_coordinator::CoordinatorCommand},
 };
+use async_trait::async_trait;
+use futures::{channel::mpsc::Sender, future::Shared};
+use itertools::Itertools;
 use libra2_bitvec::BitVec;
 use libra2_config::config::BlockTransactionFilterConfig;
 use libra2_consensus_types::{
@@ -25,9 +28,6 @@ use libra2_crypto::HashValue;
 use libra2_executor_types::*;
 use libra2_logger::prelude::*;
 use libra2_types::{transaction::SignedTransaction, PeerId};
-use async_trait::async_trait;
-use futures::{channel::mpsc::Sender, future::Shared};
-use itertools::Itertools;
 use std::{collections::HashMap, future::Future, ops::Deref, pin::Pin, sync::Arc};
 
 pub trait TQuorumStoreCommitNotifier: Send + Sync {

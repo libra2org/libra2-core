@@ -4,8 +4,8 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_infallible::Mutex;
 use hyper::{Body, Request};
+use libra2_infallible::Mutex;
 use move_core_types::account_address::AccountAddress;
 use std::{collections::HashSet, str::FromStr};
 

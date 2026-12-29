@@ -5,6 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use super::{golden_output::GoldenOutputs, pretty};
+use bytes::Bytes;
+use hyper::{HeaderMap, Response};
 use libra2_api::{attach_poem_to_runtime, BasicError, Context};
 use libra2_api_types::{
     mime_types, HexEncodedBytes, TransactionOnChainData, X_LIBRA2_CHAIN_ID,
@@ -55,8 +57,6 @@ use libra2_types::{
 };
 use libra2_vm::libra2_vm::Libra2VMBlockExecutor;
 use libra2_vm_validator::vm_validator::PooledVMValidator;
-use bytes::Bytes;
-use hyper::{HeaderMap, Response};
 use rand::{Rng, SeedableRng};
 use serde_json::{json, Value};
 use std::{

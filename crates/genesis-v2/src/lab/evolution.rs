@@ -79,6 +79,7 @@ impl Book {
         ensure!(c.policy == policy(), "policy");
         Self::audit_origin(c)
     }
+
     pub fn audit_origin(c: &Charter) -> Result<Self> {
         ensure!(c.lab && c.max_orders == 32 && c.nonce != [0; 32], "charter");
         let mut seen = std::collections::BTreeSet::new();
@@ -117,6 +118,7 @@ impl Book {
             paused: false,
         })
     }
+
     pub fn profile(&self) -> Result<Profile> {
         let mut raw = PREFIX.to_vec();
         raw.extend(encode(self)?);
@@ -130,11 +132,13 @@ impl Book {
             escrow: self.escrow,
         })
     }
+
     pub fn decode(p: &Profile) -> Result<Self> {
         let b: Self = serde_json::from_slice(p.raw.strip_prefix(PREFIX).context("domain")?)?;
         ensure!(b.profile()? == *p, "profile");
         Ok(b)
     }
+
     pub fn args(&self, p: &Packet) -> Result<Vec<Vec<u8>>> {
         let v = self.profile()?;
         let req = encode(p)?;
@@ -148,10 +152,12 @@ impl Book {
             bcs::to_bytes(&v.escrow)?,
         ])
     }
+
     fn debit(&mut self, k: usize, n: u64) -> Result<()> {
         self.cash[k] = self.cash[k].checked_sub(n).context("cash")?;
         Ok(())
     }
+
     pub fn next(&self, p: &Packet, now: u64) -> Result<Self> {
         let Packet(cmd, proof, payer) = p;
         let Command(net, end, gen, rev, operation, rows, data, charter) = cmd;

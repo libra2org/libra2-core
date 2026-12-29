@@ -4,11 +4,11 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use criterion::{criterion_group, criterion_main, Criterion};
 use libra2_executor_types::should_forward_to_subscription_service;
 #[cfg(feature = "bench")]
 use libra2_executor_types::should_forward_to_subscription_service_old;
 use libra2_types::contract_event::ContractEvent;
-use criterion::{criterion_group, criterion_main, Criterion};
 
 fn default_targets(c: &mut Criterion) {
     let mut group = c.benchmark_group("should_forward_to_subscription_service");

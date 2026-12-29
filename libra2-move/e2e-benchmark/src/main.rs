@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use clap::Parser;
 use libra2_language_e2e_tests::{
     account::Account,
     executor::{ExecFuncTimerDynamicArgs, FakeExecutor, GasMeterType, Measurement},
@@ -16,7 +17,6 @@ use libra2_transaction_workloads_lib::{EntryPoints, LoopType, MapType, OrderBook
 use libra2_types::{
     account_address::AccountAddress, chain_id::ChainId, transaction::TransactionPayload,
 };
-use clap::Parser;
 use rand::{rngs::StdRng, SeedableRng};
 use serde_json::json;
 use std::{collections::HashMap, fs, process::exit};

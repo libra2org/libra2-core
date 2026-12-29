@@ -6,15 +6,15 @@
 
 use super::{health_checker::HealthChecker, traits::ServiceManager, RunLocalnet};
 use anyhow::{bail, Context, Result};
+use async_trait::async_trait;
+use clap::Parser;
+use diesel::Connection;
+use diesel_async::{async_connection_wrapper::AsyncConnectionWrapper, pg::AsyncPgConnection};
 use libra2_indexer_processor_sdk::{
     libra2_indexer_transaction_stream::TransactionStreamConfig,
     postgres::utils::database::run_pending_migrations, server_framework::RunnableConfig,
 };
 pub use libra2_localnet::processors::get_processor_config;
-use async_trait::async_trait;
-use clap::Parser;
-use diesel::Connection;
-use diesel_async::{async_connection_wrapper::AsyncConnectionWrapper, pg::AsyncPgConnection};
 use maplit::hashset;
 use processor::{
     config::{

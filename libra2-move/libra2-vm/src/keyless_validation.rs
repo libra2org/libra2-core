@@ -6,6 +6,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::move_vm_ext::Libra2MoveResolver;
+use ark_bn254::Bn254;
+use ark_groth16::PreparedVerifyingKey;
 use libra2_crypto::ed25519::Ed25519PublicKey;
 use libra2_types::{
     invalid_signature,
@@ -18,8 +20,6 @@ use libra2_types::{
     transaction::authenticator::{EphemeralPublicKey, EphemeralSignature},
     vm_status::{StatusCode, VMStatus},
 };
-use ark_bn254::Bn254;
-use ark_groth16::PreparedVerifyingKey;
 use move_binary_format::errors::Location;
 use move_core_types::{
     account_address::AccountAddress, language_storage::CORE_CODE_ADDRESS,

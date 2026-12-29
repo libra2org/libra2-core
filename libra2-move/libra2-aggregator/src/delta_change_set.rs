@@ -220,6 +220,7 @@ mod test {
         types::DelayedFieldValue,
         FakeAggregatorView,
     };
+    use claims::{assert_err, assert_none, assert_ok, assert_ok_eq, assert_some_eq};
     use libra2_types::{
         error::PanicError,
         state_store::{
@@ -228,7 +229,6 @@ mod test {
         },
         write_set::WriteOp,
     };
-    use claims::{assert_err, assert_none, assert_ok, assert_ok_eq, assert_some_eq};
     use move_binary_format::errors::{PartialVMError, PartialVMResult};
     use move_core_types::{value::MoveTypeLayout, vm_status::StatusCode};
     use once_cell::sync::Lazy;

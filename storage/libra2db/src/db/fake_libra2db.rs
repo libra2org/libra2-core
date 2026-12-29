@@ -10,6 +10,8 @@ use crate::{
     Libra2DB,
 };
 use anyhow::format_err;
+use dashmap::DashMap;
+use itertools::zip_eq;
 use libra2_accumulator::{HashReader, MerkleAccumulator};
 use libra2_crypto::{
     hash::{CryptoHash, TransactionAccumulatorHasher, SPARSE_MERKLE_PLACEHOLDER_HASH},
@@ -24,7 +26,7 @@ use libra2_storage_interface::{
         state_delta::StateDelta, state_update_refs::BatchedStateUpdateRefs,
         state_view::cached_state_view::ShardedStateCache,
     },
-    Libra2DbError, DbReader, DbWriter, LedgerSummary, MAX_REQUEST_LIMIT,
+    DbReader, DbWriter, LedgerSummary, Libra2DbError, MAX_REQUEST_LIMIT,
 };
 use libra2_types::{
     access_path::AccessPath,
@@ -57,8 +59,6 @@ use libra2_types::{
     },
     write_set::WriteSet,
 };
-use dashmap::DashMap;
-use itertools::zip_eq;
 use move_core_types::move_resource::MoveStructType;
 use std::{
     borrow::Borrow,
@@ -442,7 +442,8 @@ impl DbWriter for FakeLibra2DB {
         &self,
         version: Version,
         expected_root_hash: HashValue,
-    ) -> Result<Box<dyn libra2_storage_interface::StateSnapshotReceiver<StateKey, StateValue>>> {
+    ) -> Result<Box<dyn libra2_storage_interface::StateSnapshotReceiver<StateKey, StateValue>>>
+    {
         self.inner
             .get_state_snapshot_receiver(version, expected_root_hash)
     }

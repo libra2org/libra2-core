@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use async_trait::async_trait;
 use libra2_bitvec::BitVec;
 use libra2_config::config::BlockTransactionFilterConfig;
 use libra2_consensus_types::{
@@ -12,7 +13,6 @@ use libra2_consensus_types::{
 };
 use libra2_executor_types::*;
 use libra2_types::transaction::SignedTransaction;
-use async_trait::async_trait;
 
 mod co_payload_manager;
 mod direct_mempool_payload_manager;

@@ -15,12 +15,12 @@ use crate::{
     workspace_builder::workspace_root,
 };
 use anyhow::{bail, Result};
+use itertools::Itertools;
 use libra2_backup_cli::metadata::view::BackupStorageState;
 use libra2_forge::{reconfig, Libra2PublicInfo, Node, NodeExt, Swarm, SwarmExt};
 use libra2_logger::info;
 use libra2_temppath::TempPath;
 use libra2_types::{transaction::Version, waypoint::Waypoint};
-use itertools::Itertools;
 use std::{
     fs,
     path::Path,

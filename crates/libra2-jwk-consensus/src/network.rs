@@ -9,6 +9,13 @@ use crate::{
     types::JWKConsensusMsg,
 };
 use anyhow::bail;
+use bytes::Bytes;
+use futures::Stream;
+use futures_channel::oneshot;
+use futures_util::{
+    stream::{select, select_all, StreamExt},
+    SinkExt,
+};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::network_id::NetworkId;
 use libra2_consensus_types::common::Author;
@@ -22,13 +29,6 @@ use libra2_network::{
 };
 use libra2_reliable_broadcast::RBNetworkSender;
 use libra2_types::account_address::AccountAddress;
-use bytes::Bytes;
-use futures::Stream;
-use futures_channel::oneshot;
-use futures_util::{
-    stream::{select, select_all, StreamExt},
-    SinkExt,
-};
 #[cfg(test)]
 use std::sync::Arc;
 use std::{collections::HashMap, time::Duration};

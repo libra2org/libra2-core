@@ -11,9 +11,9 @@ use crate::{
     workload::TransactionBlock,
 };
 use anyhow::anyhow;
+use clap::Parser;
 use libra2_logger::Level;
 use libra2_types::on_chain_config::FeatureFlag;
-use clap::Parser;
 use std::path::PathBuf;
 use tokio::fs;
 

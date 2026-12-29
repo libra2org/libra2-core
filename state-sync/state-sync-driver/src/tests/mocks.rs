@@ -11,6 +11,7 @@ use crate::{
     tests::utils::{create_empty_epoch_state, create_epoch_ending_ledger_info},
 };
 use anyhow::Result as AnyhowResult;
+use async_trait::async_trait;
 use libra2_crypto::HashValue;
 use libra2_data_streaming_service::{
     data_notification::NotificationId,
@@ -43,7 +44,6 @@ use libra2_types::{
         TransactionOutputListWithProofV2, TransactionWithProof, Version,
     },
 };
-use async_trait::async_trait;
 use mockall::mock;
 use std::sync::Arc;
 use tokio::task::JoinHandle;

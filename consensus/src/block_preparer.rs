@@ -10,13 +10,13 @@ use crate::{
     transaction_deduper::TransactionDeduper,
     transaction_shuffler::TransactionShuffler,
 };
+use fail::fail_point;
+use futures::future::Shared;
 use libra2_config::config::BlockTransactionFilterConfig;
 use libra2_consensus_types::{block::Block, quorum_cert::QuorumCert};
 use libra2_crypto::HashValue;
 use libra2_executor_types::ExecutorResult;
 use libra2_types::transaction::SignedTransaction;
-use fail::fail_point;
-use futures::future::Shared;
 use move_core_types::account_address::AccountAddress;
 use std::{future::Future, sync::Arc, time::Instant};
 

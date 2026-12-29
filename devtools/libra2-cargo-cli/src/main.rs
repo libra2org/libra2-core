@@ -6,8 +6,8 @@
 
 #![forbid(unsafe_code)]
 
-use libra2_cargo_cli::Libra2CargoCli;
 use clap::Parser;
+use libra2_cargo_cli::Libra2CargoCli;
 use log::error;
 use std::process::exit;
 

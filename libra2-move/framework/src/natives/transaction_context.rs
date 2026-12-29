@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use better_any::{Tid, TidAble};
 use libra2_gas_schedule::gas_params::natives::libra2_framework::*;
 use libra2_native_interface::{
     RawSafeNative, SafeNativeBuilder, SafeNativeContext, SafeNativeError, SafeNativeResult,
@@ -15,7 +16,6 @@ use libra2_types::{
         user_transaction_context::{EntryFunctionPayload, UserTransactionContext},
     },
 };
-use better_any::{Tid, TidAble};
 use move_core_types::gas_algebra::{NumArgs, NumBytes};
 use move_vm_runtime::native_functions::NativeFunction;
 use move_vm_types::{

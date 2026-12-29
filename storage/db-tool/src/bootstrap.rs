@@ -6,6 +6,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{ensure, format_err, Context, Result};
+use clap::Parser;
 use libra2_config::config::{
     RocksdbConfigs, StorageDirPaths, BUFFERED_STATE_TARGET_ITEMS,
     DEFAULT_MAX_NUM_NODES_PER_LRU_CACHE_SHARD, NO_OP_STORAGE_PRUNER_CONFIG,
@@ -15,7 +16,6 @@ use libra2_executor::db_bootstrapper::calculate_genesis;
 use libra2_storage_interface::DbReaderWriter;
 use libra2_types::{transaction::Transaction, waypoint::Waypoint};
 use libra2_vm::libra2_vm::Libra2VMBlockExecutor;
-use clap::Parser;
 use std::{
     fs::File,
     io::Read,

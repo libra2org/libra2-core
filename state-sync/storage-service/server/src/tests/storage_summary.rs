@@ -13,6 +13,8 @@ use crate::{
         utils,
     },
 };
+use arc_swap::ArcSwap;
+use futures::StreamExt;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::config::StorageServiceConfig;
 use libra2_storage_service_notifications::StorageServiceNotificationSender;
@@ -25,8 +27,6 @@ use libra2_storage_service_types::{
     StorageServiceError,
 };
 use libra2_types::{ledger_info::LedgerInfoWithSignatures, transaction::Version};
-use arc_swap::ArcSwap;
-use futures::StreamExt;
 use std::{ops::Deref, sync::Arc, time::Duration};
 use tokio::time::timeout;
 

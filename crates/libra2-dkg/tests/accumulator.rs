@@ -4,6 +4,8 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use blstrs::Scalar;
+use ff::Field;
 use libra2_dkg::{
     algebra::{
         evaluation_domain::BatchEvaluationDomain,
@@ -13,8 +15,6 @@ use libra2_dkg::{
     },
     utils::random::{random_scalar, random_scalars},
 };
-use blstrs::Scalar;
-use ff::Field;
 use rand::thread_rng;
 use std::ops::{MulAssign, Sub};
 

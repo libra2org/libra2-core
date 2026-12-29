@@ -10,8 +10,8 @@ use crate::{
     file_store_operator::{FileStoreOperator, METADATA_FILE_NAME},
 };
 use anyhow::bail;
-use libra2_protos::transaction::v1::Transaction;
 use cloud_storage::{Bucket, Object};
+use libra2_protos::transaction::v1::Transaction;
 use std::{env, path::PathBuf};
 
 const JSON_FILE_TYPE: &str = "application/json";

@@ -13,7 +13,9 @@ use libra2_framework::natives::code::PackageMetadata;
 use libra2_rest_client::Client;
 use libra2_transaction_simulation::InMemoryStateStore;
 use libra2_types::transaction::Version;
-use libra2_validator_interface::{Libra2ValidatorInterface, FilterCondition, RestDebuggerInterface};
+use libra2_validator_interface::{
+    FilterCondition, Libra2ValidatorInterface, RestDebuggerInterface,
+};
 use move_core_types::account_address::AccountAddress;
 use std::{
     collections::HashMap,

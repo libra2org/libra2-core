@@ -4,9 +4,9 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_language_e2e_tests::{account::Account, executor::FakeExecutor};
 use arbitrary::Arbitrary;
 use dearbitrary::Dearbitrary;
+use libra2_language_e2e_tests::{account::Account, executor::FakeExecutor};
 use move_binary_format::file_format::{CompiledModule, CompiledScript, FunctionDefinitionIndex};
 use move_core_types::{
     language_storage::{ModuleId, TypeTag},

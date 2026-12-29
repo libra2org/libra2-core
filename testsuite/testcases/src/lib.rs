@@ -30,6 +30,8 @@ pub mod validator_join_leave_test;
 pub mod validator_reboot_stress_test;
 
 use anyhow::Context;
+use async_trait::async_trait;
+use futures::future::join_all;
 use libra2_forge::{
     prometheus_metrics::{fetch_latency_breakdown, LatencyBreakdown},
     EmitJob, EmitJobRequest, NetworkContext, NetworkContextSynchronizer, NetworkTest, NodeExt,
@@ -37,8 +39,6 @@ use libra2_forge::{
 };
 use libra2_rest_client::Client as RestClient;
 use libra2_sdk::{transaction_builder::TransactionFactory, types::PeerId};
-use async_trait::async_trait;
-use futures::future::join_all;
 use log::info;
 use rand::{rngs::StdRng, SeedableRng};
 use std::{

@@ -14,7 +14,9 @@ use anyhow::Result;
 use libra2_consensus_types::{block::Block, quorum_cert::QuorumCert};
 use libra2_crypto::HashValue;
 use libra2_logger::prelude::*;
-use libra2_schemadb::{batch::SchemaBatch, schema::Schema, Options, DB, DEFAULT_COLUMN_FAMILY_NAME};
+use libra2_schemadb::{
+    batch::SchemaBatch, schema::Schema, Options, DB, DEFAULT_COLUMN_FAMILY_NAME,
+};
 use libra2_storage_interface::Libra2DbError;
 pub use schema::{
     block::BlockSchema,

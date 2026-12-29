@@ -9,7 +9,6 @@ use super::{
     generate_blob_name, BackupRestoreMetadata, JSON_FILE_TYPE, METADATA_FILE_NAME, TAR_FILE_TYPE,
 };
 use anyhow::Context;
-use libra2_logger::{error, info};
 use futures::TryFutureExt;
 use google_cloud_storage::{
     client::{Client, ClientConfig},
@@ -24,6 +23,7 @@ use google_cloud_storage::{
     },
 };
 use hyper::StatusCode;
+use libra2_logger::{error, info};
 use std::{borrow::Cow::Borrowed, env, path::PathBuf, time::Duration};
 use tokio::{
     fs::{self, File},

@@ -5,10 +5,12 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_consensus::transaction_shuffler_fuzzing::use_case_aware::{Config, UseCaseAwareShuffler};
-use libra2_types::transaction::use_case::{UseCaseAwareTransaction, UseCaseKey};
 use arbitrary::Arbitrary;
 use libfuzzer_sys::fuzz_target;
+use libra2_consensus::transaction_shuffler_fuzzing::use_case_aware::{
+    Config, UseCaseAwareShuffler,
+};
+use libra2_types::transaction::use_case::{UseCaseAwareTransaction, UseCaseKey};
 use move_core_types::account_address::AccountAddress;
 
 #[derive(Arbitrary, Debug, PartialEq, Eq, Clone)]

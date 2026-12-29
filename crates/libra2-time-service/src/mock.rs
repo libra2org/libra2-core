@@ -6,8 +6,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{Sleep, SleepTrait, TimeServiceTrait, ZERO_DURATION};
-use libra2_infallible::Mutex;
 use futures::future::Future;
+use libra2_infallible::Mutex;
 use std::{
     cmp::max,
     collections::btree_map::BTreeMap,

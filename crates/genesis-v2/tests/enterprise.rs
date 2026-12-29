@@ -44,6 +44,7 @@ impl Harness {
         assert_eq!(rig.state.cash, [180, 32, 15, 15, 10, 16, 16, 16]);
         rig
     }
+
     fn request(&self, op: &str, ts: &[Terms], ids: &[usize], data: &str) -> Packet {
         let b = &self.state;
         let cmd = Command(
@@ -65,6 +66,7 @@ impl Harness {
             0,
         )
     }
+
     fn commit(&mut self, op: &str, ts: &[Terms], ids: &[usize], data: &str) {
         let req = self.request(op, ts, ids, data);
         let next = self.state.next(&req, 100).unwrap();
@@ -78,6 +80,7 @@ impl Harness {
         assert!(next.next(&req, 100).is_err());
         self.state = next;
     }
+
     fn deny(&self, op: &str, ts: &[Terms], ids: &[usize]) {
         assert!(
             self.state

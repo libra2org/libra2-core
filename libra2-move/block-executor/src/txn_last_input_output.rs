@@ -11,6 +11,8 @@ use crate::{
     task::{ExecutionStatus, TransactionOutput},
     types::{InputOutputKey, ReadWriteSummary},
 };
+use arc_swap::ArcSwapOption;
+use crossbeam::utils::CachePadded;
 use libra2_logger::error;
 use libra2_mvhashmap::types::TxnIndex;
 use libra2_types::{
@@ -22,8 +24,6 @@ use libra2_types::{
     write_set::WriteOp,
 };
 use libra2_vm_types::module_write_set::ModuleWrite;
-use arc_swap::ArcSwapOption;
-use crossbeam::utils::CachePadded;
 use move_binary_format::CompiledModule;
 use move_core_types::{language_storage::ModuleId, value::MoveTypeLayout};
 use move_vm_runtime::Module;

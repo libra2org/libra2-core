@@ -12,6 +12,7 @@ use crate::{
     },
     payload_manager::TPayloadManager,
 };
+use async_trait::async_trait;
 use libra2_bitvec::BitVec;
 use libra2_config::config::BlockTransactionFilterConfig;
 use libra2_consensus_types::{
@@ -22,7 +23,6 @@ use libra2_crypto::HashValue;
 use libra2_executor_types::{ExecutorError::InternalError, *};
 use libra2_infallible::Mutex;
 use libra2_types::transaction::SignedTransaction;
-use async_trait::async_trait;
 use std::{
     collections::{btree_map::Entry, BTreeMap},
     sync::Arc,

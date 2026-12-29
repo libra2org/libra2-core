@@ -8,22 +8,22 @@
 //! How and where to record the Serde format of interesting Libra2 types.
 //! See API documentation with `cargo doc -p serde-reflection --open`
 
+use clap::{Parser, ValueEnum};
 use libra2_crypto::ed25519::{Ed25519PublicKey, Ed25519Signature};
 use libra2_types::{
     keyless,
     keyless::{EphemeralCertificate, Groth16Proof, IdCommitment, Pepper, ZeroKnowledgeSig},
     transaction::authenticator::{EphemeralPublicKey, EphemeralSignature},
 };
-use clap::{Parser, ValueEnum};
 use serde_reflection::{Registry, Samples, Tracer};
 use std::fmt::{Display, Formatter};
 
 /// Rest API types
 mod api;
-/// Libra2 transactions.
-mod libra2;
 /// Consensus messages.
 mod consensus;
+/// Libra2 transactions.
+mod libra2;
 /// Analyze Serde formats to detect certain patterns.
 mod linter;
 /// Move ABI.

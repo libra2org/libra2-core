@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{G1_PROJ_NUM_BYTES, G2_PROJ_NUM_BYTES, SCALAR_NUM_BYTES};
-use libra2_crypto::CryptoMaterialError;
 use blstrs::{G1Projective, G2Projective, Scalar};
+use libra2_crypto::CryptoMaterialError;
 
 /// Helper method to *securely* parse a sequence of bytes into a `G1Projective` point.
 /// NOTE: This function will check for prime-order subgroup membership in $\mathbb{G}_1$.

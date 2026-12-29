@@ -14,10 +14,10 @@ use crate::{
     models::processor_statuses::ProcessorStatusModel,
     schema,
 };
-use libra2_api_types::Transaction;
 use async_trait::async_trait;
 use diesel::{pg::upsert::excluded, prelude::*};
 use field_count::FieldCount;
+use libra2_api_types::Transaction;
 use schema::processor_statuses::{self, dsl};
 use std::fmt::Debug;
 

@@ -4,15 +4,15 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_dkg::algebra::{
-    evaluation_domain::BatchEvaluationDomain, lagrange::lagrange_coefficients,
-};
 use blstrs::Scalar;
 use criterion::{
     criterion_group, criterion_main, measurement::Measurement, BenchmarkGroup, BenchmarkId,
     Criterion, Throughput,
 };
 use ff::Field;
+use libra2_dkg::algebra::{
+    evaluation_domain::BatchEvaluationDomain, lagrange::lagrange_coefficients,
+};
 use more_asserts::{assert_ge, assert_le};
 use rand::{seq::IteratorRandom, thread_rng};
 

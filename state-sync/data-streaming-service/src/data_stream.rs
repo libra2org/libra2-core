@@ -25,8 +25,9 @@ use crate::{
     streaming_client::{NotificationFeedback, StreamRequest},
     streaming_service::StreamUpdateNotification,
 };
+use futures::{channel::mpsc, stream::FusedStream, SinkExt, Stream};
 use libra2_channels::libra2_channel;
-use libra2_config::config::{Libra2DataClientConfig, DataStreamingServiceConfig};
+use libra2_config::config::{DataStreamingServiceConfig, Libra2DataClientConfig};
 use libra2_data_client::{
     global_summary::{AdvertisedData, GlobalDataSummary},
     interface::{
@@ -38,7 +39,6 @@ use libra2_id_generator::{IdGenerator, U64IdGenerator};
 use libra2_infallible::Mutex;
 use libra2_logger::prelude::*;
 use libra2_time_service::{TimeService, TimeServiceTrait};
-use futures::{channel::mpsc, stream::FusedStream, SinkExt, Stream};
 use std::{
     cmp::min,
     collections::{BTreeMap, VecDeque},
@@ -565,9 +565,12 @@ impl<T: Libra2DataClientInterface + Send + Clone + 'static> DataStream<T> {
                         .saturating_add(num_transactions as u64)
                         .saturating_sub(1) // first_version + num_txns - 1
                 } else {
-                    return Err(libra2_data_client::error::Error::UnexpectedErrorEncountered(
-                        "The first transaction version is missing from the stream response!".into(),
-                    ));
+                    return Err(
+                        libra2_data_client::error::Error::UnexpectedErrorEncountered(
+                            "The first transaction version is missing from the stream response!"
+                                .into(),
+                        ),
+                    );
                 }
             },
             ResponsePayload::NewTransactionOutputsWithProof((outputs_with_proof, _)) => {
@@ -577,9 +580,11 @@ impl<T: Libra2DataClientInterface + Send + Clone + 'static> DataStream<T> {
                         .saturating_add(num_outputs as u64)
                         .saturating_sub(1) // first_version + num_outputs - 1
                 } else {
-                    return Err(libra2_data_client::error::Error::UnexpectedErrorEncountered(
-                        "The first output version is missing from the stream response!".into(),
-                    ));
+                    return Err(
+                        libra2_data_client::error::Error::UnexpectedErrorEncountered(
+                            "The first output version is missing from the stream response!".into(),
+                        ),
+                    );
                 }
             },
             _ => {
@@ -1452,8 +1457,12 @@ fn spawn_request_task<T: Libra2DataClientInterface + Send + Clone + 'static>(
                 get_states_values_with_proof(libra2_data_client, request, request_timeout_ms).await
             },
             DataClientRequest::SubscribeTransactionsWithProof(request) => {
-                subscribe_to_transactions_with_proof(libra2_data_client, request, request_timeout_ms)
-                    .await
+                subscribe_to_transactions_with_proof(
+                    libra2_data_client,
+                    request,
+                    request_timeout_ms,
+                )
+                .await
             },
             DataClientRequest::SubscribeTransactionOutputsWithProof(request) => {
                 subscribe_to_transaction_outputs_with_proof(
@@ -1727,8 +1736,8 @@ async fn subscribe_to_transactions_or_outputs_with_proof<
 mod test {
     use super::*;
     use crate::tests::utils::MockLibra2DataClient;
-    use libra2_channels::message_queues::QueueStyle;
     use futures::StreamExt;
+    use libra2_channels::message_queues::QueueStyle;
     use tokio::time::timeout;
 
     #[tokio::test]

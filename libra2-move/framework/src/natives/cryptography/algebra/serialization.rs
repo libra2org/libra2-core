@@ -13,6 +13,9 @@ use crate::{
     },
     safe_borrow_element, store_element, structure_from_ty_arg,
 };
+use ark_ec::CurveGroup;
+use ark_ff::Field;
+use ark_serialize::{CanonicalDeserialize, CanonicalSerialize};
 use libra2_gas_schedule::{
     gas_feature_versions::RELEASE_V1_16, gas_params::natives::libra2_framework::*,
 };
@@ -20,9 +23,6 @@ use libra2_native_interface::{
     safely_pop_arg, SafeNativeContext, SafeNativeError, SafeNativeResult,
 };
 use libra2_types::on_chain_config::FeatureFlag;
-use ark_ec::CurveGroup;
-use ark_ff::Field;
-use ark_serialize::{CanonicalDeserialize, CanonicalSerialize};
 use move_vm_types::{
     loaded_data::runtime_types::Type,
     values::{Value, VectorRef},

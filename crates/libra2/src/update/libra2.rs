@@ -18,9 +18,9 @@ use crate::common::{
     utils::cli_build_information,
 };
 use anyhow::{anyhow, Context, Result};
-use libra2_build_info::BUILD_OS;
 use async_trait::async_trait;
 use clap::Parser;
+use libra2_build_info::BUILD_OS;
 use self_update::{
     backends::github::{ReleaseList, Update},
     cargo_crate_version,

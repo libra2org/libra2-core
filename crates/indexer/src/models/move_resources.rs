@@ -6,8 +6,8 @@
 #![allow(clippy::extra_unused_lifetimes)]
 use crate::{models::transactions::Transaction, schema::move_resources, util::standardize_address};
 use anyhow::{Context, Result};
-use libra2_api_types::{DeleteResource, MoveStructTag as APIMoveStructTag, WriteResource};
 use field_count::FieldCount;
+use libra2_api_types::{DeleteResource, MoveStructTag as APIMoveStructTag, WriteResource};
 use serde::{Deserialize, Serialize};
 #[derive(
     Associations, Clone, Debug, Deserialize, FieldCount, Identifiable, Insertable, Serialize,

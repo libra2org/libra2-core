@@ -13,6 +13,7 @@ use crate::{
     quorum_store::types::{Batch, BatchMsg, BatchRequest, BatchResponse},
     rand::rand_gen::network_messages::RandGenMessage,
 };
+use bytes::Bytes;
 use libra2_config::network_id::{NetworkId, PeerNetworkId};
 use libra2_consensus_types::{
     block_retrieval::{BlockRetrievalRequest, BlockRetrievalRequestV1, BlockRetrievalResponse},
@@ -31,7 +32,6 @@ use libra2_network::{
     ProtocolId,
 };
 use libra2_types::{epoch_change::EpochChangeProof, PeerId};
-use bytes::Bytes;
 pub use pipeline::commit_reliable_broadcast::CommitMessage;
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, time::Duration};

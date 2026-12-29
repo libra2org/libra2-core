@@ -9,6 +9,7 @@ use crate::{
     metrics::{EXECUTOR_ERRORS, OTHER_TIMERS},
 };
 use anyhow::{anyhow, ensure, Result};
+use itertools::Itertools;
 use libra2_block_executor::txn_provider::default::DefaultTxnProvider;
 #[cfg(feature = "consensus-only-perf-test")]
 use libra2_block_executor::txn_provider::TxnProvider;
@@ -51,7 +52,6 @@ use libra2_types::{
     write_set::{TransactionWrite, WriteSet},
 };
 use libra2_vm::VMBlockExecutor;
-use itertools::Itertools;
 use std::sync::Arc;
 
 pub struct DoGetExecutionOutput;

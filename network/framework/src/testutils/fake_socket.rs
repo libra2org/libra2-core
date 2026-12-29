@@ -11,12 +11,12 @@
 //! - ReadWriteTestSocket: a similar wrapper but around MemorySocket to retrieve handshake messages being sent as well.
 //!
 
-use libra2_memsocket::MemorySocket;
 use futures::{
     io::{AsyncRead, AsyncWrite},
     ready,
     task::{Context, Poll},
 };
+use libra2_memsocket::MemorySocket;
 use std::{io, pin::Pin};
 
 //

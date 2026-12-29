@@ -9,6 +9,7 @@ use crate::{
     counters::{DISCOVERY_COUNTS, EVENT_PROCESSING_LOOP_BUSY_DURATION_S, NETWORK_KEY_MISMATCH},
     DiscoveryError,
 };
+use futures::Stream;
 use libra2_config::{
     config::{Peer, PeerRole, PeerSet},
     network_id::NetworkContext,
@@ -19,7 +20,6 @@ use libra2_logger::prelude::*;
 use libra2_network::{counters::inc_by_with_context, logging::NetworkSchema};
 use libra2_short_hex_str::AsShortHexStr;
 use libra2_types::on_chain_config::{OnChainConfigPayload, OnChainConfigProvider, ValidatorSet};
-use futures::Stream;
 use std::{
     collections::HashSet,
     pin::Pin,
@@ -157,6 +157,7 @@ pub(crate) fn extract_validator_set_updates(
 mod tests {
     use super::*;
     use crate::DiscoveryChangeListener;
+    use futures::executor::block_on;
     use libra2_channels::{libra2_channel, message_queues::QueueStyle};
     use libra2_config::config::HANDSHAKE_VERSION;
     use libra2_crypto::{bls12381, x25519::PrivateKey, PrivateKey as PK, Uniform};
@@ -168,7 +169,6 @@ mod tests {
         validator_info::ValidatorInfo,
         PeerId,
     };
-    use futures::executor::block_on;
     use rand::{rngs::StdRng, SeedableRng};
     use std::{collections::HashMap, time::Instant};
     use tokio::{

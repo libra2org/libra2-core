@@ -6,13 +6,13 @@
 
 use crate::{emitter::load_specific_account, instance::Instance, ClusterArgs};
 use anyhow::{anyhow, bail, format_err, Result};
+use futures::{stream::FuturesUnordered, StreamExt};
 use libra2_crypto::{
     ed25519::{Ed25519PrivateKey, Ed25519PublicKey},
     test_utils::KeyPair,
 };
 use libra2_rest_client::{Client as RestClient, State};
 use libra2_sdk::types::{chain_id::ChainId, AccountKey, LocalAccount};
-use futures::{stream::FuturesUnordered, StreamExt};
 use log::{info, warn};
 use rand::seq::SliceRandom;
 use std::convert::TryFrom;

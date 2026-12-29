@@ -18,7 +18,7 @@ use crate::{
     liveness::{
         cached_proposer_election::CachedProposerElection,
         leader_reputation::{
-            extract_epoch_to_proposers, Libra2DBBackend, LeaderReputation,
+            extract_epoch_to_proposers, LeaderReputation, Libra2DBBackend,
             ProposerAndVoterHeuristic, ReputationHeuristic,
         },
         proposal_generator::{
@@ -59,6 +59,12 @@ use crate::{
     util::time_service::TimeService,
 };
 use anyhow::{anyhow, bail, ensure, Context};
+use fail::fail_point;
+use futures::{
+    channel::{mpsc, mpsc::Sender, oneshot},
+    SinkExt, StreamExt,
+};
+use itertools::Itertools;
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::config::{
@@ -102,12 +108,6 @@ use libra2_types::{
     validator_verifier::ValidatorVerifier,
 };
 use libra2_validator_transaction_pool::VTxnPoolState;
-use fail::fail_point;
-use futures::{
-    channel::{mpsc, mpsc::Sender, oneshot},
-    SinkExt, StreamExt,
-};
-use itertools::Itertools;
 use mini_moka::sync::Cache;
 use rand::{prelude::StdRng, thread_rng, SeedableRng};
 use std::{
@@ -303,8 +303,13 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
                 {
                     use libra2_types::on_chain_config::AgentBftMode;
                     assert!(onchain_config.agent_bft_lab() && crate::agent_bft::lab_authorized());
-                    assert!(proposers.len() == 7 && epoch_state.verifier.quorum_voting_power() == 47
-                        && proposers.iter().all(|a| epoch_state.verifier.get_voting_power(a) == Some(10)));
+                    assert!(
+                        proposers.len() == 7
+                            && epoch_state.verifier.quorum_voting_power() == 47
+                            && proposers
+                                .iter()
+                                .all(|a| epoch_state.verifier.get_voting_power(a) == Some(10))
+                    );
                     match _mode {
                         mode if mode.factors().0 == 0 => self.create_proposer_election(
                             epoch_state, &OnChainConsensusConfig::default_for_genesis()),
@@ -781,9 +786,10 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
         };
 
         #[cfg(feature = "agent-bft-lab")]
-        if let (QuorumStoreBuilder::QuorumStore(builder), ProposerElectionType::AgentBftV1(mode)) =
-            (&mut quorum_store_builder, consensus_config.proposer_election_type())
-        {
+        if let (QuorumStoreBuilder::QuorumStore(builder), ProposerElectionType::AgentBftV1(mode)) = (
+            &mut quorum_store_builder,
+            consensus_config.proposer_election_type(),
+        ) {
             assert!(crate::agent_bft::lab_authorized());
             builder.fair_packing = mode.factors().2;
         }
@@ -972,7 +978,8 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
         #[cfg(feature = "agent-bft-lab")]
         let proposal_generator = {
             if matches!(onchain_consensus_config.proposer_election_type(),
-                ProposerElectionType::AgentBftV1(mode) if !mode.factors().1) {
+                ProposerElectionType::AgentBftV1(mode) if !mode.factors().1)
+            {
                 proposal_generator.without_poll_model()
             } else {
                 proposal_generator
@@ -1304,11 +1311,10 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
             )
             .await;
 
-        let (rand_msg_tx, rand_msg_rx) = libra2_channel::new::<AccountAddress, IncomingRandGenRequest>(
-            QueueStyle::KLAST,
-            10,
-            None,
-        );
+        let (rand_msg_tx, rand_msg_rx) = libra2_channel::new::<
+            AccountAddress,
+            IncomingRandGenRequest,
+        >(QueueStyle::KLAST, 10, None);
 
         self.rand_manager_msg_tx = Some(rand_msg_tx);
 
@@ -1743,7 +1749,9 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
     }
 
     fn forward_event(
-        quorum_store_msg_tx: Option<libra2_channel::Sender<AccountAddress, (Author, VerifiedEvent)>>,
+        quorum_store_msg_tx: Option<
+            libra2_channel::Sender<AccountAddress, (Author, VerifiedEvent)>,
+        >,
         round_manager_tx: Option<
             libra2_channel::Sender<(Author, Discriminant<VerifiedEvent>), (Author, VerifiedEvent)>,
         >,

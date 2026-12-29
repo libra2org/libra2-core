@@ -14,6 +14,8 @@ use crate::{
         verify_commit_notification,
     },
 };
+use claims::{assert_err, assert_none};
+use futures::{channel::mpsc::UnboundedSender, FutureExt, SinkExt, StreamExt};
 use libra2_config::config::{NodeConfig, RoleType, StateSyncDriverConfig};
 use libra2_consensus_notifications::{ConsensusNotificationSender, ConsensusNotifier};
 use libra2_data_client::client::Libra2DataClient;
@@ -38,8 +40,6 @@ use libra2_types::{
     waypoint::Waypoint,
 };
 use libra2_vm::libra2_vm::Libra2VMBlockExecutor;
-use claims::{assert_err, assert_none};
-use futures::{channel::mpsc::UnboundedSender, FutureExt, SinkExt, StreamExt};
 use ntest::timeout;
 use std::{collections::HashMap, sync::Arc, time::Duration};
 use tokio::time::sleep;

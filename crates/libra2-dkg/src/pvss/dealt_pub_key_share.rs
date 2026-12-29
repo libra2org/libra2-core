@@ -11,11 +11,11 @@
 macro_rules! dealt_pub_key_share_impl {
     ($GTProjective:ident, $gt:ident) => {
         use crate::pvss::dealt_pub_key::$gt::{DealtPubKey, DEALT_PK_NUM_BYTES};
+        use blstrs::$GTProjective;
         use libra2_crypto::{
             CryptoMaterialError, ValidCryptoMaterial, ValidCryptoMaterialStringExt,
         };
         use libra2_crypto_derive::{DeserializeKey, SerializeKey};
-        use blstrs::$GTProjective;
 
         /// The size of a serialized *dealt public key share*.
         pub(crate) const DEALT_PK_SHARE_NUM_BYTES: usize = DEALT_PK_NUM_BYTES;

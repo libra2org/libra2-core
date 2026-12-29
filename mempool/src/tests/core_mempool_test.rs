@@ -13,6 +13,7 @@ use crate::{
         setup_mempool_with_broadcast_buckets, txn_bytes_len, TestTransaction,
     },
 };
+use itertools::Itertools;
 use libra2_config::config::{MempoolConfig, NodeConfig};
 use libra2_consensus_types::common::{TransactionInProgress, TransactionSummary};
 use libra2_crypto::HashValue;
@@ -22,7 +23,6 @@ use libra2_types::{
     transaction::{ReplayProtector, SignedTransaction},
     vm_status::DiscardedVMStatus,
 };
-use itertools::Itertools;
 use maplit::btreemap;
 use std::time::{Duration, Instant, SystemTime};
 

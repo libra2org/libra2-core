@@ -19,7 +19,6 @@ use crate::{
     traits::*,
     x25519,
 };
-use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use core::{
     convert::TryFrom,
     ops::{Add, Index, IndexMut, Mul, Neg},
@@ -31,6 +30,7 @@ use curve25519_dalek::{
 };
 use digest::Digest;
 use ed25519_dalek::ed25519::signature::Verifier as _;
+use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use proptest::{collection::vec, prelude::*};
 use serde::{Deserialize, Serialize};
 use sha2::Sha512;

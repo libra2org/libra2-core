@@ -15,20 +15,21 @@ use crate::{
     },
 };
 use anyhow::{anyhow, bail, ensure, format_err, Context as AnyhowContext, Result};
+use futures::{channel::oneshot, SinkExt};
 use libra2_api_types::{
-    transaction::ReplayProtector, Libra2ErrorCode, AsConverter, BcsBlock, GasEstimation, LedgerInfo,
-    ResourceGroup, TransactionOnChainData, TransactionSummary,
+    transaction::ReplayProtector, AsConverter, BcsBlock, GasEstimation, LedgerInfo,
+    Libra2ErrorCode, ResourceGroup, TransactionOnChainData, TransactionSummary,
 };
 use libra2_config::config::{GasEstimationConfig, NodeConfig, RoleType};
 use libra2_crypto::HashValue;
-use libra2_gas_schedule::{Libra2GasParameters, FromOnChainGasSchedule};
+use libra2_gas_schedule::{FromOnChainGasSchedule, Libra2GasParameters};
 use libra2_logger::{error, info, Schema};
 use libra2_mempool::{MempoolClientRequest, MempoolClientSender, SubmissionStatus};
 use libra2_storage_interface::{
     state_store::state_view::db_state_view::{
         DbStateView, DbStateViewAtVersion, LatestDbStateCheckpointView,
     },
-    Libra2DbError, DbReader, Order, MAX_REQUEST_LIMIT,
+    DbReader, Libra2DbError, Order, MAX_REQUEST_LIMIT,
 };
 use libra2_types::{
     access_path::{AccessPath, Path},
@@ -53,7 +54,6 @@ use libra2_types::{
         IndexedTransactionSummary, SignedTransaction, Transaction, TransactionWithProof, Version,
     },
 };
-use futures::{channel::oneshot, SinkExt};
 use mini_moka::sync::Cache;
 use move_core_types::{
     identifier::Identifier,
@@ -241,7 +241,9 @@ impl Context {
         self.db
             .get_first_viable_block()
             .context("Failed to retrieve oldest block information")
-            .map_err(|e| E::service_unavailable_with_code_no_info(e, Libra2ErrorCode::InternalError))
+            .map_err(|e| {
+                E::service_unavailable_with_code_no_info(e, Libra2ErrorCode::InternalError)
+            })
     }
 
     pub fn get_latest_storage_ledger_info<E: ServiceUnavailableError>(
@@ -328,7 +330,10 @@ impl Context {
                 if let Some(mut latest_version) = indexer_reader
                     .get_latest_internal_indexer_ledger_version()
                     .map_err(|err| {
-                        E::service_unavailable_with_code_no_info(err, Libra2ErrorCode::InternalError)
+                        E::service_unavailable_with_code_no_info(
+                            err,
+                            Libra2ErrorCode::InternalError,
+                        )
                     })?
                 {
                     // The internal indexer version can be ahead of the storage committed version since it syncs to db's latest synced version

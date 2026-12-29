@@ -105,9 +105,11 @@ impl Config {
     fn pin(&self) -> Result<Key> {
         hash("deployment", &self.anchor)
     }
+
     fn sender(&self, n: usize) -> AccountAddress {
         AccountAddress::new(self.charter.founders[n].roles[2])
     }
+
     fn load(d: &Path) -> Result<Self> {
         let c: Self = read(&d.join("deployment.json"))?;
         ensure!(
@@ -155,6 +157,7 @@ impl Request {
         );
         Ok(())
     }
+
     fn principal(&self) -> u64 {
         self.amount + VERIFICATION + COORDINATION
     }
@@ -209,23 +212,21 @@ impl Permit {
             artifact: hex_key(&r.artifact)?.to_vec(),
         })
     }
+
     fn entry(&self, signature: &[u8], cancel: bool) -> Result<EntryFunction> {
-        entry(
-            "settle",
-            vec![
-                bcs::to_bytes(&self.deployment)?,
-                bcs::to_bytes(&self.waypoint)?,
-                bcs::to_bytes(&self.service)?,
-                bcs::to_bytes(&self.beneficiary)?,
-                bcs::to_bytes(&self.amount)?,
-                bcs::to_bytes(&self.generation)?,
-                bcs::to_bytes(&self.expiry)?,
-                bcs::to_bytes(&self.id)?,
-                bcs::to_bytes(&self.artifact)?,
-                bcs::to_bytes(signature)?,
-                bcs::to_bytes(&cancel)?,
-            ],
-        )
+        entry("settle", vec![
+            bcs::to_bytes(&self.deployment)?,
+            bcs::to_bytes(&self.waypoint)?,
+            bcs::to_bytes(&self.service)?,
+            bcs::to_bytes(&self.beneficiary)?,
+            bcs::to_bytes(&self.amount)?,
+            bcs::to_bytes(&self.generation)?,
+            bcs::to_bytes(&self.expiry)?,
+            bcs::to_bytes(&self.id)?,
+            bcs::to_bytes(&self.artifact)?,
+            bcs::to_bytes(signature)?,
+            bcs::to_bytes(&cancel)?,
+        ])
     }
 }
 fn entry(name: &str, args: Vec<Vec<u8>>) -> Result<EntryFunction> {
@@ -249,6 +250,7 @@ impl<'a> Node<'a> {
             client: Client::new(format!("http://{}", c.api).parse()?),
         })
     }
+
     fn seq(&self, sender: AccountAddress) -> Result<u64> {
         // A hint only. The native transaction prologue enforces the sequence,
         // and Move separately enforces the logical ID across sequences.
@@ -256,6 +258,7 @@ impl<'a> Node<'a> {
         ensure!(a.state().chain_id == 4, "chain");
         Ok(a.into_inner().sequence_number())
     }
+
     fn send(&self, tx: &SignedTransaction) -> Result<Value> {
         tx.verify_signature()?;
         let TransactionPayload::EntryFunction(e) = tx.payload() else {
@@ -297,6 +300,7 @@ impl Record {
     fn signed(&self) -> Result<SignedTransaction> {
         Ok(bcs::from_bytes(&hex::decode(&self.signed)?)?)
     }
+
     fn summary(&self) -> Result<Value> {
         let tx = if self.detached {
             None
@@ -332,14 +336,17 @@ impl Memory {
     fn path(d: &Path) -> PathBuf {
         d.join("wallet.json")
     }
+
     fn load(d: &Path, c: &Config) -> Result<Self> {
         let s: Self = read(&Self::path(d))?;
         ensure!(s.pin == hex::encode(c.pin()?), "wrong economic deployment");
         Ok(s)
     }
+
     fn store(&self, d: &Path) -> Result<()> {
         save(&Self::path(d), &serde_json::to_vec(self)?)
     }
+
     fn reserved(&self) -> u64 {
         self.records
             .values()
@@ -347,6 +354,7 @@ impl Memory {
             .map(|r| r.intent.principal())
             .sum()
     }
+
     fn admit(&self, r: &Request) -> Result<()> {
         r.check()?;
         ensure!(
@@ -365,6 +373,7 @@ impl Memory {
         ensure!(self.fee_reserved + MAX_FEE <= FEES, "fee budget");
         Ok(())
     }
+
     fn summary(&self) -> Value {
         let pending = self
             .records
@@ -459,20 +468,17 @@ fn reserve(d: &Path, node: &Node, s: &mut Memory, r: Request, detached: bool) ->
             )?;
             bcs::to_bytes(&tx)?
         };
-        s.records.insert(
-            id.clone(),
-            Record {
-                intent: r,
-                expiry,
-                generation: s.generation,
-                signed: hex::encode(encoded),
-                detached,
-                cancellation_generation: None,
-                cancel: None,
-                retry: None,
-                receipt: None,
-            },
-        );
+        s.records.insert(id.clone(), Record {
+            intent: r,
+            expiry,
+            generation: s.generation,
+            signed: hex::encode(encoded),
+            detached,
+            cancellation_generation: None,
+            cancel: None,
+            retry: None,
+            receipt: None,
+        });
         s.fee_reserved += MAX_FEE;
         s.store(d)?;
     }
@@ -637,15 +643,12 @@ fn administer(d: &Path, node: &Node, s: &mut Memory, state: u8) -> Result<Value>
         } else {
             vec![]
         };
-        let call = entry(
-            "administer",
-            vec![
-                bcs::to_bytes(&node.c.anchor.charter.to_vec())?,
-                bcs::to_bytes(&s.generation)?,
-                bcs::to_bytes(&state)?,
-                bcs::to_bytes(&approver)?,
-            ],
-        )?;
+        let call = entry("administer", vec![
+            bcs::to_bytes(&node.c.anchor.charter.to_vec())?,
+            bcs::to_bytes(&s.generation)?,
+            bcs::to_bytes(&state)?,
+            bcs::to_bytes(&approver)?,
+        ])?;
         let tx = wrap(
             &gas,
             node.seq(node.c.sender(0))?,
@@ -958,20 +961,17 @@ mod tests {
             let allowed = n <= EXPOSURE && n <= INITIAL - RESERVE - s.spent && s.fee_reserved == 0;
             assert_eq!(s.admit(&r).is_ok(), allowed);
             if allowed {
-                s.records.insert(
-                    r.id.clone(),
-                    Record {
-                        intent: r.clone(),
-                        expiry: 1,
-                        generation: 1,
-                        signed: String::new(),
-                        detached: true,
-                        cancel: None,
-                        cancellation_generation: None,
-                        retry: None,
-                        receipt: None,
-                    },
-                );
+                s.records.insert(r.id.clone(), Record {
+                    intent: r.clone(),
+                    expiry: 1,
+                    generation: 1,
+                    signed: String::new(),
+                    detached: true,
+                    cancel: None,
+                    cancellation_generation: None,
+                    retry: None,
+                    receipt: None,
+                });
                 assert!(s.admit(&r).is_err());
             }
         }

@@ -12,7 +12,7 @@ mod vm;
 pub(crate) mod write_op_converter;
 
 pub use crate::move_vm_ext::{
-    resolver::{Libra2MoveResolver, AsExecutorView, AsResourceGroupView, ResourceGroupResolver},
+    resolver::{AsExecutorView, AsResourceGroupView, Libra2MoveResolver, ResourceGroupResolver},
     session::{convert_modules_into_write_ops, SessionExt},
     vm::{GenesisMoveVm, GenesisRuntimeBuilder, MoveVmExt},
 };

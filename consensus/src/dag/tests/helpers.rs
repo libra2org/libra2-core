@@ -11,6 +11,7 @@ use crate::{
     },
     payload_manager::TPayloadManager,
 };
+use async_trait::async_trait;
 use libra2_bitvec::BitVec;
 use libra2_config::config::BlockTransactionFilterConfig;
 use libra2_consensus_types::{
@@ -19,7 +20,6 @@ use libra2_consensus_types::{
 };
 use libra2_executor_types::ExecutorResult;
 use libra2_types::{aggregate_signature::AggregateSignature, transaction::SignedTransaction};
-use async_trait::async_trait;
 
 pub(super) const TEST_DAG_WINDOW: u64 = 5;
 

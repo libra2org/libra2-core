@@ -18,13 +18,13 @@ use crate::consensus_observer::{
         },
     },
 };
+use futures::StreamExt;
+use futures_channel::mpsc;
 use libra2_channels::libra2_channel::Receiver;
 use libra2_config::{config::ConsensusObserverConfig, network_id::PeerNetworkId};
 use libra2_infallible::RwLock;
 use libra2_logger::{error, info, warn};
 use libra2_network::application::interface::NetworkClient;
-use futures::StreamExt;
-use futures_channel::mpsc;
 use std::{collections::HashSet, sync::Arc, time::Duration};
 use tokio::time::interval;
 use tokio_stream::wrappers::IntervalStream;
@@ -358,6 +358,7 @@ mod test {
     use crate::consensus_observer::network::{
         network_events::ResponseSender, observer_message::BlockTransactionPayload,
     };
+    use futures::FutureExt;
     use libra2_config::network_id::NetworkId;
     use libra2_crypto::HashValue;
     use libra2_network::{
@@ -370,7 +371,6 @@ mod test {
         ledger_info::{LedgerInfo, LedgerInfoWithSignatures},
         PeerId,
     };
-    use futures::FutureExt;
     use maplit::hashmap;
     use tokio_stream::StreamExt;
 

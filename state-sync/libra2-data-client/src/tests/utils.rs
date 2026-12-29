@@ -8,8 +8,9 @@ use crate::{
     client::Libra2DataClient, error::Error, interface::Libra2DataClientInterface,
     priority::PeerPriority, tests::mock::MockNetwork,
 };
+use claims::assert_matches;
 use libra2_config::{
-    config::{Libra2DataClientConfig, BaseConfig, RoleType},
+    config::{BaseConfig, Libra2DataClientConfig, RoleType},
     network_id::{NetworkId, PeerNetworkId},
 };
 use libra2_crypto::HashValue;
@@ -35,7 +36,6 @@ use libra2_types::{
     ledger_info::{LedgerInfo, LedgerInfoWithSignatures},
     transaction::{TransactionListWithProof, Version},
 };
-use claims::assert_matches;
 use maplit::hashset;
 use rand::{rngs::OsRng, Rng};
 use std::{

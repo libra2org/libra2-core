@@ -10,8 +10,8 @@ use super::{
     common::ServerArgs,
 };
 use anyhow::{Context, Result};
-use libra2_logger::info;
 use clap::Parser;
+use libra2_logger::info;
 use poem::{http::Method, listener::TcpListener, middleware::Cors, EndpointExt, Route, Server};
 use std::path::PathBuf;
 

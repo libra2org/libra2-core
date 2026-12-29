@@ -13,6 +13,7 @@ use crate::common::{
     },
     utils::{get_account_with_state, get_sequence_number},
 };
+use clap::Parser;
 use libra2_api_types::ViewFunction;
 use libra2_crypto::{
     ed25519::{Ed25519PrivateKey, Ed25519PublicKey},
@@ -30,7 +31,6 @@ use libra2_types::{
     },
 };
 use libra2_vm_types::output::VMOutput;
-use clap::Parser;
 use move_core_types::vm_status::VMStatus;
 pub use move_package::*;
 //use rand::rngs::OsRng;

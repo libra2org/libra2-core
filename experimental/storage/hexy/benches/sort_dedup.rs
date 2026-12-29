@@ -4,9 +4,9 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_experimental_hexy::utils::sort_dedup;
 use criterion::{criterion_group, criterion_main, BatchSize, Criterion};
 use itertools::Itertools;
+use libra2_experimental_hexy::utils::sort_dedup;
 use std::collections::BTreeMap;
 
 #[cfg(unix)]

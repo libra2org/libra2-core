@@ -14,6 +14,7 @@ use crate::{
     IntGaugeGuard,
 };
 use anyhow::anyhow;
+use futures::FutureExt;
 use libra2_consensus_notifications::ConsensusNotificationSender;
 use libra2_consensus_types::{
     block::Block,
@@ -44,7 +45,6 @@ use libra2_types::{
     },
     validator_signer::ValidatorSigner,
 };
-use futures::FutureExt;
 use move_core_types::account_address::AccountAddress;
 use once_cell::sync::Lazy;
 use rayon::prelude::*;

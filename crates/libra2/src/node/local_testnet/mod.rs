@@ -40,10 +40,10 @@ use crate::{
     },
 };
 use anyhow::{Context, Result};
-use libra2_indexer_grpc_server_framework::setup_logging;
 use async_trait::async_trait;
 use clap::Parser;
 pub use health_checker::HealthChecker;
+use libra2_indexer_grpc_server_framework::setup_logging;
 use std::{
     collections::HashSet,
     fs::{create_dir_all, remove_dir_all},

@@ -5,9 +5,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{db_debugger::ShardingConfig, Libra2DB};
+use clap::Parser;
 use libra2_config::config::StorageConfig;
 use libra2_storage_interface::Result;
-use clap::Parser;
 use std::path::PathBuf;
 
 #[derive(Parser)]

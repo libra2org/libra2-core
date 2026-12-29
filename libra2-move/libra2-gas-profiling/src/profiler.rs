@@ -9,7 +9,7 @@ use crate::log::{
     FrameName, StorageFees, TransactionGasLog, WriteOpType, WriteStorage, WriteTransient,
 };
 use libra2_gas_algebra::{Fee, FeePerGasUnit, InternalGas, NumArgs, NumBytes, NumTypeNodes};
-use libra2_gas_meter::{Libra2GasMeter, GasAlgebra};
+use libra2_gas_meter::{GasAlgebra, Libra2GasMeter};
 use libra2_gas_schedule::gas_feature_versions::RELEASE_V1_30;
 use libra2_types::{
     contract_event::ContractEvent, state_store::state_key::StateKey, write_set::WriteOpSize,

@@ -9,6 +9,11 @@
 #![allow(clippy::extra_unused_type_parameters)]
 #![allow(clippy::needless_borrow)]
 
+use blstrs::{G1Projective, G2Projective, Scalar};
+use core::iter::zip;
+use criterion::{
+    black_box, criterion_group, criterion_main, measurement::WallTime, BenchmarkGroup, Criterion,
+};
 use libra2_dkg::{
     pvss::{
         das,
@@ -26,11 +31,6 @@ use libra2_dkg::{
     },
 };
 use libra2_runtimes::spawn_rayon_thread_pool;
-use blstrs::{G1Projective, G2Projective, Scalar};
-use core::iter::zip;
-use criterion::{
-    black_box, criterion_group, criterion_main, measurement::WallTime, BenchmarkGroup, Criterion,
-};
 use rand::{rngs::ThreadRng, thread_rng};
 use std::time::Instant;
 

@@ -11,6 +11,9 @@ use crate::{
     DKGMessage,
 };
 use anyhow::{anyhow, bail, ensure, Result};
+use fail::fail_point;
+use futures_channel::oneshot;
+use futures_util::{future::AbortHandle, FutureExt, StreamExt};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_crypto::Uniform;
 use libra2_infallible::duration_since_epoch;
@@ -24,9 +27,6 @@ use libra2_types::{
     validator_txn::{Topic, ValidatorTransaction},
 };
 use libra2_validator_transaction_pool::{TxnGuard, VTxnPoolState};
-use fail::fail_point;
-use futures_channel::oneshot;
-use futures_util::{future::AbortHandle, FutureExt, StreamExt};
 use move_core_types::account_address::AccountAddress;
 use rand::{prelude::StdRng, thread_rng, SeedableRng};
 use std::{sync::Arc, time::Duration};

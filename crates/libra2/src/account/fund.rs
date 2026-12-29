@@ -8,9 +8,9 @@ use crate::{
     account::create::DEFAULT_FUNDED_COINS,
     common::types::{CliCommand, CliTypedResult, FaucetOptions, ProfileOptions, RestOptions},
 };
-use libra2_types::account_address::AccountAddress;
 use async_trait::async_trait;
 use clap::Parser;
+use libra2_types::account_address::AccountAddress;
 
 /// Fund an account with tokens from a faucet
 ///

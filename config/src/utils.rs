@@ -6,14 +6,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::config::NodeConfig;
+use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
+use get_if_addrs::get_if_addrs;
 use libra2_crypto::_once_cell::sync::Lazy;
 use libra2_logger::prelude::*;
 use libra2_types::{
     network_address::{NetworkAddress, Protocol},
     transaction::Transaction,
 };
-use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
-use get_if_addrs::get_if_addrs;
 use rand::{seq::SliceRandom, SeedableRng};
 use std::{
     env, fs,

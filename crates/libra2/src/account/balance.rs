@@ -7,10 +7,10 @@
 use crate::common::types::{
     CliCommand, CliConfig, CliError, CliTypedResult, ConfigSearchMode, ProfileOptions, RestOptions,
 };
-use libra2_api_types::ViewFunction;
-use libra2_types::{account_address::AccountAddress, Libra2CoinType, CoinType};
 use async_trait::async_trait;
 use clap::Parser;
+use libra2_api_types::ViewFunction;
+use libra2_types::{account_address::AccountAddress, CoinType, Libra2CoinType};
 use move_core_types::{
     ident_str,
     language_storage::{ModuleId, StructTag, TypeTag},

@@ -15,10 +15,10 @@ use crate::{
     transaction::authenticator::EphemeralPublicKey,
 };
 use anyhow::bail;
-use libra2_crypto::{poseidon_bn254, poseidon_bn254::pad_and_hash_string, CryptoMaterialError};
 use ark_bn254::{Fq, Fq2, Fr, G1Affine, G1Projective, G2Affine, G2Projective};
 use ark_ff::PrimeField;
 use ark_serialize::{CanonicalDeserialize, CanonicalSerialize};
+use libra2_crypto::{poseidon_bn254, poseidon_bn254::pad_and_hash_string, CryptoMaterialError};
 use num_traits::{One, Zero};
 use once_cell::sync::Lazy;
 use quick_cache::sync::Cache;

@@ -12,10 +12,10 @@ use crate::{
     update::get_revela_path,
 };
 use anyhow::Context;
-use libra2_types::vm::module_metadata::prelude::*;
 use async_trait::async_trait;
 use clap::{Args, Parser};
 use itertools::Itertools;
+use libra2_types::vm::module_metadata::prelude::*;
 use move_binary_format::{
     binary_views::BinaryIndexedView, file_format::CompiledScript, file_format_common,
     CompiledModule,

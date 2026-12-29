@@ -8,11 +8,11 @@ use crate::{
     aggregator_v2::AggV2TestHarness,
     tests::{aggregator_v2::AggregatorMode, common},
 };
+use claims::{assert_ok, assert_some};
 use libra2_framework::BuildOptions;
 use libra2_language_e2e_tests::executor::ExecutorMode;
 use libra2_package_builder::PackageBuilder;
 use libra2_types::transaction::SignedTransaction;
-use claims::{assert_ok, assert_some};
 use move_core_types::parser::parse_struct_tag;
 use serde::{Deserialize, Serialize};
 

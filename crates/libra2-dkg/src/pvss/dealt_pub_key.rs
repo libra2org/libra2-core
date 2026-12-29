@@ -7,11 +7,11 @@
 macro_rules! dealt_pub_key_impl {
     ($GT_PROJ_NUM_BYTES:ident, $gt_proj_from_bytes:ident, $GTProjective:ident) => {
         use crate::{constants::$GT_PROJ_NUM_BYTES, utils::serialization::$gt_proj_from_bytes};
+        use blstrs::$GTProjective;
         use libra2_crypto::{
             CryptoMaterialError, ValidCryptoMaterial, ValidCryptoMaterialStringExt,
         };
         use libra2_crypto_derive::{DeserializeKey, SerializeKey};
-        use blstrs::$GTProjective;
 
         /// The size of a serialized *dealt public key*.
         pub(crate) const DEALT_PK_NUM_BYTES: usize = $GT_PROJ_NUM_BYTES;

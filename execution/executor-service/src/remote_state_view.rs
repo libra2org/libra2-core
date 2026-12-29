@@ -4,10 +4,10 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 use crate::{RemoteKVRequest, RemoteKVResponse};
+use crossbeam_channel::{Receiver, Sender};
 use libra2_secure_net::network_controller::{Message, NetworkController};
 use libra2_types::state_store::state_key::StateKey;
 use libra2_vm::sharded_block_executor::remote_state_value::RemoteStateValue;
-use crossbeam_channel::{Receiver, Sender};
 use std::{
     net::SocketAddr,
     sync::{Arc, RwLock},
@@ -16,6 +16,7 @@ use std::{
 
 extern crate itertools;
 use crate::metrics::{REMOTE_EXECUTOR_REMOTE_KV_COUNT, REMOTE_EXECUTOR_TIMER};
+use dashmap::DashMap;
 use libra2_logger::trace;
 use libra2_types::{
     block_executor::partitioner::ShardId,
@@ -24,7 +25,6 @@ use libra2_types::{
         TStateView,
     },
 };
-use dashmap::DashMap;
 use rayon::ThreadPool;
 
 pub static REMOTE_STATE_KEY_BATCH_SIZE: usize = 200;

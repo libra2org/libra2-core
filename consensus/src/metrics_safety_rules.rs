@@ -167,6 +167,7 @@ impl CommitSignerProvider for Mutex<MetricsSafetyRules> {
 #[cfg(test)]
 mod tests {
     use crate::{metrics_safety_rules::MetricsSafetyRules, test_utils::EmptyStorage};
+    use claims::{assert_matches, assert_ok};
     use libra2_consensus_types::{
         block_data::BlockData,
         order_vote::OrderVote,
@@ -181,7 +182,6 @@ mod tests {
         epoch_change::EpochChangeProof,
         ledger_info::{LedgerInfo, LedgerInfoWithSignatures},
     };
-    use claims::{assert_matches, assert_ok};
 
     pub struct MockSafetyRules {
         // number of initialize() calls

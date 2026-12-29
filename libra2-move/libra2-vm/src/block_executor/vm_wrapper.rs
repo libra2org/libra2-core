@@ -5,7 +5,8 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::{libra2_vm::Libra2VM, block_executor::Libra2TransactionOutput};
+use crate::{block_executor::Libra2TransactionOutput, libra2_vm::Libra2VM};
+use fail::fail_point;
 use libra2_block_executor::task::{ExecutionStatus, ExecutorTask};
 use libra2_logger::{enabled, Level};
 use libra2_mvhashmap::types::TxnIndex;
@@ -21,7 +22,6 @@ use libra2_vm_types::{
     module_and_script_storage::code_storage::Libra2CodeStorage,
     resolver::{BlockSynchronizationKillSwitch, ExecutorView, ResourceGroupView},
 };
-use fail::fail_point;
 use move_core_types::vm_status::{StatusCode, VMStatus};
 
 pub struct Libra2ExecutorTask {

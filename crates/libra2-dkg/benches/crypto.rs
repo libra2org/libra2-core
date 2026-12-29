@@ -6,6 +6,11 @@
 
 #![allow(clippy::useless_conversion)]
 
+use blstrs::{G1Projective, G2Projective, Gt, Scalar};
+use criterion::{
+    criterion_group, criterion_main, measurement::Measurement, BenchmarkGroup, BenchmarkId,
+    Criterion, Throughput,
+};
 use libra2_dkg::{
     algebra::{
         evaluation_domain::{BatchEvaluationDomain, EvaluationDomain},
@@ -22,11 +27,6 @@ use libra2_dkg::{
     weighted_vuf::pinkas::MIN_MULTIPAIR_NUM_JOBS,
 };
 use libra2_runtimes::spawn_rayon_thread_pool;
-use blstrs::{G1Projective, G2Projective, Gt, Scalar};
-use criterion::{
-    criterion_group, criterion_main, measurement::Measurement, BenchmarkGroup, BenchmarkId,
-    Criterion, Throughput,
-};
 use rand::{thread_rng, Rng};
 use rand_core::RngCore;
 use std::ops::Mul;

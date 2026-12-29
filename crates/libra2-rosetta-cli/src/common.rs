@@ -5,12 +5,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{account, block, construction, network};
+use clap::Parser;
 use libra2_rosetta::{
     client::RosettaClient,
     types::{NetworkIdentifier, NetworkRequest, PartialBlockIdentifier},
 };
 use libra2_types::chain_id::ChainId;
-use clap::Parser;
 use serde::Serialize;
 
 /// Libra2 Rosetta CLI

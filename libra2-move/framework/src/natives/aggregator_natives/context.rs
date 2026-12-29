@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use better_any::{Tid, TidAble};
 use libra2_aggregator::{
     aggregator_v1_extension::{AggregatorData, AggregatorState},
     bounded_math::SignedU128,
@@ -13,7 +14,6 @@ use libra2_aggregator::{
     resolver::{AggregatorV1Resolver, DelayedFieldResolver},
 };
 use libra2_types::state_store::{state_key::StateKey, state_value::StateValueMetadata};
-use better_any::{Tid, TidAble};
 use move_binary_format::errors::PartialVMResult;
 use move_core_types::value::MoveTypeLayout;
 use move_vm_types::delayed_values::delayed_field_id::DelayedFieldID;
@@ -158,6 +158,7 @@ impl<'a> NativeAggregatorContext<'a> {
 #[cfg(test)]
 mod test {
     use super::*;
+    use claims::{assert_matches, assert_ok, assert_ok_eq, assert_some_eq};
     use libra2_aggregator::{
         aggregator_v1_id_for_test, aggregator_v1_state_key_for_test, bounded_math::SignedU128,
         delayed_change::DelayedApplyChange, delta_change_set::DeltaWithMax,
@@ -167,7 +168,6 @@ mod test {
     use libra2_types::delayed_fields::{
         calculate_width_for_integer_embedded_string, SnapshotToStringFormula,
     };
-    use claims::{assert_matches, assert_ok, assert_ok_eq, assert_some_eq};
 
     fn get_test_resolver_v1() -> FakeAggregatorView {
         let mut state_view = FakeAggregatorView::default();

@@ -4,13 +4,13 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use criterion::{
+    criterion_group, criterion_main, measurement::WallTime, BatchSize, BenchmarkGroup, Criterion,
+};
 use libra2_crypto::HashValue;
 use libra2_experimental_hexy::{
     in_mem::{base::HexyBase, overlay::HexyOverlay},
     LeafIdx,
-};
-use criterion::{
-    criterion_group, criterion_main, measurement::WallTime, BatchSize, BenchmarkGroup, Criterion,
 };
 use rand::Rng;
 use std::sync::Arc;

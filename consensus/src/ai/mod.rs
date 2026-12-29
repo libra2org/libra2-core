@@ -74,6 +74,7 @@ impl AIPredictor {
         file.take(453).read_to_end(&mut data)?;
         self.score(features, &data)
     }
+
     fn score(&self, x: [f32; 5], data: &[u8]) -> Result<f32> {
         ensure!(
             (0.0..=1.0).contains(&self.beta) && (0.0..=1.0).contains(&self.r_min),

@@ -7,14 +7,14 @@
 #![forbid(unsafe_code)]
 
 use anyhow::{ensure, Result};
+use derive_more::Deref;
+use itertools::zip_eq;
 use libra2_crypto::HashValue;
 use libra2_drop_helper::DropHelper;
 use libra2_types::{
     proof::accumulator::InMemoryTransactionAccumulator,
     transaction::{TransactionInfo, Version},
 };
-use derive_more::Deref;
-use itertools::zip_eq;
 use std::{clone::Clone, sync::Arc};
 
 #[derive(Clone, Debug, Default, Deref)]

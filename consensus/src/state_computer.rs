@@ -12,6 +12,7 @@ use crate::{
     transaction_shuffler::TransactionShuffler, txn_notifier::TxnNotifier,
 };
 use anyhow::Result;
+use fail::fail_point;
 use libra2_config::config::BlockTransactionFilterConfig;
 use libra2_consensus_notifications::ConsensusNotificationSender;
 use libra2_consensus_types::common::Round;
@@ -23,7 +24,6 @@ use libra2_types::{
     epoch_state::EpochState, ledger_info::LedgerInfoWithSignatures,
     validator_signer::ValidatorSigner,
 };
-use fail::fail_point;
 use std::{boxed::Box, sync::Arc, time::Duration};
 use tokio::sync::Mutex as AsyncMutex;
 

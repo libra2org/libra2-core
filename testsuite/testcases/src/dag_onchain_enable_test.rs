@@ -6,6 +6,7 @@
 
 use crate::{generate_onchain_config_blob, NetworkLoadTest};
 use anyhow::Ok;
+use async_trait::async_trait;
 use libra2::test::CliTestFramework;
 use libra2_forge::{NetworkContextSynchronizer, NetworkTest, NodeExt, SwarmExt, Test};
 use libra2_sdk::bcs;
@@ -16,7 +17,6 @@ use libra2_types::{
         DEFAULT_WINDOW_SIZE,
     },
 };
-use async_trait::async_trait;
 use log::info;
 use std::{sync::Arc, time::Duration};
 

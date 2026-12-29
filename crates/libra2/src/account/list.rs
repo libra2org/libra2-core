@@ -7,9 +7,9 @@
 use crate::common::types::{
     CliCommand, CliConfig, CliError, CliTypedResult, ConfigSearchMode, ProfileOptions, RestOptions,
 };
-use libra2_types::account_address::AccountAddress;
 use async_trait::async_trait;
 use clap::{Parser, ValueEnum};
+use libra2_types::account_address::AccountAddress;
 use serde_json::json;
 use std::{
     fmt::{Display, Formatter},

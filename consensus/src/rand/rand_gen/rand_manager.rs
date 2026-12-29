@@ -21,6 +21,16 @@ use crate::{
         types::{FastShare, PathType, RandConfig, RequestShare, TAugmentedData, TShare},
     },
 };
+use bytes::Bytes;
+use fail::fail_point;
+use futures::{
+    future::{AbortHandle, Abortable},
+    FutureExt, StreamExt,
+};
+use futures_channel::{
+    mpsc::{unbounded, UnboundedReceiver, UnboundedSender},
+    oneshot,
+};
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_channels::libra2_channel;
 use libra2_config::config::ReliableBroadcastConfig;
@@ -34,16 +44,6 @@ use libra2_types::{
     epoch_state::EpochState,
     randomness::{FullRandMetadata, RandMetadata, Randomness},
     validator_signer::ValidatorSigner,
-};
-use bytes::Bytes;
-use fail::fail_point;
-use futures::{
-    future::{AbortHandle, Abortable},
-    FutureExt, StreamExt,
-};
-use futures_channel::{
-    mpsc::{unbounded, UnboundedReceiver, UnboundedSender},
-    oneshot,
 };
 use std::{sync::Arc, time::Duration};
 use tokio_retry::strategy::ExponentialBackoff;

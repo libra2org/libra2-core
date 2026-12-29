@@ -4,9 +4,9 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_crypto::CryptoMaterialError;
 use blstrs::Scalar;
 use ff::{Field, PrimeField};
+use libra2_crypto::CryptoMaterialError;
 use more_asserts::{assert_gt, assert_le};
 use serde::{Deserialize, Serialize};
 

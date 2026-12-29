@@ -11,13 +11,6 @@ use crate::{
     },
     EmitModeParams,
 };
-use libra2_logger::{sample, sample::SampleRate};
-use libra2_rest_client::Client as RestClient;
-use libra2_sdk::{
-    move_types::account_address::AccountAddress,
-    types::{transaction::SignedTransaction, vm_status::StatusCode, LocalAccount},
-};
-use libra2_transaction_generator_lib::TransactionGenerator;
 use core::{
     cmp::{max, min},
     result::Result::{Err, Ok},
@@ -26,6 +19,13 @@ use core::{
 };
 use futures::future::join_all;
 use itertools::Itertools;
+use libra2_logger::{sample, sample::SampleRate};
+use libra2_rest_client::Client as RestClient;
+use libra2_sdk::{
+    move_types::account_address::AccountAddress,
+    types::{transaction::SignedTransaction, vm_status::StatusCode, LocalAccount},
+};
+use libra2_transaction_generator_lib::TransactionGenerator;
 use log::{debug, error, info, warn};
 use rand::seq::IteratorRandom;
 use std::{

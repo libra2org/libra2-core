@@ -8,9 +8,9 @@
 //! Protocol used to exchange supported protocol information with a remote.
 
 use crate::protocols::wire::handshake::v1::HandshakeMsg;
-use libra2_netcore::framing::{read_u16frame, write_u16frame};
 use bytes::BytesMut;
 use futures::io::{AsyncRead, AsyncWrite, AsyncWriteExt};
+use libra2_netcore::framing::{read_u16frame, write_u16frame};
 use std::io;
 
 /// The Handshake exchange protocol.
@@ -52,10 +52,10 @@ mod tests {
         },
         ProtocolId,
     };
+    use futures::{executor::block_on, future::join};
     use libra2_config::network_id::NetworkId;
     use libra2_memsocket::MemorySocket;
     use libra2_types::chain_id::ChainId;
-    use futures::{executor::block_on, future::join};
     use std::{collections::BTreeMap, iter::FromIterator};
 
     fn build_test_connection() -> (MemorySocket, MemorySocket) {

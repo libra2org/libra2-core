@@ -6,13 +6,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::rate_limit::{Bucket, SharedBucket};
-use libra2_infallible::Mutex;
 use futures::{
     io::AsyncRead,
     ready,
     task::{Context, Poll},
     AsyncWrite, Future,
 };
+use libra2_infallible::Mutex;
 use pin_project::pin_project;
 use std::{io, pin::Pin, sync::Arc};
 use tokio::time::{sleep_until, Sleep};

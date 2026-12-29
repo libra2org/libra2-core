@@ -12,7 +12,7 @@ use libra2_types::{
     },
     transaction::Version,
 };
-use libra2_validator_interface::{Libra2ValidatorInterface, DebuggerStateView};
+use libra2_validator_interface::{DebuggerStateView, Libra2ValidatorInterface};
 use std::{
     collections::HashMap,
     ops::DerefMut,

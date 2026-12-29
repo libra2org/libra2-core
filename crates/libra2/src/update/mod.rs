@@ -7,8 +7,8 @@
 // Note: We make use of the self_update crate, but as you can see in the case of
 // Revela, this can also be used to install / update other binaries.
 
-mod libra2;
 mod helpers;
+mod libra2;
 mod move_mutation_test;
 mod movefmt;
 mod prover_dependencies;

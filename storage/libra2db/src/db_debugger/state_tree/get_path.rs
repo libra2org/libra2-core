@@ -9,6 +9,7 @@ use crate::{
     schema::jellyfish_merkle_node::JellyfishMerkleNodeSchema,
     state_merkle_db::StateMerkleDb,
 };
+use clap::Parser;
 use libra2_crypto::HashValue;
 use libra2_jellyfish_merkle::{
     node_type::{Child, Node, NodeKey, NodeType},
@@ -19,7 +20,6 @@ use libra2_types::{
     nibble::{nibble_path::NibblePath, Nibble},
     transaction::Version,
 };
-use clap::Parser;
 use owo_colors::OwoColorize;
 
 #[derive(Parser)]

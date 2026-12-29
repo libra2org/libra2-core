@@ -7,6 +7,7 @@
 
 use super::*;
 use crate::{db::Libra2DB, event_store::EventStore};
+use itertools::Itertools;
 use libra2_crypto::hash::ACCUMULATOR_PLACEHOLDER_HASH;
 use libra2_proptest_helpers::Index;
 use libra2_temppath::TempPath;
@@ -16,7 +17,6 @@ use libra2_types::{
     event::EventKey,
     proptest_types::{AccountInfoUniverse, ContractEventGen},
 };
-use itertools::Itertools;
 use move_core_types::{language_storage::TypeTag, move_resource::MoveStructType};
 use proptest::{
     collection::{hash_set, vec},

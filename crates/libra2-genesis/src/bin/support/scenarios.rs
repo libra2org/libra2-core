@@ -38,6 +38,7 @@ impl Trial {
             anchor,
         }
     }
+
     fn sign(&self, m: &Market, id: u8, action: Action) -> Signed {
         let intent = m.intent(id, action).unwrap();
         let mut keys = vec![];
@@ -53,6 +54,7 @@ impl Trial {
             .collect();
         Signed { intent, signatures }
     }
+
     fn boot(&self) -> Market {
         self.start
             .next(
@@ -61,6 +63,7 @@ impl Trial {
             )
             .unwrap()
     }
+
     fn terms(&self) -> Terms {
         Terms {
             buyer: 0,
@@ -73,6 +76,7 @@ impl Trial {
             deadline: 100,
         }
     }
+
     fn claimed(&self) -> (Market, Key) {
         let before = self.boot();
         let terms = self.terms();

@@ -19,6 +19,7 @@ use crate::consensus_observer::{
     observer::{subscription::ConsensusObserverSubscription, subscription_utils},
     publisher::consensus_publisher::ConsensusPublisher,
 };
+use itertools::Itertools;
 use libra2_config::{
     config::ConsensusObserverConfig,
     network_id::{NetworkId, PeerNetworkId},
@@ -28,7 +29,6 @@ use libra2_logger::{info, warn};
 use libra2_network::application::{interface::NetworkClient, metadata::PeerMetadata};
 use libra2_storage_interface::DbReader;
 use libra2_time_service::TimeService;
-use itertools::Itertools;
 use std::{collections::HashMap, sync::Arc};
 use strum::IntoEnumIterator;
 use tokio::task::JoinHandle;
@@ -435,6 +435,7 @@ fn update_total_subscription_metrics(active_subscription_peers: &[PeerNetworkId]
 #[cfg(test)]
 mod test {
     use super::*;
+    use claims::assert_matches;
     use libra2_config::{config::PeerRole, network_id::NetworkId};
     use libra2_netcore::transport::ConnectionOrigin;
     use libra2_network::{
@@ -446,7 +447,6 @@ mod test {
         response::NetworkInformationResponse, PeerMonitoringMetadata,
     };
     use libra2_types::{network_address::NetworkAddress, transaction::Version, PeerId};
-    use claims::assert_matches;
     use maplit::hashmap;
     use mockall::mock;
     use std::{collections::BTreeMap, time::Duration};

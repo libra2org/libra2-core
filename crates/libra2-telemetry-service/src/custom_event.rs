@@ -17,8 +17,8 @@ use crate::{
     },
 };
 use anyhow::anyhow;
-use libra2_types::PeerId;
 use gcp_bigquery_client::model::table_data_insert_all_request::TableDataInsertAllRequest;
+use libra2_types::PeerId;
 use serde_json::json;
 use std::{str::FromStr, time::Duration};
 use tokio::time::Instant;
@@ -153,8 +153,8 @@ mod test {
         common::NodeType,
         telemetry::{TelemetryDump, TelemetryEvent},
     };
-    use libra2_types::{chain_id::ChainId, PeerId};
     use claims::assert_ok;
+    use libra2_types::{chain_id::ChainId, PeerId};
     use std::collections::BTreeMap;
     use uuid::Uuid;
 

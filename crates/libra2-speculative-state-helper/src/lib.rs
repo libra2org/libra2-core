@@ -25,8 +25,8 @@
 // Suppress incorrect warning, as without mut the take_counts method stops compiling.
 #![allow(unused_mut)]
 
-use libra2_infallible::Mutex;
 use crossbeam::utils::CachePadded;
+use libra2_infallible::Mutex;
 use rayon::prelude::*;
 use std::sync::atomic::{AtomicUsize, Ordering};
 

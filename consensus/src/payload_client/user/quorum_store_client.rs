@@ -8,6 +8,8 @@ use crate::{
     counters::WAIT_FOR_FULL_BLOCKS_TRIGGERED, error::QuorumStoreError, monitor,
     payload_client::user::UserPayloadClient,
 };
+use fail::fail_point;
+use futures_channel::{mpsc, oneshot};
 use libra2_consensus_types::{
     common::{Payload, PayloadFilter},
     payload_pull_params::{OptQSPayloadPullParams, PayloadPullParameters},
@@ -15,8 +17,6 @@ use libra2_consensus_types::{
     utils::PayloadTxnsSize,
 };
 use libra2_logger::info;
-use fail::fail_point;
-use futures_channel::{mpsc, oneshot};
 use std::time::{Duration, Instant};
 use tokio::time::{sleep, timeout};
 

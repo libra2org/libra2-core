@@ -6,6 +6,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{data_notification::DataNotification, data_stream::DataStreamListener, error::Error};
+use async_trait::async_trait;
+use futures::StreamExt;
 use libra2_config::config::Libra2DataClientConfig;
 use libra2_crypto::{ed25519::Ed25519PrivateKey, HashValue, PrivateKey, SigningKey, Uniform};
 use libra2_data_client::{
@@ -49,8 +51,6 @@ use libra2_types::{
     },
     write_set::WriteSet,
 };
-use async_trait::async_trait;
-use futures::StreamExt;
 use rand::{rngs::OsRng, Rng};
 use std::{
     cmp::min,

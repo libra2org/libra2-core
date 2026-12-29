@@ -5,6 +5,12 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
+use bytes::Bytes;
+use futures::{
+    channel::oneshot,
+    future,
+    stream::{select_all, BoxStream, Stream, StreamExt},
+};
 use libra2_config::network_id::{NetworkId, PeerNetworkId};
 use libra2_network::{
     application::interface::NetworkServiceEvents,
@@ -14,12 +20,6 @@ use libra2_network::{
 use libra2_storage_service_types::{
     requests::StorageServiceRequest, responses::StorageServiceResponse, Result,
     StorageServiceMessage,
-};
-use bytes::Bytes;
-use futures::{
-    channel::oneshot,
-    future,
-    stream::{select_all, BoxStream, Stream, StreamExt},
 };
 use std::{
     pin::Pin,

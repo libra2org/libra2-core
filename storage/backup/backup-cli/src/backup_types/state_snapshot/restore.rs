@@ -26,6 +26,8 @@ use crate::{
     },
 };
 use anyhow::{anyhow, ensure, Result};
+use clap::Parser;
+use futures::{stream, TryStreamExt};
 use libra2_db::state_restore::StateSnapshotRestoreMode;
 use libra2_infallible::Mutex;
 use libra2_logger::prelude::*;
@@ -41,9 +43,9 @@ use libra2_types::{
     },
     transaction::Version,
 };
-use libra2_vm_environment::prod_configs::{libra2_prod_verifier_config, LATEST_GAS_FEATURE_VERSION};
-use clap::Parser;
-use futures::{stream, TryStreamExt};
+use libra2_vm_environment::prod_configs::{
+    libra2_prod_verifier_config, LATEST_GAS_FEATURE_VERSION,
+};
 use move_binary_format::CompiledModule;
 use move_bytecode_verifier::verify_module_with_config;
 use std::sync::Arc;

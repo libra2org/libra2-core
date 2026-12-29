@@ -13,6 +13,9 @@ use crate::{
     VersionedData,
 };
 use anyhow::anyhow;
+use claims::assert_some;
+use dashmap::DashMap;
+use equivalent::Equivalent;
 use libra2_aggregator::types::ReadPosition;
 use libra2_infallible::Mutex;
 use libra2_types::{
@@ -20,9 +23,6 @@ use libra2_types::{
     write_set::{TransactionWrite, WriteOpKind},
 };
 use libra2_vm_types::{resolver::ResourceGroupSize, resource_group_adapter::group_size_as_sum};
-use claims::assert_some;
-use dashmap::DashMap;
-use equivalent::Equivalent;
 use move_core_types::value::MoveTypeLayout;
 use serde::Serialize;
 use std::{

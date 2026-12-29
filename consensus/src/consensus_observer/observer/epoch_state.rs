@@ -14,6 +14,7 @@ use crate::{
         ConsensusObserverPayloadManager, DirectMempoolPayloadManager, TPayloadManager,
     },
 };
+use futures::StreamExt;
 use libra2_config::config::NodeConfig;
 use libra2_event_notifications::{DbBackedOnChainConfig, ReconfigNotificationListener};
 use libra2_infallible::Mutex;
@@ -25,7 +26,6 @@ use libra2_types::{
         RandomnessConfigMoveStruct, RandomnessConfigSeqNum, ValidatorSet,
     },
 };
-use futures::StreamExt;
 use std::{collections::BTreeMap, sync::Arc};
 
 /// The epoch state used by the consensus observer

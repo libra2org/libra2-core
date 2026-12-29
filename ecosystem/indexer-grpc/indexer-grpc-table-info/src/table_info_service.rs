@@ -8,6 +8,7 @@ use crate::{
     backup_restore::gcs::GcsBackupRestoreOperator, snapshot_folder_name, snapshot_folder_prefix,
 };
 use anyhow::{Context, Error};
+use itertools::Itertools;
 use libra2_api::context::Context as ApiContext;
 use libra2_api_types::TransactionOnChainData;
 use libra2_db_indexer::db_v2::IndexerAsyncV2;
@@ -17,7 +18,6 @@ use libra2_indexer_grpc_fullnode::stream_coordinator::{
 use libra2_indexer_grpc_utils::counters::{log_grpc_step, IndexerGrpcStep};
 use libra2_logger::{debug, error, info, sample, sample::SampleRate};
 use libra2_types::write_set::WriteSet;
-use itertools::Itertools;
 use std::{cmp::Ordering, sync::Arc, time::Duration};
 
 type EndVersion = u64;

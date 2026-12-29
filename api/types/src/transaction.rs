@@ -6,11 +6,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{
-    Address, Libra2Error, EntryFunctionId, EventGuid, HashValue, HexEncodedBytes,
+    Address, EntryFunctionId, EventGuid, HashValue, HexEncodedBytes, Libra2Error,
     MoveModuleBytecode, MoveModuleId, MoveResource, MoveScriptBytecode, MoveStructTag, MoveType,
     MoveValue, VerifyInput, VerifyInputWithRecursion, U64,
 };
 use anyhow::{bail, Context as AnyhowContext, Result};
+use bcs::to_bytes;
 use libra2_crypto::{
     ed25519::{self, Ed25519PublicKey, ED25519_PUBLIC_KEY_LENGTH, ED25519_SIGNATURE_LENGTH},
     multi_ed25519::{self, MultiEd25519PublicKey, BITMAP_NUM_OF_BYTES, MAX_NUM_OF_KEYS},
@@ -37,7 +38,6 @@ use libra2_types::{
         Script, SignedTransaction, TransactionOutput, TransactionWithProof,
     },
 };
-use bcs::to_bytes;
 use once_cell::sync::Lazy;
 use poem_openapi::{Object, Union};
 use serde::{Deserialize, Serialize};
@@ -118,7 +118,9 @@ pub struct TransactionOnChainData {
 }
 
 impl From<(TransactionWithProof, libra2_crypto::HashValue)> for TransactionOnChainData {
-    fn from((txn, accumulator_root_hash): (TransactionWithProof, libra2_crypto::HashValue)) -> Self {
+    fn from(
+        (txn, accumulator_root_hash): (TransactionWithProof, libra2_crypto::HashValue),
+    ) -> Self {
         Self {
             version: txn.version,
             transaction: txn.transaction,

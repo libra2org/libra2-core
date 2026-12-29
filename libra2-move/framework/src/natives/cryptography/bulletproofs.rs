@@ -9,16 +9,16 @@ use crate::natives::cryptography::ristretto255::{pop_scalar_from_bytes, pop_scal
 use crate::natives::cryptography::ristretto255_point::{
     get_point_handle, NativeRistrettoPointContext,
 };
+use bulletproofs::{BulletproofGens, PedersenGens};
+#[cfg(feature = "testing")]
+use byteorder::{ByteOrder, LittleEndian};
+use curve25519_dalek::ristretto::CompressedRistretto;
 use libra2_crypto::bulletproofs::MAX_RANGE_BITS;
 use libra2_gas_schedule::gas_params::natives::libra2_framework::*;
 use libra2_native_interface::{
     safely_pop_arg, safely_pop_vec_arg, RawSafeNative, SafeNativeBuilder, SafeNativeContext,
     SafeNativeError, SafeNativeResult,
 };
-use bulletproofs::{BulletproofGens, PedersenGens};
-#[cfg(feature = "testing")]
-use byteorder::{ByteOrder, LittleEndian};
-use curve25519_dalek::ristretto::CompressedRistretto;
 use merlin::Transcript;
 use move_core_types::gas_algebra::{NumArgs, NumBytes};
 use move_vm_runtime::native_functions::NativeFunction;

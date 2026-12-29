@@ -10,9 +10,9 @@ use crate::{
     errors::{JwtAuthError, ServiceError},
     types::{auth::Claims, common::NodeType},
 };
-use libra2_types::{chain_id::ChainId, PeerId};
 use chrono::Utc;
 use jsonwebtoken::{errors::Error, TokenData};
+use libra2_types::{chain_id::ChainId, PeerId};
 use uuid::Uuid;
 use warp::{reject, Rejection};
 

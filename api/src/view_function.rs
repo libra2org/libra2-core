@@ -16,14 +16,14 @@ use crate::{
     ApiTags, Context,
 };
 use anyhow::Context as anyhowContext;
+use itertools::Itertools;
 use libra2_api_types::{
-    Libra2ErrorCode, AsConverter, MoveValue, ViewFunction, ViewRequest, MAX_RECURSIVE_TYPES_ALLOWED,
-    U64,
+    AsConverter, Libra2ErrorCode, MoveValue, ViewFunction, ViewRequest,
+    MAX_RECURSIVE_TYPES_ALLOWED, U64,
 };
 use libra2_bcs_utils::serialize_uleb128;
 use libra2_types::{state_store::StateView, transaction::ViewFunctionError, vm_status::StatusCode};
 use libra2_vm::Libra2VM;
-use itertools::Itertools;
 use move_core_types::language_storage::TypeTag;
 use poem_openapi::{param::Query, payload::Json, ApiRequest, OpenApi};
 use std::sync::Arc;

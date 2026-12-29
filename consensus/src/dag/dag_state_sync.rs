@@ -17,6 +17,8 @@ use crate::{
     pipeline::execution_client::TExecutionClient,
 };
 use anyhow::{bail, ensure};
+use core::fmt;
+use futures::StreamExt;
 use libra2_channels::libra2_channel;
 use libra2_consensus_types::common::{Author, Round};
 use libra2_logger::{debug, error};
@@ -24,8 +26,6 @@ use libra2_time_service::TimeService;
 use libra2_types::{
     epoch_change::EpochChangeProof, epoch_state::EpochState, ledger_info::LedgerInfoWithSignatures,
 };
-use core::fmt;
-use futures::StreamExt;
 use std::sync::Arc;
 
 #[derive(Debug)]

@@ -11,6 +11,11 @@ use crate::{
     tests::mock::{MockClient, MockDatabaseReader},
     StorageServiceServer,
 };
+use arc_swap::ArcSwap;
+use bytes::Bytes;
+use claims::assert_none;
+use dashmap::DashMap;
+use futures::channel::oneshot::Receiver;
 use libra2_config::{
     config::StorageServiceConfig,
     network_id::{NetworkId, PeerNetworkId},
@@ -54,11 +59,6 @@ use libra2_types::{
     validator_verifier::ValidatorVerifier,
     write_set::WriteSet,
 };
-use arc_swap::ArcSwap;
-use bytes::Bytes;
-use claims::assert_none;
-use dashmap::DashMap;
-use futures::channel::oneshot::Receiver;
 use mockall::predicate::eq;
 use rand::{prelude::SliceRandom, rngs::OsRng, Rng};
 use std::{collections::HashMap, future::Future, sync::Arc, time::Duration};

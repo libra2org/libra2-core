@@ -6,6 +6,7 @@
 #![no_main]
 #![allow(unused_imports)]
 
+use libfuzzer_sys::{fuzz_target, Corpus};
 use libra2_cached_packages::libra2_stdlib;
 use libra2_crypto::{
     ed25519::{Ed25519PrivateKey, Ed25519PublicKey},
@@ -33,7 +34,6 @@ use libra2_types::{
     write_set::WriteSet,
 };
 use libra2_vm::Libra2VM;
-use libfuzzer_sys::{fuzz_target, Corpus};
 use move_core_types::{
     account_address::AccountAddress,
     vm_status::{StatusCode, StatusType},

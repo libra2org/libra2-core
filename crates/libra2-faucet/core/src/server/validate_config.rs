@@ -6,8 +6,8 @@
 
 use super::run::RunConfig;
 use anyhow::{Context, Result};
-use libra2_logger::info;
 use clap::Parser;
+use libra2_logger::info;
 use std::{fs::File, io::BufReader, path::PathBuf};
 
 #[derive(Clone, Debug, Parser)]

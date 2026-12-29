@@ -43,7 +43,13 @@ async fn ensure_every_command_args_work() {
 
     assert_cmd_not_panic(&["libra2", "governance"]).await;
     assert_cmd_not_panic(&["libra2", "governance", "execute-proposal", "--help"]).await;
-    assert_cmd_not_panic(&["libra2", "governance", "generate-upgrade-proposal", "--help"]).await;
+    assert_cmd_not_panic(&[
+        "libra2",
+        "governance",
+        "generate-upgrade-proposal",
+        "--help",
+    ])
+    .await;
     assert_cmd_not_panic(&["libra2", "governance", "propose", "--help"]).await;
     assert_cmd_not_panic(&["libra2", "governance", "vote", "--help"]).await;
     assert_cmd_not_panic(&["libra2", "governance", "delegation_pool", "--help"]).await;

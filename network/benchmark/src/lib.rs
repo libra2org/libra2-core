@@ -4,6 +4,11 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use bytes::Bytes;
+use futures::{
+    channel::oneshot::Sender,
+    stream::{FuturesUnordered, StreamExt},
+};
 use libra2_config::{
     config::NodeConfig,
     network_id::{NetworkId, PeerNetworkId},
@@ -21,11 +26,6 @@ use libra2_network::{
 };
 use libra2_time_service::{TimeService, TimeServiceTrait};
 use libra2_types::{account_address::AccountAddress, PeerId};
-use bytes::Bytes;
-use futures::{
-    channel::oneshot::Sender,
-    stream::{FuturesUnordered, StreamExt},
-};
 use once_cell::sync::Lazy;
 use rand::{rngs::OsRng, Rng};
 use serde::{Deserialize, Serialize};

@@ -6,6 +6,8 @@
 
 #![allow(clippy::needless_range_loop)]
 
+use blstrs::Scalar;
+use ff::Field;
 use libra2_dkg::{
     algebra::{
         evaluation_domain::{BatchEvaluationDomain, EvaluationDomain},
@@ -14,8 +16,6 @@ use libra2_dkg::{
     },
     utils::random::random_scalars,
 };
-use blstrs::Scalar;
-use ff::Field;
 use rand::thread_rng;
 
 #[test]
