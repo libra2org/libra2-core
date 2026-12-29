@@ -46,24 +46,29 @@ RUN --mount=type=secret,id=GIT_CREDENTIALS,target=/root/.git-credentials \
     git config --global credential.helper store
 
 COPY --link . /libra2/
+# Fail before any of the three builders starts compiling dependencies.
+RUN test -s crates/genesis-v2/charter.json && test -s crates/genesis-v2/src/lab/enterprise.json && test -d ecosystem/indexer-processor-sdk/src/postgres/db/migrations
 
 FROM builder-base as libra2-node-builder
 
 RUN --mount=type=secret,id=GIT_CREDENTIALS,target=/root/.git-credentials \
-    --mount=type=cache,target=/usr/local/cargo/git,id=node-builder-cargo-git-cache \
-    --mount=type=cache,target=/usr/local/cargo/registry,id=node-builder-cargo-registry-cache \
+    --mount=type=cache,target=/usr/local/cargo/git,id=libra2-cargo-git-cache \
+    --mount=type=cache,target=/usr/local/cargo/registry,id=libra2-cargo-registry-cache \
+    --mount=type=cache,target=/libra2/target,id=libra2-target,sharing=locked \
     docker/builder/build-node.sh
 
 FROM builder-base as tools-builder
 
 RUN --mount=type=secret,id=GIT_CREDENTIALS,target=/root/.git-credentials \
-    --mount=type=cache,target=/usr/local/cargo/git,id=tools-builder-cargo-git-cache \
-    --mount=type=cache,target=/usr/local/cargo/registry,id=tools-builder-cargo-registry-cache \
+    --mount=type=cache,target=/usr/local/cargo/git,id=libra2-cargo-git-cache \
+    --mount=type=cache,target=/usr/local/cargo/registry,id=libra2-cargo-registry-cache \
+    --mount=type=cache,target=/libra2/target,id=libra2-target,sharing=locked \
     docker/builder/build-tools.sh
 
 FROM builder-base as indexer-builder
 
 RUN --mount=type=secret,id=GIT_CREDENTIALS,target=/root/.git-credentials \
-    --mount=type=cache,target=/usr/local/cargo/git,id=indexer-builder-cargo-git-cache \
-    --mount=type=cache,target=/usr/local/cargo/registry,id=indexer-builder-cargo-registry-cache \
+    --mount=type=cache,target=/usr/local/cargo/git,id=libra2-cargo-git-cache \
+    --mount=type=cache,target=/usr/local/cargo/registry,id=libra2-cargo-registry-cache \
+    --mount=type=cache,target=/libra2/target,id=libra2-target,sharing=locked \
     docker/builder/build-indexer.sh

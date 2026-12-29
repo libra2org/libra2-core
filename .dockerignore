@@ -19,6 +19,12 @@
 !**/*.mrb
 !**/*.mpb
 !**/*.errmap
+
+# Non-Rust inputs embedded at compile time. Keep the allowlist explicit.
+!crates/genesis-v2/charter.json
+!crates/genesis-v2/src/lab/enterprise.json
+!ecosystem/indexer-processor-sdk/src/postgres/db/migrations/**/*.sql
+
 !config/src/config/test_data
 !libra2-move/libra2-gas-profiling/templates/
 !libra2-move/libra2-release-builder/data/*.yaml

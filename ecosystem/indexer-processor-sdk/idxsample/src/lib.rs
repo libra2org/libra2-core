@@ -57,7 +57,9 @@ impl Sampling {
 
     pub fn idxsample(&self) -> bool {
         match &self.rate {
-            IDXSampleRate::Duration(rate) => Self::idxsample_duration(rate, &self.state),
+            IDXSampleRate::Duration(rate) => {
+                Self::idxsample_duration(rate, &self.state, SystemTime::now())
+            },
             IDXSampleRate::Frequency(rate) => Self::idxsample_frequency(*rate, &self.state),
             IDXSampleRate::Always => true,
         }
@@ -78,10 +80,10 @@ impl Sampling {
         previous_count == 0
     }
 
-    fn idxsample_duration(rate: &Duration, last_idxsample: &AtomicU64) -> bool {
+    fn idxsample_duration(rate: &Duration, last_idxsample: &AtomicU64, now: SystemTime) -> bool {
         let rate = rate.as_secs();
         // Seconds since Unix Epoch
-        let now = SystemTime::now()
+        let now = now
             .duration_since(SystemTime::UNIX_EPOCH)
             .expect("SystemTime before UNIX EPOCH!")
             .as_secs();
@@ -146,21 +148,21 @@ mod tests {
         assert_eq!(v, vec![0, 1, 2, 3, 4]);
     }
 
-    #[ignore]
     #[test]
     fn duration() {
-        // Duration
-        let sampling = Sampling::new(IDXSampleRate::Duration(Duration::from_secs(1)));
-        let mut v = Vec::new();
-        for i in 0..5 {
-            if sampling.idxsample() {
-                v.push(i);
-            }
+        let rate = Duration::from_secs(1);
+        let last = AtomicU64::new(0);
+        let start = SystemTime::UNIX_EPOCH + Duration::from_secs(10);
+        let sample = |millis| {
+            Sampling::idxsample_duration(&rate, &last, start + Duration::from_millis(millis))
+        };
 
-            std::thread::sleep(Duration::from_millis(500));
-        }
-
-        assert_eq!(v.len(), 2);
+        assert!(sample(0));
+        assert!(!sample(999));
+        assert!(sample(1000));
+        assert!(!sample(1000));
+        assert!(!sample(500)); // A clock regression cannot open a new window.
+        assert!(sample(2000));
     }
 
     #[test]
