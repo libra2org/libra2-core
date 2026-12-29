@@ -106,6 +106,7 @@ def reconcile(folder, live=True):
     balances = Counter({accounts["seed"][2:]: outcome["opening_sponsorship"]})
     fees = Counter()
     jobs = {}
+    grants = []
     closing = income = spent = capital = 0
     module = accounts["publisher"][2:] + "::agent_org"
     for row, u in zip(native, users):
@@ -155,10 +156,29 @@ def reconcile(folder, live=True):
                 balances[sender] -= num(2)
                 income += num(2)
                 closing += num(2)
+            if f == "grant":
+                m = final["mandates"][len(grants)]
+                need(
+                    sender == address(accounts["controller"]) and num(2) in (5, 6),
+                    "grant authority",
+                )
+                delegate = address(accounts["procA" if num(2) == 5 else "procB"])
+                need(
+                    address(m["agent"]) == delegate and address(m["beneficiary"]) == a[3],
+                    "mandate parties",
+                )
+                need(
+                    [num(i) for i in (1, 4, 5, 6, 7)]
+                    == [
+                        int(m[k]) for k in ("generation", "operation", "single", "ceiling", "until")
+                    ],
+                    "mandate limits",
+                )
+                grants.append((delegate, a[3], num(5)))
             if f == "reserve":
-                m = final["mandates"][num(3)]
-                need(m["agent"][2:] == sender and num(4) <= int(m["single"]), "authority")
-                jobs[a[2]] = (m["beneficiary"][2:], num(4))
+                delegate, beneficiary, limit = grants[num(3)]
+                need(delegate == sender and num(4) <= limit and a[2] not in jobs, "authority")
+                jobs[a[2]] = (beneficiary, num(4))
             if f == "settle":
                 party, price = jobs.pop(a[1])
                 balances[party] += price
@@ -177,6 +197,9 @@ def reconcile(folder, live=True):
         and int(final["status"]) == 3,
         "liability",
     )
+    known = {address(v) for v in accounts.values()}
+    need(len(known) == len(accounts) and set(balances) == known, "unattributed account")
+    need(len(grants) == len(final["mandates"]), "unproven grant")
     need(
         sum(balances.values()) + sum(fees.values()) == outcome["opening_sponsorship"],
         "fee reconciliation",

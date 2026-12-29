@@ -17,6 +17,14 @@ def need(ok, msg):
         raise ValueError(str(msg)[:400])
 
 
+def address(value):
+    """Decode the variable-width REST representation into a 32-byte address."""
+    import re
+
+    need(isinstance(value, str) and re.fullmatch(r"0x[0-9a-fA-F]{1,64}", value), "invalid address")
+    return value[2:].lower().zfill(64)
+
+
 class Lab(Chain):
     setup_command = "setup-org"
 

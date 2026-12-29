@@ -7,6 +7,15 @@ from nacl.exceptions import BadSignatureError
 
 
 class Controls(unittest.TestCase):
+    def test_rest_address(self):
+        from native import address
+
+        for width in range(1, 65):
+            self.assertEqual(address("0x" + "1".rjust(width, "0")), "0" * 63 + "1")
+        for invalid in ("0x", "1", "0x00 00", "0x" + "1" * 65, 1, "0x-2", "0xgg"):
+            with self.assertRaises(ValueError):
+                address(invalid)
+
     def test_budget(self):
         # A budget of 10, two individually affordable proposals of 6 and 7.
         # Unknown, approved and settled all count against the same ceiling.
