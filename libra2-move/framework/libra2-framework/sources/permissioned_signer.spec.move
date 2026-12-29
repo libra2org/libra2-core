@@ -11,7 +11,7 @@ spec libra2_framework::permissioned_signer {
             );
     }
 
-    spec fun spec_is_permissioned_signer_impl(s: signer): bool;
+    spec fun spec_is_permissioned_signer_impl(s: signer): bool { libra2_framework::create_signer::is_delegated(s) }
 
     spec is_permissioned_signer_impl(s: &signer): bool {
         pragma opaque;
@@ -115,7 +115,9 @@ spec libra2_framework::permissioned_signer {
     spec check_permission_exists<PermKey: copy + drop + store>(s: &signer, perm: PermKey): bool {
         pragma opaque;
         modifies global<PermissionStorage>(spec_permission_address(s));
+        aborts_if spec_is_permissioned_signer(s) && !exists<PermissionStorage>(spec_permission_address(s));
         ensures [abstract] result == spec_check_permission_exists(s, perm);
+        ensures !spec_is_permissioned_signer(s) ==> result;
     }
 
     spec fun spec_check_permission_exists<PermKey: copy + drop + store>(s: signer, perm: PermKey): bool;

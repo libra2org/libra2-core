@@ -145,6 +145,10 @@ spec libra2_framework::account {
     /// Check if the bytes of the new address is 32.
     /// The Account does not exist under the new address before creating the account.
     spec create_account_unchecked(new_address: address): signer {
+        pragma verify = true;
+        // Coin registration and key rotation consume the first two GUIDs.
+        ensures global<Account>(new_address).guid_creation_num == 2;
+        ensures !libra2_framework::permissioned_signer::spec_is_permissioned_signer_impl(result);
         pragma opaque;
         include CreateAccountAbortsIf {addr: new_address};
         modifies global<Account>(new_address);
