@@ -419,6 +419,11 @@ pub fn encode_profile_change_set(
         let market = charter.policy == exchange::policy();
         let verified = charter.policy == evidence::policy();
         let independent = charter.policy == operators::policy();
+        let wallet = if consensus_config.agent_bft_lab() && continuous {
+            assert_eq!(chain_id.id(), 4);
+            Some((genesis_v2::digest(&charter), charter.founders.each_ref().map(|a| a.roles),
+                  AccountAddress::new(charter.issuer), AccountAddress::new(charter.gate)))
+        } else { None };
         let raw = if continuous || firm || market || verified || independent || joint || sheet || charter.policy == autonomy::policy() {
             let senders = charter.founders.each_ref().map(|a| AccountAddress::new(a.roles[2]));
             assert_eq!(relay, senders[0]);
@@ -458,6 +463,25 @@ pub fn encode_profile_change_set(
                 MoveValue::Signer(libra2_test_root_address()), MoveValue::Address(relay),
                 MoveValue::U64(100_000_000_000),
             ]));
+        if let Some((domain, parties, verifier, coordinator)) = wallet {
+            // Provision the independent verifier and coordinator with one octa each.
+            for payee in [verifier, coordinator] {
+                exec_function(&mut session, &module_storage, &mut traversal_context,
+                    "libra2_account", "transfer", vec![], serialize_values(&vec![
+                        MoveValue::Signer(libra2_test_root_address()), MoveValue::Address(payee),
+                        MoveValue::U64(1),
+                    ]));
+            }
+            exec_function(&mut session, &module_storage, &mut traversal_context,
+                "agent_wallet", "initialize", vec![], serialize_values(&vec![
+                    MoveValue::Signer(CORE_CODE_ADDRESS), MoveValue::Signer(relay),
+                    MoveValue::vector_u8(domain.to_vec()),
+                    MoveValue::Address(AccountAddress::new(parties[1][2])),
+                    MoveValue::Address(AccountAddress::new(parties[2][2])),
+                    MoveValue::Address(verifier), MoveValue::Address(coordinator),
+                    MoveValue::vector_u8(parties[0][0].to_vec()),
+                ]));
+        }
         exec_function(&mut session, &module_storage, &mut traversal_context,
             "genesis_v2", "initialize", vec![], serialize_values(&vec![
                 framework_signer, MoveValue::Address(relay),

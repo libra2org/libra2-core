@@ -104,7 +104,9 @@ struct Config {
     api: SocketAddr,
     backup: SocketAddr,
 }
-fn setup(d: &Path) -> Result<()> {
+fn setup(d: &Path, experiment: Option<&str>) -> Result<()> {
+    use libra2_types::on_chain_config::{AgentBftMode, ConsensusAlgorithmConfig, OnChainConsensusConfig, ProposerElectionType};
+    let mode = experiment.map(|name| serde_json::from_value::<AgentBftMode>(serde_json::json!(name))).transpose()?;
     let dir = d.join("nodes");
     fs::create_dir(&dir)?;
     let additional = ["clock", "custody", "agent3", "agent4"]
@@ -127,8 +129,8 @@ fn setup(d: &Path) -> Result<()> {
     let c = Charter {
         policy: policy(),
         nonce: hash("admission", &admission)?,
-        issuer: read::<Identity>(d.join("issuer.json"))?.roles[0],
-        gate: read::<Identity>(d.join("consumer.json"))?.roles[0],
+        issuer: if mode.is_some() { additional[2].roles[2] } else { read::<Identity>(d.join("issuer.json"))?.roles[0] },
+        gate: if mode.is_some() { additional[3].roles[2] } else { read::<Identity>(d.join("consumer.json"))?.roles[0] },
         founders: roles.try_into().unwrap(),
         seats: [[0; 32]; 7],
         lab: true,
@@ -138,6 +140,15 @@ fn setup(d: &Path) -> Result<()> {
     let (root, genesis, pin, configs) = Builder::new(&dir, head_release_bundle().clone())?
         .with_num_validators(NonZeroUsize::new(7).unwrap())
         .with_agent_market(c, address)
+        .with_init_genesis_config(mode.map(|policy| -> libra2_genesis::builder::InitGenesisConfigFn {
+            std::sync::Arc::new(move |config| {
+                let OnChainConsensusConfig::V4 { alg: ConsensusAlgorithmConfig::JolteonV2 { main, .. }, .. } = &mut config.consensus_config else {
+                    panic!("Genesis X requires JolteonV2");
+                };
+                main.proposer_election_type = ProposerElectionType::AgentBftV1(policy);
+                config.epoch_duration_secs = 45;
+            })
+        }))
         .build(rand::rngs::OsRng)?;
     drop(root);
     let c: Charter = bcs::from_bytes(&fs::read(dir.join("charter.bcs"))?)?;
@@ -360,7 +371,8 @@ fn main() -> Result<()> {
             Ok(())
         },
         "keys" => Keys::provision(d),
-        "setup" => setup(d),
+        "setup" => setup(d, None),
+        "setup-x" => setup(d, Some(args.get(3).context("explicit ABFT profile")?)),
         "audit-unopened" => inspect::audit_unopened(d, args.get(3).context("pin")?),
         "audit" => inspect::audit(d, args.get(3).context("pin")?),
         "watch" | "submit" | "verify-receipt" => {

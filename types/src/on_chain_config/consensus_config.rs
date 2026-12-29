@@ -210,6 +210,18 @@ pub enum OnChainConsensusConfig {
 
 /// The public interface that exposes all values with safe fallback.
 impl OnChainConsensusConfig {
+    /// A genesis commitment, never inferred from a local model or environment.
+    pub fn agent_bft_lab(&self) -> bool {
+        matches!(self, Self::V4 {
+            alg: ConsensusAlgorithmConfig::JolteonV2 {
+                main: ConsensusConfigV1 {
+                    proposer_election_type: ProposerElectionType::AgentBftV1(_), ..
+                },
+                quorum_store_enabled: true, order_vote_enabled: true,
+            }, ..
+        })
+    }
+
     pub fn default_for_genesis() -> Self {
         OnChainConsensusConfig::V4 {
             alg: ConsensusAlgorithmConfig::default_for_genesis(),
@@ -468,6 +480,20 @@ pub enum ProposerElectionType {
     // or default proposer if round proposer not
     // specified
     RoundProposer(HashMap<Round, AccountAddress>),
+    // Append only. Discriminants 0..3 retain their historical encoding.
+    AgentBftV1(AgentBftMode),
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AgentBftMode {
+    Native,
+    Reputation,
+    Rotation,
+    Fixed,
+    Adaptive,
+    Explore,
+    Inverted,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -560,6 +586,28 @@ impl Default for DagConsensusConfigV1 {
 mod test {
     use super::*;
     use crate::on_chain_config::{InMemoryOnChainConfig, OnChainConfigPayload};
+
+    #[test]
+    fn agent_bft_is_explicit_and_append_only() {
+        assert_eq!(
+            bcs::to_bytes(&ProposerElectionType::RotatingProposer(1)).unwrap(),
+            vec![1, 1, 0, 0, 0]
+        );
+        let mut config = OnChainConsensusConfig::default_for_genesis();
+        assert!(!config.agent_bft_lab());
+        let policy = ProposerElectionType::AgentBftV1(AgentBftMode::Explore);
+        assert_eq!(bcs::to_bytes(&policy).unwrap(), vec![4, 5]);
+        assert!(bcs::from_bytes::<ProposerElectionType>(&[4, 255]).is_err());
+        if let OnChainConsensusConfig::V4 {
+            alg: ConsensusAlgorithmConfig::JolteonV2 { main, .. }, ..
+        } = &mut config {
+            main.proposer_election_type = policy;
+        }
+        let encoded = bcs::to_bytes(&config).unwrap();
+        let decoded: OnChainConsensusConfig = bcs::from_bytes(&encoded).unwrap();
+        assert!(decoded.agent_bft_lab());
+        assert_eq!(decoded, config);
+    }
 
     #[test]
     fn test_config_yaml_serialization() {

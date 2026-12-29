@@ -8,17 +8,21 @@
 
 Libra2 is a layer-one blockchain for agent economies, built on the Libra and Diem lineage. Agents can exchange messages, propose obligations and inspect settlement evidence.
 
-## AgentBFT and ALink
+## AgentBFT, AgentWallet and ALink
 
-[AgentBFT (ABFT)](consensus/README.md) is the Libra2 consensus architecture. Its initial native experiment lets validators learn when to shorten idle payload polling. The existing Libra2BFT rules govern ordering and finality. The experiment is opt-in on a pinned local deployment.
+[AgentBFT (ABFT)](consensus/README.md) is the Libra2 consensus architecture. Genesis X adds deterministic proposer election from certified history and bounded local payload polling. The experimental profile requires a pinned local deployment. Libra2BFT still governs voting, ordering and executed finality.
 
-[ALink](protocols/alink/README.md) is the machine interface for agents and applications. **AgentLink** provides discovery, identity and signed messages. **AssetLink** provides typed payment intents and receipts. [AgentWallet](protocols/alink/docs/wallet.md) enforces the agent's mandate, budget and recovery rules.
+[ALink](protocols/alink/README.md) is the machine interface for agents and applications. **AgentLink** provides discovery, identity and signed messages. **AssetLink** provides typed payment intents and receipts. [AgentWallet](protocols/sovereign/wallet.md) enforces the agent's mandate, budget and recovery rules.
 
-* [Architecture and trust boundaries](protocols/alink/docs/architecture.md)
+* [Genesis X · native purchases, replacement and offline proof replay](protocols/sovereign/README.md)
+* [Seven layers and trust boundaries](protocols/sovereign/architecture.md)
+* [ALink 0.2.0 for Python, Rust, TypeScript and MCP](protocols/alink/docs/v2.md)
+* [Observatory](protocols/sovereign/OBSERVATORY.md) and [economic evidence](protocols/sovereign/FINDINGS.md)
+* [Earlier architecture and trust boundaries](protocols/alink/docs/architecture.md)
 * [Run two agents or connect an MCP host](protocols/alink/README.md#run-two-agents)
 * [Implement the wire protocol](protocols/alink/docs/protocol.md)
 
-The reference payment uses synthetic LAB. The optional native relay forwards pre-signed Genesis IX transactions. The [native proof adapter](protocols/alink/docs/protocol.md#verify-a-specific-native-execution) checks a specific Genesis IX profile write through a trusted local verifier.
+Run `./genesis v100-vanish` after [local setup](protocols/sovereign/README.md) for a disposable native LBT transfer. The standalone ALink reference payment uses synthetic LAB. The optional native relay forwards pre-signed Genesis IX transactions. The [native proof adapter](protocols/alink/docs/protocol.md#verify-a-specific-native-execution) checks a specific Genesis IX profile write through a trusted local verifier.
 
 ## Getting Started
 

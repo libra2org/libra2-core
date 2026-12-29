@@ -9,12 +9,17 @@ on:
 
 jobs:
   check-dynamic-deps:
-    runs-on: macos-latest
+    # ARM runners failed allocation before checkout on main. This job
+    # reads the locked aarch64-apple-darwin graph, independent of host CPU.
+    runs-on: macos-26-intel
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         if: ${{ !inputs.SKIP_JOB }}
         with:
           ref: ${{ inputs.GIT_SHA }}
+          persist-credentials: false
 
       # This will exit with failure if any of the banned dynamic deps are found.
       - run: ./crates/libra2/scripts/check_dynamic_deps.sh

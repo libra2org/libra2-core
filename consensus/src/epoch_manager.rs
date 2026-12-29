@@ -294,6 +294,27 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
             .get_ordered_account_addresses_iter()
             .collect::<Vec<_>>();
         match &onchain_config.proposer_election_type() {
+            ProposerElectionType::AgentBftV1(_mode) => {
+                // No local substitution. A validator with the wrong binary, deployment,
+                // roster or a pruned checkpoint must stay out until it is restored.
+                #[cfg(not(feature = "agent-bft-lab"))]
+                panic!("ABFT V1 requires an explicitly enabled lab binary");
+                #[cfg(feature = "agent-bft-lab")]
+                {
+                    use libra2_types::on_chain_config::AgentBftMode;
+                    assert!(onchain_config.agent_bft_lab() && crate::agent_bft::lab_authorized());
+                    assert!(proposers.len() == 7 && epoch_state.verifier.quorum_voting_power() == 47
+                        && proposers.iter().all(|a| epoch_state.verifier.get_voting_power(a) == Some(10)));
+                    match _mode {
+                        AgentBftMode::Native | AgentBftMode::Reputation => self.create_proposer_election(
+                            epoch_state, &OnChainConsensusConfig::default_for_genesis()),
+                        AgentBftMode::Rotation => Arc::new(RotatingProposer::new(proposers, 1)),
+                        policy => Arc::new(crate::liveness::agent_election::Schedule::load(
+                            epoch_state, *policy, self.storage.libra2_db().as_ref()
+                        ).expect("ABFT requires full certified epoch history; restore before joining")),
+                    }
+                }
+            },
             ProposerElectionType::RotatingProposer(contiguous_rounds) => {
                 Arc::new(RotatingProposer::new(proposers, *contiguous_rounds))
             },
@@ -941,6 +962,16 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
                 .allow_batches_without_pos_in_proposal,
             opt_qs_payload_param_provider,
         );
+        #[cfg(feature = "agent-bft-lab")]
+        let proposal_generator = {
+            use libra2_types::on_chain_config::AgentBftMode;
+            if matches!(onchain_consensus_config.proposer_election_type(),
+                ProposerElectionType::AgentBftV1(AgentBftMode::Native | AgentBftMode::Rotation | AgentBftMode::Fixed)) {
+                proposal_generator.without_poll_model()
+            } else {
+                proposal_generator
+            }
+        };
         let (round_manager_tx, round_manager_rx) = libra2_channel::new(
             QueueStyle::KLAST,
             10,

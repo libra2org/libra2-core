@@ -23,6 +23,8 @@ flowchart TD
   L -->|native.verify| O
 ```
 
+For the **Genesis X** path see the [current architecture](../../sovereign/architecture.md). ALink 0.2.0 adds authenticated marketplace requests. A scoped wallet service can bind a signed delivery to an on-chain native LBT permit. A distinct watch-only client proves the historical write. The following pilot and synthetic examples remain compatible.
+
 ### Which decision belongs where?
 
 | Decision | Enforced by | What cannot substitute |
@@ -36,13 +38,13 @@ flowchart TD
 
 ### Native consensus path
 
-The [genesis default](../../../types/src/on_chain_config/consensus_config.rs) enables JolteonV2, Quorum Store, order votes and decoupled execution. Inspect the actual epoch before interpreting a trace. [Epoch management](../../../consensus/src/epoch_manager.rs) selects the existing proposer election implementation. The [proposal generator](../../../consensus/src/liveness/proposal_generator.rs) obtains the payload. [Round management](../../../consensus/src/round_manager.rs) and Safety Rules process votes. The [commit pipeline](../../../consensus/src/pipeline/buffer_manager.rs) signs the executed ledger information and persists the commit proof. Ordering and execution are separate events.
+The [genesis default](../../../types/src/on_chain_config/consensus_config.rs) enables JolteonV2, Quorum Store, order votes and decoupled execution. Inspect the actual epoch before interpreting a trace. [Epoch management](../../../consensus/src/epoch_manager.rs) selects the configured election. [ABFT V1](../../sovereign/abft.md) requires the V4 JolteonV2 lab profile, matching waypoint and a complete closed checkpoint after bootstrap. Missing inputs stop participation. The [proposal generator](../../../consensus/src/liveness/proposal_generator.rs) obtains the payload. [Round management](../../../consensus/src/round_manager.rs) and Safety Rules process votes. The [commit pipeline](../../../consensus/src/pipeline/buffer_manager.rs) signs the executed ledger information and persists the commit proof. Ordering and execution are separate events.
 
 The Genesis lab pins seven equal seats of power ten with a threshold of 47. Five different seats suffice. Four do not. The ordinary framework retains its own stake rules. The lab’s equal voting power, local software identities and loopback processes establish neither permissionless Sybil resistance nor independent operators.
 
 ### Native pilot
 
-Build with `cargo build --locked -p libra2-node --features agent-bft-lab`. Supply `LIBRA2_AGENTBFT_LAB_WAYPOINT` to each experimental validator at process startup with its exact genesis waypoint. The database chain ID must be 4. Without those conditions the stock polling budget applies. No feature is enabled by default.
+Build with `cargo build --locked -p libra2-node --features agent-bft-lab`. Supply `LIBRA2_AGENTBFT_LAB_WAYPOINT` to each experimental validator at process startup with its exact genesis waypoint. The database chain ID must be 4. Legacy networks use stock polling without those conditions. An explicitly activated V1 network also requires those credentials for validator participation. No feature is enabled by default.
 
 The [AgentBFT controller](../../../consensus/src/agent_bft.rs) tracks empty results among eight full-budget observations on an idle branch. Seven or eight empty results allow a 25% shorter poll, with a full-budget probe at least every fourth eligible pull. Short pulls do not provide training labels. Busy branches, stale history, unsupported budgets or an interrupted full probe reset or bypass the estimator. The controller has no file, network, voter, signature or treasury API. No model call blocks a vote. The estimator does not replace the historical leader election or depend on the older optional TinyMLP.
 

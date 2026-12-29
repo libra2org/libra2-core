@@ -3,6 +3,13 @@ on:
   pull_request:
     paths:
       - "protocols/alink/**"
+      - "protocols/sovereign/**"
+      - "consensus/src/liveness/agent_election.rs"
+      - "consensus/src/epoch_manager.rs"
+      - "types/src/on_chain_config/consensus_config.rs"
+      - "crates/libra2-genesis/src/bin/agent-wallet.rs"
+      - "crates/libra2-genesis/src/bin/support/wallet_proof.rs"
+      - "libra2-move/framework/libra2-framework/sources/agent_wallet.move"
       - "consensus/src/agent_bft.rs"
       - "consensus/src/liveness/proposal_generator.rs"
       - "consensus/src/lib.rs"
@@ -15,6 +22,13 @@ on:
     branches: [main]
     paths:
       - "protocols/alink/**"
+      - "protocols/sovereign/**"
+      - "consensus/src/liveness/agent_election.rs"
+      - "consensus/src/epoch_manager.rs"
+      - "types/src/on_chain_config/consensus_config.rs"
+      - "crates/libra2-genesis/src/bin/agent-wallet.rs"
+      - "crates/libra2-genesis/src/bin/support/wallet_proof.rs"
+      - "libra2-move/framework/libra2-framework/sources/agent_wallet.move"
       - "consensus/src/agent_bft.rs"
       - "consensus/src/liveness/proposal_generator.rs"
       - "consensus/src/lib.rs"
@@ -39,12 +53,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install the Linux linker specified in .cargo/config.toml
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lld
+          ld.lld --version
       - name: AgentLink, AssetLink, MCP and lab receipts
         working-directory: protocols/alink
         run: |
           python3 -m pip install -r requirements.txt
           python3 -m unittest discover -v
           python3 demo.py
+          python3 conformance.py
+      - name: Matched workload invariants
+        run: python3 protocols/sovereign/research.py --test
       - name: AgentBFT isolated polling policy
         run: |
           rustc +stable --edition=2021 --test consensus/src/agent_bft.rs -o "$RUNNER_TEMP/abft-tests"

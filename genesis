@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Genesis X laboratory. Native experiments require macOS and disposable storage.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+core=$(pwd -P)
+study="$core/protocols/sovereign"
+cmd=${1:-v100-help}
+cmd=${cmd#v100-}
+if [[ $# -gt 0 ]];then shift;fi
+export ROOT="${ROOT:-$(dirname "$core")}" FACT="$core/crates/libra2-genesis/factory"
+export ALINK_PY="${ALINK_PY:-$(command -v python3)}"
+export PY="${PY:-$ALINK_PY}" NODE="${NODE:-$(command -v node || echo /usr/bin/false)}"
+export TSCLIENT=/usr/bin/false PYCLIENT=/usr/bin/false
+export BIN="${BIN:-${CARGO_TARGET_DIR:-$core/target}/debug}"
+export V="${V:-${LIBRA2_STUDY_DIR:-$HOME/.libra2-sovereign}}"
+[[ "$V" == /* && "$V" != / && ! -L "$V" ]] || { echo "Use a private absolute path"; exit 2; }
+mkdir -p "$V"
+V=$(cd "$V" && pwd -P)
+export V
+[[ "$V/" != "$core/"* && "$core/" != "$V/private/"* ]] || { echo "Keep study data separate from source";exit 2; }
+export R="${R:-$V/runs/main}"
+export L="${L:-$V/policies}"
+mkdir -p "$R" "$V/private" "$V/active" "$L"
+if [[ ! -f "$L/offline.sb" ]];then
+  printf '%s\n' '(version 1)' '(allow default)' '(deny network*)' >"$L/offline.sb"
+  cp "$L/offline.sb" "$L/loopback.sb"
+  echo '(allow network* (local ip "localhost:*") (remote ip "localhost:*") (local unix-socket) (remote unix-socket))' >>"$L/loopback.sb"
+fi
+export LIBRA2_DISABLE_TELEMETRY=1 APTOS_DISABLE_TELEMETRY=1 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+unset PYTHONOPTIMIZE PYTHONPATH
+ulimit -n 16384
+run(){ "$ALINK_PY" -B "$study/$1.py" "${@:2}"; }
+require_lab(){
+  [[ "${LIBRA2_STRICT_ATTESTATION:-0}" == 0 ]] || { echo "Independent attestation unavailable";exit 3; }
+  [[ -x /usr/bin/sandbox-exec && -x "$BIN/libra2-node" && -x "$BIN/agent-wallet" && -x "$BIN/evolution" ]] || {
+    echo "Use macOS with sandbox-exec and run ./genesis v100-build first";exit 2;
+  }
+}
+if [[ -f "$R/checksums.sha256" ]];then
+  case "$cmd" in
+    observatory) test "$#" = 0 && { echo "$R/observatory.html";exit 0; } ;;
+    audit|intent|checksums|doctor|build|help|regression|alink|stop|cleanup|hosts) ;;
+    *) export R="$V/runs/repeat";mkdir -p "$R" ;;
+  esac
+fi
+case "$cmd" in
+  doctor) "$ALINK_PY" -c 'import cryptography,nacl,sys; assert sys.version_info >= (3,11);print(sys.version)'
+    cargo --version; "$NODE" --version; test -x /usr/bin/sandbox-exec; echo "$R" ;;
+  build) cargo build --locked -p libra2-node -p libra2-genesis --features libra2-node/agent-bft-lab ;;
+  alink) (cd protocols/alink; "$ALINK_PY" -m unittest discover -v
+    CARGO_TARGET_DIR="$V/alink-target" "$ALINK_PY" conformance.py "$@") ;;
+  abft|consensus|validator|proposer|block) require_lab;run chain "$@" ;;
+  wallet|lbt) require_lab;run wallet_drill ;;
+  market|vanish|smoke|partition|recovery|asset) require_lab;run vanish ;;
+  coordination|wrong|seven-minds) require_lab;run allocation ;;
+  intent) run intent "$@" ;;
+  audit) run audit "$@" ;;
+  performance) require_lab;run campaign;run analyze ;;
+  paired) require_lab;run paired "$@" ;;
+  benchmark|economy)
+    if [[ ! -f "$R/benchmark.json" ]];then run research "$R/benchmark.json";fi
+    if [[ ! -f "$R/benchmark.sensitivity.json" ]];then run sensitivity "$R/benchmark.json";fi
+    echo "$R/benchmark.json" ;;
+  security|regression)
+    "$ALINK_PY" -m unittest discover -s "$study" -v
+    run research --test
+    cargo test --locked -p libra2-types --lib on_chain_config::consensus_config
+    cargo test --locked -p libra2-consensus --features agent-bft-lab,ai --lib liveness::
+    cargo test --locked -p libra2-genesis --bin agent-wallet
+    cargo test --locked -p genesis-v2 -p libra2-protos --tests --lib ;;
+  hosts) echo 'Local loopback only. Hardware custody, attestation and physical operator independence are unqualified.' ;;
+  observatory) run observatory "$R" "$@" ;;
+  checksums) (cd "$R";shasum -a 256 -c checksums.sha256) ;;
+  seal) (cd "$R"; test ! -e checksums.sha256; test -z "$(ls -A "$V/active")"
+    find . -type f ! -name checksums.sha256 -print0 | xargs -0 shasum -a 256 >checksums.sha256) ;;
+  stop|cleanup)
+    for state in "$V"/active/z-x-*;do
+      [[ -f "$state" && ! -L "$state" && "${state##*/}" =~ ^z-x-[a-z]+-[0-9]+$ ]] || continue
+      touch "$state.stop"
+    done
+    for path in "$R" "$V/runs/repeat"; do
+      for id in native-study paired;do
+        if [[ -d "$path/$id" && ! -e "$path/checksums.sha256" ]];then touch "$path/$id/stop";fi
+      done
+    done ;;
+  help) echo "Genesis X    ./genesis v100-{doctor,build,alink,abft,wallet,market,vanish,partition,recovery,coordination,intent,audit,benchmark,performance,paired,regression,observatory,hosts,seal,checksums,cleanup}" ;;
+  *) echo "Unsupported command"; exit 2 ;;
+esac

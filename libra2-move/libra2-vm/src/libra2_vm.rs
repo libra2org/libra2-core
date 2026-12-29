@@ -1713,8 +1713,6 @@ impl Libra2VM {
                 return Err(denied());
             };
             if call.module().address() != &AccountAddress::ONE
-                || call.module().name().as_str() != "genesis_v2"
-                || call.function().as_str() != "step"
                 || !call.ty_args().is_empty()
                 || !matches!(transaction.authenticator_ref(), TransactionAuthenticator::Ed25519 { .. })
                 || transaction.max_gas_amount() > 200_000
@@ -1722,25 +1720,44 @@ impl Libra2VM {
             {
                 return Err(denied());
             }
-            use genesis_v2::lab::{autonomy, enterprise, evidence, evolution, exchange, factory, operators, production};
-            let sheet = profile.raw.starts_with(factory::PREFIX);
-            let joint = profile.raw.starts_with(production::PREFIX);
-            let continuous = profile.raw.starts_with(evolution::PREFIX);
-            let firm = profile.raw.starts_with(enterprise::PREFIX);
-            let market = profile.raw.starts_with(exchange::PREFIX);
-            let verified = profile.raw.starts_with(evidence::PREFIX);
-            let independent = profile.raw.starts_with(operators::PREFIX);
-            if continuous || firm || market || verified || independent || joint || sheet || profile.raw.starts_with(autonomy::PREFIX) {
-                let tag = "0x1::timestamp::CurrentTimeMicroseconds".parse().map_err(|_| denied())?;
-                let (value, _) = session.resolver
+            if call.module().name().as_str() == "agent_wallet" {
+                // Only explicitly initialized X deployments expose either entry.
+                // Keep the regular transaction prologue, Move checks and gas metering.
+                let tag = "0x1::agent_wallet::Mandate".parse().map_err(|_| denied())?;
+                let (resource, _) = session.resolver
                     .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
                     .map_err(|_| denied())?;
-                let now: u64 = bcs::from_bytes(&value.ok_or_else(denied)?).map_err(|_| denied())?;
-                let validate = if continuous { evolution::validate } else if firm { enterprise::validate } else if market { exchange::validate } else if verified { evidence::validate } else if independent { operators::validate } else if joint { production::validate } else if sheet { factory::validate } else { autonomy::validate };
-                validate(&profile, transaction.sender().into_bytes(), call.args(), now)
-                    .map_err(|_| denied())?;
+                if resource.is_none()
+                    || !matches!(call.function().as_str(), "settle" | "administer")
+                    || transaction.chain_id().id() != 4
+                    || transaction.gas_unit_price() != 100
+                {
+                    return Err(denied());
+                }
             } else {
-                profile.validate(transaction.sender().into_bytes(), call.args()).map_err(|_| denied())?;
+                if call.module().name().as_str() != "genesis_v2" || call.function().as_str() != "step" {
+                    return Err(denied());
+                }
+                use genesis_v2::lab::{autonomy, enterprise, evidence, evolution, exchange, factory, operators, production};
+                let sheet = profile.raw.starts_with(factory::PREFIX);
+                let joint = profile.raw.starts_with(production::PREFIX);
+                let continuous = profile.raw.starts_with(evolution::PREFIX);
+                let firm = profile.raw.starts_with(enterprise::PREFIX);
+                let market = profile.raw.starts_with(exchange::PREFIX);
+                let verified = profile.raw.starts_with(evidence::PREFIX);
+                let independent = profile.raw.starts_with(operators::PREFIX);
+                if continuous || firm || market || verified || independent || joint || sheet || profile.raw.starts_with(autonomy::PREFIX) {
+                    let tag = "0x1::timestamp::CurrentTimeMicroseconds".parse().map_err(|_| denied())?;
+                    let (value, _) = session.resolver
+                        .get_resource_bytes_with_metadata_and_layout(&AccountAddress::ONE, &tag, &[], None)
+                        .map_err(|_| denied())?;
+                    let now: u64 = bcs::from_bytes(&value.ok_or_else(denied)?).map_err(|_| denied())?;
+                    let validate = if continuous { evolution::validate } else if firm { enterprise::validate } else if market { exchange::validate } else if verified { evidence::validate } else if independent { operators::validate } else if joint { production::validate } else if sheet { factory::validate } else { autonomy::validate };
+                    validate(&profile, transaction.sender().into_bytes(), call.args(), now)
+                        .map_err(|_| denied())?;
+                } else {
+                    profile.validate(transaction.sender().into_bytes(), call.args()).map_err(|_| denied())?;
+                }
             }
         }
 
