@@ -38,6 +38,8 @@ All of the following commands read the **same** run. Require exchange and audit 
 | portable-recovery, unscripted, earned-intelligence | Lost gateways, first order and repeat spending |
 | abft, fairness, operators, benchmark | Proof reach, admission groups and timing |
 
+After sealing, run `bash protocols/exchange/test_sealed.sh` from Core with R set to the sealed study directory. It checks every read-only view against the selected deployment, rejects study mutations and verifies checksums again. Use `python3 protocols/exchange/test_readiness.py` for the seven-validator restart barrier tests. A failed restart or invalid validator view leaves the attempt unqualified.
+
 R/exchange locates the run. The directory contains public bindings, signed dialogs, verified-users, journals projected into trades and queues, books, balances, reconstruction, accounting and controls. These local files can contain private business data. Keep the entire study private. V/private also holds disposable credentials and unredacted databases. Never commit either tree.
 
 ## Trust and data flow

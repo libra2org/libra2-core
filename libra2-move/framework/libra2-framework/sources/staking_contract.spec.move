@@ -610,6 +610,10 @@ spec libra2_framework::staking_contract {
             acc.signer_capability_offer.for.vec
         ) != 0 || acc.sequence_number != 0);
         aborts_if !exists<account::Account>(resource_addr) && len(bcs::to_bytes(resource_addr)) != 32;
+        // A logical default account can still lack the physical resource.
+        // Its lazy initialization during key rotation checks reserved addresses.
+        aborts_if account::spec_exists_at(resource_addr) && !exists<account::Account>(resource_addr)
+            && (resource_addr == @vm_reserved || resource_addr == @libra2_framework || resource_addr == @libra2_token);
         aborts_if len(account::ZERO_AUTH_KEY) != 32;
 
         // postconditions stake::initialize_stake_owner()

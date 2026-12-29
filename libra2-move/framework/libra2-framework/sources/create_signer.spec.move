@@ -42,7 +42,11 @@ spec libra2_framework::create_signer {
         aborts_if [abstract] false;
         ensures [abstract] signer::address_of(result) == addr;
         ensures [abstract] result == spec_create_signer(addr);
+        // The VM native constructs Value::master_signer, even when the
+        // permissioned signer feature is enabled.
+        ensures [abstract] !is_delegated(result);
     }
 
+    spec fun is_delegated(s: signer): bool;
     spec fun spec_create_signer(addr: address): signer;
 }

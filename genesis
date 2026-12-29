@@ -47,8 +47,14 @@ require_lab(){
 }
 if [[ -f "$R/checksums.sha256" ]];then
   case "$cmd" in
-    v130-doctor|v130-cleanup|v130-checksums|v130-help) ;;
-    v130-exchange|v130-baseline|v130-audit|v130-observatory|v130-ai|v130-economics) echo 'Use a new R to change a sealed study';exit 2 ;;
+    # Keep projections on the requested study. The historical fallback below
+    # redirects other profiles to runs/repeat, which may have no exchange.
+    v130-doctor|v130-cleanup|v130-checksums|v130-help|v130-build|v130-docs) ;;
+    v130-capabilities|v130-discovery|v130-negotiation|v130-agreement|v130-delivery|\
+    v130-verification|v130-wallet|v130-org|v130-alink|v130-interoperability|\
+    v130-portable-recovery|v130-unscripted|v130-earned-intelligence|v130-abft|\
+    v130-fairness|v130-operators|v130-benchmark) ;;
+    v130-*) echo 'Use a new R to change a sealed study';exit 2 ;;
     v120-checksums|v120-cleanup|v120-doctor|v120-build|v120-help) ;;
     v120-*) echo "Study sealed. Choose a new R directory for changes.";exit 2 ;;
     v110-checksums|v110-audit|v110-doctor|v110-cleanup|v110-observatory|v110-build|v110-help) ;;

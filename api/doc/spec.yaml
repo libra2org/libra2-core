@@ -79,21 +79,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -148,19 +148,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -203,19 +203,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -258,19 +258,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -313,19 +313,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -368,19 +368,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -423,19 +423,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -546,21 +546,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -615,19 +615,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -670,19 +670,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -725,19 +725,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -780,19 +780,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -835,19 +835,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -890,19 +890,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -994,21 +994,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -1063,19 +1063,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1118,19 +1118,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1173,19 +1173,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1228,19 +1228,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1283,19 +1283,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1338,19 +1338,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1461,21 +1461,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -1530,19 +1530,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1585,19 +1585,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1640,19 +1640,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1695,19 +1695,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1750,19 +1750,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1805,19 +1805,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -1925,21 +1925,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -1994,19 +1994,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2049,19 +2049,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2148,21 +2148,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -2217,19 +2217,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2272,19 +2272,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2327,19 +2327,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2382,19 +2382,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2437,19 +2437,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2492,19 +2492,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2591,21 +2591,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -2660,19 +2660,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2715,19 +2715,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2770,19 +2770,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2825,19 +2825,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2880,19 +2880,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -2935,19 +2935,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3057,21 +3057,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -3126,19 +3126,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3181,19 +3181,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3236,19 +3236,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3291,19 +3291,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3346,19 +3346,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3401,19 +3401,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3528,21 +3528,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -3597,19 +3597,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3652,19 +3652,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3707,19 +3707,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3762,19 +3762,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3817,19 +3817,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3872,19 +3872,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -3944,21 +3944,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -4013,19 +4013,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4068,19 +4068,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4123,19 +4123,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4178,19 +4178,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4281,21 +4281,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -4350,19 +4350,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4405,19 +4405,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4460,19 +4460,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4515,19 +4515,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4570,19 +4570,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4625,19 +4625,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4728,21 +4728,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -4797,19 +4797,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4852,19 +4852,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4907,19 +4907,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -4962,19 +4962,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5017,19 +5017,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5072,19 +5072,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5152,6 +5152,7 @@ paths:
         deprecated: false
         explode: true
       requestBody:
+        description: Table request detailing the key type, key, and value type
         content:
           application/json:
             schema:
@@ -5178,21 +5179,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -5247,19 +5248,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5302,19 +5303,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5357,19 +5358,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5412,19 +5413,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5467,19 +5468,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5522,19 +5523,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5600,6 +5601,7 @@ paths:
         deprecated: false
         explode: true
       requestBody:
+        description: Table request detailing the key type, key, and value type
         content:
           application/json:
             schema:
@@ -5626,21 +5628,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -5695,19 +5697,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5750,19 +5752,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5805,19 +5807,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5860,19 +5862,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5915,19 +5917,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -5970,19 +5972,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6072,21 +6074,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -6141,19 +6143,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6196,19 +6198,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6251,19 +6253,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6306,19 +6308,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6361,19 +6363,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6416,19 +6418,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6513,21 +6515,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -6582,19 +6584,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6637,19 +6639,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6692,19 +6694,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6747,19 +6749,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6802,19 +6804,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6857,19 +6859,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -6912,19 +6914,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7002,21 +7004,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -7071,19 +7073,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7126,19 +7128,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7181,19 +7183,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7236,19 +7238,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7291,19 +7293,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7346,19 +7348,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7429,21 +7431,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -7498,19 +7500,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7553,19 +7555,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7608,19 +7610,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7663,19 +7665,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7718,19 +7720,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7773,19 +7775,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7854,21 +7856,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -7923,19 +7925,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -7978,19 +7980,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8033,19 +8035,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8088,19 +8090,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8143,19 +8145,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8198,19 +8200,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8309,21 +8311,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -8378,19 +8380,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8433,19 +8435,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8488,19 +8490,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8543,19 +8545,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8598,19 +8600,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8653,19 +8655,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8783,21 +8785,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -8852,19 +8854,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8907,19 +8909,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -8962,19 +8964,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9017,19 +9019,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9072,19 +9074,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9127,19 +9129,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9231,21 +9233,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -9307,21 +9309,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -9376,19 +9378,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9431,19 +9433,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9486,19 +9488,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9541,19 +9543,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9596,19 +9598,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9651,19 +9653,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9706,19 +9708,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9832,21 +9834,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -9901,19 +9903,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -9956,19 +9958,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10011,19 +10013,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10066,19 +10068,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10121,19 +10123,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10176,19 +10178,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10231,19 +10233,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10323,21 +10325,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -10392,19 +10394,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10447,19 +10449,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10502,19 +10504,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10557,19 +10559,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10638,21 +10640,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -10707,19 +10709,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10762,19 +10764,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10817,19 +10819,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10872,19 +10874,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -10938,6 +10940,7 @@ paths:
         deprecated: false
         explode: true
       requestBody:
+        description: View function request with type and position arguments
         content:
           application/json:
             schema:
@@ -10972,21 +10975,21 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               required: true
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               required: true
               deprecated: false
@@ -11041,19 +11044,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -11096,19 +11099,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -11151,19 +11154,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -11206,19 +11209,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -11261,19 +11264,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -11316,19 +11319,19 @@ paths:
               schema:
                 type: integer
                 format: uint8
-            X-libra2-ledger-VERSION:
+            X-LIBRA2-LEDGER-VERSION:
               description: Current ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-OLDEST-VERSION:
+            X-LIBRA2-LEDGER-OLDEST-VERSION:
               description: Oldest non-pruned ledger version of the chain
               deprecated: false
               schema:
                 type: integer
                 format: uint64
-            X-libra2-ledger-TIMESTAMPUSEC:
+            X-LIBRA2-LEDGER-TIMESTAMPUSEC:
               description: Current timestamp of the chain
               deprecated: false
               schema:
@@ -11363,6 +11366,7 @@ components:
   schemas:
     AbstractionSignature:
       type: object
+      title: AbstractionSignature
       required:
       - function_info
       - auth_data
@@ -11373,6 +11377,7 @@ components:
           $ref: '#/components/schemas/HexEncodedBytes'
     AccountData:
       type: object
+      title: AccountData
       description: |-
         Account data
 
@@ -11412,6 +11417,14 @@ components:
           no_account_signature: '#/components/schemas/AccountSignature_NoAccountSignature'
           abstraction_signature: '#/components/schemas/AccountSignature_AbstractionSignature'
     AccountSignature_AbstractionSignature:
+      description: |-
+        Account signature scheme
+
+        The account signature scheme allows you to have two types of accounts:
+
+        1. A single Ed25519 key account, one private key
+        2. A k-of-n multi-Ed25519 key account, multiple private keys, such that k-of-n must sign a transaction.
+        3. A single Secp256k1Ecdsa key account, one private key
       allOf:
       - type: object
         required:
@@ -11424,6 +11437,14 @@ components:
             example: abstraction_signature
       - $ref: '#/components/schemas/AbstractionSignature'
     AccountSignature_Ed25519Signature:
+      description: |-
+        Account signature scheme
+
+        The account signature scheme allows you to have two types of accounts:
+
+        1. A single Ed25519 key account, one private key
+        2. A k-of-n multi-Ed25519 key account, multiple private keys, such that k-of-n must sign a transaction.
+        3. A single Secp256k1Ecdsa key account, one private key
       allOf:
       - type: object
         required:
@@ -11436,6 +11457,14 @@ components:
             example: ed25519_signature
       - $ref: '#/components/schemas/Ed25519Signature'
     AccountSignature_MultiEd25519Signature:
+      description: |-
+        Account signature scheme
+
+        The account signature scheme allows you to have two types of accounts:
+
+        1. A single Ed25519 key account, one private key
+        2. A k-of-n multi-Ed25519 key account, multiple private keys, such that k-of-n must sign a transaction.
+        3. A single Secp256k1Ecdsa key account, one private key
       allOf:
       - type: object
         required:
@@ -11448,6 +11477,14 @@ components:
             example: multi_ed25519_signature
       - $ref: '#/components/schemas/MultiEd25519Signature'
     AccountSignature_MultiKeySignature:
+      description: |-
+        Account signature scheme
+
+        The account signature scheme allows you to have two types of accounts:
+
+        1. A single Ed25519 key account, one private key
+        2. A k-of-n multi-Ed25519 key account, multiple private keys, such that k-of-n must sign a transaction.
+        3. A single Secp256k1Ecdsa key account, one private key
       allOf:
       - type: object
         required:
@@ -11460,6 +11497,14 @@ components:
             example: multi_key_signature
       - $ref: '#/components/schemas/MultiKeySignature'
     AccountSignature_NoAccountSignature:
+      description: |-
+        Account signature scheme
+
+        The account signature scheme allows you to have two types of accounts:
+
+        1. A single Ed25519 key account, one private key
+        2. A k-of-n multi-Ed25519 key account, multiple private keys, such that k-of-n must sign a transaction.
+        3. A single Secp256k1Ecdsa key account, one private key
       allOf:
       - type: object
         required:
@@ -11472,6 +11517,14 @@ components:
             example: no_account_signature
       - $ref: '#/components/schemas/NoAccountSignature'
     AccountSignature_SingleKeySignature:
+      description: |-
+        Account signature scheme
+
+        The account signature scheme allows you to have two types of accounts:
+
+        1. A single Ed25519 key account, one private key
+        2. A k-of-n multi-Ed25519 key account, multiple private keys, such that k-of-n must sign a transaction.
+        3. A single Secp256k1Ecdsa key account, one private key
       allOf:
       - type: object
         required:
@@ -11494,52 +11547,6 @@ components:
 
         For example, address 0x0000000000000000000000000000000000000000000000000000000000000001 is represented as 0x1.
       example: 0x88fbd33f54e1126269769780feb24480428179f552e2313fbe571b72e62a1ca1
-    Libra2Error:
-      type: object
-      description: |-
-        This is the generic struct we use for all API errors, it contains a string
-        message and an Libra2 API specific error code.
-      required:
-      - message
-      - error_code
-      properties:
-        message:
-          type: string
-          description: A message describing the error
-        error_code:
-          $ref: '#/components/schemas/Libra2ErrorCode'
-        vm_error_code:
-          type: integer
-          format: uint64
-          description: A code providing VM error details when submitting transactions to the VM
-    Libra2ErrorCode:
-      type: string
-      description: |-
-        These codes provide more granular error information beyond just the HTTP
-        status code of the response.
-      enum:
-      - account_not_found
-      - resource_not_found
-      - module_not_found
-      - struct_field_not_found
-      - version_not_found
-      - transaction_not_found
-      - table_item_not_found
-      - block_not_found
-      - state_value_not_found
-      - version_pruned
-      - block_pruned
-      - invalid_input
-      - invalid_transaction_update
-      - sequence_number_too_old
-      - vm_error
-      - rejected_by_filter
-      - health_check_failed
-      - mempool_is_full
-      - internal_error
-      - web_framework_error
-      - bcs_not_supported
-      - api_disabled
     AssetType:
       type: string
       format: hex
@@ -11552,6 +11559,7 @@ components:
       example: 0x1::libra2_coin::Libra2Coin
     Block:
       type: object
+      title: Block
       description: |-
         A Block with or without transactions
 
@@ -11581,6 +11589,7 @@ components:
             $ref: '#/components/schemas/Transaction'
     BlockEndInfo:
       type: object
+      title: BlockEndInfo
       required:
       - block_gas_limit_reached
       - block_output_limit_reached
@@ -11599,6 +11608,7 @@ components:
           format: uint64
     BlockEpilogueTransaction:
       type: object
+      title: BlockEpilogueTransaction
       description: A block epilogue transaction
       required:
       - version
@@ -11653,8 +11663,10 @@ components:
           v1: '#/components/schemas/BlockMetadataExtension_BlockMetadataExtensionRandomness'
     BlockMetadataExtensionEmpty:
       type: object
+      title: BlockMetadataExtensionEmpty
     BlockMetadataExtensionRandomness:
       type: object
+      title: BlockMetadataExtensionRandomness
       properties:
         randomness:
           $ref: '#/components/schemas/HexEncodedBytes'
@@ -11684,6 +11696,7 @@ components:
       - $ref: '#/components/schemas/BlockMetadataExtensionRandomness'
     BlockMetadataTransaction:
       type: object
+      title: BlockMetadataTransaction
       description: |-
         A block metadata transaction
 
@@ -11761,6 +11774,15 @@ components:
         timestamp:
           $ref: '#/components/schemas/U64'
         block_metadata_extension:
+          description: |-
+            If some, it means the internal txn type is `libra2_types::transaction::Transaction::BlockMetadataExt`.
+            Otherwise, it is `libra2_types::transaction::Transaction::BlockMetadata`.
+
+            NOTE: we could have introduced a new LBT txn type to represent the corresponding internal type,
+            but that is a breaking change to the ecosystem.
+
+            NOTE: `oai` does not support `flatten` together with `skip_serializing_if`.
+          default: null
           allOf:
           - $ref: '#/components/schemas/BlockMetadataExtension'
           - description: |-
@@ -11774,6 +11796,7 @@ components:
             default: null
     DKGResultTransaction:
       type: object
+      title: DKGResultTransaction
       required:
       - version
       - hash
@@ -11823,6 +11846,7 @@ components:
           $ref: '#/components/schemas/ExportedDKGTranscript'
     DecodedTableData:
       type: object
+      title: DecodedTableData
       description: Decoded table data
       required:
       - key
@@ -11842,6 +11866,7 @@ components:
           description: Type of value
     DeleteModule:
       type: object
+      title: DeleteModule
       description: Delete a module
       required:
       - address
@@ -11857,6 +11882,7 @@ components:
           $ref: '#/components/schemas/MoveModuleId'
     DeleteResource:
       type: object
+      title: DeleteResource
       description: Delete a resource
       required:
       - address
@@ -11872,6 +11898,7 @@ components:
           $ref: '#/components/schemas/MoveStructTag'
     DeleteTableItem:
       type: object
+      title: DeleteTableItem
       description: Delete a table item
       required:
       - state_key_hash
@@ -11888,6 +11915,7 @@ components:
           $ref: '#/components/schemas/DeletedTableData'
     DeletedTableData:
       type: object
+      title: DeletedTableData
       description: Deleted table data
       required:
       - key
@@ -11900,8 +11928,10 @@ components:
           description: Deleted key type
     DeprecatedModuleBundlePayload:
       type: object
+      title: DeprecatedModuleBundlePayload
     DirectWriteSet:
       type: object
+      title: DirectWriteSet
       required:
       - changes
       - events
@@ -11916,6 +11946,7 @@ components:
             $ref: '#/components/schemas/Event'
     Ed25519:
       type: object
+      title: Ed25519
       required:
       - value
       properties:
@@ -11923,6 +11954,7 @@ components:
           $ref: '#/components/schemas/HexEncodedBytes'
     Ed25519Signature:
       type: object
+      title: Ed25519Signature
       description: A single Ed25519 signature
       required:
       - public_key
@@ -11934,6 +11966,7 @@ components:
           $ref: '#/components/schemas/HexEncodedBytes'
     EncodeSubmissionRequest:
       type: object
+      title: EncodeSubmissionRequest
       description: Request to encode a submission
       required:
       - sender
@@ -11973,6 +12006,7 @@ components:
       example: 0x1::libra2_coin::transfer
     EntryFunctionPayload:
       type: object
+      title: EntryFunctionPayload
       description: Payload which runs a single entry function
       required:
       - function
@@ -11992,6 +12026,7 @@ components:
           items: {}
     Event:
       type: object
+      title: Event
       description: An event from a transaction
       required:
       - guid
@@ -12009,6 +12044,7 @@ components:
           description: The JSON representation of the event
     EventGuid:
       type: object
+      title: EventGuid
       required:
       - creation_number
       - account_address
@@ -12019,6 +12055,7 @@ components:
           $ref: '#/components/schemas/Address'
     ExportedAggregateSignature:
       type: object
+      title: ExportedAggregateSignature
       description: A more API-friendly representation of the on-chain `libra2_types::aggregate_signature::AggregateSignature`.
       required:
       - signer_indices
@@ -12032,6 +12069,7 @@ components:
           $ref: '#/components/schemas/HexEncodedBytes'
     ExportedDKGTranscript:
       type: object
+      title: ExportedDKGTranscript
       required:
       - epoch
       - author
@@ -12045,6 +12083,7 @@ components:
           $ref: '#/components/schemas/HexEncodedBytes'
     ExportedProviderJWKs:
       type: object
+      title: ExportedProviderJWKs
       description: A more API-friendly representation of the on-chain `libra2_types::jwks::ProviderJWKs`.
       required:
       - issuer
@@ -12062,6 +12101,7 @@ components:
             $ref: '#/components/schemas/JWK'
     ExportedQuorumCertifiedUpdate:
       type: object
+      title: ExportedQuorumCertifiedUpdate
       description: A more API-friendly representation of the on-chain `libra2_types::jwks::QuorumCertifiedUpdate`.
       required:
       - update
@@ -12073,6 +12113,7 @@ components:
           $ref: '#/components/schemas/ExportedAggregateSignature'
     FederatedKeyless:
       type: object
+      title: FederatedKeyless
       required:
       - value
       properties:
@@ -12080,6 +12121,7 @@ components:
           $ref: '#/components/schemas/HexEncodedBytes'
     FeePayerSignature:
       type: object
+      title: FeePayerSignature
       description: |-
         Fee payer signature for fee payer transactions
 
@@ -12104,15 +12146,18 @@ components:
           items:
             $ref: '#/components/schemas/AccountSignature'
         fee_payer_address:
+          description: The address of the paying party
           allOf:
           - $ref: '#/components/schemas/Address'
           - description: The address of the paying party
         fee_payer_signer:
+          description: The signature of the fee payer
           allOf:
           - $ref: '#/components/schemas/AccountSignature'
           - description: The signature of the fee payer
     GasEstimation:
       type: object
+      title: GasEstimation
       description: Struct holding the outputs of the estimate gas API
       required:
       - gas_estimate
@@ -12139,6 +12184,7 @@ components:
         mapping:
           write_set_payload: '#/components/schemas/GenesisPayload_WriteSetPayload'
     GenesisPayload_WriteSetPayload:
+      description: The writeset payload of the Genesis transaction
       allOf:
       - type: object
         required:
@@ -12152,6 +12198,7 @@ components:
       - $ref: '#/components/schemas/WriteSetPayload'
     GenesisTransaction:
       type: object
+      title: GenesisTransaction
       description: |-
         The genesis transaction
 
@@ -12205,6 +12252,7 @@ components:
       type: string
     HealthCheckSuccess:
       type: object
+      title: HealthCheckSuccess
       description: Representation of a successful healthcheck
       required:
       - message
@@ -12224,6 +12272,7 @@ components:
       type: string
     IndexResponse:
       type: object
+      title: IndexResponse
       description: |-
         The struct holding all data returned to the client by the
         index endpoint (i.e., GET "/").  Only for responding in JSON
@@ -12262,6 +12311,7 @@ components:
             software version used by the API endpoint.
     IndexedSignature:
       type: object
+      title: IndexedSignature
       required:
       - index
       - signature
@@ -12279,6 +12329,7 @@ components:
       - $ref: '#/components/schemas/UnsupportedJWK'
     JWKUpdateTransaction:
       type: object
+      title: JWKUpdateTransaction
       required:
       - version
       - hash
@@ -12328,15 +12379,64 @@ components:
           $ref: '#/components/schemas/ExportedQuorumCertifiedUpdate'
     Keyless:
       type: object
+      title: Keyless
       required:
       - value
       properties:
         value:
           $ref: '#/components/schemas/HexEncodedBytes'
+    Libra2Error:
+      type: object
+      title: Libra2Error
+      description: |-
+        This is the generic struct we use for all API errors, it contains a string
+        message and an Libra2 API specific error code.
+      required:
+      - message
+      - error_code
+      properties:
+        message:
+          type: string
+          description: A message describing the error
+        error_code:
+          $ref: '#/components/schemas/Libra2ErrorCode'
+        vm_error_code:
+          type: integer
+          format: uint64
+          description: A code providing VM error details when submitting transactions to the VM
+    Libra2ErrorCode:
+      type: string
+      description: |-
+        These codes provide more granular error information beyond just the HTTP
+        status code of the response.
+      enum:
+      - account_not_found
+      - resource_not_found
+      - module_not_found
+      - struct_field_not_found
+      - version_not_found
+      - transaction_not_found
+      - table_item_not_found
+      - block_not_found
+      - state_value_not_found
+      - version_pruned
+      - block_pruned
+      - invalid_input
+      - invalid_transaction_update
+      - sequence_number_too_old
+      - vm_error
+      - rejected_by_filter
+      - health_check_failed
+      - mempool_is_full
+      - internal_error
+      - web_framework_error
+      - bcs_not_supported
+      - api_disabled
     MoveAbility:
       type: string
     MoveFunction:
       type: object
+      title: MoveFunction
       description: Move function
       required:
       - name
@@ -12374,6 +12474,7 @@ components:
             $ref: '#/components/schemas/MoveType'
     MoveFunctionGenericTypeParam:
       type: object
+      title: MoveFunctionGenericTypeParam
       description: Move function generic type param
       required:
       - constraints
@@ -12392,6 +12493,7 @@ components:
       - friend
     MoveModule:
       type: object
+      title: MoveModule
       description: A Move module
       required:
       - address
@@ -12421,6 +12523,7 @@ components:
             $ref: '#/components/schemas/MoveStruct'
     MoveModuleBytecode:
       type: object
+      title: MoveModuleBytecode
       description: Move module bytecode along with it's ABI
       required:
       - bytecode
@@ -12442,6 +12545,7 @@ components:
       example: 0x1::libra2_coin
     MoveResource:
       type: object
+      title: MoveResource
       description: A parsed Move resource
       required:
       - type
@@ -12453,6 +12557,7 @@ components:
           $ref: '#/components/schemas/MoveStructValue'
     MoveScriptBytecode:
       type: object
+      title: MoveScriptBytecode
       description: Move script bytecode
       required:
       - bytecode
@@ -12463,6 +12568,7 @@ components:
           $ref: '#/components/schemas/MoveFunction'
     MoveStruct:
       type: object
+      title: MoveStruct
       description: A move struct
       required:
       - name
@@ -12497,6 +12603,7 @@ components:
             $ref: '#/components/schemas/MoveStructField'
     MoveStructField:
       type: object
+      title: MoveStructField
       description: Move struct field
       required:
       - name
@@ -12508,6 +12615,7 @@ components:
           $ref: '#/components/schemas/MoveType'
     MoveStructGenericTypeParam:
       type: object
+      title: MoveStructGenericTypeParam
       description: Move generic type param
       required:
       - constraints
@@ -12643,6 +12751,7 @@ components:
       - type: string
     MultiAgentSignature:
       type: object
+      title: MultiAgentSignature
       description: |-
         Multi agent signature for multi agent transactions
 
@@ -12666,6 +12775,7 @@ components:
             $ref: '#/components/schemas/AccountSignature'
     MultiEd25519Signature:
       type: object
+      title: MultiEd25519Signature
       description: |-
         A Ed25519 multi-sig signature
 
@@ -12694,6 +12804,7 @@ components:
           $ref: '#/components/schemas/HexEncodedBytes'
     MultiKeySignature:
       type: object
+      title: MultiKeySignature
       description: A multi key signature
       required:
       - public_keys
@@ -12713,6 +12824,7 @@ components:
           format: uint8
     MultisigPayload:
       type: object
+      title: MultisigPayload
       description: |-
         A multisig transaction that allows an owner of a multisig account to execute a pre-approved
         transaction as the multisig account.
@@ -12745,9 +12857,11 @@ components:
       - $ref: '#/components/schemas/EntryFunctionPayload'
     NoAccountSignature:
       type: object
+      title: NoAccountSignature
       description: A placeholder to represent the absence of account signature
     PendingTransaction:
       type: object
+      title: PendingTransaction
       description: A transaction waiting in mempool
       required:
       - hash
@@ -12854,6 +12968,7 @@ components:
       - $ref: '#/components/schemas/Secp256r1Ecdsa'
     RSA_JWK:
       type: object
+      title: RSA_JWK
       description: |-
         Move type `0x1::jwks::RSA_JWK` in rust.
         See its doc in Move for more details.
@@ -12876,6 +12991,7 @@ components:
           type: string
     RawTableItemRequest:
       type: object
+      title: RawTableItemRequest
       description: Table Item request for the GetTableItemRaw API
       required:
       - key
@@ -12911,6 +13027,7 @@ components:
       - full_node
     ScriptPayload:
       type: object
+      title: ScriptPayload
       description: Payload which runs a script that can run multiple functions
       required:
       - code
@@ -12930,6 +13047,7 @@ components:
           items: {}
     ScriptWriteSet:
       type: object
+      title: ScriptWriteSet
       required:
       - execute_as
       - script
@@ -12940,6 +13058,7 @@ components:
           $ref: '#/components/schemas/ScriptPayload'
     Secp256k1Ecdsa:
       type: object
+      title: Secp256k1Ecdsa
       required:
       - value
       properties:
@@ -12947,6 +13066,7 @@ components:
           $ref: '#/components/schemas/HexEncodedBytes'
     Secp256r1Ecdsa:
       type: object
+      title: Secp256r1Ecdsa
       required:
       - value
       properties:
@@ -13016,6 +13136,7 @@ components:
       - $ref: '#/components/schemas/WebAuthn'
     SingleKeySignature:
       type: object
+      title: SingleKeySignature
       description: A single key signature
       required:
       - public_key
@@ -13027,6 +13148,7 @@ components:
           $ref: '#/components/schemas/Signature'
     StateCheckpointTransaction:
       type: object
+      title: StateCheckpointTransaction
       description: A state checkpoint transaction
       required:
       - version
@@ -13074,6 +13196,7 @@ components:
       example: 0000000000000000000000000000000000000000000000000000000000000000012f0000000000000000000000000000000000000000000000000000000000000000010d7374616b696e675f70726f7879
     SubmitTransactionRequest:
       type: object
+      title: SubmitTransactionRequest
       description: |-
         A request to submit a transaction
 
@@ -13105,6 +13228,7 @@ components:
           $ref: '#/components/schemas/TransactionSignature'
     TableItemRequest:
       type: object
+      title: TableItemRequest
       description: Table Item request for the GetTableItem API
       required:
       - key_type
@@ -13154,6 +13278,7 @@ components:
           module_bundle_payload: '#/components/schemas/TransactionPayload_DeprecatedModuleBundlePayload'
           multisig_payload: '#/components/schemas/TransactionPayload_MultisigPayload'
     TransactionPayload_DeprecatedModuleBundlePayload:
+      description: An enum of the possible transaction payloads
       allOf:
       - type: object
         required:
@@ -13166,6 +13291,7 @@ components:
             example: module_bundle_payload
       - $ref: '#/components/schemas/DeprecatedModuleBundlePayload'
     TransactionPayload_EntryFunctionPayload:
+      description: An enum of the possible transaction payloads
       allOf:
       - type: object
         required:
@@ -13178,6 +13304,7 @@ components:
             example: entry_function_payload
       - $ref: '#/components/schemas/EntryFunctionPayload'
     TransactionPayload_MultisigPayload:
+      description: An enum of the possible transaction payloads
       allOf:
       - type: object
         required:
@@ -13190,6 +13317,7 @@ components:
             example: multisig_payload
       - $ref: '#/components/schemas/MultisigPayload'
     TransactionPayload_ScriptPayload:
+      description: An enum of the possible transaction payloads
       allOf:
       - type: object
         required:
@@ -13221,6 +13349,7 @@ components:
           single_sender: '#/components/schemas/TransactionSignature_AccountSignature'
           no_account_signature: '#/components/schemas/TransactionSignature_NoAccountSignature'
     TransactionSignature_AccountSignature:
+      description: An enum representing the different transaction signatures available
       allOf:
       - type: object
         required:
@@ -13233,6 +13362,7 @@ components:
             example: single_sender
       - $ref: '#/components/schemas/AccountSignature'
     TransactionSignature_Ed25519Signature:
+      description: An enum representing the different transaction signatures available
       allOf:
       - type: object
         required:
@@ -13245,6 +13375,7 @@ components:
             example: ed25519_signature
       - $ref: '#/components/schemas/Ed25519Signature'
     TransactionSignature_FeePayerSignature:
+      description: An enum representing the different transaction signatures available
       allOf:
       - type: object
         required:
@@ -13257,6 +13388,7 @@ components:
             example: fee_payer_signature
       - $ref: '#/components/schemas/FeePayerSignature'
     TransactionSignature_MultiAgentSignature:
+      description: An enum representing the different transaction signatures available
       allOf:
       - type: object
         required:
@@ -13269,6 +13401,7 @@ components:
             example: multi_agent_signature
       - $ref: '#/components/schemas/MultiAgentSignature'
     TransactionSignature_MultiEd25519Signature:
+      description: An enum representing the different transaction signatures available
       allOf:
       - type: object
         required:
@@ -13281,6 +13414,7 @@ components:
             example: multi_ed25519_signature
       - $ref: '#/components/schemas/MultiEd25519Signature'
     TransactionSignature_NoAccountSignature:
+      description: An enum representing the different transaction signatures available
       allOf:
       - type: object
         required:
@@ -13294,6 +13428,7 @@ components:
       - $ref: '#/components/schemas/NoAccountSignature'
     TransactionSummary:
       type: object
+      title: TransactionSummary
       required:
       - sender
       - version
@@ -13309,6 +13444,7 @@ components:
         replay_protector:
           $ref: '#/components/schemas/ReplayProtector'
     Transaction_BlockEpilogueTransaction:
+      description: Enum of the different types of transactions in Libra2
       allOf:
       - type: object
         required:
@@ -13321,6 +13457,7 @@ components:
             example: block_epilogue_transaction
       - $ref: '#/components/schemas/BlockEpilogueTransaction'
     Transaction_BlockMetadataTransaction:
+      description: Enum of the different types of transactions in Libra2
       allOf:
       - type: object
         required:
@@ -13333,6 +13470,7 @@ components:
             example: block_metadata_transaction
       - $ref: '#/components/schemas/BlockMetadataTransaction'
     Transaction_GenesisTransaction:
+      description: Enum of the different types of transactions in Libra2
       allOf:
       - type: object
         required:
@@ -13345,6 +13483,7 @@ components:
             example: genesis_transaction
       - $ref: '#/components/schemas/GenesisTransaction'
     Transaction_PendingTransaction:
+      description: Enum of the different types of transactions in Libra2
       allOf:
       - type: object
         required:
@@ -13357,6 +13496,7 @@ components:
             example: pending_transaction
       - $ref: '#/components/schemas/PendingTransaction'
     Transaction_StateCheckpointTransaction:
+      description: Enum of the different types of transactions in Libra2
       allOf:
       - type: object
         required:
@@ -13369,6 +13509,7 @@ components:
             example: state_checkpoint_transaction
       - $ref: '#/components/schemas/StateCheckpointTransaction'
     Transaction_UserTransaction:
+      description: Enum of the different types of transactions in Libra2
       allOf:
       - type: object
         required:
@@ -13381,6 +13522,7 @@ components:
             example: user_transaction
       - $ref: '#/components/schemas/UserTransaction'
     Transaction_ValidatorTransaction:
+      description: Enum of the different types of transactions in Libra2
       allOf:
       - type: object
         required:
@@ -13394,6 +13536,7 @@ components:
       - $ref: '#/components/schemas/ValidatorTransaction'
     TransactionsBatchSingleSubmissionFailure:
       type: object
+      title: TransactionsBatchSingleSubmissionFailure
       description: Information telling which batch submission transactions failed
       required:
       - error
@@ -13407,6 +13550,7 @@ components:
           description: The index of which transaction failed, same as submission order
     TransactionsBatchSubmissionResult:
       type: object
+      title: TransactionsBatchSubmissionResult
       description: |-
         Batch transaction submission result
 
@@ -13448,6 +13592,7 @@ components:
       example: '32425224034'
     UnsupportedJWK:
       type: object
+      title: UnsupportedJWK
       description: |-
         Move type `0x1::jwks::UnsupportedJWK` in rust.
         See its doc in Move for more details.
@@ -13467,6 +13612,7 @@ components:
             format: uint8
     UserTransaction:
       type: object
+      title: UserTransaction
       description: A transaction submitted by a user to change the state of the blockchain
       required:
       - version
@@ -13571,6 +13717,7 @@ components:
       - $ref: '#/components/schemas/JWKUpdateTransaction'
     VersionedEvent:
       type: object
+      title: VersionedEvent
       description: An event from a transaction with a version
       required:
       - version
@@ -13591,6 +13738,7 @@ components:
           description: The JSON representation of the event
     ViewRequest:
       type: object
+      title: ViewRequest
       description: View request for the Move View Function API
       required:
       - function
@@ -13610,6 +13758,7 @@ components:
           items: {}
     WebAuthn:
       type: object
+      title: WebAuthn
       required:
       - value
       properties:
@@ -13617,6 +13766,7 @@ components:
           $ref: '#/components/schemas/HexEncodedBytes'
     WriteModule:
       type: object
+      title: WriteModule
       description: Write a new module or update an existing one
       required:
       - address
@@ -13632,6 +13782,7 @@ components:
           $ref: '#/components/schemas/MoveModuleBytecode'
     WriteResource:
       type: object
+      title: WriteResource
       description: Write a resource or update an existing one
       required:
       - address
@@ -13676,6 +13827,7 @@ components:
           write_resource: '#/components/schemas/WriteSetChange_WriteResource'
           write_table_item: '#/components/schemas/WriteSetChange_WriteTableItem'
     WriteSetChange_DeleteModule:
+      description: A final state change of a transaction on a resource or module
       allOf:
       - type: object
         required:
@@ -13688,6 +13840,7 @@ components:
             example: delete_module
       - $ref: '#/components/schemas/DeleteModule'
     WriteSetChange_DeleteResource:
+      description: A final state change of a transaction on a resource or module
       allOf:
       - type: object
         required:
@@ -13700,6 +13853,7 @@ components:
             example: delete_resource
       - $ref: '#/components/schemas/DeleteResource'
     WriteSetChange_DeleteTableItem:
+      description: A final state change of a transaction on a resource or module
       allOf:
       - type: object
         required:
@@ -13712,6 +13866,7 @@ components:
             example: delete_table_item
       - $ref: '#/components/schemas/DeleteTableItem'
     WriteSetChange_WriteModule:
+      description: A final state change of a transaction on a resource or module
       allOf:
       - type: object
         required:
@@ -13724,6 +13879,7 @@ components:
             example: write_module
       - $ref: '#/components/schemas/WriteModule'
     WriteSetChange_WriteResource:
+      description: A final state change of a transaction on a resource or module
       allOf:
       - type: object
         required:
@@ -13736,6 +13892,7 @@ components:
             example: write_resource
       - $ref: '#/components/schemas/WriteResource'
     WriteSetChange_WriteTableItem:
+      description: A final state change of a transaction on a resource or module
       allOf:
       - type: object
         required:
@@ -13749,6 +13906,7 @@ components:
       - $ref: '#/components/schemas/WriteTableItem'
     WriteSetPayload:
       type: object
+      title: WriteSetPayload
       description: A writeset payload, used only for genesis
       required:
       - write_set
@@ -13756,6 +13914,7 @@ components:
         write_set:
           $ref: '#/components/schemas/WriteSet'
     WriteSet_DirectWriteSet:
+      description: The associated writeset with a payload
       allOf:
       - type: object
         required:
@@ -13768,6 +13927,7 @@ components:
             example: direct_write_set
       - $ref: '#/components/schemas/DirectWriteSet'
     WriteSet_ScriptWriteSet:
+      description: The associated writeset with a payload
       allOf:
       - type: object
         required:
@@ -13781,6 +13941,7 @@ components:
       - $ref: '#/components/schemas/ScriptWriteSet'
     WriteTableItem:
       type: object
+      title: WriteTableItem
       description: Change set to write a table item
       required:
       - state_key_hash

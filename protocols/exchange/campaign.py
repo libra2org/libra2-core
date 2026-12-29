@@ -8,6 +8,7 @@ sys.path[:0] = [str(BASE.parent / "institution"), str(BASE.parent / "independent
 from native import Lab, R, L, V, BIN, sandbox, put, need
 from replay import audit
 from federation import issue, encode
+from readiness import caught_up
 
 
 class Exchange(Lab):
@@ -212,12 +213,7 @@ class Exchange(Lab):
         self.receipts.extend(self.facts("broadcast", "tx/"))
         self.receipts.sort(key=lambda r: r["version"])
         self.nodes([5, 6])
-        self.until(
-            lambda: self.ready()
-            and min(self.versions()) > self.receipts[-1]["version"] + 6
-            and self.epoch() >= 4,
-            210,
-        )
+        self.until(lambda: caught_up(self.read, self.receipts[-1]["version"]), 210)
         put(self.out / "previews.json", self.facts("buyer0", "previews")[0])
         put(self.out / "native.json", self.receipts)
         put(self.out / "trades.json", [r for b in self.buyers for r in self.facts(b, "trade/")])
