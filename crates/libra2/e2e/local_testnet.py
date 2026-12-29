@@ -62,7 +62,7 @@ def run_node(network: Network, image_repo_with_project: str, pull=True):
         "-p",
         f"{FAUCET_PORT}:{FAUCET_PORT}",
         image_name,
-        "aptos",
+        "libra2",
         "node",
         "run-local-testnet",
         "--with-faucet",

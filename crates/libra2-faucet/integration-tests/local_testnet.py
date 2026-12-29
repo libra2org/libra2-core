@@ -4,11 +4,12 @@
 # This file contains functions for running the localnet.
 
 import logging
+import os
 import subprocess
 import time
 
 import requests
-from common import NODE_PORT, Network, build_image_name
+from common import NODE_PORT, CustomNetwork, Network, build_image_name
 
 LOG = logging.getLogger(__name__)
 
@@ -17,6 +18,9 @@ LOG = logging.getLogger(__name__)
 # arguments, see the argument parser in main.py.
 def run_node(network: Network, image_repo_with_project: str, external_test_dir: str):
     image_name = build_image_name(image_repo_with_project, network)
+    expected = os.environ.get("LIBRA2_LOCAL_TOOLS_IMAGE")
+    if expected and (not isinstance(network, CustomNetwork) or image_name != expected):
+        raise RuntimeError("Faucet image differs from the verified workflow artifact")
     container_name = f"local-testnet-{network}"
     internal_mount_path = "/mymount"
     LOG.info(f"Trying to run localnet from image: {image_name}")
@@ -46,7 +50,7 @@ def run_node(network: Network, image_repo_with_project: str, external_test_dir: 
             "docker",
             "run",
             "--pull",
-            "always",
+            "never" if expected else "always",
             "--name",
             container_name,
             "--detach",
@@ -57,7 +61,7 @@ def run_node(network: Network, image_repo_with_project: str, external_test_dir: 
             "-v",
             f"{external_test_dir}:{internal_mount_path}",
             image_name,
-            "aptos",
+            "libra2",
             "node",
             "run-local-testnet",
             "--test-dir",

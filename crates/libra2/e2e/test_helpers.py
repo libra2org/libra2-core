@@ -81,6 +81,7 @@ class RunHelper:
                     "docker",
                     "run",
                 ]
+                + (["--pull", "never"] if self.uses_local_tools() else [])
                 + user_args
                 + [
                     "-e",
@@ -164,12 +165,22 @@ class RunHelper:
             ignore=shutil.ignore_patterns("build"),
         )
 
-    # If image_Tag is set, pull the test CLI image. We don't technically have to do
-    # this separately but it makes the steps clearer. Otherwise, cli_path must be
-    # set, in which case we ensure the file is there.
+    def uses_local_tools(self):
+        expected = os.environ.get("LIBRA2_LOCAL_TOOLS_IMAGE")
+        if expected and self.build_image_name() != expected:
+            raise RuntimeError("CLI image differs from the verified workflow artifact")
+        return bool(expected)
+
     def prepare_cli(self):
         if self.image_tag:
             image_name = self.build_image_name()
+            if self.uses_local_tools():
+                subprocess.run(
+                    ["docker", "image", "inspect", image_name],
+                    stdout=subprocess.DEVNULL,
+                    check=True,
+                )
+                return
             LOG.info(f"Pre-pulling image for CLI we're testing: {image_name}")
             command = ["docker", "pull", image_name]
             LOG.debug(f"Running command: {command}")
