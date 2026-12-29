@@ -168,6 +168,11 @@ spec libra2_framework::stake {
         ensures exists<ValidatorPerformance>(libra2_addr);
     }
 
+    // This procedure reached the default solver deadline under coverage.
+    spec initialize_owner(owner: &signer) {
+        pragma timeout = 180;
+    }
+
     spec join_validator_set(
         operator: &signer,
         pool_address: address
@@ -215,9 +220,11 @@ spec libra2_framework::stake {
         aborts_if validator_set.total_voting_power > 0 &&
             (validator_set.total_joining_power + (voting_power as u128)) * 100 > validator_set.total_voting_power * voting_power_increase_limit;
 
+        // Join limits use the original stake. The pending validator record
+        // carries the profile's effective power, including equal-seat Genesis.
         let post p_validator_info = ValidatorInfo {
             addr: pool_address,
-            voting_power,
+            voting_power: libra2_framework::genesis_v2::voting_power(voting_power),
             config: validator_config,
         };
 
