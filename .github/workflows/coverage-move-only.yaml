@@ -52,16 +52,23 @@ jobs:
         with:
           tool: nextest,cargo-llvm-cov
       - run: docker run --detach -p 5432:5432 cimg/postgres:14.2
-      - run: cargo llvm-cov nextest --lcov --output-path lcov_unit.info --ignore-run-fail -p libra2-framework -p "move*"
+      - name: Run instrumented Move tests
+        id: suite
+        run: cargo llvm-cov nextest --no-report --no-fail-fast --locked -p libra2-framework -p "move*"
         env:
           INDEXER_DATABASE_URL: postgresql://postgres@localhost/postgres
+          # Instrumentation increases stack usage on deeply nested Move expressions.
+          RUST_MIN_STACK: "33554432"
+      - name: Generate coverage even if tests fail
+        if: "!cancelled() && steps.suite.outcome != 'skipped'"
+        run: cargo llvm-cov report --lcov --output-path lcov_unit.info
       - uses: actions/upload-artifact@v4
+        if: "!cancelled() && steps.suite.outcome != 'skipped'"
         with:
           name: lcov_unit
           path: lcov_unit.info
-      - uses: actions/download-artifact@v4
-        with:
-          name: lcov_unit
+          if-no-files-found: error
+      # Codecov consumes the local report from this job.
       - name: Upload coverage to Codecov
         continue-on-error: true # Don't fail if the codecov upload fails
         uses: codecov/codecov-action@d9f34f8cd5cb3b3eb79b3e4b5dae3a16df499a70 # pin@v3

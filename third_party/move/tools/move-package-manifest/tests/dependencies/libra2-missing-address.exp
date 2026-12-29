@@ -6,5 +6,5 @@ error: failed to parse manifest
 4 |
 5 | [dependencies]
 6 | a = { libra2 = "mainnet" }
-  |     ^^^^^^^^^^^^^^^^^^^^^ missing field "address" for libra2 dependency
+  |     ^^^^^^^^^^^^^^^^^^^^^^ missing field "address" for libra2 dependency
   |

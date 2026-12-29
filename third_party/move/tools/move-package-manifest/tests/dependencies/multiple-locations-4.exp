@@ -6,6 +6,6 @@ error: failed to parse manifest
 4 |
 5 | [dependencies]
 6 | a = { git = "https://github.com/a/b", local = "../a", libra2 = "mainnet" }
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dependency cannot have have multiple locations
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dependency cannot have have multiple locations
 7 |
   |
