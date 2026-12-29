@@ -142,6 +142,7 @@ or if their stake drops below the min required, they would get removed at the en
     -  [Function `remove_validators`](#@Specification_1_remove_validators)
     -  [Function `initialize_stake_owner`](#@Specification_1_initialize_stake_owner)
     -  [Function `initialize_validator`](#@Specification_1_initialize_validator)
+    -  [Function `initialize_owner`](#@Specification_1_initialize_owner)
     -  [Function `extract_owner_cap`](#@Specification_1_extract_owner_cap)
     -  [Function `deposit_owner_cap`](#@Specification_1_deposit_owner_cap)
     -  [Function `set_operator_with_cap`](#@Specification_1_set_operator_with_cap)
@@ -5215,6 +5216,22 @@ Returns validator's next epoch voting power, including pending_active, active, a
 
 
 
+<a id="@Specification_1_initialize_owner"></a>
+
+### Function `initialize_owner`
+
+
+<pre><code><b>fun</b> <a href="stake.md#0x1_stake_initialize_owner">initialize_owner</a>(owner: &<a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer">signer</a>)
+</code></pre>
+
+
+
+
+<pre><code><b>pragma</b> timeout = 180;
+</code></pre>
+
+
+
 <a id="@Specification_1_extract_owner_cap"></a>
 
 ### Function `extract_owner_cap`
@@ -5504,7 +5521,7 @@ Returns validator's next epoch voting power, including pending_active, active, a
     (validator_set.total_joining_power + (voting_power <b>as</b> u128)) * 100 &gt; validator_set.total_voting_power * voting_power_increase_limit;
 <b>let</b> <b>post</b> p_validator_info = <a href="stake.md#0x1_stake_ValidatorInfo">ValidatorInfo</a> {
     addr: pool_address,
-    voting_power,
+    voting_power: libra2_framework::genesis_v2::voting_power(voting_power),
     config: validator_config,
 };
 <b>ensures</b> validator_set.total_joining_power + voting_power == p_validator_set.total_joining_power;
