@@ -108,6 +108,7 @@ proptest-derive = { workspace = true }
 tempfile = { workspace = true }
 
 [features]
+agent-bft-lab = []
 default = []
 fuzzing = [
     "libra2-consensus-types/fuzzing",

@@ -410,6 +410,8 @@ pub struct ProposalGenerator {
 
     allow_batches_without_pos_in_proposal: bool,
     opt_qs_payload_param_provider: Arc<dyn TOptQSPullParamsProvider>,
+    #[cfg(feature = "agent-bft-lab")]
+    agent_bft: Option<Mutex<crate::agent_bft::PollPolicy>>,
 }
 
 impl ProposalGenerator {
@@ -452,6 +454,8 @@ impl ProposalGenerator {
             vtxn_config,
             allow_batches_without_pos_in_proposal,
             opt_qs_payload_param_provider,
+            #[cfg(feature = "agent-bft-lab")]
+            agent_bft: crate::agent_bft::PollPolicy::configured().map(Mutex::new),
         }
     }
 
@@ -646,11 +650,25 @@ impl ProposalGenerator {
         let validator_txn_filter =
             vtxn_pool::TransactionFilter::PendingTxnHashSet(pending_validator_txn_hashes);
 
+        let max_poll_time = self.quorum_store_poll_time.saturating_sub(proposal_delay);
+        // Both regular and optimistic proposals pass through this call.
+        // Never hold the estimator lock while awaiting a payload.
+        #[cfg(feature = "agent-bft-lab")]
+        let max_poll_time = self.agent_bft.as_ref().map_or(max_poll_time, |policy| {
+            let idle = self.quorum_store_enabled
+                && !pending_ordering
+                && max_pending_block_size.count() == 0
+                && proposal_delay.is_zero()
+                && max_txns_from_block_to_execute.is_none()
+                && block_gas_limit_override.is_none()
+                && max_block_txns_after_filtering == self.max_block_txns_after_filtering;
+            policy.lock().begin(round, max_poll_time, idle)
+        });
         let (validator_txns, mut payload) = self
             .payload_client
             .pull_payload(
                 PayloadPullParameters {
-                    max_poll_time: self.quorum_store_poll_time.saturating_sub(proposal_delay),
+                    max_poll_time,
                     max_txns: max_block_txns,
                     max_txns_after_filtering: max_block_txns_after_filtering,
                     soft_max_txns_after_filtering: max_txns_from_block_to_execute
@@ -667,6 +685,19 @@ impl ProposalGenerator {
             )
             .await
             .context("Fail to retrieve payload")?;
+
+        #[cfg(feature = "agent-bft-lab")]
+        if let Some(policy) = &self.agent_bft {
+            let empty = validator_txns.is_empty() && payload.is_empty();
+            policy.lock().finish(round, empty);
+            libra2_logger::debug!(
+                round = round,
+                stock_us = self.quorum_store_poll_time.saturating_sub(proposal_delay).as_micros(),
+                selected_us = max_poll_time.as_micros(),
+                empty = empty,
+                "AgentBFT lab payload pull"
+            );
+        }
 
         if !payload.is_direct()
             && max_txns_from_block_to_execute.is_some()

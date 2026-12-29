@@ -1,0 +1,13 @@
+*.key
+*.pem
+*.db*
+*.sqlite*
+__pycache__/
+.venv/
+.alink/
+.env
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+trust.json

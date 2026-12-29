@@ -713,6 +713,14 @@ pub fn setup_environment_and_start_node(
     // Set the chain_id in global Libra2NodeIdentity
     libra2_node_identity::set_chain_id(chain_id)?;
 
+    // Opt in only to this specific experimental network at process startup.
+    #[cfg(feature = "agent-bft-lab")]
+    libra2_consensus::agent_bft::configure_lab(
+        chain_id.id(),
+        &genesis_waypoint.to_string(),
+        std::env::var("LIBRA2_AGENTBFT_LAB_WAYPOINT").ok().as_deref(),
+    );
+
     // Start the telemetry service (as early as possible and before any blocking calls)
     let telemetry_runtime = services::start_telemetry_service(
         &node_config,
