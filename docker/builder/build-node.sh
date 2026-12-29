@@ -22,7 +22,7 @@ for PACKAGE in "${PACKAGES[@]}"; do
     # Build and overwrite the libra2-node binary with features if specified
     if [ -n "$FEATURES" ] && [ "$PACKAGE" = "libra2-node" ]; then
         echo "Building libra2-node with features ${FEATURES}"
-        cargo build --profile=$PROFILE --features=$FEATURES -p $PACKAGE "$@"
+        cargo build --locked --profile=$PROFILE --features=$FEATURES -p $PACKAGE "$@"
     else 
         # Build libra2-node separately
         cargo build --locked --profile=$PROFILE -p $PACKAGE "$@"

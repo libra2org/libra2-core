@@ -15,9 +15,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         procps \
         gdb
 
-### Because build machine perf might not match run machine perf, we have to symlink
-### Even if version slightly off, still mostly works
-RUN ln -sf /usr/bin/perf_* /usr/bin/perf
+# Debian's linux-perf package provides the executable on PATH.
+RUN command -v perf
 
 RUN addgroup --system --gid 6180 libra2 && adduser --system --ingroup libra2 --no-create-home --uid 6180 libra2
 

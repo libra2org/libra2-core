@@ -4,6 +4,10 @@
 set -e
 
 PROFILE=cli
+# The framework command changes to dist/. Reuse the same Cargo target there.
+if [[ "$CARGO_TARGET_DIR" != /* ]]; then
+    export CARGO_TARGET_DIR="$PWD/$CARGO_TARGET_DIR"
+fi
 
 echo "Building tools and services docker images"
 echo "PROFILE: $PROFILE"
