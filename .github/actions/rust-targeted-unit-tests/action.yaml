@@ -15,6 +15,8 @@ runs:
       run: docker run --detach -p 5432:5432 cimg/postgres:14.2
       shell: bash
 
+    - uses: ./.github/actions/merge-base-metadata
+
     # Output the changed files
     - name: Output the changed files
       run: cargo x changed-files -vvv

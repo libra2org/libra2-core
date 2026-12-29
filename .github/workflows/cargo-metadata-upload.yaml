@@ -1,26 +1,36 @@
 name: Target Determinator Cargo Metadata Uploader
 on:
   push:
-    branches:
-      - "main"
+    branches: [main]
   pull_request:
     paths:
       - ".github/workflows/cargo-metadata-upload.yaml"
 permissions:
   contents: read
-  id-token: write
 jobs:
   cargo-metadata:
-    runs-on: runs-on,cpu=4,ram=16,family=m7a+m7i-flex,image=aptos-ubuntu-x64,run-id=${{ github.run_id }},spot=co
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: dsherret/rust-toolchain-file@v1
-      - id: auth
-        uses: "google-github-actions/auth@v2"
         with:
-          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT_EMAIL }}
-      - shell: bash
+          persist-credentials: false
+      - name: Resolve and validate the complete locked graph
         run: |
-          set -ex
-          cargo metadata --all-features | gcloud storage cp - gs://aptos-core-cargo-metadata-public/metadata-${{ github.sha }}.json
+          cargo metadata --locked --all-features --format-version 1 > "metadata-$GITHUB_SHA.json"
+          python3 - <<'PY'
+          import json, os
+          with open(f"metadata-{os.environ['GITHUB_SHA']}.json") as f:
+              graph = json.load(f)
+          members = set(graph["workspace_members"])
+          nodes = {node["id"] for node in graph["resolve"]["nodes"]}
+          if not members or not members <= nodes:
+              raise SystemExit("incomplete workspace graph")
+          print(f"{len(members)} members and {len(nodes)} resolved packages")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: metadata-${{ github.sha }}
+          path: metadata-${{ github.sha }}.json
+          if-no-files-found: error
+          retention-days: 7

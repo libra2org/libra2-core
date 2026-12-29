@@ -17,5 +17,7 @@ runs:
     - name: Run cargo sort and rust lint checks
       shell: bash
       run: |
-        cargo install cargo-sort --version 1.0.7  # Fix the version to avoid unexpected changes
+        rustup toolchain install nightly --profile minimal --component rustfmt
+        cargo +stable install cargo-sort --version '=1.0.7' --locked
+        cargo +stable install cargo-machete --version '=0.8.0' --locked
         scripts/rust_lint.sh --check
