@@ -14,10 +14,8 @@ rust-version = { workspace = true }
 [dependencies]
 anyhow = { workspace = true }
 futures = { workspace = true }
-lazy_static = { workspace = true }
 libra2-indexer-grpc-utils = { workspace = true }
 libra2-protos = { workspace = true }
-once_cell = { workspace = true }
 redis = { workspace = true }
 redis-test = { workspace = true }
 tokio = { workspace = true }

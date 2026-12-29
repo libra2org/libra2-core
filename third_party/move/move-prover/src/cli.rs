@@ -160,8 +160,9 @@ impl Options {
                     .help("prints the effective toml configuration, then exits")
             )
             .arg(
-                Arg::new("aptos")
-                    .long("aptos")
+                Arg::new("libra2")
+                    .long("libra2")
+                    .alias("aptos")
                     .action(SetTrue)
                     .help("configures the prover to use Libra2 natives")
             )
@@ -772,4 +773,23 @@ pub fn named_addresses_for_options(
         .iter()
         .map(|(name, addr)| format!("{}={}", name, addr))
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Options;
+
+    #[test]
+    fn native_flag_is_opt_in_and_accepts_the_legacy_spelling() {
+        let default = Options::create_from_args(&["mvp".into()]).unwrap();
+        assert!(default.backend.custom_natives.is_none());
+        for flag in ["--libra2", "--aptos"] {
+            let options = Options::create_from_args(&["mvp".into(), flag.into()]).unwrap();
+            assert!(options.backend.custom_natives.is_some());
+            assert!(options
+                .move_named_address_values
+                .iter()
+                .any(|entry| entry == "Extensions=0x1"));
+        }
+    }
 }
