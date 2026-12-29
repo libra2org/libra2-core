@@ -1,25 +1,3 @@
-## IMPORTANT NOTE TO EDITORS OF THIS FILE ##
-
-## If you are trying to change how this CI works, you MUST go read the important
-## note at the top of docker-build-test.yaml. In short, to test this, you must temporarily
-## change docker-build-test to use the pull_request trigger instead of pull_request_target.
-
-## Make sure to add the CICD:CICD:build-images and CICD:run-e2e-tests labels to test
-## this within an in-review PR.
-
-## If the above approach is too slow (since you have to wait for the rust images
-## to build), you can cut the iteration time dramatically by changing the envs
-##   - Replace env.IMAGE_TAG for a known image tag
-##   - env.GIT_SHA will resolve to that of your PR branch
-
-# These tests ensure that changes to the node don't break compatibility with the faucet.
-#
-# For tests that prevent changes to the faucet breaking compatibility with the production
-# networks, see faucet-tests-prod.
-#
-# This test uses the node image built from the previous step, hence the workflow_call
-# trigger.
-
 name: "Faucet Integration Tests: Main"
 on:
   # This is called from within the docker-build-test.yaml workflow since we depend
@@ -49,15 +27,19 @@ jobs:
   # be compatible in production.
   run-tests-main:
     if: contains(github.event.pull_request.labels.*.name, 'CICD:non-required-tests')
-    runs-on: runs-on,cpu=64,family=c7,disk=large,image=aptos-ubuntu-x64,run-id=${{ github.run_id }}
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         if: ${{ !inputs.SKIP_JOB }}
         with:
           ref: ${{ env.GIT_SHA }}
 
-      - uses: libra2org/libra2-core/.github/actions/docker-setup@main
-        if: ${{ !inputs.SKIP_JOB }}
+      - uses: ./.github/actions/load-tools
+        if: "!inputs.SKIP_JOB && (github.event_name == 'pull_request' || !vars.GCP_DOCKER_ARTIFACT_REPO)"
+        with:
+          sha: ${{ inputs.GIT_SHA }}
+      - uses: ./.github/actions/docker-setup
+        if: "!inputs.SKIP_JOB && github.event_name != 'pull_request' && vars.GCP_DOCKER_ARTIFACT_REPO != ''"
         with:
           GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           GCP_SERVICE_ACCOUNT_EMAIL: ${{ secrets.GCP_SERVICE_ACCOUNT_EMAIL }}
@@ -71,4 +53,4 @@ jobs:
         with:
           NETWORK: custom
           IMAGE_TAG: ${{ env.IMAGE_TAG }}
-          GCP_DOCKER_ARTIFACT_REPO: ${{ vars.GCP_DOCKER_ARTIFACT_REPO }}
+          GCP_DOCKER_ARTIFACT_REPO: ${{ (github.event_name == 'pull_request' || !vars.GCP_DOCKER_ARTIFACT_REPO) && 'libra2-core' || vars.GCP_DOCKER_ARTIFACT_REPO }}

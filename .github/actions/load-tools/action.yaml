@@ -1,0 +1,20 @@
+name: Load candidate tools
+description: Load the exact tools image built in this workflow run
+inputs:
+  sha:
+    description: Commit whose tools were built
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        name: tools-${{ inputs.sha }}
+        path: ${{ runner.temp }}/candidate-tools
+    - shell: bash
+      env:
+        SHA: ${{ inputs.sha }}
+      run: |
+        set -euo pipefail
+        zstd -dc "$RUNNER_TEMP/candidate-tools/tools.tar.zst" | docker load
+        docker image inspect "libra2-core/tools:$SHA" --format '{{ index .Config.Labels "org.label-schema.git-sha" }}' | grep -Fx -- "$SHA"

@@ -25,7 +25,7 @@
 !libra2-move/libra2-release-builder/data/proposals/*
 !libra2-move/framework/
 !libra2-move/move-examples/hello_blockchain/
-!crates/aptos/src/move_tool/*.bpl
+!crates/libra2/src/move_tool/*.bpl
 !crates/libra2-localnet/src/hasura_metadata.json
 !crates/libra2-faucet/doc/
 !crates/transaction-emitter-lib/src/emitter/test_proofs_for_localnet_txn_emitter.txt
@@ -35,7 +35,7 @@
 !ecosystem/nft-metadata-crawler/migrations/**/*.sql
 !rust-toolchain.toml
 !scripts/
-!terraform/helm/libra2-node/
+!terraform/helm/aptos-node/
 !terraform/helm/genesis/
 !testsuite/forge/src/backend/k8s/
 !third_party/move/move-prover/boogie-backend/**/*.bpl
