@@ -63,3 +63,40 @@ class Invariants(unittest.TestCase):
                 self.assertTrue(consume(name, job, result))
                 self.assertFalse(verify(name, job, dict(result, override="pay me")))
         self.assertFalse(verify("layout", demand(10), {"cut": [[True, 0], [2, 3]]}))
+
+
+class CertifiedProjection(unittest.TestCase):
+    def test_checkpoint_replacement_and_tamper_rejection(self):
+        from unittest.mock import patch
+
+        with patch.dict("os.environ", R=".", V=".", BIN="."):
+            from audit import certified_receipt
+
+        for status in ("FINALIZED", "EXPIRED"):
+            proof = dict(
+                ledger_version=20,
+                ledger_root="certified",
+                status=status,
+                principal=0 if status == "EXPIRED" else 42,
+                verification=5,
+                provider=1,
+                gas=100,
+                permit_digest="pinned",
+                write_hash="write",
+            )
+            row = dict(proof, ledger_version=18, ledger_root="untrusted")
+            self.assertEqual(certified_receipt(row, proof), proof)
+            for field in (
+                "principal",
+                "provider",
+                "gas",
+                "verification",
+                "status",
+                "permit_digest",
+                "write_hash",
+                "extra",
+            ):
+                with self.assertRaises(ValueError):
+                    certified_receipt(dict(row, **{field: "changed"}), proof)
+            with self.assertRaises(ValueError):
+                certified_receipt(dict(row, provider=True), proof)

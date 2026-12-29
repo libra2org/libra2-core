@@ -70,18 +70,19 @@ class Progress:
         return Progress(next_state)
 
 
-def describe(root, proof):
+def describe(root, proof, certified):
     from audit import read
 
     records = read(root / "events.json")
-    receipts = read(root / "receipts.json")
     items = []
-    for row in sorted(receipts, key=lambda r: r["version"]):
+    for row, maximum in sorted(certified, key=lambda r: r[0]["version"]):
         ident = row["id"]
         match = [x for x in records if x.get("id") == ident]
         signed = next(x for x in match if x["event"] == "reserved")
         committed = next(x for x in proof["history"]["events"] if x["id"] == ident)
         expired = row["status"] == "EXPIRED"
+        if signed["principal"] != maximum:
+            raise ValueError("reservation differs from signed terms")
         if not expired and signed["tx_hash"] != row["tx_hash"]:
             raise ValueError("unapproved envelope")
         if row["version"] != committed["version"]:
@@ -107,7 +108,7 @@ def describe(root, proof):
                     version=row["generation"],
                     digest=row["permit_digest"],
                     asset=row["asset"],
-                    maximum=signed["principal"],
+                    maximum=maximum,
                     artifact=row["artifact"],
                     service=row["service"],
                     provider=row["provider"],
@@ -121,6 +122,7 @@ def describe(root, proof):
                     block=committed["block"],
                     write=row["write_hash"],
                     proof_root=row["ledger_root"],
+                    proof_version=row["ledger_version"],
                 ),
                 economic_effect=dict(
                     principal=row["principal"],
@@ -151,7 +153,9 @@ if __name__ == "__main__":
         if (p.parent / "orders.json").exists()
     )
     with redirect_stdout(sys.stderr):
-        items = describe(folder, review(folder))
+        certified = []
+        proof = review(folder, certified=certified)
+        items = describe(folder, proof, certified)
     if len(sys.argv) > 1:
         items = [row for row in items if row["intent_id"] == sys.argv[1]]
         if not items:
