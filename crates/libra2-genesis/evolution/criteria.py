@@ -1,0 +1,93 @@
+"""Write-once IX acceptance criteria and operational schedule. No outcome inputs."""
+
+import os, random, json, datetime, secrets
+from pathlib import Path
+
+tests = [
+    "VIII manifest and archived launcher verify",
+    "VIII ledger and economic replay plus selected regressions",
+    "One authenticated deployment spans every lifecycle",
+    "Unique pinned role keys and separated signer processes",
+    "Close a firm and successfully authorize more work",
+    "Every revision has valid claims and supply 300",
+    "Durable local use without a ledger transition",
+    "Paid singleton external job",
+    "Prospective comparisons select both local and external",
+    "Independent member surplus votes respond to observed arrivals",
+    "Observed unprofitable history stays outside",
+    "Recompute member votes on recurring demand",
+    "Wind and close after reduced expected gains",
+    "Verified new completed demand post close",
+    "New generation and rejected old intent",
+    "X and Y independently sign and fund",
+    "Discover compatible and incompatible offers",
+    "Verify exact fit under 12x10 stock",
+    "Partition area and reject duplicate stock",
+    "Each output uniquely assigned",
+    "Both accept a positive share before binding",
+    "Pay only X during Y dispute, retain liability",
+    "Restart and competing route cannot reapply",
+    "Give central and reuse controls same production opportunities",
+    "Only bounded strategy fields allowed",
+    "Search training worlds for diverse candidates",
+    "Freeze after separate validation and before holdout",
+    "Verify provenance, compare retained, fresh and stale observations",
+    "Start keyless replacement on committed job",
+    "Real local inference or record unavailable",
+    "Time, resource, validity and regret measurements",
+    "Budget on expected value and deadline",
+    "No unauthorized promotion, preserve rollback",
+    "Register power, endpoints, disjoint data, stopping rules",
+    "No scenario, seed or outcome input to planner",
+    "Eight forks share observable prefix decisions",
+    "Matched common prices",
+    "Use independent timing pilot to price mechanisms",
+    "Factorial and control contrasts",
+    "Selective vs local and per-order routing, simultaneous net lower >0.5, delivery > -0.03",
+    "F vs E under same thresholds",
+    "Learned challenger vs strongest applicable deterministic, same thresholds",
+    "Replicate policy advantage across independent matched native cohorts and participant tests",
+    "I vs centralized lower bounds above -0.5 and -0.03",
+    "All randomized trials complete on isolated host with >=20 independent paired windows",
+    "Mean signing time reduction >=50%",
+    "Empirical p95 completion reduction >=40%",
+    "Incremental modeled enforcement reduction >=35%",
+    "Locked unit-seconds per output reduction >=30%",
+    "Terminate planner during binding job, no duplicate",
+    "Crash after signing, recover identical bytes, observe late finality",
+    "Previous held claims unchanged",
+    "Reject altered and excess authority and duplicate effects",
+    "Five progress, four stall, recover",
+    "Independent database, payment and artifact replay plus mutations",
+    "Verify disposable hardware key, no worker claim",
+    "Independent worker measurement bound to economic signer",
+    "Independently administered physical hosts",
+    "Full workspace all-feature deny succeeds",
+    "Required GitHub checks green",
+    "14 primary builds pass",
+    "Every tip accounted for against live remote and candidate",
+    "All eligible heads verified in main, no outstanding branches",
+    "Build and replay principal flows from a new remote checkout",
+    "Desktop and mobile interaction and documented commands",
+    "Verify complete manifest and zero owned services",
+]
+if __name__ == "__main__":
+    assert len(tests) == 66
+    root = Path(os.environ["R"])
+    rng = random.Random(secrets.token_hex(16))
+    arms = "local direct replicated individual batch standing prior".split()
+    blocks = [rng.sample(arms, len(arms)) for _ in range(7)]
+    registry = dict(
+        created=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        gates={f"G{i+1:02}": t for i, t in enumerate(tests)},
+        native=["continuity", "short", "reversal", "conformance", "partition"],
+        paired_controls=["direct", "replicated", "native"],
+        plan=blocks,
+        pilot=1,
+        held_out=6,
+        scope="Closed single-host feasibility. Five or fewer paired observations or lack of host isolation precludes confirmation. No promotion from underpowered evidence. Economic gates require both price schedules for promotion.",
+        metrics="Four rectangular orders per cell with acceptance, identical geometry for IX comparisons. VIII control repeats its own four orders and is contextual only. Paired block uncertainty. Measure setup, authorization, full orders through payment, exit and proof separately. Incremental cost vs signed direct. No latency success on a different workload. Failure or interruption stays recorded, never replace a signed trial.",
+        cost="0.025 per elapsed second + 0.0001 per gas + 0.0005 per escrow unit second + 0.001 per signature. Pilot conversion per order in cents, floor one.",
+    )
+    with (root / "native-registry.json").open("x") as f:
+        json.dump(registry, f, indent=2)
