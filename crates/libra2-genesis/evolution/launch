@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Mac lab. Keep runtime evidence outside of the repository.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/../../.."
+core=$(pwd -P)
+export X="$core/crates/libra2-genesis/exchange" PROD="$core/crates/libra2-genesis/production" FACT="$core/crates/libra2-genesis/factory"
+if [[ -z "${V:-}" ]]; then
+  export V="${LIBRA2_STUDY_DIR:-$HOME/.libra2-evolution-090}"
+  mkdir -p "$V"
+  V=$(cd "$V" && pwd -P)
+  export V L="$V/policies" R="$V/runs/main" ROOT="$(dirname "$core")"
+  export BIN="${CARGO_TARGET_DIR:-$core/target}/debug"
+  export PY="${LIBRA2_PYTHON:-$(command -v python3)}" NODE=/usr/bin/false PYCLIENT="$PROD/none" TSCLIENT="$PROD/none"
+  mkdir -p "$L"
+  printf '%s\n' '(version 1)' '(allow default)' '(deny network*)' > "$L/offline.sb"
+  cp "$L/offline.sb" "$L/loopback.sb"
+  echo '(allow network* (local ip "localhost:*") (remote ip "localhost:*") (local unix-socket) (remote unix-socket))' >> "$L/loopback.sb"
+fi
+mkdir -p "$V/private" "$V/active" "$R"
+export LIBRA2_DISABLE_TELEMETRY=1 APTOS_DISABLE_TELEMETRY=1 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2
+ulimit -n 16384
+unset PYTHONOPTIMIZE
+export Y="$core/crates/libra2-genesis/enterprise"
+export Z="$core/crates/libra2-genesis/evolution"
+run(){ "$PY" -B "$Z/$1.py" "${@:2}"; }
+cmd=${1:-help}
+if [[ ${LIBRA2_STRICT_ATTESTATION:-0} != 0 ]];then
+ case "$cmd" in
+   build|audit|checksums|stop|help|observatory|hosts) ;;
+   *) echo "Missing independent runtime evidence. Admission denied." >&2;exit 3;;
+ esac
+fi
+if [[ -f "$R/checksums.sha256" ]]; then
+  case "$cmd" in
+    seal|project) echo "Already sealed. Use a fresh study directory." >&2;exit 2;;
+    observatory) test -s "$R/observatory.html";echo "$R/observatory.html";exit 0;;
+    help|stop|checksums|build) ;;
+    *) (cd "$R" && shasum -a 256 -c checksums.sha256 >/dev/null) ;;
+  esac
+fi
+register(){
+  [[ -s "$R/native-registry.json" ]] || run criteria
+}
+study(){
+  [[ -s "$R/experiment-registry.json" ]] || run science register
+  run science evolve
+  run science futures
+  run science intelligence "${OLLAMA_MODELS:-}" "${OLLAMA_BIN:-$(command -v ollama || true)}"
+}
+flows(){
+  register
+  run economy smoke/direct smoke/replicated smoke conformance/direct continuity/direct short/direct reversal/direct conformance/replicated continuity/replicated conformance continuity short reversal partition
+  run review reports recovery
+}
+performance(){
+  register
+  if [[ ! -s "$R/performance.json" ]];then
+    [[ -s "$R/science-rates.json" ]] || run clocks pilot
+    run clocks run
+    run matched run
+  fi
+  run matched verify
+  run measure
+}
+case "$cmd" in
+  build) cargo build --offline --locked -p libra2-node -p libra2-genesis ;;
+  smoke) register;run economy smoke/direct smoke/replicated smoke ;;
+  demo|continuity) register;run economy continuity ;;
+  route|enterprise) register;run economy short reversal continuity ;;
+  pool) register;run goods_test;run economy conformance ;;
+  recovery) flows ;;
+  futures|evolve|intelligence) study ;;
+  market)
+    study
+    register
+    [[ -s "$R/science-rates.json" ]] || run clocks pilot
+    [[ -s "$R/economic-comparison.json" ]] || run science run
+    run science verify ;;
+  security) flows;run contention;run review tamper ;;
+  performance) performance ;;
+  hosts) run operators ;;
+  audit)
+    run contention;run review reports recovery tamper deep
+    run matched verify;run measure deep
+    run goods_projection --verify;run goods_test;run science verify ;;
+  project) run goods_projection ;;
+  regression)
+    run science_test;run goods_test
+    cargo test --offline --locked -p genesis-v2 -p libra2-protos --lib --tests
+    cargo test --offline --locked -p libra2-consensus --features ai --lib ai_smoke ;;
+  observatory) run observatory ;;
+  checksums) (cd "$R";shasum -a 256 -c checksums.sha256) ;;
+  seal)
+    (cd "$R";test ! -e checksums.sha256
+     test -z "$(ls -A "$V/active")"
+     test -s status.json && test -s performance.json && test -s observatory.html || exit 1
+     find . -type f ! -name checksums.sha256 -print0 | xargs -0 shasum -a 256 >checksums.sha256) ;;
+  stop)
+    for path in "$V"/active/{e,z}-*; do
+      [[ -f "$path" && ! -L "$path" && "${path##*/}" =~ ^[ez]-[a-z0-9_-]+-[0-9]+$ ]] || continue
+      touch "$path.stop"
+    done ;;
+  help) echo "Genesis IX    build smoke demo route pool continuity enterprise futures evolve intelligence market performance recovery security hosts project audit regression observatory seal checksums stop" ;;
+  *) echo "Unknown evolution command" >&2;exit 2 ;;
+esac

@@ -411,14 +411,15 @@ pub fn encode_profile_change_set(
         assert!(power > 0 && validators.iter().all(|v| v.stake_amount == power));
         let seats: Vec<_> = validators.iter().map(|v| genesis_v2::digest(&v.consensus_pubkey)).collect();
         assert_eq!(seats, charter.seats);
-        use genesis_v2::lab::{autonomy, enterprise, evidence, exchange, factory, operators, production};
+        use genesis_v2::lab::{autonomy, enterprise, evidence, evolution, exchange, factory, operators, production};
         let sheet = charter.policy == factory::policy();
         let joint = charter.policy == production::policy();
+        let continuous = charter.policy == evolution::policy();
         let firm = charter.policy == enterprise::policy();
         let market = charter.policy == exchange::policy();
         let verified = charter.policy == evidence::policy();
         let independent = charter.policy == operators::policy();
-        let raw = if firm || market || verified || independent || joint || sheet || charter.policy == autonomy::policy() {
+        let raw = if continuous || firm || market || verified || independent || joint || sheet || charter.policy == autonomy::policy() {
             let senders = charter.founders.each_ref().map(|a| AccountAddress::new(a.roles[2]));
             assert_eq!(relay, senders[0]);
             for addr in &senders[1..] {
@@ -433,10 +434,10 @@ pub fn encode_profile_change_set(
                     MoveValue::Signer(CORE_CODE_ADDRESS),
                     MoveValue::Vector(senders.into_iter().map(MoveValue::Address).collect()),
                 ]));
-            if firm || market || verified || independent {
+            if continuous || firm || market || verified || independent {
                 exec_function(&mut session, &module_storage, &mut traversal_context,
                     "genesis_v2", "enable_operators", vec![], serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]));
-                if firm { enterprise::Book::genesis(&charter).unwrap().profile().unwrap().raw } else if market { exchange::Book::genesis(&charter).unwrap().profile().unwrap().raw } else if verified { evidence::Book::genesis(&charter).unwrap().profile().unwrap().raw } else { operators::Book::genesis(&charter).unwrap().profile().unwrap().raw }
+                if continuous { evolution::Book::genesis(&charter).unwrap().profile().unwrap().raw } else if firm { enterprise::Book::genesis(&charter).unwrap().profile().unwrap().raw } else if market { exchange::Book::genesis(&charter).unwrap().profile().unwrap().raw } else if verified { evidence::Book::genesis(&charter).unwrap().profile().unwrap().raw } else { operators::Book::genesis(&charter).unwrap().profile().unwrap().raw }
             } else if joint {
                 exec_function(&mut session, &module_storage, &mut traversal_context,
                     "genesis_v2", "enable_production", vec![], serialize_values(&vec![MoveValue::Signer(CORE_CODE_ADDRESS)]));

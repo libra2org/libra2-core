@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Libra2 · Genesis IX Observatory</title>
+<style>
+:root{--ink:#16332e;--paper:#f5f5ee;--lime:#d7f269;--edge:#dae0d6;--muted:#53685e;--teal:#0e6b59;--pine:#103c34;--mint:#d3eadf;--orange:#ec934b;--mon:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.47 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}
+button,select,.button{cursor:pointer;border:1px solid var(--edge);border-radius:9px;background:#fff;padding:9px 13px;font-size:13px;font-weight:550;max-width:100%;transition:background .15s}
+button:hover,.button:hover{background:#eaf3cb}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a{color:var(--teal);text-underline-offset:3px;overflow-wrap:anywhere}
+svg{display:block;max-width:100%}
+.top{background:var(--ink);color:white}
+header{max-width:1470px;padding:17px 32px;margin:auto;display:flex;align-items:center;gap:14px}
+.brand{font-size:22px;font-weight:680;letter-spacing:-1px}
+.brand span{color:var(--lime)}
+.label,.eyebrow,small{font:600 11px/1.45 var(--mon);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+header .label{color:#cddbd1;border-left:1px solid #637c75;padding-left:15px}
+header small{color:var(--lime);display:flex;align-items:center;gap:9px}
+header small:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+header button{background:transparent;color:white;border-color:#66847c}
+header button:hover{background:#31544d}
+.wrap{display:grid;grid-template-columns:211px 1fr;gap:32px;max-width:1470px;padding:30px 32px 42px;margin:auto}
+nav{position:sticky;top:24px;height:max-content}
+nav .eyebrow{display:block;margin:9px 11px 16px}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:none;margin:4px 0;padding:12px 10px;border-color:transparent;font-size:14px}
+nav i{font:12px var(--mon);font-style:normal;color:#75837b}
+nav button[aria-pressed=true],button.on{background:var(--ink);color:#fff}
+button[aria-pressed=true] i{color:var(--lime)}
+nav footer{margin:20px 10px;padding-top:20px;border-top:1px solid var(--edge);font-size:12px;line-height:1.6;color:var(--muted)}
+footer a{display:block;margin:6px 0}
+.heading,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.heading{margin:0 0 22px;align-items:end}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(31px,3.5vw,53px)/1.04 Georgia,serif;letter-spacing:-.045em;max-width:830px;text-wrap:balance;margin:9px 0}
+h2{font-size:19px;letter-spacing:-.5px;font-weight:640;line-height:1.25}
+h3{font-size:15px;font-weight:650;margin:8px 0}
+p{color:var(--muted);font-size:14px;max-width:74ch}
+p+p{margin-top:9px}
+.lead{max-width:76ch}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:5px;background:var(--mint);color:#135244;font:600 11px var(--mon);letter-spacing:.04em;text-transform:uppercase}
+.sim{background:#ede7fb;color:#5d4b8a}
+.warn{background:#ffead1;color:#8d490d}
+.flex{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.wide{grid-template-columns:1.22fr 1fr}
+.panel,.dark{border-radius:16px;padding:21px;background:#fff;border:1px solid var(--edge)}
+.dark{background:var(--pine);color:#fff;border-color:var(--pine)}
+.dark .eyebrow,.dark small,.dark p{color:#c4d9d0}
+.dark button,.dark select{background:#205549;color:#fff;border-color:#5c857a}
+.dark button:hover{background:#367060}
+.dark #play{background:var(--lime);color:var(--ink);min-width:80px}
+.dark .badge{background:var(--lime);color:var(--ink)}
+.chart{margin-top:16px;cursor:crosshair;width:100%;height:145px}
+.chart text{font:11px var(--mon)}
+.player{display:flex;align-items:center;gap:9px;margin:14px 0 8px}
+.player input{flex:1;accent-color:var(--lime);cursor:pointer;height:22px}
+.player span{font:12px var(--mon);white-space:nowrap}
+.steps{display:flex;gap:7px;overflow-x:auto;padding:6px 0}
+.steps button{white-space:nowrap;font-size:12px}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
+.stat{padding:15px 17px;border:1px solid var(--edge);border-radius:12px;background:#fff}
+.stat strong{display:block;font:540 clamp(22px,2.1vw,31px)/1.3 system-ui;letter-spacing:-.045em;overflow-wrap:anywhere}
+.stat small{font-size:10px}
+.panel>h2,.panel>.row:first-child,.panel>p,.dark>p{margin-bottom:15px}
+.panel>.row h2{flex:1}
+.em{color:var(--teal)}.orange{color:var(--orange)}
+.box{margin:13px 0 0;padding:13px 15px;background:#f0f5ed;border-radius:9px;overflow-wrap:anywhere}
+.mono,code,pre{font:12px/1.55 var(--mon);overflow-wrap:anywhere}
+pre{max-height:325px;white-space:pre-wrap;overflow:auto;background:#102c27;color:#e9ffdc;padding:14px;border-radius:9px}
+details{margin-top:14px}summary{font-size:13px;font-weight:600;cursor:pointer}
+.bar{height:10px;border-radius:5px;overflow:hidden;background:#eaf0e9}
+.bar span{display:block;height:100%;background:var(--teal);border-radius:4px}
+.bar.amber span{background:var(--orange)}
+.listrow{display:grid;grid-template-columns:minmax(84px,1fr) 1.5fr 60px;gap:9px;align-items:center;width:100%;padding:8px 0;text-align:left;background:none;border:1px solid transparent;font-size:13px}
+.listrow.selected{color:var(--teal);font-weight:760;background:#edf6eb}
+.listrow b{text-align:right;font-family:var(--mon)}
+.scroller{overflow:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}
+th{font-size:11px;letter-spacing:.025em;color:var(--muted);font-weight:600;white-space:nowrap}
+td,th{padding:10px 7px;border-bottom:1px solid #e7ebe3}
+:is(td,th):first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+td button{padding:4px 9px}
+tr.mark{background:#edf6eb}
+.tagline{font-size:12px;margin-top:15px}
+.sheets{display:flex;gap:12px;align-items:center;justify-content:center;margin:18px 0}
+.sheets svg{max-height:218px;border-radius:7px}
+.key{height:10px;width:10px;display:inline-block;border-radius:2px;vertical-align:middle;margin-right:5px}
+.events{max-height:360px;overflow:auto}
+.events button{display:grid;grid-template-columns:48px 1fr 35px;gap:12px;width:100%;text-align:left;align-items:center;padding:10px 8px;border:none;font-weight:510}
+.events button span{font:11px var(--mon)}
+.events button.active{background:#e7f0be;font-weight:700;color:var(--ink)}
+.timeline{display:flex;gap:4px;margin:18px 0}
+.timeline button{flex:1;font:11px var(--mon);padding:11px 0;border-radius:5px;border:none}
+.timeline button.current{outline:2px solid var(--orange)}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.strong{font-weight:670}
+#mobile{display:none}
+details a{margin-right:10px}
+.linkset a{margin:8px 20px 0 0;display:inline-block;font-size:13px}
+input[type=range]{max-width:100%}
+hr{border:0;border-top:1px solid var(--edge);margin:17px 0}
+@media(max-width:1110px){.wrap{grid-template-columns:1fr;padding:15px 20px;gap:15px}nav{position:static;display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;width:auto;flex-shrink:0;padding:10px}nav .eyebrow,nav footer{display:none}.grid{gap:12px}}
+@media(max-width:760px){header{padding:12px 15px;gap:9px}.brand{font-size:20px}header .label{font-size:10px;padding-left:9px}header small,nav{display:none}header button{padding:8px}.wrap{padding:16px 13px;gap:18px}#mobile{width:100%;display:block}.grid{grid-template-columns:1fr}.statgrid{grid-template-columns:1fr 1fr;gap:8px}.panel,.dark{padding:15px;border-radius:12px}.stat{padding:11px}.player{gap:4px;flex-wrap:wrap}.player input{flex-basis:100%;order:-1;margin-bottom:6px}.player span{margin-left:auto}.chart{height:113px}.steps{margin:4px 0}h1{font-size:34px}.heading{margin-bottom:16px}.row h2{font-size:17px}.badge{font-size:10px}.label{font-size:10px}.listrow{font-size:12px}td,th{padding:9px 6px}.timeline button{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="top"><header>
+<svg width="33" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="#d7f269"><rect x="1" y="2" width="8" height="27" rx="2"/><rect x="12" y="11" width="8" height="18" rx="2"/><rect x="23" y="2" width="8" height="27" rx="2"/></g></svg>
+<div class="brand">Libra<span>2</span></div><span class="label">Genesis IX<br>Observatory</span>
+<div style="flex:1"></div><small>Offline · laboratory</small><button id="export">Export JSON ↓</button></header></div>
+<div class="wrap"><nav id="nav" aria-label="Views"></nav><select id="mobile" aria-label="View"></select><main>
+<div id="heading"></div><div id="stage"></div><div id="detail"></div>
+</main></div>
+<script>
+'use strict';
+const D=/*SNAPSHOT*/;
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(x,d=2)=>typeof x==='number'&&Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+const pct=x=>typeof x==='number'?num(x*100,1)+'%':'—';
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const money=x=>num(x/100);
+const title=x=>String(x||'').replaceAll('_',' ').toLowerCase().replace(/^./,c=>c.toUpperCase());
+const badge=(s,cl='')=>`<span class="badge ${cl}">${esc(s)}</span>`;
+const panel=(h,content,tool='')=>`<section class="panel"><div class="row"><h2>${h}</h2>${tool}</div>${content}</section>`;
+const grid=(l,r,kind='')=>`<div class="grid ${kind}">${l}${r}</div>`;
+const stats=rows=>'<div class="statgrid">'+rows.map(([k,v])=>`<div class="stat"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')+'</div>';
+const table=(heads,rows,active=-1)=>`<div class="scroller"><table><thead><tr>${heads.map(h=>'<th>'+esc(h)+'</th>').join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===active?'mark':''}">${r.map(x=>'<td>'+x+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
+const raw=(label,x)=>`<details><summary>${esc(label)}</summary><pre>${esc(JSON.stringify(x,null,2))}</pre></details>`;
+const select=(id,opts,key,aria)=>`<select id="${id}" aria-label="${esc(aria)}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${key==v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const bars=rows=>{let max=Math.max(1,...rows.map(r=>Math.abs(r[1])));return rows.map(([label,v,active])=>`<div class="listrow ${active?'selected':''}"><span>${esc(label)}</span><div class="bar ${v<0?'amber':''}"><span style="width:${Math.abs(v)/max*100}%"></span></div><b>${num(v)}</b></div>`).join('')};
+const link=(path,label)=>`<a href="./${esc(path)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const evidence=links=>`<div class="linkset">${links.filter(x=>D.evidence.includes(x)).map(x=>link(x,x)).join('')}</div>`;
+const titles={
+ history:['Organization','The economy that chose its own organization','Follow a single 300-unit deployment from first funding to the last recorded obligation.'],
+ stock:['Shared stock','One sheet, two customers','Compare an authorized joint cut with standalone jobs and a merchant that reuses stock.'],
+ forks:['Hidden futures','The future nobody knew','Start from the same observations. Change the future after the common prefix and inspect what each strategy did.'],
+ price:['Intelligence','The price of intelligence','Compare decision quality and time spent planning across the same opportunities.'],
+ refusal:['Refusal','The enterprise that should never have existed','Inspect the proposals members declined, their outside options and the cost of maintaining an organization.'],
+ strategy:['Evolution','Did the challenger earn promotion?','Follow a strategy from the training population through validation and the registered economic tests.'],
+ checks:['Evidence','Evidence and qualification','Read the recorded ledger, operator checks and GitHub publication snapshot.']};
+const names={continuity:'Continuous economy',short:'Short horizon',reversal:'Demand reversal',conformance:'Disputes and recovery',partition:'Validator partition',smoke:'Joint order test'};
+const agents=['Customer X','Customer Y','Maker','Partner','Reserve','Member F','Member G','Treasury'];
+const keyMap=[0,1,2,10,12,7,8,null];
+const signNames={0:'X',1:'Y',2:'Maker',3:'Plant',7:'F',8:'G',9:'Custody',10:'Partner',12:'Reserve'};
+const roles=['Chooses a route and accepts its own X component.','Chooses a route and accepts its own Y component.','Produces and co-signs each job. Contributes two units on formation.','Earns one unit on an exchange order.','Holds separately funded standby capacity.','Contributes two units and may pause intake.','Contributes two units and co-signs board actions.','Holds member capital and one unit per paid enterprise output. No master key.'];
+const traces=Object.keys(D.traces);
+let mode='history',world=traces[0],idx=0,timer=null,agent=0,order=null,forkA='growth',forkB='collapse',forkIndex=5,model='futures',rate='0.025',candidate=D.registry?.champion,prices='measured';
+const T=()=>D.traces[world], current=()=>T().frames[idx], book=()=>T().ledger[current().rev-1];
+const jump=(at,label)=>`<button data-at="${at}">${esc(label)}</button>`;
+const go=(m,label)=>`<button data-go="${m}">${esc(label)}</button>`;
+function head(extra=''){
+ let [,h,sub]=titles[mode];
+ $('heading').innerHTML=`<div class="heading"><div><div class="flex">${badge(['history','refusal','stock'].includes(mode)?'Native replay':mode==='checks'?'Snapshot':'Simulation',mode==='checks'?'warn':['history','refusal','stock'].includes(mode)?'':'sim')}<small>Genesis 0.9.0</small></div><h1>${h}</h1><p class="lead">${sub}</p></div>${extra}</div>`;
+}
+function navigation(){
+ $('nav').innerHTML='<span class="eyebrow">Experiments</span>'+Object.entries(titles).map(([m,[l]],i)=>`<button data-go="${m}" aria-pressed="${mode===m}"><i>0${i+1}</i>${l}</button>`).join('')+`<footer>Private laboratory<br>All funds are synthetic. Assumes a trusted host. Exported data stays private. ${D.evidence.includes('reproduction-guide.md')?link('reproduction-guide.md','Reproduction guide ↗'):''}</footer>`;
+ $('mobile').innerHTML=Object.entries(titles).map(([m,[l]],i)=>`<option value="${m}" ${mode===m?'selected':''}>0${i+1} · ${l}</option>`).join('');
+}
+
+function eventTitle(e){
+ if(e.tag==='decision')return 'Route · '+title(e.proposal.action);
+ if(e.tag==='final')return ({enroll:'Identities enrolled',fund:'Opening balances assigned',form:'Enterprise formed',bind:'Order bound and started',deliver:'Output delivered',pay:'Customer payment released',reserve:'Funds reserved',dispute:'Claim disputed',wind:'New business halted',close:'Enterprise dissolved',cancel:'Payment refunded',start:'Production authorized'})[e.op]||title(e.op);
+ if(e.tag==='vote')return 'Board · '+title(e.votes[0]?.action);
+ return ({outbox:'Awaiting finality',effect:'Material cut',requirement:'Signed request · '+agents[e.owner],applied:'Component consumed',replacement:'New planner recovers obligations',refusal:'Refused · '+(e.test||'operation'),audited:'Independent replay complete'})[e.tag]||title(e.tag)
+}
+function chart(){
+ const frames=T().frames,N=frames.length;
+ const y=v=>125-v*105/Math.max(10,...T().ledger.map(t=>Math.max(t.escrow,t.cash[7]||0))),x=i=>12+i*816/Math.max(1,N-1);
+ const series=(f,color)=>`<polyline fill="none" stroke="${color}" stroke-width="2.7" stroke-linejoin="round" points="${frames.flatMap((a,i)=>[i&&[x(i),y(f(T().ledger[frames[i-1].rev-1]))].join(','),[x(i),y(f(T().ledger[a.rev-1]))].join(',')].filter(Boolean)).join(' ')}"/>`;
+ return `<svg id="chart" class="chart" role="img" aria-label="Treasury and escrow by recorded event" viewBox="0 0 840 140" preserveAspectRatio="none">${[20,55,90,125].map(v=>`<path d="M12 ${v}H828" stroke="#3b6559" stroke-dasharray="3 5"/>`).join('')}${series(t=>t.cash[7]||0,'#d7f269')}${series(t=>t.escrow,'#f0a96c')}<rect x="${x(idx)}" y="0" width="${840-x(idx)}" height="140" fill="#103c34" opacity=".63"/><path d="M${x(idx)} 5V132" stroke="#fff" stroke-width="1.5"/><circle cx="${x(idx)}" cy="${y(book().escrow)}" r="5" fill="#f0a96c" stroke="#fff"/></svg>`
+}
+function native(){
+ const t=T(),e=current(),b=book();
+ const first=t.frames.findIndex(f=>f.tag==='decision'),find=(fn)=>t.frames.findIndex(fn);
+ const at=[['Opening',0],['First route',first],['Formation',find(f=>f.op==='form')],['New planner',find(f=>f.tag==='replacement')],['Dispute',find(f=>f.op==='dispute')],['Dissolution',find(f=>f.op==='close')],['Final state',t.frames.length-1]];
+ head(select('world',traces.map(k=>[k,names[k]]),world,'Native case'));
+ $('stage').innerHTML=`<div class="dark"><div class="row"><div><small>Revision ${b.rev} / ${t.ledger.length} · ${esc(b.phase)} ${b.org?'· Enterprise '+b.org:''}</small><h2 id="headline">${esc(eventTitle(e))}</h2></div><div class="flex"><small><i class="key" style="background:#d7f269"></i>Treasury ${b.cash[7]??'—'}</small><small><i class="key" style="background:#f0a96c"></i>Escrow ${b.escrow}</small></div></div>${chart()}<div class="player"><button id="play">${timer?'Pause':'▶ Play'}</button><button id="prev" aria-label="Previous event">←</button><button id="next" aria-label="Next event">→</button><input id="time" aria-label="Event number" type="range" min="0" max="${t.frames.length-1}" value="${idx}"><span>Event ${idx+1} / ${t.frames.length}</span></div><div class="steps">${at.filter(x=>x[1]>=0).map(([l,i])=>jump(i,l)).join('')}</div></div>`;
+ const count=b.jobs.filter(j=>j.phase==='paid').length;
+ $('stage').innerHTML+=stats([['Conserved',sum(b.cash)+b.escrow],['Liquid units',sum(b.cash)],['External payments',count],['Open claims',b.jobs.filter(j=>!['paid','cancelled'].includes(j.phase)).length]]);
+ let money=b.cash.map((v,i)=>`<button class="listrow ${i===agent?'selected':''}" data-agent="${i}"><span>${b.rev<5&&i===b.cash.length-1?'Unallocated':agents[i]}</span><div class="bar"><span style="width:${v/300*100}%"></span></div><b>${v}</b></button>`).join('');
+ if(agent>=b.cash.length)agent=0;
+ let picked=keyMap[agent],identity=(b.rev<5&&agent===b.cash.length-1)?'Pending initial allocation':esc(roles[agent])+`<p class="mono">${picked===null?'Collective approval':esc(t.keys[picked])}</p>`;
+ const advice=t.frames.slice(0,idx+1).reverse().find(a=>a.tag==='decision')?.proposal;
+ const vote=t.frames.slice(0,idx+1).reverse().find(a=>a.tag==='vote');
+ const plans=advice?`<p>Proposal at revision ${advice.revision}. The selected route is <b>${esc(advice.action)}</b>. Scores are forecasts in synthetic units.</p>${bars(Object.entries(advice.alternatives).filter(([k,v])=>v.feasible).map(([k,v])=>[title(k),v.net,k===advice.action]))}${raw('All opportunities and costs',advice)}`:'<p>No routing proposal yet.</p>';
+ const votes=vote?table(['Member','Forecast','Expected','Cost','Decision'],vote.votes.map(v=>[esc(v.role),num(v.forecast),num(v.expected),num(v.cost),esc(v.action)])):'<p>No signed ballot yet for this point in the replay.</p>';
+ const log=`<div class="events">${t.frames.map((f,i)=>`<button data-at="${i}" class="${i===idx?'active':''}"><span>${num(f.seconds,1)}s</span>${esc(eventTitle(f))}<span>r${f.rev}</span></button>`).join('')}</div>`;
+ let tx=`<p>Transaction ${b.version} · ${b.gas} gas · ${b.signers.length} checked approvals.</p><div class="flex">${b.signers.map(i=>badge(signNames[i]||String(i))).join('')}</div><div class="box mono">${esc(b.hash)}</div><p class="tagline">Finalized under a seven-seat committee. Threshold 47 of 70 voting power. Journal entries between revisions leave these balances unchanged.</p>${raw('Transaction and claims',b)}${raw('Observed event',e)}`;
+ const latest=t.frames.slice(0,idx+1).reverse().find(f=>f.tag==='effect'||f.tag==='local');
+ const art=latest?.artifact||t.local[latest?.row?.[0]]?.artifact;
+ const outputs=art?`<div class="sheets">${sheet(art)}</div>${claims(b)}${raw('Computational output',art)}`:'<p>Advance to a completed cut or local result to inspect its geometry.</p>';
+ const a=panel('Balances by owner',money+'<div class="box">'+identity+'</div>',badge('Observed'));
+ const c=panel('Event journal',log,`<small>${num(e.seconds,1)} seconds</small>`);
+ const d=panel('Member decisions',votes+(vote?raw('Member forecasts',vote):''),badge('Advisory','warn'));
+ const f=panel('Route selection',plans,badge('Prediction','warn'));
+ $('detail').innerHTML=(mode==='refusal'?grid(d,f)+grid(a,c):grid(a,c)+grid(f,d))+grid(panel('Authority and finality',tx),panel('Latest material effect',outputs,go('stock','Compare cuts')))+proofLinks();
+ let list=document.querySelector('.events'),active=list.querySelector('.active');list.scrollTop=active.offsetTop-list.offsetTop-list.clientHeight/2;
+ $('chart').onclick=ev=>{let r=ev.currentTarget.getBoundingClientRect();step(Math.round(((ev.clientX-r.left)*840/r.width-12)/816*(t.frames.length-1)))};
+}
+function proofLinks(){return `<div class="linkset">${['proof','receipts','events','local'].map(f=>link(T().folder+'/'+f+'.json',title(f)+' ↗')).join('')}</div>`}
+function claims(b){return b.jobs.length?table(['Demand','Owner','Sheet','Fee','Claim'],b.jobs.map(j=>[j.terms[0],agents[j.terms[1]],j.terms[8],j.terms[7],badge(j.phase,j.phase==='paid'?'':'warn')])):''}
+function sheet(art){
+ return `<svg viewBox="0 0 288 240" width="288" role="img" aria-label="Twelve by ten material sheet"><rect width="288" height="240" fill="#edf0e7"/>${art.placements.map(([i,c,s,x,y,w,h])=>`<rect x="${x*24}" y="${(10-y-h)*24}" width="${w*24}" height="${h*24}" fill="${c?'#dfef88':'#308a79'}"/><text x="${(x+w/2)*24}" y="${(10-y-h/2)*24}" text-anchor="middle" fill="${c?'#17372f':'white'}" font-size="${Math.min(17,w*4)}" font-weight="700">${c?'Y':'X'} · ${w}×${h}</text>`).join('')}${Array.from({length:13},(_,i)=>`<path d="M${i*24} 0v240 M0 ${i*24}h288" fill="none" stroke="#18372e" opacity=".13"/>`).join('')}</svg>`
+}
+function stock(){
+ const f=D.pool.fixture,b=book(),rows=b.jobs.filter(j=>b.jobs.filter(q=>q.terms[8]===j.terms[8]).length===2);
+ let group=rows.filter(j=>j.terms[8]===(rows.some(j=>j.terms[8]===order)?order:rows[0]?.terms[8]));
+ let ids=[...new Set(rows.map(j=>j.terms[8]))];
+ $('detail').innerHTML=stats([['Independent blanks',2],['Joint blanks',f.joint.checks.sheets],['Merchant reuse',f.merchant.checks.sheets],['Joint utilization',pct(f.joint.checks.used/120)]])+grid(panel('Separate blanks',`<div class="sheets">${f.independent.map(a=>sheet(a.artifact)).join('')}</div><p>With new stock for each order, X uses 70 cells and Y uses 50. Both sheets retain usable material.</p>`,badge('Control','sim')),panel('Shared blank',`<div class="sheets">${sheet(f.joint.artifact)}</div><p>The joint plan saves one fresh blank. A merchant can also return the first remnant to stock and complete both orders on one sheet.</p>`,badge('Exact fit')))+panel('Customer settlement',group.length?claims({jobs:group})+table(['Demand','Maker','Partner','Treasury','Net paid'],group.map(j=>{
+ let [id,,,,,,,price,,org]=j.terms,earned=j.phase==='paid'?price:0,partner=+(earned===10),treasury=+(earned>0&&org>0);
+ return [id,earned-partner-treasury,partner,treasury,earned]}))+group.map(j=>{
+ let receipt=T().receipts[j.terms[0]];return receipt&&j.phase==='paid'?(j===group.find(q=>q.phase==='paid')?'<div class="sheets">'+sheet(receipt.artifact)+'</div>':'')+raw(agents[j.terms[1]]+' · signed consumption',receipt):''}).join('')+proofLinks():'Select a history with a shared order.',select('sheet',ids.map(i=>[i,'Sheet '+i]),group[0]?.terms[8],'Stock identifier'))+grid(panel('Matched material controls',table(['Alternative','Joint','Sheets','Delivered'],Object.entries(D.pool.comparisons).map(([k,v])=>[title(k),v.joint,v.sheets,v.delivered]))+'<p>256 generated pairs. Each control has access to returned stock. The separate drawings above show fresh blanks only.</p>',badge('Simulation','sim')),panel('Commitment evidence',`<p>The stock control preserves a disputed second output while the first claim settles. The independent projector checks the customer, permit, geometry and signed receipt for each paid component.</p>${raw('Joint schedule and material manifest',f.joint.artifact)}${evidence(['pooled-production.json','material-conservation.json','goods-projection.json'])}`));
+}
+
+function forks(){
+ const f=D[model],branches=f.branches.map(x=>[x,title(x)]),left=f.example[forkA],right=f.example[forkB],limit=Math.max(left.length,right.length);
+ forkIndex=Math.min(limit-1,forkIndex);
+ head(select('model',[['futures','Frozen challenger'],['parent','Parent control']],model,'Futures strategy'));
+ const view=(branch,id)=>{
+   let history=f.example[branch],o=history[forkIndex];
+   let samples=f.records[branch],mean=sum(samples.map(a=>a.net))/samples.length;
+   const line=history.map((a,i)=>`<button data-tick="${i}" title="${esc(a.action)}" class="${i===forkIndex?'current ':''}${a.quality>0?'on':''}">${i+1}</button>`).join('');
+   let detail=o?`<div class="row"><h2>${esc(title(o.action))}</h2>${badge(o.formed?'Formation':o.closed?'Wind-down':o.quality+' delivered')}</div>${table(['Metric','Value'],[['Estimated reliability',o.action==='DECLINE'?'—':pct(o.choice[5]/100)],['Expected net',money(o.choice[1])],['Realized',money(o.realized)],['Alternative · '+esc(title(o.alternative?.[0])),money(o.counterfactual)],['Ex post regret',money(o.regret)],['Forecast error · actual less forecast',money(o.realized-o.choice[1])]])}${raw('Observation and alternatives',o)}`:'<p>This history ended before the selected decision.</p>';
+   return panel(title(branch),`<div class="timeline">${line}</div>${detail}<hr><p>Mean net across ${samples.length} paired roots <b>${num(mean,3)}</b></p>${table(['History available','Net'],Object.entries(f.knowledge[branch]).map(([k,v])=>[title(k),num(v.net,3)]))}`,select(id,branches,branch,'Choose branch'))
+ };
+ $('stage').innerHTML=`<div class="dark"><div class="row"><h2>Decision ${forkIndex+1} of ${limit}</h2>${badge(forkIndex<f.prefix_length?'Common prefix':'Diverged futures')}</div><div class="player"><button id="play">${timer?'Pause':'▶ Play'}</button><button id="prev">←</button><button id="next">→</button><input id="time" type="range" aria-label="Simulated decision" min="0" max="${limit-1}" value="${forkIndex}"></div><p>The first ${f.prefix_length} decisions share the same observations. Both panels show simulated outcomes. A dark tile indicates delivered output. The orange outline marks the selected tick.</p></div>`;
+ $('detail').innerHTML=grid(view(forkA,'forkA'),view(forkB,'forkB'))+panel('Counterfactual scope',`<p>${esc(f.metric)}. Values above are converted from hundredths where applicable. ${esc(f.note||'The live decision had no access to the realized alternative.')}</p>${evidence(['futures.json','science-parent-futures.json'])}`,badge('Simulation','sim'));
+}
+function price(){
+ const q=D.intelligence;
+ if(!q?.totals){$('detail').innerHTML='<p>Local inference results unavailable.</p>';return}
+ const arr=Object.entries(q.totals),rates=Object.keys(arr[0][1].converted);
+ const best=[...arr].sort((a,b)=>b[1].converted[rate]-a[1].converted[rate])[0];
+ $('detail').innerHTML=stats([['Opportunities',q.comparisons],['Methods',arr.length],['Calls avoided',q.adaptive_calls_avoided],['Highest net',title(best[0])]])+grid(panel('Deadline-adjusted utility',bars(arr.map(([k,v])=>[title(k),v.converted[rate],best[0]===k]))+'<p class="tagline">Simulated conversion at the selected cost per wall second. Actual runtime measurements are held fixed.</p>',select('rate',rates.map(k=>[k,k+' units / s']),rate,'Wall-time price')),panel('What inference cost',`<h3>${esc(q.identity)}</h3><p>Local runtime · ${num(q.runtime_cpu_seconds,3)} CPU seconds. Client CPU excludes the model process.</p>${table(['Strategy','Time ms','Tokens','Late','Valid'],arr.map(([k,v])=>[title(k),num(v.ms,3),num(v.tokens),v.late,v.valid]))}`,badge('Measured')))+panel('Decision quality',table(['Method','Queries','Gross','Regret','Brier loss','Net after time cost'],arr.map(([k,v])=>[title(k),v.queries,num(v.net),num(v.regret),num(v.brier,4),num(v.converted[rate],4)]))+`<p>${esc(q.note)}</p>${evidence(['intelligence-cost.json'])}`)
+}
+function comparisons(){
+ let a=D.econ,bank=a?.[prices],div=D.dividend?.[prices];
+ if(!bank)return '<p>Final comparisons are pending.</p>';
+ const arms=Object.entries(a.arms),pool=bank.pooled,entry=bank.intervals.IB;
+ return panel('Matched economic comparison',`<p>${num(a.worlds)} simulated histories. Net and regret are synthetic units per demand. Dividend and absolute forecast error are means per evaluated cooperation decision. These values describe simulations only.</p>${table(['Policy','Net','On time','Regret','Mean dividend','Mean absolute error'],arms.map(([k,label])=>[esc(k+' · '+label),num(pool[k].net,4),pct(pool[k].on),num(pool[k].regret,4),div?.[k]?.count?num(div[k].realized/div[k].count,3):'—',num(div?.[k]?.mean_absolute,3)]))}<p>Adaptive hybrid less centralized pooling, net per demand <b>${num(entry.net.effect,4)}</b> with interval [${num(entry.net.lower,4)}, ${num(entry.net.upper,4)}].</p>${raw('Registered contrasts and uncertainty',bank.intervals)}${raw('Forecast and realized cooperation dividends',div)}${raw('Centralized gap analysis',D.gap)}${evidence(['economic-comparison.json','centralized-gap-analysis.json','cooperation-dividend.json'])}`,select('prices',[['equalized','Equalized costs'],['measured','Measured prices']],prices,'Cost schedule'))
+}
+function strategies(){
+ const r=D.registry,s=D.challenge,parent=r.population[0],challenger=r.population.find(p=>p.id===candidate),rank=[...r.population].sort((a,b)=>b.train.net-a.train.net);
+ const row=p=>table(['Stage','Histories','Net','On time'],[['Training',p.train.n,num(p.train.net,4),pct(p.train.on)],['Validation',p.validate?.n||'—',num(p.validate?.net,4),pct(p.validate?.on)]]);
+ $('stage').innerHTML=`<div class="dark"><div class="row"><h2>${esc(r.approved)} → ${esc(r.champion)} · frozen challenger</h2>${badge(s.approved?'Promotion recorded':'Research only')}</div><p style="margin-top:13px">${esc(r.search)} The operating default remains ${esc(s.default)}. A nomination conveys no new authorization.</p></div>`;
+ $('detail').innerHTML=grid(panel('Parent · '+esc(parent.id),row(parent)+'<p>'+esc(parent.forecast)+'</p>'),panel('Candidate',row(challenger)+'<p>'+esc(challenger.expected_advantage)+'</p>',select('candidate',rank.map(p=>[p.id,p.id+' · '+p.state]),candidate,'Strategy')))+grid(panel('Parameter bounds',table(['Field','Parent','Selected','Range'],Object.keys(parent.parameters).map(k=>[title(k),parent.parameters[k],challenger.parameters[k],parent.bounds[k].join('–')]))),panel('Promotion gates',table(['Test','Result'],Object.entries(D.econ?.gates||{}).map(([k,v])=>[({G40:'Selective cooperation',G41:'Standing enterprise',G42:'Learning',G44:'Centralized noninferiority'})[k]||k,badge(v,v==='PASS'?'':'warn')]))+`<p>Rollback policy ${esc(r.rollback)}. Missing validation data denotes a candidate that did not advance.</p>${raw('Candidate record',challenger)}${evidence(['strategy-registry.json','strategy-evolution.json','experiment-registry.json'])}`))+comparisons()
+}
+function checks(){
+ const t=T(),s=D.status,p=D.pub,o=D.operators;
+ const repos=Object.entries(p?.targets||{});
+ $('detail').innerHTML=stats([['Validator DBs',t.validators.length],['Revisions',t.projection.revisions],['Checked approvals',t.projection.signatures],['Paid outputs',t.projection.external_paid]])+grid(panel('Native verification',`<p class="mono">${t.pin}</p>${table(['Replica','Voting power','Threshold','Replayed'],t.validators.map(v=>[v.replica,v.power,v.threshold,v.verified]))}${proofLinks()}${raw('Validator identities',t.committee)}${raw('Independent projection',t.projection)}`,select('world',traces.map(k=>[k,names[k]]),world,'Evidence source')),panel('Qualification limits',`<p>A single host with software signers and synthetic materials. The Secure Enclave result concerns one disposable key. Only the native profile exercises consensus.</p>${table(['Test','Result'],[['Key custody',o?.hardware_custody?.status],['Runtime attestation',o?.independent_runtime_attestation],['Physical hosts',o?.physical_multi_host],['Independent operators',o?.independent_operators],['Offline transport',o?.transport_probe?.status]].map(([k,v])=>[k,badge(v||'Pending',v==='PASS'?'':'warn')]))}${raw('Qualification evidence',o)}${raw('Performance and retries',D.speed)}`))+panel('GitHub publication',`<p>${esc(p?.scope||'Publication snapshot pending.')}</p>${repos.length?table(['Repository','Verified target'],repos.map(([k,v])=>[esc(k),'<code>'+esc(v)+'</code>'])):''}${raw('Integration and check snapshot',p)}${raw('Dependency policy',D.license)}`,badge(!p?'Pending':p.merged_all?'Merged':'Integration incomplete',p?.merged_all?'':'warn'))+grid(panel('Acceptance gates',s?table(['Gate','Result'],s.gates.map(g=>[esc(g.id+' · '+g.name),badge(g.status,g.status==='PASS'?'':'warn')])):'<p>Final qualification snapshot pending.</p>'),panel('Private evidence index','<p>These links open the underlying files in this local run folder. Export JSON downloads the selected view data.</p>'+evidence(D.evidence)));
+}
+function draw(){
+ $('stage').innerHTML='';$('detail').innerHTML='';
+ head(mode==='stock'?select('world',traces.map(k=>[k,names[k]]),world,'Settlement history'):'');
+ if(mode==='history'||mode==='refusal')native();
+ else if(mode==='stock')stock();
+ else if(mode==='forks')forks();
+ else if(mode==='price')price();
+ else if(mode==='strategy')strategies();
+ else checks()
+}
+function stop(){clearInterval(timer);timer=null;if($('play'))$('play').textContent='▶ Play'}
+function step(i){
+ if(mode==='forks')forkIndex=Math.max(0,Math.min(i,+$('time').max));
+ else idx=Math.max(0,Math.min(i,T().frames.length-1));
+ draw()
+}
+function choose(k){
+ stop();world=k;order=null;agent=0;
+ let match=mode==='refusal'?f=>f.tag==='vote'&&f.votes.some(v=>['refuse','wind'].includes(v.action)):f=>f.op==='form';
+ idx=mode==='stock'?T().frames.length-1:T().frames.findIndex(match);
+ if(idx<0)idx=Math.max(0,T().frames.findIndex(f=>f.tag==='decision'));
+ draw()
+}
+function view(k){
+ mode=k;navigation();
+ let target=k==='stock'?(D.traces.conformance?'conformance':'smoke'):k==='refusal'?(D.traces.short?'short':'smoke'):k==='history'?traces[0]:world;
+ choose(D.traces[target]?target:traces[0])
+}
+function downloadData(){
+ if(mode==='forks')return D[model];
+ if(mode==='strategy')return {registry:D.registry,economy:D.econ,dividend:D.dividend};
+ if(mode==='price')return D.intelligence;
+ if(mode==='checks')return {status:D.status,publication:D.pub,projection:T().projection};
+ if(mode==='stock')return {study:D.pool,receipts:T().receipts};
+ return T()
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const d=b.dataset,at=mode==='forks'?forkIndex:idx;
+ if(d.go){view(d.go);window.scrollTo(0,0)}
+ else if(d.at!=null||d.tick!=null){stop();step(+(d.at??d.tick))}
+ else if(d.agent!=null){agent=+d.agent;draw()}
+ else if(b.id==='prev'||b.id==='next'){stop();step(at+(b.id==='prev'?-1:1))}
+ else if(b.id==='play'){
+   if(timer){stop();return}
+   if(at===+$('time').max)step(0);
+   timer=setInterval(()=>{const next=1+(mode==='forks'?forkIndex:idx);step(next);if(next>=+$('time').max)stop()},1150);
+   $('play').textContent='Pause'
+ }else if(b.id==='export'){
+   const url=URL.createObjectURL(new Blob([JSON.stringify(downloadData(),null,2)],{type:'application/json'}));
+   const a=document.createElement('a');a.download='libra2-ix-'+mode+'.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+ }
+});
+document.addEventListener('change',ev=>{
+ const v=ev.target.value;
+ switch(ev.target.id){
+ case 'time':stop();step(+v);$('time').focus({preventScroll:true});return;
+ case 'world':choose(v);return;
+ case 'mobile':view(v);return;
+ case 'sheet':order=+v;break;
+ case 'model':model=v;break;
+ case 'forkA':forkA=v;break;
+ case 'forkB':forkB=v;break;
+ case 'candidate':candidate=v;break;
+ case 'prices':prices=v;break;
+ case 'rate':rate=v;break;
+ default:return
+ }
+ stop();draw()
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='time'){stop();ev.target.setAttribute('aria-valuetext',String(1+Number(ev.target.value)))}});
+document.addEventListener('keydown',ev=>{if(['INPUT','SELECT','BUTTON','SUMMARY'].includes(ev.target.tagName)||!$('time'))return;if(['ArrowLeft','ArrowRight'].includes(ev.key)){stop();step((mode==='forks'?forkIndex:idx)+(ev.key==='ArrowRight'?1:-1))}});
+view('history');
+</script>
+</body>
+</html>
