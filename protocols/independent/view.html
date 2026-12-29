@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Genesis XI · Observatory</title>
+<style>body{background:#071323;color:#d8e9fa;font:16px/1.55 system-ui;margin:5vw auto;padding:0 5vw;max-width:1050px}
+h1{font-size:clamp(34px,6vw,68px);letter-spacing:-.055em;margin:.2em 0}b,output{color:#6af7cc}
+button,input{color:inherit;background:#10283e;padding:12px;margin:2px;border:1px solid #395669;border-radius:9px}
+button[aria-pressed=true]{color:#061325;background:#6af7cc}div{overflow:auto}table{width:100%;text-align:left;border-collapse:collapse}td,th{border-bottom:1px solid #29485a;padding:12px;font:14px monospace}th{color:#79caff}p{color:#b3cde3}</style>
+<b>LIBRA2　 /　 GENESIS XI</b><h1>Network observatory</h1><p>Local replay · one host · disposable funds · run v110-audit to verify the ledger independently</p>
+<nav></nav><h2></h2><label>Find an event or value <input type="search"></label> <output></output><div><table></table></div>
+<script>
+const rows=__ROWS__,q=s=>document.querySelector(s),labels=['Seconds,Event,Seats or epoch','Seat,Epoch,Version,Signers','Mode,Block,Purchases/s,Timeouts','Service,Result,Principal,Gas','Peer,Transport,Version','Simulation,Net/demand,Verifier net,Unresolved','Version,State,Transaction hash'];
+function show(k){const t=q('table');t.replaceChildren();q('h2').textContent=k;for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(k===b.textContent));
+function add(values,tag){const tr=t.insertRow();for(const v of values){const c=document.createElement(tag);c.textContent=v;tr.append(c)}}
+add(labels[Object.keys(rows).indexOf(k)].split(','),'th');for(const row of rows[k])if(row.join(' ').toLowerCase().includes(q('input').value.toLowerCase()))add(row,'td');q('output').textContent=t.rows.length-1+' records'}
+for(const k of Object.keys(rows)){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{q('input').value='';show(k)};q('nav').append(b)}
+q('input').oninput=()=>show(q('h2').textContent);show('Founder loss')
+</script></html>

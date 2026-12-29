@@ -306,7 +306,7 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
                     assert!(proposers.len() == 7 && epoch_state.verifier.quorum_voting_power() == 47
                         && proposers.iter().all(|a| epoch_state.verifier.get_voting_power(a) == Some(10)));
                     match _mode {
-                        AgentBftMode::Native | AgentBftMode::Reputation => self.create_proposer_election(
+                        mode if mode.factors().0 == 0 => self.create_proposer_election(
                             epoch_state, &OnChainConsensusConfig::default_for_genesis()),
                         AgentBftMode::Rotation => Arc::new(RotatingProposer::new(proposers, 1)),
                         policy => Arc::new(crate::liveness::agent_election::Schedule::load(
@@ -780,6 +780,13 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
             ))
         };
 
+        #[cfg(feature = "agent-bft-lab")]
+        if let (QuorumStoreBuilder::QuorumStore(builder), ProposerElectionType::AgentBftV1(mode)) =
+            (&mut quorum_store_builder, consensus_config.proposer_election_type())
+        {
+            assert!(crate::agent_bft::lab_authorized());
+            builder.fair_packing = mode.factors().2;
+        }
         let (payload_manager, quorum_store_msg_tx) =
             quorum_store_builder.init_payload_manager(self.consensus_publisher.clone());
         self.quorum_store_msg_tx = quorum_store_msg_tx;
@@ -964,9 +971,8 @@ impl<P: OnChainConfigProvider> EpochManager<P> {
         );
         #[cfg(feature = "agent-bft-lab")]
         let proposal_generator = {
-            use libra2_types::on_chain_config::AgentBftMode;
             if matches!(onchain_consensus_config.proposer_election_type(),
-                ProposerElectionType::AgentBftV1(AgentBftMode::Native | AgentBftMode::Rotation | AgentBftMode::Fixed)) {
+                ProposerElectionType::AgentBftV1(mode) if !mode.factors().1) {
                 proposal_generator.without_poll_model()
             } else {
                 proposal_generator

@@ -494,6 +494,43 @@ pub enum AgentBftMode {
     Adaptive,
     Explore,
     Inverted,
+    // XI factorial profiles. Preserve every V1 wire tag.
+    E0p0c0,
+    E0p0c1,
+    E0p1c0,
+    E0p1c1,
+    E1p0c0,
+    E1p0c1,
+    E1p1c0,
+    E1p1c1,
+    E2p0c0,
+    E2p0c1,
+    E2p1c0,
+    E2p1c1,
+}
+
+impl AgentBftMode {
+    /// (election, idle polling, fair packing). Historical names retain their behavior.
+    pub fn factors(self) -> (u8, bool, bool) {
+        match self {
+            Self::E0p0c0 => (0, false, false),
+            Self::E0p0c1 => (0, false, true),
+            Self::E0p1c0 => (0, true, false),
+            Self::E0p1c1 => (0, true, true),
+            Self::E1p0c0 => (1, false, false),
+            Self::E1p0c1 => (1, false, true),
+            Self::E1p1c0 => (1, true, false),
+            Self::E1p1c1 => (1, true, true),
+            Self::E2p0c0 => (2, false, false),
+            Self::E2p0c1 => (2, false, true),
+            Self::E2p1c0 => (2, true, false),
+            Self::E2p1c1 => (2, true, true),
+            Self::Native => (0, false, false),
+            Self::Reputation => (0, true, false),
+            Self::Rotation | Self::Fixed => (3, false, false),
+            Self::Adaptive | Self::Explore | Self::Inverted => (1, true, false),
+        }
+    }
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]

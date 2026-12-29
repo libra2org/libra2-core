@@ -672,6 +672,8 @@ impl ProposalGenerator {
                 && max_block_txns_after_filtering == self.max_block_txns_after_filtering;
             policy.lock().begin(round, max_poll_time, idle)
         });
+        #[cfg(feature = "agent-bft-lab")]
+        let pull_start = std::time::Instant::now();
         let (validator_txns, mut payload) = self
             .payload_client
             .pull_payload(
@@ -694,6 +696,10 @@ impl ProposalGenerator {
             .await
             .context("Fail to retrieve payload")?;
 
+        #[cfg(feature = "agent-bft-lab")]
+        if crate::agent_bft::lab_authorized() {
+            libra2_logger::info!("ABFT_ACQUIRE round={} us={} txns={}",round,pull_start.elapsed().as_micros(),payload.len());
+        }
         #[cfg(feature = "agent-bft-lab")]
         if let Some(policy) = &self.agent_bft {
             let empty = validator_txns.is_empty() && payload.is_empty();

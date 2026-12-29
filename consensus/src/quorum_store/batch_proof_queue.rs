@@ -58,6 +58,7 @@ impl QueueItem {
 }
 
 pub struct BatchProofQueue {
+    pub(super) fair_packing: bool,
     my_peer_id: PeerId,
     // Queue per peer to ensure fairness between peers and priority within peer
     author_to_batches: HashMap<PeerId, BTreeMap<BatchSortKey, BatchInfo>>,
@@ -86,6 +87,7 @@ impl BatchProofQueue {
         batch_expiry_gap_when_init_usecs: u64,
     ) -> Self {
         Self {
+            fair_packing: false,
             my_peer_id,
             author_to_batches: HashMap::new(),
             items: HashMap::new(),
@@ -624,11 +626,21 @@ impl BatchProofQueue {
                 }
                 None
             });
-            iters.push(batch_iter);
+            iters.push(batch_iter.peekable());
         }
 
+        let mut deferred = 0;
         while !iters.is_empty() {
-            iters.shuffle(&mut thread_rng());
+            if self.fair_packing {
+                // Consider at most one head per author on a sweep. Preserve
+                // intra-author order, existing exclusions and all native caps.
+                for it in &mut iters { it.peek(); }
+                iters.sort_by_cached_key(|it| it.clone().next().map(|(b, _)| {
+                    (b.expiration(), b.num_bytes(), b.author())
+                }));
+            } else {
+                iters.shuffle(&mut thread_rng());
+            }
             iters.retain_mut(|iter| {
                 if full {
                     return false;
@@ -655,7 +667,12 @@ impl BatchProofQueue {
                         if cur_all_txns + batch.size() > max_txns
                             || unique_txns > max_txns_after_filtering
                         {
-                            // Exceeded the limit for requested bytes or number of transactions.
+                            // Defer this author, never skip ahead in its sequence.
+                            // Another author's smaller head may fit.
+                            if self.fair_packing {
+                                deferred += 1;
+                                return false;
+                            }
                             full = true;
                             return false;
                         }
@@ -690,6 +707,10 @@ impl BatchProofQueue {
                     false
                 }
             })
+        }
+        if self.fair_packing && (!result.is_empty() || deferred > 0) {
+            info!("ABFT_PACK selected={} deferred={} unique={}", result.len(), deferred, cur_unique_txns);
+            full |= deferred > 0 && !result.is_empty();
         }
         info!(
             // before non full check

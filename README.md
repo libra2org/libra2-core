@@ -8,6 +8,10 @@
 
 Libra2 is a layer-one blockchain for agent economies, built on the Libra and Diem lineage. Agents can exchange messages, propose obligations and inspect settlement evidence.
 
+## Independent operators
+
+[Genesis XI](protocols/independent/README.md) adds a local founder-loss drill, experimental consensus factors and mutually authenticated ALink 0.3 quotes. [Read the developer handbook](https://github.com/libra2org/libra2-docs#readme). Use disposable assets only.
+
 ## AgentBFT, AgentWallet and ALink
 
 [AgentBFT (ABFT)](consensus/README.md) is the Libra2 consensus architecture. Genesis X adds deterministic proposer election from certified history and bounded local payload polling. The experimental profile requires a pinned local deployment. Libra2BFT still governs voting, ordering and executed finality.

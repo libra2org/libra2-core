@@ -124,6 +124,7 @@ impl DirectMempoolInnerBuilder {
 
 // TODO: push most things to config
 pub struct InnerBuilder {
+    pub(crate) fair_packing: bool,
     epoch: u64,
     author: Author,
     num_validators: u64,
@@ -200,6 +201,7 @@ impl InnerBuilder {
         }
 
         Self {
+            fair_packing: false,
             epoch,
             author,
             num_validators,
@@ -363,7 +365,7 @@ impl InnerBuilder {
         );
 
         let proof_manager_cmd_rx = self.proof_manager_cmd_rx.take().unwrap();
-        let proof_manager = ProofManager::new(
+        let mut proof_manager = ProofManager::new(
             self.author,
             self.config.back_pressure.backlog_txn_limit_count,
             self.config
@@ -375,6 +377,7 @@ impl InnerBuilder {
             self.config.enable_payload_v2,
             self.config.batch_expiry_gap_when_init_usecs,
         );
+        proof_manager.batch_proof_queue.fair_packing = self.fair_packing;
         spawn_named!(
             "proof_manager",
             proof_manager.start(

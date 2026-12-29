@@ -1,0 +1,21 @@
+{
+  "profile": "ALink",
+  "version": "0.3.0",
+  "transport": "TLS1.3 mTLS pinned leaf SHA256, one LF-terminated frame per connection",
+  "canonical": "Compact sorted JSON, unique printable ASCII keys and strings, arrays, objects, unsigned integers below 2^53, nesting <=12, 65536 bytes including LF",
+  "signature": "Ed25519 over canonical body, lowercase hex signature",
+  "envelope": ["body", "signature"],
+  "request": ["actor", "domain", "expires", "id", "method", "params", "to", "version"],
+  "response": ["actor", "domain", "expires", "request", "result", "version"],
+  "binding": "request = SHA256 of full signed request, lower hex. Echo expiry. Epoch seconds, lifetime <=60. Random 16-byte id in lowercase hex.",
+  "methods": {
+    "link.negotiate": { "params": {}, "result": { "version": "0.3.0" } },
+    "service.quote": { "params": { "service": "layout" }, "result": { "price": 300, "service": "layout" } },
+    "events.read": { "pythonOnly": true, "params": { "after": 0 }, "result": { "cursor": 0, "facts": [] } },
+    "facts.append": { "pythonOnly": true, "params": { "fact": "signed fact" }, "result": { "accepted": "SHA256" } }
+  },
+  "fact": ["actor", "conversation", "domain", "expires", "kind", "payload", "revision", "version"],
+  "errors": "Close without response. Missing response never establishes execution.",
+  "capabilities": ["discovery", "quotes", "events"],
+  "financialAuthority": "none"
+}

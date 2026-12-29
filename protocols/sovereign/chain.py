@@ -21,7 +21,8 @@ MODES = ("native", "reputation", "rotation", "fixed", "adaptive", "explore", "in
 
 class Chain(Cell):
     def __init__(self, mode):
-        assert mode in MODES and __debug__
+        if not __debug__ or not (mode in MODES or re.fullmatch("e[012]p[01]c[01]", mode)):
+            raise ValueError("unsupported consensus profile")
         super().__init__("x-" + mode)
         self.mode = mode
 
