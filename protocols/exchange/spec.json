@@ -1,0 +1,514 @@
+{
+  "version": "0.5.0",
+  "profile": "AgentExchange",
+  "wire": "ASCII canonical JSON sorted keys, no whitespace, uint53, LF, 65536 bytes including LF, depth 32",
+  "grammar": "Exact space-delimited fields. ! denotes signed object. | separates alternatives. nested carries the underlying method response. disconnect has no frame.",
+  "objects": {
+    "descriptor": "version categories issuer payout chain input output capacity concurrency deadline price assurance confidentiality retention refund dispute verification resources revocation license",
+    "demand": "nonce buyer items budget minimum deadline repeat unit",
+    "quote": "id buyer seller stock price fee due skill criterion",
+    "agreement": "id buyer seller stock price fee due skill criterion",
+    "ticket": "buyer id owner terms spare amount generation",
+    "delivery": "id result tokens micros",
+    "check": "id saved hash",
+    "observation": "id status artifact seats",
+    "sample": "result tokens micros skill price job"
+  },
+  "methods": {
+    "link.negotiate": {
+      "caller": "buyer",
+      "endpoint": "gateway",
+      "input": "versions",
+      "output": "version profile limit",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "link.negotiate",
+        "required": "versions"
+      },
+      "negative": {
+        "method": "link.negotiate",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "agent.describe": {
+      "caller": "buyer",
+      "endpoint": "gateway",
+      "input": "",
+      "output": "agent authority",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "agent.describe",
+        "required": ""
+      },
+      "negative": {
+        "method": "agent.describe",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "org.capacity": {
+      "caller": "buyer",
+      "endpoint": "wallet",
+      "input": "seller",
+      "output": "remaining vendor review reserve held gas obligations",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "org.capacity",
+        "required": "seller"
+      },
+      "negative": {
+        "method": "org.capacity",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "capability.publish": {
+      "caller": "provider",
+      "endpoint": "directory",
+      "input": "!descriptor",
+      "output": "registered",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "capability.publish",
+        "required": "!descriptor"
+      },
+      "negative": {
+        "method": "capability.publish",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "service.evaluate": {
+      "caller": "buyer",
+      "endpoint": "provider",
+      "input": "skill input",
+      "output": "!sample",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "service.evaluate",
+        "required": "skill input"
+      },
+      "negative": {
+        "method": "service.evaluate",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "market.discover": {
+      "caller": "buyer",
+      "endpoint": "directory",
+      "input": "skill",
+      "output": "descriptors",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "market.discover",
+        "required": "skill"
+      },
+      "negative": {
+        "method": "market.discover",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "market.demand": {
+      "caller": "buyer",
+      "endpoint": "customer",
+      "input": "",
+      "output": "!demand|decline",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "market.demand",
+        "required": ""
+      },
+      "negative": {
+        "method": "market.demand",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "market.relay": {
+      "caller": "gateway",
+      "endpoint": "service",
+      "input": "!request",
+      "output": "nested",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "market.relay",
+        "required": "!request"
+      },
+      "negative": {
+        "method": "market.relay",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "quote.request": {
+      "caller": "buyer",
+      "endpoint": "provider",
+      "input": "!demand",
+      "output": "!quote",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "quote.request",
+        "required": "!demand"
+      },
+      "negative": {
+        "method": "quote.request",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "agreement.accept": {
+      "caller": "buyer",
+      "endpoint": "provider",
+      "input": "quote bid",
+      "output": "!agreement",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "agreement.accept",
+        "required": "quote bid"
+      },
+      "negative": {
+        "method": "agreement.accept",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "intent.authorize": {
+      "caller": "buyer",
+      "endpoint": "wallet",
+      "input": "agreement demand",
+      "output": "!ticket",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "reconcile ticket first",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "intent.authorize",
+        "required": "agreement demand"
+      },
+      "negative": {
+        "method": "intent.authorize",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "intent.broadcast": {
+      "caller": "economic signer",
+      "endpoint": "broadcaster",
+      "input": "packet seq op exp",
+      "output": "role sender sequence hash version function args gas success bytes ms expiration status",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "reconcile ticket first",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "intent.broadcast",
+        "required": "packet seq op exp"
+      },
+      "negative": {
+        "method": "intent.broadcast",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "intent.submit": {
+      "caller": "buyer",
+      "endpoint": "relay",
+      "input": "!ticket",
+      "output": "status version",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "reconcile ticket first",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "intent.submit",
+        "required": "!ticket"
+      },
+      "negative": {
+        "method": "intent.submit",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "delivery.produce": {
+      "caller": "buyer",
+      "endpoint": "provider",
+      "input": "agreement demand",
+      "output": "!delivery",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "delivery.produce",
+        "required": "agreement demand"
+      },
+      "negative": {
+        "method": "delivery.produce",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "delivery.consume": {
+      "caller": "buyer",
+      "endpoint": "customer",
+      "input": "agreement demand delivery",
+      "output": "buyer benefit sale saved id",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "reconcile ticket first",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "delivery.consume",
+        "required": "agreement demand delivery"
+      },
+      "negative": {
+        "method": "delivery.consume",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "verification.check": {
+      "caller": "buyer",
+      "endpoint": "reviewer",
+      "input": "agreement demand delivery",
+      "output": "!check",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "verification.check",
+        "required": "agreement demand delivery"
+      },
+      "negative": {
+        "method": "verification.check",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "settlement.replay": {
+      "caller": "buyer",
+      "endpoint": "relay",
+      "input": "!ticket",
+      "output": "rejected",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "settlement.replay",
+        "required": "!ticket"
+      },
+      "negative": {
+        "method": "settlement.replay",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "receipt.events": {
+      "caller": "buyer",
+      "endpoint": "gateway",
+      "input": "cursor",
+      "output": "events",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "receipt.events",
+        "required": "cursor"
+      },
+      "negative": {
+        "method": "receipt.events",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "evidence.lookup": {
+      "caller": "buyer",
+      "endpoint": "observer",
+      "input": "!ticket",
+      "output": "stage terms id",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "evidence.lookup",
+        "required": "!ticket"
+      },
+      "negative": {
+        "method": "evidence.lookup",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "recovery.activate": {
+      "caller": "buyer",
+      "endpoint": "spare",
+      "input": "!ticket",
+      "output": "disconnect",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "recovery.activate",
+        "required": "!ticket"
+      },
+      "negative": {
+        "method": "recovery.activate",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "recovery.inspect": {
+      "caller": "buyer",
+      "endpoint": "observer",
+      "input": "!ticket",
+      "output": "!observation|status",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "recovery.inspect",
+        "required": "!ticket"
+      },
+      "negative": {
+        "method": "recovery.inspect",
+        "params": {
+          "extra": 1
+        }
+      }
+    },
+    "org.exercise": {
+      "caller": "pilot",
+      "endpoint": "trial council",
+      "input": "op ok",
+      "output": "done",
+      "auth": "pinned mTLS and Ed25519",
+      "scope": "bound lane and deployment",
+      "idempotency": "actor plus request ID and digest",
+      "retry": "identical live frame only",
+      "error": "disconnect or signed error, never release exposure",
+      "evidence": "digest of signed request in signed response",
+      "positive": {
+        "method": "org.exercise",
+        "required": "op ok"
+      },
+      "negative": {
+        "method": "org.exercise",
+        "params": {
+          "extra": 1
+        }
+      }
+    }
+  },
+  "skills": {
+    "cut": "items and stock, integers 1..100 -> bins in stock order then new stock",
+    "inspect": "items stock bins -> additional bars",
+    "batch": "half-open interval within 0..1000000 -> sum of squares modulo 997 per term",
+    "schedule": "durations -> shortest-first permutation",
+    "extract": "text -> integer price limit"
+  },
+  "routes": {
+    "local": "one command array [method,params] on stdin returns [request,response] or gateway supervisor stream",
+    "remote": "buyer signs params {peer,input} to gateway, gateway signs market.relay carrying full request, returns {pair:[request,response]}"
+  }
+}

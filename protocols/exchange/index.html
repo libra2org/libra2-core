@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>AgentExchange · Libra2 Observatory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152e33;background:#f6f5ef;font:16px/1.5 system-ui}main,header div{max-width:1160px;margin:auto;padding:24px}
+header{background:#10333b;color:#f6f5ef}header div,nav,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header small{margin-left:auto;color:#c4ddd5}header b{letter-spacing:3px}h1{font:clamp(34px,5vw,61px)/1.1 Georgia;margin:28px 0 12px;letter-spacing:-1.5px}
+nav{border-bottom:1px solid #b5c5be;gap:0;margin:24px 0}button,select{font:inherit;font-weight:550;color:#174747;padding:12px 15px;background:none;border:0;cursor:pointer;border-bottom:3px solid transparent}select{border:1px solid #9cb0a8;border-radius:4px;max-width:100%}
+button:hover,button[aria-pressed=true]{border-color:#177065;background:#e2ece5}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+article,.panel{padding:22px;background:white;border:1px solid #dae0d9;border-radius:9px;margin-top:16px;overflow-wrap:anywhere}
+h2,h3,p{margin:0 0 12px}p,small{color:#486264}strong{font:34px/1.3 Georgia;color:#106052;display:block}code{font-size:14px}
+.track{height:16px;background:#e5eeea;border-radius:3px;margin:6px 0 13px;display:flex;gap:3px}.track i{background:#157764;border-radius:3px}
+.track i:nth-child(even){background:#cb7042}li{margin:12px 0}input{accent-color:#157764}footer{padding:30px 0;font-size:14px;color:#4b6366}
+@media(max-width:600px){main,header div{padding:14px}button{font-size:14px;padding:9px}article{margin-top:0}section{margin-top:12px}}
+</style>
+<header><div><b>LIBRA2 &nbsp; / &nbsp; XIII</b>AgentExchange Observatory<small>OFFLINE REPLAY &nbsp; • &nbsp; TEST LBT</small></div></header>
+<main><h1>Follow an intelligence purchase</h1><p>Explore two orders from each of nine independent buyers. Amounts are disposable test octas. Each experiment ran on one host.</p>
+<nav aria-label="Evidence views"></nav>
+<div class="controls"><label for="job">Order</label><select id="job"></select></div>
+<div id="content" aria-live="polite"></div><footer>Local evidence projection · No network connection or signing capability · Recheck the source databases with ./genesis v130-audit</footer></main>
+<script>
+const data=__STUDY__;
+const {rows,a,c,q,e,skills}=data,output=document.querySelector('#content'),selector=document.querySelector('#job');
+let view=0;
+const num=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const card=(title,value,caption)=>'<article><small>'+title+'</small><strong>'+value+'</strong>'+caption+'</article>';
+const panel=(title,text)=>'<div class="panel"><h2>'+title+'</h2>'+text+'</div>';
+const bar=(name,value,max)=>name+' · '+num(value)+'<div class="track"><i style="width:'+Math.min(100,100*value/max)+'%"></i></div>';
+const labels=['Purchase','Market','Procurement','Conversation','Treasury','Consensus','Independence'];
+rows.forEach((t,i)=>selector.add(new Option(t.client+' → '+t.gateway+' · '+(t.round?'Repeat':'First'),i)));
+labels.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{view=i;render()};document.querySelector('nav').append(b)});
+function render(){
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(view===i)));
+ const t=rows[selector.selectedIndex],perf=c.performance;
+ document.querySelector('.controls').hidden=view>3;
+ const cards=(...x)=>'<section>'+x.join('')+'</section>';
+ let html='';
+ if(!view)html=cards(card('Demand',t.items.length+' cuts',t.items.join(' + ')),card('Local → purchased',t.local+' → '+t.used,'Fresh bars required'),card('Supplier',t.seller,num(t.bid)+' paid after review'))+
+ panel('Verified cutting queue',t.bars.map((b,i)=>'<div>Offcut '+(i+1)+' &nbsp; '+(b.join(' + ')||'Unused')+'</div><div class="track">'+b.map(v=>'<i style="width:'+v+'%"></i>').join('')+'</div>').join('')+'<small>Scale of 100 units per bar. Both sides could run the same solver. Only the supplier held these offcuts.</small>')+
+ panel('Result',num(t.sale)+' in customer revenue. '+num(t.net)+' after supplier and review, before gas. '+(t.round?'Earlier revenue funded '+num(t.income)+'.':'The first gateway disappeared before acknowledgment.'));
+ if(view===1)html=panel('Competing quotes including review',t.offers.map(([n,v])=>bar(n,v,550000)).join(''))+panel('Metered previews',skills.map(s=>'<p>'+s.peer+' / '+s.skill+' · '+(s.accepted?'accepted':'declined')+' · '+num(s.micros||0)+' μs</p>').join('')+'These samples have no native sale.');
+ if(view===2)html=cards(card('Ask',num(t.ask),'Before review'),card('Counteroffer',num(t.bid),'Accepted by provider'),card('Verification',num(t.fee),'Independent reviewer'))+panel('Settlement cost sensitivity','<label for="cost">Additional overhead per order</label> <input type="range" id="cost" min="0" max="1200000" step="1000" value="0"><p id="impact"></p>')+panel('Matched histories',Object.entries(e).map(([k,x])=>'<p>'+k+' · '+x.arm+' &nbsp; '+num(x.contrast)+' verified advantage per period</p>').join('')+'Differences reflect assumed resource costs and measured prices. Equal provision and equal costs yield no premium.');
+ if(view===3)html=panel('Signed evidence chain','<ol>'+[t.client+' requested work through '+(t.round?t.replacement:t.gateway),'Reserved '+num(t.reserve)+' under terms '+t.terms,'Delivery '+t.delivery,'Review '+t.proof,t.round?'Confirmed through the replacement':'Acknowledgment lost. Original directory removed.','Reconciled through '+t.replacement+' using five validator views','One queue entry and one sale'].map(x=>'<li>'+x+'</li>').join('')+'</ol>Order <code>'+t.id+'</code>');
+ if(view===4)html=cards(card('Customer payments',num(a.revenue),'Into book income'),card('Reinvested',num(a.reinvested),'Spent from earned revenue'),card('Verification',num(a.verification),'Paid on settlement'))+panel('Native conservation',num(a.outside)+' outside + '+num(a.books)+' in books + '+num(a.gas)+' net gas = 100,000,000,000. Gas includes provisioning, drills and rejected transactions.');
+ if(view===5)html=cards(...Object.entries(perf.milliseconds).map(([k,v])=>card('P'+k,num(v)+' ms','Settlement inclusion')))+panel('Native ledger',perf.rounds+' observed rounds, '+perf.conflicts+' proposer conflicts. Four-seat versions held at '+q.after.join(', ')+'. Seven databases checked over '+perf.epochs+' epochs.')+panel('Inclusion by sender · p95 ms',Object.entries(a.inclusion).map(([n,r])=>bar(n,r.p95,Math.max(...Object.values(a.inclusion).map(x=>x.p95)))).join(''));
+ if(view===6)html=panel('Assurance boundary','Seven seats in four software groups on one Mac. Transport credentials and wallet keys are separate. Physical independence, hardware custody and runtime attestation remain unqualified.')+panel('Defensive evidence',Object.entries(c.checks).map(([k,v])=>'<p>'+k+' · '+v+'</p>').join(''));
+ output.innerHTML=html;
+ if(view===2){const slider=document.querySelector('#cost');slider.oninput=()=>document.querySelector('#impact').textContent=num(slider.value)+' overhead leaves '+num(t.net-slider.value)+' test octas before other costs.';slider.oninput()}
+}
+selector.onchange=render;render()
+</script></html>

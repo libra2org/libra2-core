@@ -679,7 +679,24 @@ pub(super) fn observations(d: &Path, c: &Config, seat: usize) -> Result<Value> {
     let chain = epochs.ledger_info_with_sigs;
     committee(c, &chain, &head)?;
     let mut boundaries = vec![];
-    for entry in &chain {
+    // The epoch query excludes the head's epoch. When shutdown lands exactly
+    // on reconfiguration, the certified head itself authorizes the next roster.
+    let terminal = if let Some(next) = li.next_epoch_state() {
+        let previous = chain
+            .last()
+            .context("missing previous boundary")?
+            .ledger_info()
+            .next_epoch_state()
+            .context("missing previous roster")?;
+        ensure!(
+            next.epoch == previous.epoch + 1 && next.verifier == previous.verifier,
+            "terminal committee changed"
+        );
+        Some(&head)
+    } else {
+        None
+    };
+    for entry in chain.iter().chain(terminal) {
         let b = entry.ledger_info();
         let roster = &b.next_epoch_state().context("closed epoch")?.verifier;
         let seats = roster
