@@ -12,6 +12,10 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+# Standalone test tools use the same mock account handles as simulator tests.
+test-accounts = ["libra2-crypto/cloneable-private-keys"]
+
 [dependencies]
 anyhow = { workspace = true }
 bcs = { workspace = true }
