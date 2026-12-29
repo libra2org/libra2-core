@@ -61,7 +61,9 @@ jobs:
           RUST_MIN_STACK: "33554432"
           # Instrumented proof generation competes with long-running framework
           # tests on hosted CPUs. Bound parallelism and allow longer VCs.
-          NEXTEST_TEST_THREADS: "2"
+          # Separate wall-clock cap for the single whole-framework test.
+          # This retains the original deadline everywhere else.
+          NEXTEST_PROFILE: move-coverage
           MVP_TEST_VC_TIMEOUT: "180"
       - name: Generate coverage even if tests fail
         if: "!cancelled() && steps.suite.outcome != 'skipped'"
