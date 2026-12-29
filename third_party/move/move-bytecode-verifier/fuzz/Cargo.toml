@@ -9,13 +9,6 @@ edition = "2018"
 [package.metadata]
 cargo-fuzz = true
 
-[dependencies]
-arbitrary = { workspace = true }
-libfuzzer-sys = { workspace = true }
-move-binary-format = { workspace = true, features = ["fuzzing"] }
-move-bytecode-verifier = { workspace = true }
-move-core-types = { workspace = true, features = ["fuzzing"] }
-
 [[bin]]
 name = "code_unit"
 path = "fuzz_targets/code_unit.rs"
@@ -33,3 +26,10 @@ name = "mixed"
 path = "fuzz_targets/mixed.rs"
 test = false
 doc = false
+
+[dependencies]
+arbitrary = { workspace = true }
+libfuzzer-sys = { workspace = true }
+move-binary-format = { workspace = true, features = ["fuzzing"] }
+move-bytecode-verifier = { workspace = true }
+move-core-types = { workspace = true, features = ["fuzzing"] }

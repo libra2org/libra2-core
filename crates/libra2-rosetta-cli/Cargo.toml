@@ -14,11 +14,11 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+clap = { workspace = true }
 libra2 = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-rosetta = { workspace = true }
 libra2-types = { workspace = true }
-clap = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 tokio = { workspace = true }

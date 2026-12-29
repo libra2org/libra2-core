@@ -12,8 +12,28 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[package.metadata.cargo-machete]
+ignored = ["libra2-crypto"]
+
+[features]
+agent-bft-lab = ["libra2-consensus/agent-bft-lab"]
+assert-private-keys-not-cloneable = ["libra2-crypto/assert-private-keys-not-cloneable"]
+check-vm-features = []
+consensus-only-perf-test = ["libra2-executor/consensus-only-perf-test", "libra2-mempool/consensus-only-perf-test", "libra2-db/consensus-only-perf-test"]
+default = []
+failpoints = ["fail/failpoints", "libra2-consensus/failpoints", "libra2-executor/failpoints", "libra2-mempool/failpoints", "libra2-api/failpoints", "libra2-config/failpoints"]
+indexer = ["libra2-indexer"]
+tokio-console = ["libra2-logger/tokio-console", "libra2-config/tokio-console"]
+smoke-test = ["libra2-jwk-consensus/smoke-test", "libra2-dkg-runtime/smoke-test"]
+
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+clap = { workspace = true }
+either = { workspace = true }
+fail = { workspace = true }
+futures = { workspace = true }
+hex = { workspace = true }
 libra2-admin-service = { workspace = true }
 libra2-api = { workspace = true }
 libra2-backup-service = { workspace = true }
@@ -65,12 +85,6 @@ libra2-types = { workspace = true }
 libra2-validator-transaction-pool = { workspace = true }
 libra2-vm = { workspace = true }
 libra2-vm-environment = { workspace = true }
-bcs = { workspace = true }
-clap = { workspace = true }
-either = { workspace = true }
-fail = { workspace = true }
-futures = { workspace = true }
-hex = { workspace = true }
 num_cpus = { workspace = true }
 rand = { workspace = true }
 rayon = { workspace = true }
@@ -82,25 +96,11 @@ tokio = { workspace = true }
 ureq = { workspace = true }
 url = { workspace = true }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+rstack-self = { workspace = true }
+
 [target.'cfg(unix)'.dependencies]
 jemallocator = { version = "0.5.0", features = [
     "profiling",
     "unprefixed_malloc_on_supported_platforms",
 ] }
-
-[target.'cfg(target_os = "linux")'.dependencies]
-rstack-self = { workspace = true }
-
-[features]
-agent-bft-lab = ["libra2-consensus/agent-bft-lab"]
-assert-private-keys-not-cloneable = ["libra2-crypto/assert-private-keys-not-cloneable"]
-check-vm-features = []
-consensus-only-perf-test = ["libra2-executor/consensus-only-perf-test", "libra2-mempool/consensus-only-perf-test", "libra2-db/consensus-only-perf-test"]
-default = []
-failpoints = ["fail/failpoints", "libra2-consensus/failpoints", "libra2-executor/failpoints", "libra2-mempool/failpoints", "libra2-api/failpoints", "libra2-config/failpoints"]
-indexer = ["libra2-indexer"]
-tokio-console = ["libra2-logger/tokio-console", "libra2-config/tokio-console"]
-smoke-test = ["libra2-jwk-consensus/smoke-test", "libra2-dkg-runtime/smoke-test"]
-
-[package.metadata.cargo-machete]
-ignored = ["libra2-crypto"]

@@ -13,9 +13,9 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
-libra2-runtimes = { workspace = true }
 core_affinity = { workspace = true }
 libc = { workspace = true }
+libra2-runtimes = { workspace = true }
 num_cpus = { workspace = true }
 once_cell = { workspace = true }
 rayon = { workspace = true }

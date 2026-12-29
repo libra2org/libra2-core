@@ -12,7 +12,14 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[[bin]]
+name = "compute"
+path = "src/compute.rs"
+test = false
+
 [dependencies]
+bcs = { workspace = true }
+clap = { workspace = true }
 libra2-api-types = { workspace = true }
 libra2-config = { workspace = true }
 libra2-consensus = { workspace = true, features = ["fuzzing"] }
@@ -21,15 +28,8 @@ libra2-crypto = { workspace = true }
 libra2-crypto-derive = { workspace = true }
 libra2-network = { workspace = true }
 libra2-types = { workspace = true, features = ["fuzzing"] }
-bcs = { workspace = true }
-clap = { workspace = true }
 move-core-types = { workspace = true, features = ["fuzzing"] }
 rand = { workspace = true }
 serde = { workspace = true }
 serde-reflection = { workspace = true }
 serde_yaml = { workspace = true }
-
-[[bin]]
-name = "compute"
-path = "src/compute.rs"
-test = false

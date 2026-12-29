@@ -12,8 +12,18 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+failpoints = ["fail/failpoints", "libra2-vm-validator/failpoints"]
+fuzzing = ["proptest", "libra2-types/fuzzing", "libra2-storage-interface/fuzzing", "libra2-config/fuzzing"]
+consensus-only-perf-test = []
+
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+fail = { workspace = true }
+futures = { workspace = true }
+itertools = { workspace = true }
 libra2-bounded-executor = { workspace = true }
 libra2-channels = { workspace = true }
 libra2-config = { workspace = true }
@@ -34,10 +44,6 @@ libra2-time-service = { workspace = true }
 libra2-transaction-filters = { workspace = true }
 libra2-types = { workspace = true }
 libra2-vm-validator = { workspace = true }
-bcs = { workspace = true }
-fail = { workspace = true }
-futures = { workspace = true }
-itertools = { workspace = true }
 maplit = { workspace = true }
 num_cpus = { workspace = true }
 once_cell = { workspace = true }
@@ -50,6 +56,7 @@ tokio = { workspace = true }
 tokio-stream = { workspace = true }
 
 [dev-dependencies]
+enum_dispatch = { workspace = true }
 libra2-compression = { workspace = true }
 libra2-config = { workspace = true }
 libra2-id-generator = { workspace = true }
@@ -57,11 +64,4 @@ libra2-network = { workspace = true, features = ["fuzzing"] }
 libra2-storage-interface = { workspace = true, features = ["fuzzing"] }
 libra2-time-service = { workspace = true, features = ["testing"] }
 libra2-transaction-filters = { workspace = true, features = ["fuzzing"] }
-enum_dispatch = { workspace = true }
 proptest = { workspace = true }
-
-[features]
-default = []
-failpoints = ["fail/failpoints", "libra2-vm-validator/failpoints"]
-fuzzing = ["proptest", "libra2-types/fuzzing", "libra2-storage-interface/fuzzing", "libra2-config/fuzzing"]
-consensus-only-perf-test = []

@@ -13,8 +13,8 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+bcs = { workspace = true }
 libra2-config = { workspace = true }
 libra2-types = { workspace = true }
-bcs = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }

@@ -14,15 +14,15 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true }
+futures = { workspace = true }
 libra2-config = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-sdk = { workspace = true }
 libra2-transaction-emitter-lib = { workspace = true }
 libra2-transaction-generator-lib = { workspace = true }
-bcs = { workspace = true }
-chrono = { workspace = true }
-clap = { workspace = true }
-futures = { workspace = true }
 rand = { workspace = true }
 reqwest = { workspace = true }
 serde = { workspace = true }

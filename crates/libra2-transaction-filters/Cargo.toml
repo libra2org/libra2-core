@@ -12,6 +12,9 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+fuzzing = []
+
 [dependencies]
 libra2-crypto = { workspace = true }
 libra2-types = { workspace = true }
@@ -22,6 +25,3 @@ serde_yaml = { workspace = true }
 
 [dev-dependencies]
 libra2-crypto = { workspace = true, features = ["fuzzing", "testing"] }
-
-[features]
-fuzzing = []

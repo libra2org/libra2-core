@@ -14,6 +14,8 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+futures = { workspace = true }
 libra2-channels = { workspace = true }
 libra2-config = { workspace = true }
 libra2-crypto = { workspace = true }
@@ -25,8 +27,6 @@ libra2-rest-client = { workspace = true }
 libra2-short-hex-str = { workspace = true }
 libra2-time-service = { workspace = true }
 libra2-types = { workspace = true }
-bcs = { workspace = true }
-futures = { workspace = true }
 once_cell = { workspace = true }
 serde_yaml = { workspace = true }
 tokio = { workspace = true }

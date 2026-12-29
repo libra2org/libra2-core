@@ -12,9 +12,26 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+fuzzing = ["move-core-types/fuzzing", "move-binary-format/fuzzing", "move-vm-types/fuzzing", "libra2-framework/fuzzing", "libra2-types/fuzzing"]
+failpoints = ["fail/failpoints", "move-vm-runtime/failpoints"]
+testing = ["move-unit-test", "libra2-framework/testing"]
+
 [dependencies]
-genesis-v2 = { path = "../../crates/genesis-v2" }
 anyhow = { workspace = true }
+ark-bn254 = { workspace = true }
+ark-groth16 = { workspace = true }
+bcs = { workspace = true }
+bytes = { workspace = true }
+claims = { workspace = true }
+crossbeam-channel = { workspace = true }
+derive_more = { workspace = true }
+fail = { workspace = true }
+futures = { workspace = true }
+genesis-v2 = { path = "../../crates/genesis-v2" }
+hex = { workspace = true }
+itertools = { workspace = true }
 libra2-aggregator = { workspace = true }
 libra2-block-executor = { workspace = true }
 libra2-block-partitioner = { workspace = true }
@@ -36,17 +53,6 @@ libra2-types = { workspace = true }
 libra2-vm-environment = { workspace = true }
 libra2-vm-logging = { workspace = true }
 libra2-vm-types = { workspace = true }
-ark-bn254 = { workspace = true }
-ark-groth16 = { workspace = true }
-bcs = { workspace = true }
-bytes = { workspace = true }
-claims = { workspace = true }
-crossbeam-channel = { workspace = true }
-derive_more = { workspace = true }
-fail = { workspace = true }
-futures = { workspace = true }
-hex = { workspace = true }
-itertools = { workspace = true }
 move-binary-format = { workspace = true }
 move-core-types = { workspace = true }
 move-unit-test = { workspace = true, optional = true }
@@ -61,20 +67,14 @@ rayon = { workspace = true }
 serde = { workspace = true }
 
 [dev-dependencies]
+claims = { workspace = true }
 libra2-aggregator = { workspace = true, features = ["testing"] }
 libra2-block-executor = { workspace = true, features = ["testing"] }
 libra2-keygen = { workspace = true }
 libra2-language-e2e-tests = { workspace = true }
 libra2-transaction-simulation = { workspace = true }
 libra2-types = { workspace = true, features = ["fuzzing", "testing"] }
-claims = { workspace = true }
 move-vm-types = { workspace = true, features = ["testing"] }
 proptest = { workspace = true }
 rand_core = { workspace = true }
 test-case = { workspace = true }
-
-[features]
-default = []
-fuzzing = ["move-core-types/fuzzing", "move-binary-format/fuzzing", "move-vm-types/fuzzing", "libra2-framework/fuzzing", "libra2-types/fuzzing"]
-failpoints = ["fail/failpoints", "move-vm-runtime/failpoints"]
-testing = ["move-unit-test", "libra2-framework/testing"]

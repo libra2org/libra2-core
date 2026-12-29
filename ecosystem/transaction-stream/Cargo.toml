@@ -19,8 +19,6 @@ libra2-protos = { workspace = true }
 libra2-transaction-filter = { workspace = true }
 chrono = { workspace = true }
 futures-util = { workspace = true }
-once_cell = { workspace = true }
-prometheus = { workspace = true }
 prost = { workspace = true }
 idxsample = { workspace = true }
 serde = { workspace = true }

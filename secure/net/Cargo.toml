@@ -13,11 +13,11 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+bcs = { workspace = true }
+crossbeam-channel = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-metrics-core = { workspace = true }
 libra2-protos = { workspace = true }
-bcs = { workspace = true }
-crossbeam-channel = { workspace = true }
 once_cell = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }

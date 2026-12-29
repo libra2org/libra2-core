@@ -14,12 +14,12 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+clap = { workspace = true }
 libra2-consensus = { workspace = true }
 libra2-db-tool = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-move-debugger = { workspace = true }
 libra2-push-metrics = { workspace = true }
-clap = { workspace = true }
 tokio = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]

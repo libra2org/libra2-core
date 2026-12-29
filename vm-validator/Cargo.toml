@@ -12,15 +12,20 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+failpoints = ["fail/failpoints"]
+fuzzing = ["libra2-types/fuzzing", "libra2-crypto/fuzzing", "libra2-db/fuzzing"]
+
 [dependencies]
 anyhow = { workspace = true }
+fail = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-storage-interface = { workspace = true }
 libra2-types = { workspace = true }
 libra2-vm = { workspace = true }
 libra2-vm-environment = { workspace = true }
 libra2-vm-logging = { workspace = true }
-fail = { workspace = true }
 move-binary-format = { workspace = true }
 move-core-types = { workspace = true }
 move-vm-runtime = { workspace = true }
@@ -38,8 +43,3 @@ libra2-types = { workspace = true, features = ["testing"] }
 libra2-vm-genesis = { workspace = true }
 move-vm-types = { workspace = true, features = ["testing"] }
 rand = { workspace = true }
-
-[features]
-default = []
-failpoints = ["fail/failpoints"]
-fuzzing = ["libra2-types/fuzzing", "libra2-crypto/fuzzing", "libra2-db/fuzzing"]

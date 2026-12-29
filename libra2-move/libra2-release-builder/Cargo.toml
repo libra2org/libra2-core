@@ -12,8 +12,18 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[[bin]]
+name = "libra2-release-builder"
+path = "src/main.rs"
+
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+clap = { workspace = true }
+futures = { workspace = true }
+git2 = { workspace = true }
+handlebars = { workspace = true }
+hex = { workspace = true }
 libra2 = { workspace = true, features = [ "no-upload-proposal" ] }
 libra2-build-info = { workspace = true }
 libra2-crypto = { workspace = true }
@@ -34,12 +44,6 @@ libra2-vm = { workspace = true }
 libra2-vm-environment = { workspace = true }
 libra2-vm-logging = { workspace = true }
 libra2-vm-types = { workspace = true }
-bcs = { workspace = true }
-clap = { workspace = true }
-futures = { workspace = true }
-git2 = { workspace = true }
-handlebars = { workspace = true }
-hex = { workspace = true }
 move-binary-format = { workspace = true }
 move-bytecode-verifier = { workspace = true }
 move-core-types = { workspace = true }
@@ -57,7 +61,3 @@ strum_macros = { workspace = true }
 tokio = { workspace = true }
 url = { workspace = true }
 walkdir = { workspace = true }
-
-[[bin]]
-name = "libra2-release-builder"
-path = "src/main.rs"

@@ -12,8 +12,39 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[package.metadata.cargo-machete]
+ignored = ["serde_bytes"]
+
+[features]
+agent-bft-lab = []
+default = []
+fuzzing = [
+    "libra2-consensus-types/fuzzing",
+    "libra2-config/fuzzing",
+    "libra2-crypto/fuzzing",
+    "libra2-mempool/fuzzing",
+    "libra2-types/fuzzing",
+    "libra2-safety-rules/testing",
+]
+failpoints = ["fail/failpoints"]
+ai = []
+
 [dependencies]
 anyhow = { workspace = true }
+async-trait = { workspace = true }
+bcs = { workspace = true }
+byteorder = { workspace = true }
+bytes = { workspace = true }
+chrono = { workspace = true }
+claims = { workspace = true }
+clap = { workspace = true }
+dashmap = { workspace = true }
+enum_dispatch = { workspace = true }
+fail = { workspace = true }
+futures = { workspace = true }
+futures-channel = { workspace = true }
+hex = { workspace = true }
+itertools = { workspace = true }
 libra2-bitvec = { workspace = true }
 libra2-bounded-executor = { workspace = true }
 libra2-channels = { workspace = true }
@@ -49,20 +80,6 @@ libra2-transaction-filters = { workspace = true }
 libra2-types = { workspace = true }
 libra2-validator-transaction-pool = { workspace = true }
 libra2-vm = { workspace = true }
-async-trait = { workspace = true }
-bcs = { workspace = true }
-byteorder = { workspace = true }
-bytes = { workspace = true }
-chrono = { workspace = true }
-claims = { workspace = true }
-clap = { workspace = true }
-dashmap = { workspace = true }
-enum_dispatch = { workspace = true }
-fail = { workspace = true }
-futures = { workspace = true }
-futures-channel = { workspace = true }
-hex = { workspace = true }
-itertools = { workspace = true }
 lru = { workspace = true }
 maplit = { workspace = true }
 mini-moka = { workspace = true }
@@ -87,6 +104,7 @@ tokio-retry = { workspace = true }
 tokio-stream = { workspace = true }
 
 [dev-dependencies]
+claims = { workspace = true }
 libra2-cached-packages = { workspace = true }
 libra2-config = { workspace = true, features = ["fuzzing"] }
 libra2-consensus-types = { workspace = true, features = ["fuzzing"] }
@@ -100,29 +118,11 @@ libra2-transaction-filters = { workspace = true, features = ["fuzzing"] }
 libra2-types = { workspace = true, features = ["testing"] }
 libra2-vm = { workspace = true, features = ["fuzzing"] }
 libra2-vm-validator = { workspace = true }
-claims = { workspace = true }
 mockall = { workspace = true }
 move-core-types = { workspace = true }
 proptest = { workspace = true }
 proptest-derive = { workspace = true }
 tempfile = { workspace = true }
-
-[features]
-agent-bft-lab = []
-default = []
-fuzzing = [
-    "libra2-consensus-types/fuzzing",
-    "libra2-config/fuzzing",
-    "libra2-crypto/fuzzing",
-    "libra2-mempool/fuzzing",
-    "libra2-types/fuzzing",
-    "libra2-safety-rules/testing",
-]
-failpoints = ["fail/failpoints"]
-ai = []
-
-[package.metadata.cargo-machete]
-ignored = ["serde_bytes"]
 
 [lints.clippy]
 unwrap_used = "deny"

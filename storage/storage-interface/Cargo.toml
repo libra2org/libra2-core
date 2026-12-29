@@ -12,8 +12,20 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[package.metadata.cargo-machete]
+ignored = ["proptest"]
+
+[features]
+default = []
+fuzzing = ["libra2-types/fuzzing"]
+
 [dependencies]
 anyhow = { workspace = true }
+arr_macro = { workspace = true }
+bcs = { workspace = true }
+dashmap = { workspace = true }
+derive_more = { workspace = true }
+itertools = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-experimental-layered-map = { workspace = true }
 libra2-logger = { workspace = true }
@@ -21,11 +33,6 @@ libra2-metrics-core = { workspace = true }
 libra2-scratchpad = { workspace = true }
 libra2-secure-net = { workspace = true }
 libra2-types = { workspace = true }
-arr_macro = { workspace = true }
-bcs = { workspace = true }
-dashmap = { workspace = true }
-derive_more = { workspace = true }
-itertools = { workspace = true }
 once_cell = { workspace = true }
 parking_lot = { workspace = true }
 proptest = { workspace = true }
@@ -38,10 +45,3 @@ thiserror = { workspace = true }
 [dev-dependencies]
 libra2-types = { workspace = true, features = ["fuzzing"] }
 lru = { workspace = true }
-
-[features]
-default = []
-fuzzing = ["libra2-types/fuzzing"]
-
-[package.metadata.cargo-machete]
-ignored = ["proptest"]

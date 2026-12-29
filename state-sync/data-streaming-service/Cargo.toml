@@ -13,6 +13,10 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+arc-swap = { workspace = true }
+async-trait = { workspace = true }
+enum_dispatch = { workspace = true }
+futures = { workspace = true }
 libra2-channels = { workspace = true }
 libra2-config = { workspace = true }
 libra2-crypto = { workspace = true }
@@ -23,10 +27,6 @@ libra2-logger = { workspace = true }
 libra2-metrics-core = { workspace = true }
 libra2-time-service = { workspace = true }
 libra2-types = { workspace = true }
-arc-swap = { workspace = true }
-async-trait = { workspace = true }
-enum_dispatch = { workspace = true }
-futures = { workspace = true }
 once_cell = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
@@ -34,9 +34,9 @@ tokio = { workspace = true }
 tokio-stream = { workspace = true }
 
 [dev-dependencies]
+claims = { workspace = true }
 libra2-storage-service-types = { workspace = true }
 libra2-time-service = { workspace = true, features = ["testing"] }
 libra2-types = { workspace = true, features = ["fuzzing"] }
-claims = { workspace = true }
 rand = { workspace = true }
 tokio = { workspace = true }

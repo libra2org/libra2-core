@@ -15,8 +15,6 @@ rust-version = { workspace = true }
 [dependencies]
 ahash = { workspace = true }
 anyhow = { workspace = true }
-libra2-indexer-grpc-server-framework = { workspace = true }
-libra2-metrics-core = { workspace = true }
 async-trait = { workspace = true }
 axum = { workspace = true }
 backoff = { workspace = true }
@@ -36,6 +34,8 @@ field_count = { workspace = true }
 futures = { workspace = true }
 google-cloud-storage = { workspace = true }
 image = { workspace = true }
+libra2-indexer-grpc-server-framework = { workspace = true }
+libra2-metrics-core = { workspace = true }
 once_cell = { workspace = true }
 rayon = { workspace = true }
 regex = { workspace = true }

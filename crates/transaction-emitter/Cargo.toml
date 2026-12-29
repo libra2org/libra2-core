@@ -14,12 +14,12 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+clap = { workspace = true }
+futures = { workspace = true }
 libra2-global-constants = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-sdk = { workspace = true }
 libra2-transaction-emitter-lib = { workspace = true }
 libra2-transaction-workloads-lib = { workspace = true }
-clap = { workspace = true }
-futures = { workspace = true }
 rand = { workspace = true }
 tokio = { workspace = true }

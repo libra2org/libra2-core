@@ -12,14 +12,18 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+fuzzing = ["proptest", "proptest-derive", "libra2-types/fuzzing", "libra2-schemadb/fuzzing"]
+
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+byteorder = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-schemadb = { workspace = true }
 libra2-storage-interface = { workspace = true }
 libra2-types = { workspace = true }
-bcs = { workspace = true }
-byteorder = { workspace = true }
 proptest = { workspace = true, optional = true }
 proptest-derive = { workspace = true, optional = true }
 serde = { workspace = true }
@@ -31,7 +35,3 @@ libra2-types = { workspace = true, features = ["fuzzing"] }
 proptest = { workspace = true }
 proptest-derive = { workspace = true }
 rand = { workspace = true }
-
-[features]
-default = []
-fuzzing = ["proptest", "proptest-derive", "libra2-types/fuzzing", "libra2-schemadb/fuzzing"]

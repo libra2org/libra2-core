@@ -32,12 +32,12 @@ cargo xclippy
 
 # Run the formatter. Note: we require the nightly
 # build of cargo fmt to provide stricter rust formatting.
-cargo +nightly fmt $CHECK_ARG
+cargo +nightly-2025-04-03 fmt --all $CHECK_ARG
 
 # Once cargo-sort correctly handles workspace dependencies,
 # we can move to cleaner workspace dependency notation.
 # See: https://github.com/DevinR528/cargo-sort/issues/47
-cargo sort --grouped --workspace $CHECK_ARG
+cargo sort --no-format --grouped --workspace $CHECK_ARG
 
 # Check for unused rust dependencies.
 cargo machete

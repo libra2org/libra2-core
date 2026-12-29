@@ -12,8 +12,16 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+
 [dependencies]
 anyhow = { workspace = true }
+async-trait = { workspace = true }
+bytes = { workspace = true }
+claims = { workspace = true }
+futures = { workspace = true }
+futures-channel = { workspace = true }
 libra2-bounded-executor = { workspace = true }
 libra2-consensus-types = { workspace = true }
 libra2-enum-conversion-derive = { workspace = true }
@@ -21,17 +29,9 @@ libra2-infallible = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-time-service = { workspace = true }
 libra2-types = { workspace = true }
-async-trait = { workspace = true }
-bytes = { workspace = true }
-claims = { workspace = true }
-futures = { workspace = true }
-futures-channel = { workspace = true }
 tokio = { workspace = true }
 tokio-retry = { workspace = true }
 
 [dev-dependencies]
 libra2-consensus-types = { workspace = true, features = ["fuzzing"] }
 libra2-time-service = { workspace = true, features = ["testing"] }
-
-[features]
-default = []

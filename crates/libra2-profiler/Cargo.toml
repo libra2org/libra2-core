@@ -16,11 +16,11 @@ anyhow = { workspace = true }
 regex = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
-pprof = { workspace = true }
 backtrace = { workspace = true }
+jemalloc-sys = "0.5.4"
 jemallocator = { version = "0.5.0", features = [
     "profiling",
     "unprefixed_malloc_on_supported_platforms",
 ] }
-jemalloc-sys = "0.5.4"
+pprof = { workspace = true }
 

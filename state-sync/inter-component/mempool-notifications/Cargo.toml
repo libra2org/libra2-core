@@ -13,13 +13,13 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
-libra2-types = { workspace = true }
 async-trait = { workspace = true }
 futures = { workspace = true }
+libra2-types = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true }
 
 [dev-dependencies]
-libra2-crypto = { workspace = true }
 claims = { workspace = true }
+libra2-crypto = { workspace = true }

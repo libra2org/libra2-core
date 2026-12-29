@@ -13,6 +13,12 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+bcs = { workspace = true }
+clap = { workspace = true }
+crossbeam-channel = { workspace = true }
+ctrlc = "3.4.0"
+dashmap = { workspace = true }
+itertools = { workspace = true }
 libra2-block-executor = { workspace = true }
 libra2-block-partitioner = { workspace = true }
 libra2-config = { workspace = true }
@@ -28,12 +34,6 @@ libra2-storage-interface = { workspace = true }
 libra2-transaction-simulation = { workspace = true }
 libra2-types = { workspace = true }
 libra2-vm = { workspace = true }
-bcs = { workspace = true }
-clap = { workspace = true }
-crossbeam-channel = { workspace = true }
-ctrlc = "3.4.0"
-dashmap = { workspace = true }
-itertools = { workspace = true }
 num_cpus = { workspace = true }
 once_cell = { workspace = true }
 rayon = { workspace = true }

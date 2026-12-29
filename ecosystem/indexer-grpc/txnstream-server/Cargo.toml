@@ -4,24 +4,21 @@ version = "0.1.0"
 edition = "2021"
 license.workspace = true
 
+[[bin]]
+name = "txnstream-server"
+path = "src/main.rs"
+
 [dependencies]
 anyhow = { workspace = true }
-thiserror = { workspace = true }
+bcs = { workspace = true }
 tokio = { workspace = true, features = ["rt-multi-thread", "macros", "signal"] }
 tokio-stream = { workspace = true }
-futures = { workspace = true }
 tonic = { workspace = true }
 tonic-health = { workspace = true }
-prost = { workspace = true }
-bcs = { workspace = true }
 
 # Use the generated protos from your existing 'protos/rust' crate
 libra2-protos = { workspace = true }
 
-libra2-rest-client = { workspace = true }
-libra2-api-types = { workspace = true }
 clap = { workspace = true, features = ["derive"] }
-
-[[bin]]
-name = "txnstream-server"
-path = "src/main.rs"
+libra2-api-types = { workspace = true }
+libra2-rest-client = { workspace = true }

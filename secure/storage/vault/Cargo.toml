@@ -12,11 +12,14 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+fuzzing = ["proptest", "libra2-types", "libra2-types/fuzzing"]
+
 [dependencies]
-libra2-crypto = { workspace = true }
-libra2-types = { workspace = true, optional = true }
 base64 = { workspace = true }
 chrono = { workspace = true }
+libra2-crypto = { workspace = true }
+libra2-types = { workspace = true, optional = true }
 native-tls = { workspace = true }
 once_cell = { workspace = true }
 proptest = { workspace = true, optional = true }
@@ -29,6 +32,3 @@ ureq = { workspace = true }
 libra2-proptest-helpers = { workspace = true }
 libra2-types = { workspace = true, features = ["fuzzing"] }
 proptest = { workspace = true }
-
-[features]
-fuzzing = ["proptest", "libra2-types", "libra2-types/fuzzing"]

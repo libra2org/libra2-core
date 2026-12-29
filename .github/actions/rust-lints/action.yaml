@@ -14,10 +14,25 @@ runs:
     - uses: pre-commit/action@v3.0.0
 
     # Run the rust linters and cargo checks
-    - name: Run cargo sort and rust lint checks
+    - name: Check pinned workspace formatting
       shell: bash
       run: |
-        rustup toolchain install nightly --profile minimal --component rustfmt
-        cargo +stable install cargo-sort --version '=1.0.7' --locked
+        rustup toolchain install nightly-2025-04-03 --profile minimal --component rustfmt
+        cargo +nightly-2025-04-03 fmt --all
+        git diff --exit-code -- '*.rs' > "$RUNNER_TEMP/rustfmt.patch" || {
+          git diff --stat -- '*.rs'
+          exit 1
+        }
+    - name: Save rustfmt suggestions on failure
+      if: failure()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: rustfmt-suggestions
+        path: ${{ runner.temp }}/rustfmt.patch
+        retention-days: 2
+    - name: Run remaining Rust lint checks
+      shell: bash
+      run: |
+        cargo +stable install cargo-sort --version '=2.1.5' --locked
         cargo +stable install cargo-machete --version '=0.8.0' --locked
         scripts/rust_lint.sh --check

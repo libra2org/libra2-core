@@ -13,6 +13,8 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+enum_dispatch = { workspace = true }
+futures = { workspace = true }
 libra2-channels = { workspace = true }
 libra2-config = { workspace = true }
 libra2-id-generator = { workspace = true }
@@ -23,8 +25,6 @@ libra2-network = { workspace = true }
 libra2-peer-monitoring-service-types = { workspace = true }
 libra2-time-service = { workspace = true }
 libra2-types = { workspace = true }
-enum_dispatch = { workspace = true }
-futures = { workspace = true }
 once_cell = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true }
@@ -33,11 +33,11 @@ thiserror = { workspace = true }
 tokio = { workspace = true }
 
 [dev-dependencies]
+bcs = { workspace = true }
 libra2-build-info = { workspace = true }
 libra2-config = { workspace = true }
 libra2-netcore = { workspace = true }
 libra2-network = { workspace = true, features = ["fuzzing"] }
 libra2-peer-monitoring-service-server = { workspace = true }
-bcs = { workspace = true }
 maplit = { workspace = true }
 tokio-stream = { workspace = true }

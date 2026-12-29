@@ -9,6 +9,12 @@ license = "Apache-2.0"
 publish = false
 edition = "2021"
 
+[lib]
+doctest = false
+
+[features]
+default = []
+
 [dependencies]
 anyhow = { workspace = true }
 bcs = { workspace = true }
@@ -27,12 +33,6 @@ datatest-stable = { workspace = true }
 move-compiler-v2 = { workspace = true }
 move-prover-test-utils = { workspace = true }
 
-[features]
-default = []
-
 [[test]]
 name = "testsuite"
 harness = false
-
-[lib]
-doctest = false

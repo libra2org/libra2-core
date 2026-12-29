@@ -13,6 +13,9 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+clap = { workspace = true }
+criterion = { workspace = true, features = ["html_reports"] }
+criterion-cpu-time = { workspace = true }
 libra2-bitvec = { workspace = true }
 libra2-block-executor = { workspace = true }
 libra2-block-partitioner = { workspace = true }
@@ -26,9 +29,6 @@ libra2-transaction-simulation = { workspace = true }
 libra2-types = { workspace = true }
 libra2-vm = { workspace = true }
 libra2-vm-logging = { workspace = true }
-clap = { workspace = true }
-criterion = { workspace = true, features = ["html_reports"] }
-criterion-cpu-time = { workspace = true }
 num_cpus = { workspace = true }
 proptest = { workspace = true }
 
