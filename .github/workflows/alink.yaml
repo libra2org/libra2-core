@@ -1,0 +1,51 @@
+name: ALink and AgentBFT laboratory
+on:
+  pull_request:
+    paths:
+      - "protocols/alink/**"
+      - "consensus/src/agent_bft.rs"
+      - "consensus/src/liveness/proposal_generator.rs"
+      - "consensus/src/lib.rs"
+      - "consensus/Cargo.toml"
+      - "crates/libra2-genesis/src/bin/support/agent_market.rs"
+      - "libra2-node/src/lib.rs"
+      - "libra2-node/Cargo.toml"
+      - ".github/workflows/alink.yaml"
+  push:
+    branches: [main]
+    paths:
+      - "protocols/alink/**"
+      - "consensus/src/agent_bft.rs"
+      - "consensus/src/liveness/proposal_generator.rs"
+      - "consensus/src/lib.rs"
+      - "consensus/Cargo.toml"
+      - "crates/libra2-genesis/src/bin/support/agent_market.rs"
+      - "libra2-node/src/lib.rs"
+      - "libra2-node/Cargo.toml"
+      - ".github/workflows/alink.yaml"
+permissions:
+  contents: read
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: AgentLink, AssetLink, MCP and lab receipts
+        working-directory: protocols/alink
+        run: |
+          python3 -m pip install -r requirements.txt
+          python3 -m unittest discover -v
+          python3 demo.py
+      - name: AgentBFT isolated polling policy
+        run: |
+          rustc +stable --edition=2021 --test consensus/src/agent_bft.rs -o "$RUNNER_TEMP/abft-tests"
+          "$RUNNER_TEMP/abft-tests"

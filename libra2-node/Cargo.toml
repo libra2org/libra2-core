@@ -92,6 +92,7 @@ jemallocator = { version = "0.5.0", features = [
 rstack-self = { workspace = true }
 
 [features]
+agent-bft-lab = ["libra2-consensus/agent-bft-lab"]
 assert-private-keys-not-cloneable = ["libra2-crypto/assert-private-keys-not-cloneable"]
 check-vm-features = []
 consensus-only-perf-test = ["libra2-executor/consensus-only-perf-test", "libra2-mempool/consensus-only-perf-test", "libra2-db/consensus-only-perf-test"]

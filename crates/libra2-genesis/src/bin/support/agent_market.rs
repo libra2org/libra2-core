@@ -186,7 +186,15 @@ fn config(d: &Path, _offline: bool) -> Result<Config> {
     );
     Ok(c)
 }
-fn epoch(rt: &Runtime, client: &Client, c: &Config, dir: &Path) -> Result<(Book, u64, u64)> {
+// A receipt request binds the *same* snapshot and hint checked by the proof
+// verifier. Never load the hint a second time to infer which hash was proved.
+fn epoch(
+    rt: &Runtime,
+    client: &Client,
+    c: &Config,
+    dir: &Path,
+    expected: Option<(u64, &str)>,
+) -> Result<(Book, u64, u64)> {
     let pin: Waypoint = c.anchor.waypoint.parse()?;
     let resp =
         rt.block_on(client.get_account_resource_bcs::<Profile>(AccountAddress::ONE, BOOK))?;
@@ -197,6 +205,9 @@ fn epoch(rt: &Runtime, client: &Client, c: &Config, dir: &Path) -> Result<(Book,
     let ver = resp.state().version;
     let p = resp.into_inner();
     let m = Book::decode(&p)?;
+    if let Some((revision, _)) = expected {
+        ensure!(revision > 0 && revision == m.rev, "not the current revision");
+    }
     ensure!(
         m.charter == hex::encode(c.anchor.charter)
             && if m.rev == 0 {
@@ -231,10 +242,13 @@ fn epoch(rt: &Runtime, client: &Client, c: &Config, dir: &Path) -> Result<(Book,
     if m.rev > 0 {
         let (a, hash): (usize, String) = read(
             dir.parent()
-                .unwrap()
+                .context("missing public directory")?
                 .join(format!("public/tx-{}.json", m.rev)),
         )?;
         ensure!(a < 3, "payer");
+        if let Some((_, requested)) = expected {
+            ensure!(hash == requested, "unexpected receipt hint");
+        }
         let address = AccountAddress::new(c.charter.founders[a].roles[2]);
         let seq = m.sequence[a].checked_sub(1).context("sequence")?;
         let TransactionData::OnChain(r) = rt
@@ -251,7 +265,11 @@ fn epoch(rt: &Runtime, client: &Client, c: &Config, dir: &Path) -> Result<(Book,
             bail!("not user")
         };
         ensure!(
-            user.sender() == address && user.sequence_number() == seq,
+            r.version > 0
+                && r.transaction.hash().to_hex_literal() == hash
+                && user.chain_id() == ChainId::test()
+                && user.sender() == address
+                && user.sequence_number() == seq,
             "receipt identity"
         );
         let (proof, h) = live::certificate(c.backup, r.version)?;
@@ -288,7 +306,7 @@ fn epoch(rt: &Runtime, client: &Client, c: &Config, dir: &Path) -> Result<(Book,
     Ok((m, head.ledger_info().timestamp_usecs(), tx_version))
 }
 fn submit(d: &Path, rt: &Runtime, client: &Client, c: &Config) -> Result<()> {
-    let (book, now, _) = epoch(rt, client, c, d)?;
+    let (book, now, _) = epoch(rt, client, c, d, None)?;
     let k = Keys::load(d)?;
     let req: Packet = read(d.join("proposal.json"))?;
     let payer = req.2 as usize;
@@ -345,16 +363,59 @@ fn main() -> Result<()> {
         "setup" => setup(d),
         "audit-unopened" => inspect::audit_unopened(d, args.get(3).context("pin")?),
         "audit" => inspect::audit(d, args.get(3).context("pin")?),
-        "watch" | "submit" => {
+        "watch" | "submit" | "verify-receipt" => {
+            let c = config(d, false)?;
+            // ALink supplies independent pins. This mode never opens a payer
+            // key. Only watch.lock and the two anti-rollback files are written.
+            let expected = if args[1] == "verify-receipt" {
+                ensure!(
+                    args.len() == 7 && policy() == genesis_v2::lab::evolution::policy(),
+                    "evolution verify-receipt /ABS/WATCH PIN WAYPOINT REVISION TX_HASH"
+                );
+                ensure!(
+                    !d.join("keys").exists()
+                        && network(&c)? == args[3]
+                        && c.anchor.waypoint == args[4],
+                    "expected a key-free watch directory and trusted deployment"
+                );
+                let revision = args[5].parse::<u64>()?;
+                let tx_hash = args[6].as_str();
+                ensure!(
+                    (1..=256).contains(&revision)
+                        && revision.to_string() == args[5]
+                        && tx_hash.len() == 66
+                        && tx_hash.starts_with("0x")
+                        && tx_hash[2..].bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')),
+                    "invalid revision or transaction hash"
+                );
+                Some((revision, tx_hash))
+            } else {
+                None
+            };
             let lock = File::create(d.join("watch.lock"))?;
             lock.try_lock_exclusive()?;
-            let c = config(d, false)?;
             let rt = Runtime::new()?;
             let client = Client::new(format!("http://{}", c.api).parse()?);
             if args[1] == "submit" {
                 return submit(d, &rt, &client, &c);
             }
-            println!("{}", serde_json::to_string(&epoch(&rt, &client, &c, d)?)?);
+            let result = epoch(&rt, &client, &c, d, expected)?;
+            if let Some((revision, tx_hash)) = expected {
+                println!(
+                    "{}",
+                    json!({
+                        "status": "VERIFIED_EXECUTION",
+                        "tx_hash": tx_hash,
+                        "revision": revision,
+                        "native_pin": args[3],
+                        "waypoint": c.anchor.waypoint,
+                        "version": result.2.to_string(),
+                        "chain_id": c.anchor.chain,
+                    })
+                );
+            } else {
+                println!("{}", serde_json::to_string(&result)?);
+            }
             Ok(())
         },
         _ => bail!("mode"),

@@ -1,0 +1,473 @@
+{
+  "protocol": "ALink",
+  "version": "0.1.0",
+  "description": "Public fixtures from a disposable lab at fixed Unix time. No private keys. Proofs expire and cannot authorize a different deployment. Use the supplied trust object for these fixtures only. Native requests are synthetic wire examples only and must never be sent.",
+  "now": 1700000000,
+  "trust": {
+    "agents": {
+      "buyer": "29c12cff917139166184a2d70900bdee8b796570be9d0fc874d0452ee949c2b5",
+      "supplier": "9a26e4400ecd356e7fb31428fd205175e450906f94a15564f5d3e141682d9f2d"
+    },
+    "committee": {
+      "keys": [
+        "9e5622c5a22b315addf6a7fefd9c8f697cec393739e759d81d7541b361f15327",
+        "2a5186c55f53d6e90dc1e960adf8cf6537956adb3d491ebdffcdcffb97afff24",
+        "a96af264b40fddbf03c8cbc0a2dcf714e5159909945fb78fa2c90da33b97b8a2",
+        "52a3fbedc3bea603af56df3ae3d0829f36f257472bea9538c24fe116836fb635",
+        "66bb13b3e90bfd611d77f66cf0636e1a6c7d1c2d40747e387f86d11e19b94359",
+        "0feee583297399cb0ce1ceb4fac1432411bd2e1da440fbaa45fcf7604ae61c52",
+        "87739adfd6bfe34bf51378244feb63b735e273539c314467e084264f327c2ec1"
+      ],
+      "power": 10,
+      "scheme": "agentbft-lab-v1",
+      "threshold": 47
+    },
+    "nonce": "597e8d9d70619641ba73121b0d0aeff796dbcfdb0de56f028194123b1b8c3e25",
+    "opening": {
+      "buyer": 110,
+      "buyer2": 110,
+      "member1": 10,
+      "member2": 10,
+      "partner": 20,
+      "supplier": 30,
+      "verifier": 10
+    },
+    "policy": {
+      "asset": "LAB",
+      "from": "buyer",
+      "max_each": 12,
+      "max_total": 24,
+      "min_reserve": 4,
+      "purpose": "layout",
+      "to": "supplier"
+    },
+    "scope": "local-lab-only",
+    "wallet": "62a4113872c2e79ccbc5c4fc253421aff373d52452da09169d2ec0251be1ba8c"
+  },
+  "deployment": "3459e97b20607ee34f3ccaba5ece3a80f1f28bb11030d15d639b71c6f74d3738",
+  "requests": [
+    {
+      "jsonrpc": "2.0",
+      "method": "link.discover",
+      "id": "v1"
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "agent.describe",
+      "id": "v2",
+      "params": {}
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "agent.resolve",
+      "id": "v3",
+      "params": {
+        "alias": "supplier"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "message.send",
+      "id": "v4",
+      "params": {
+        "recipient": "supplier",
+        "text": "Layout 7×10 · 交付 🤖",
+        "request_id": "layout.query.01",
+        "proof": {
+          "actor": "buyer",
+          "expires": 1700000060,
+          "signature": "80ff1c612c84f167961ce2adf0ff60dd8113487e1ffa0aa6a971e54ad91947d6ffa40e9753a681119e5a62f54229dbe3987d8ccc7c5579f7e3a7f8d6c5423c03"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "message.list",
+      "id": "v5",
+      "params": {
+        "proof": {
+          "actor": "supplier",
+          "expires": 1700000060,
+          "signature": "505f1b4315d24916e2f4a10b29db97d1441bba0f6b6444bdeceb9ce6fb04a8a7367d4c23c47bccdde8c2ce5843c83a992e8291b25716f9c2c1c560e7dd252408"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "wallet.balance",
+      "id": "v6"
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "intent.prepare",
+      "id": "v7",
+      "params": {
+        "request_id": "order-01",
+        "recipient": "supplier",
+        "purpose": "layout",
+        "amount": 5
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "intent.status",
+      "id": "v8",
+      "params": {
+        "intent_id": "9da40d116b19be232094f9295172abf2e69d2ce4dca59f87682a8783305bd7c3"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "intent.commit",
+      "id": "v9",
+      "params": {
+        "intent_id": "9da40d116b19be232094f9295172abf2e69d2ce4dca59f87682a8783305bd7c3",
+        "proof": {
+          "actor": "buyer",
+          "expires": 1700000060,
+          "signature": "bc5ee5b49670ca4c48d9d7866f178f3b11d2dd4ad851ce051cb78a4694c2ba79ce61d904e6092fc990c2b2a13b41054cf901ae7486f191fa383ba0836cf5010b"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "receipt.get",
+      "id": "v10",
+      "params": {
+        "intent_id": "9da40d116b19be232094f9295172abf2e69d2ce4dca59f87682a8783305bd7c3"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "receipt.verify",
+      "id": "v11",
+      "params": {
+        "intent_id": "9da40d116b19be232094f9295172abf2e69d2ce4dca59f87682a8783305bd7c3"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "intent.prepare",
+      "id": "v12",
+      "params": {
+        "request_id": "order-02",
+        "recipient": "supplier",
+        "purpose": "layout",
+        "amount": 5
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "intent.cancel",
+      "id": "v13",
+      "params": {
+        "intent_id": "9d5498fbe598f7070ac3473ed37ba0b9505ef30b3a5a2f09e9bbc31613bce96a",
+        "proof": {
+          "actor": "buyer",
+          "expires": 1700000060,
+          "signature": "623389032b626a51a87ddfda29967ad1555c4ddcd07f8ffa43818bb9e85b01d5bacb6e35e41a7fb5410dfbdfc9cf5253443726ad7c40b898969928de9cc9380d"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "ledger.audit",
+      "id": "v14"
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.network",
+      "id": "v15",
+      "params": {}
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.observe",
+      "id": "v16",
+      "params": {
+        "tx_hash": "0x5959595959595959595959595959595959595959595959595959595959595959"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.relay",
+      "id": "v17",
+      "params": {
+        "revision": 3,
+        "tx_hash": "0x5959595959595959595959595959595959595959595959595959595959595959",
+        "native_pin": "fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe",
+        "bcs_sha256": "6e60c97ff626b548517d42346b5b2d1be5c4e4cb6c7392a78e455bb923e0c67a",
+        "proof": {
+          "actor": "buyer",
+          "expires": 1700000060,
+          "signature": "0bfc8ae0cddde7d3b1265f38f5ef42a662a313380dce8345870c2551e4abf9c584340b73f155f01f3129ae75f1e259db70348f3b4cc373a1c102ce46f864a005"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.verify",
+      "id": "v18",
+      "params": {
+        "revision": 3,
+        "tx_hash": "0x5959595959595959595959595959595959595959595959595959595959595959",
+        "native_pin": "fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe"
+      }
+    }
+  ],
+  "requests_sha256": "de15f9a79f49d1c47dd1a789b4bba8d6bce67534c8283007648562ad1e89636e",
+  "lab_receipt": {
+    "status": "LAB_COMMITTED",
+    "statement": {
+      "after": {
+        "buyer": 105,
+        "buyer2": 110,
+        "member1": 10,
+        "member2": 10,
+        "partner": 20,
+        "supplier": 35,
+        "verifier": 10
+      },
+      "at": 1700000000,
+      "before": {
+        "buyer": 110,
+        "buyer2": 110,
+        "member1": 10,
+        "member2": 10,
+        "partner": 20,
+        "supplier": 30,
+        "verifier": 10
+      },
+      "deployment": "3459e97b20607ee34f3ccaba5ece3a80f1f28bb11030d15d639b71c6f74d3738",
+      "height": 1,
+      "intent": {
+        "amount": 5,
+        "asset": "LAB",
+        "deployment": "3459e97b20607ee34f3ccaba5ece3a80f1f28bb11030d15d639b71c6f74d3738",
+        "expires": 1700000300,
+        "policy": "95bf3decb31afe476019adfe7cd1bc4f2535c143383995d5d501082dac7fb3bf",
+        "purpose": "layout",
+        "recipient": "supplier",
+        "request_id": "order-01",
+        "sender": "buyer"
+      },
+      "intent_id": "9da40d116b19be232094f9295172abf2e69d2ce4dca59f87682a8783305bd7c3",
+      "parent": "3459e97b20607ee34f3ccaba5ece3a80f1f28bb11030d15d639b71c6f74d3738",
+      "proof": {
+        "actor": "buyer",
+        "expires": 1700000060,
+        "signature": "bc5ee5b49670ca4c48d9d7866f178f3b11d2dd4ad851ce051cb78a4694c2ba79ce61d904e6092fc990c2b2a13b41054cf901ae7486f191fa383ba0836cf5010b"
+      },
+      "wallet_signature": "cae3ffde7b483c4bd117560ec207c7452bb5d4d7cf9d6b0a49256231795804ad0c525080f51f773258f9389a6741a5b98fe847ce7c848b16b9ed69082827cd0f"
+    },
+    "certificate": {
+      "scheme": "agentbft-lab-v1",
+      "committee_id": "046160852fdfc4c5ec9c86fe3f5b787b634086d18dd888c7135655086a6dd8df",
+      "statement_id": "a2e198c72fa231496d4c93fa560b90e68b4d3f6526bbbce88d429fd72ad023d1",
+      "votes": [
+        {
+          "seat": 0,
+          "signature": "b60241e278fa8cb8ade12ed01fca654f6cdba7defd8dac36c5be058c5009058dd48e1749afea3cdabf6f73fccc1fdf2204a2f584eb1b61712412e07427f19b0f"
+        },
+        {
+          "seat": 1,
+          "signature": "530391aec26143ec308d03e0814213e3c5654e679777f0b14364d53b1f9f8146c0d3c8a5d063f4a4e015fd156a244a9c38cf49e67a4ef6ff320553bed41d7704"
+        },
+        {
+          "seat": 2,
+          "signature": "d3dc15a8071b4d3cdb5d9a3ad0bad417639a79ce700e01814188507f6fef7b16a641c023d3665170689248950ba2f47f4472f9deb7e02e6ba29e929238b58a0b"
+        },
+        {
+          "seat": 3,
+          "signature": "36e98ab272cddcc6873bc7976b254a9d8571178f269e1c92444744a35765fcd88020a38282ce7af9c68245bbdb993465be6289ac9509b20da25b2aed6828ab0e"
+        },
+        {
+          "seat": 4,
+          "signature": "77828049ee2a1132af4ede94e4d6ec0df457076d26a16e4ae9edf34909b4fc36dffbf735de7b827d7e1ee493779e4d3566bf7acb5ca86bdbe5c324b78797c20c"
+        },
+        {
+          "seat": 5,
+          "signature": "17ad0fc7bffa09d2b5cb49618be70419419519cbdf989410aa71935d091353ef2fed9cd62ba06db2126e510d0ac37a7e74c0ab3ffc066a51f9619f23e5374203"
+        },
+        {
+          "seat": 6,
+          "signature": "c20e7edd690f5fd8c0b7c3ad04144c49f693eacef552daad7c3d99425870f15349e357b9e1b64b1ba2933b51195eee8ebad08cde158e11f1b242d03ca5011107"
+        }
+      ]
+    }
+  },
+  "lab_audit": {
+    "balances": {
+      "buyer": 105,
+      "buyer2": 110,
+      "member1": 10,
+      "member2": 10,
+      "partner": 20,
+      "supplier": 35,
+      "verifier": 10
+    },
+    "height": 1,
+    "head": "a2e198c72fa231496d4c93fa560b90e68b4d3f6526bbbce88d429fd72ad023d1",
+    "supply": 300,
+    "pending": null,
+    "native_finality": false
+  },
+  "schema_rejections": [
+    {
+      "jsonrpc": "2.0",
+      "id": true,
+      "method": "agent.describe"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "wallet.sign"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "intent.commit",
+      "params": {
+        "intent_id": "9da40d116b19be232094f9295172abf2e69d2ce4dca59f87682a8783305bd7c3"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "agent.resolve"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "message.list",
+      "params": {}
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "link.discover",
+      "id": "v1",
+      "params": {
+        "state": "override"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "intent.prepare",
+      "id": "v7",
+      "params": {
+        "request_id": "order-01",
+        "recipient": "supplier",
+        "purpose": "layout",
+        "amount": true
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "intent.prepare",
+      "id": "v7",
+      "params": {
+        "request_id": "order-01",
+        "recipient": "supplier",
+        "purpose": "layout",
+        "amount": 13
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "intent.prepare",
+      "id": "v7",
+      "params": {
+        "request_id": "order-01",
+        "recipient": "buyer",
+        "purpose": "layout",
+        "amount": 5
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "intent.prepare",
+      "id": "v7",
+      "params": {
+        "request_id": "nested/id",
+        "recipient": "supplier",
+        "purpose": "layout",
+        "amount": 5
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "message.send",
+      "id": "v4",
+      "params": {
+        "recipient": "buyer",
+        "text": "Layout 7×10 · 交付 🤖",
+        "request_id": "layout.query.01",
+        "proof": {
+          "actor": "buyer",
+          "expires": 1700000060,
+          "signature": "80ff1c612c84f167961ce2adf0ff60dd8113487e1ffa0aa6a971e54ad91947d6ffa40e9753a681119e5a62f54229dbe3987d8ccc7c5579f7e3a7f8d6c5423c03"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.observe",
+      "id": "v16",
+      "params": {
+        "tx_hash": "fafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafa"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.relay",
+      "id": "v17",
+      "params": {
+        "revision": 3,
+        "tx_hash": "0x5959595959595959595959595959595959595959595959595959595959595959",
+        "native_pin": "fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe",
+        "bcs_sha256": "6e60c97ff626b548517d42346b5b2d1be5c4e4cb6c7392a78e455bb923e0c67a",
+        "proof": {
+          "actor": "buyer",
+          "expires": 1700000060,
+          "signature": "0bfc8ae0cddde7d3b1265f38f5ef42a662a313380dce8345870c2551e4abf9c584340b73f155f01f3129ae75f1e259db70348f3b4cc373a1c102ce46f864a005"
+        },
+        "url": "not-allowed"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.relay",
+      "id": "v17",
+      "params": {
+        "revision": 257,
+        "tx_hash": "0x5959595959595959595959595959595959595959595959595959595959595959",
+        "native_pin": "fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe",
+        "bcs_sha256": "6e60c97ff626b548517d42346b5b2d1be5c4e4cb6c7392a78e455bb923e0c67a",
+        "proof": {
+          "actor": "buyer",
+          "expires": 1700000060,
+          "signature": "0bfc8ae0cddde7d3b1265f38f5ef42a662a313380dce8345870c2551e4abf9c584340b73f155f01f3129ae75f1e259db70348f3b4cc373a1c102ce46f864a005"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "receipt.verify",
+      "id": "v11",
+      "params": {
+        "intent_id": "9DA40D116B19BE232094F9295172ABF2E69D2CE4DCA59F87682A8783305BD7C3"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "native.verify",
+      "id": "v18",
+      "params": {
+        "revision": 3,
+        "tx_hash": "0x5959595959595959595959595959595959595959595959595959595959595959",
+        "native_pin": "fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe",
+        "proof": {}
+      }
+    }
+  ]
+}

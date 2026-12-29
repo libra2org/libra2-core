@@ -11,6 +11,8 @@
 //!
 //! The consensus protocol implemented is Libra2BFT (based on
 //! [DiemBFT](https://developers.diem.com/papers/diem-consensus-state-machine-replication-in-the-diem-blockchain/2021-08-17.pdf)).
+//! The optional AgentBFT (ABFT) lab adds a local proposal policy while
+//! preserving Libra2BFT voting and finality.
 
 #![cfg_attr(feature = "fuzzing", allow(dead_code))]
 #![recursion_limit = "512"]
@@ -20,6 +22,8 @@ extern crate scopeguard;
 
 extern crate core;
 
+#[cfg(feature = "agent-bft-lab")]
+pub mod agent_bft;
 mod block_storage;
 mod consensusdb;
 mod dag;
