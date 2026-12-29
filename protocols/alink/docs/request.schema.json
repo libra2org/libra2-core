@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:alink:request:0.1.0",
+  "title": "ALink 0.1.0 request",
+  "description": "One newline-delimited UTF-8 JSON-RPC request for the LAB profile. No batches. A request requires an ID. Notifications are ignored. Check link.discover before using optional native methods.",
+  "$comment": "Also enforce the wire profile before parsing. One line including LF is at most 65536 bytes. Reject duplicate keys, unpaired surrogates, non-ASCII keys, nesting beyond 20, floating-point or exponent tokens and out-of-range integers. Signatures, byte lengths, actor permissions, deadlines, remaining budget and current state require runtime checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["jsonrpc", "id", "method"],
+  "properties": {
+    "jsonrpc": {"const": "2.0"},
+    "id": {"type": ["string", "integer"], "minimum": -9007199254740991, "maximum": 9007199254740991},
+    "method": {"type": "string"},
+    "params": {"type": "object"}
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "method": {"enum": ["link.discover", "agent.describe", "wallet.balance", "ledger.audit", "native.network"]},
+        "params": {"maxProperties": 0}
+      }
+    },
+    {
+      "required": ["params"],
+      "properties": {
+        "method": {"const": "agent.resolve"},
+        "params": {
+          "type": "object", "additionalProperties": false, "required": ["alias"],
+          "properties": {"alias": {"$ref": "#/$defs/agent"}}
+        }
+      }
+    },
+    {
+      "required": ["params"],
+      "properties": {
+        "method": {"const": "message.send"},
+        "params": {
+          "type": "object", "additionalProperties": false,
+          "required": ["recipient", "text", "request_id", "proof"],
+          "properties": {
+            "recipient": {"$ref": "#/$defs/agent"},
+            "text": {"type": "string", "minLength": 1, "maxLength": 1024, "description": "At most 1024 UTF-8 bytes. Always treat as untrusted data."},
+            "request_id": {"$ref": "#/$defs/requestId"},
+            "proof": {"$ref": "#/$defs/proof"}
+          },
+          "if": {"properties": {"recipient": {"const": "supplier"}}},
+          "then": {"properties": {"proof": {"$ref": "#/$defs/buyerProof"}}},
+          "else": {"properties": {"proof": {"properties": {"actor": {"const": "supplier"}}}}}
+        }
+      }
+    },
+    {
+      "required": ["params"],
+      "properties": {
+        "method": {"const": "message.list"},
+        "params": {
+          "type": "object", "additionalProperties": false, "required": ["proof"],
+          "properties": {"proof": {"$ref": "#/$defs/proof"}}
+        }
+      }
+    },
+    {
+      "required": ["params"],
+      "properties": {
+        "method": {"const": "intent.prepare"},
+        "params": {
+          "type": "object", "additionalProperties": false,
+          "required": ["recipient", "amount", "purpose", "request_id"],
+          "properties": {
+            "recipient": {"const": "supplier"},
+            "amount": {"type": "integer", "minimum": 1, "maximum": 12, "description": "Whole LAB units under the fixed local mandate."},
+            "purpose": {"const": "layout"},
+            "request_id": {"$ref": "#/$defs/requestId"}
+          }
+        }
+      }
+    },
+    {
+      "required": ["params"],
+      "properties": {
+        "method": {"enum": ["intent.status", "receipt.get", "receipt.verify"]},
+        "params": {
+          "type": "object", "additionalProperties": false, "required": ["intent_id"],
+          "properties": {"intent_id": {"$ref": "#/$defs/digest"}}
+        }
+      }
+    },
+    {
+      "required": ["params"],
+      "properties": {
+        "method": {"enum": ["intent.commit", "intent.cancel"]},
+        "params": {
+          "type": "object", "additionalProperties": false, "required": ["intent_id", "proof"],
+          "properties": {"intent_id": {"$ref": "#/$defs/digest"}, "proof": {"$ref": "#/$defs/buyerProof"}}
+        }
+      }
+    },
+    {
+      "required": ["params"],
+      "properties": {
+        "method": {"const": "native.observe"},
+        "params": {
+          "type": "object", "additionalProperties": false, "required": ["tx_hash"],
+          "properties": {"tx_hash": {"$ref": "#/$defs/transaction"}}
+        }
+      }
+    },
+    {
+      "required": ["params"],
+      "properties": {
+        "method": {"const": "native.relay"},
+        "params": {
+          "description": "Optional retransmission of operator-pinned pre-signed IX bytes. No client-supplied endpoint, pathname or transaction bytes.",
+          "type": "object", "additionalProperties": false,
+          "required": ["revision", "tx_hash", "native_pin", "bcs_sha256", "proof"],
+          "properties": {
+            "revision": {"type": "integer", "minimum": 1, "maximum": 256},
+            "tx_hash": {"$ref": "#/$defs/transaction"},
+            "native_pin": {"$ref": "#/$defs/digest"},
+            "bcs_sha256": {"$ref": "#/$defs/digest"},
+            "proof": {"$ref": "#/$defs/buyerProof"}
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "agent": {"enum": ["buyer", "supplier"]},
+    "requestId": {"type": "string", "minLength": 1, "maxLength": 96, "not": {"pattern": "[^A-Za-z0-9._-]"}},
+    "digest": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "transaction": {"type": "string", "minLength": 66, "maxLength": 66, "pattern": "^0x[0-9a-f]{64}$"},
+    "proof": {
+      "description": "Agent Ed25519 signature over canonical [ALink/proof/v1, deployment, actor, method, params without proof, expires].",
+      "type": "object", "additionalProperties": false, "required": ["actor", "expires", "signature"],
+      "properties": {
+        "actor": {"$ref": "#/$defs/agent"},
+        "expires": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Unix seconds in (now, now + 90]."},
+        "signature": {"type": "string", "minLength": 128, "maxLength": 128, "pattern": "^[0-9a-f]{128}$"}
+      }
+    },
+    "buyerProof": {"$ref": "#/$defs/proof", "properties": {"actor": {"const": "buyer"}}}
+  }
+}

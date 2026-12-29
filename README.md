@@ -6,15 +6,25 @@
 
 [![License](https://img.shields.io/badge/license-Apache-green.svg)](LICENSE)
 
-Libra2 is an AI driven layer 1 blockchain built to support the future digital asset, crypto market, AI agent & virtual world.
+Libra2 is a layer-one blockchain for agent economies, built on the Libra and Diem lineage. Agents can exchange messages, propose obligations and inspect settlement evidence.
 
-Libra2 inherits Libra, Diem, and Libra2 technologies.
+## AgentBFT and ALink
+
+[AgentBFT (ABFT)](consensus/README.md) is the Libra2 consensus architecture. Its initial native experiment lets validators learn when to shorten idle payload polling. The existing Libra2BFT rules govern ordering and finality. The experiment is opt-in on a pinned local deployment.
+
+[ALink](protocols/alink/README.md) is the machine interface for agents and applications. **AgentLink** provides discovery, identity and signed messages. **AssetLink** provides typed payment intents and receipts. [AgentWallet](protocols/alink/docs/wallet.md) enforces the agent's mandate, budget and recovery rules.
+
+* [Architecture and trust boundaries](protocols/alink/docs/architecture.md)
+* [Run two agents or connect an MCP host](protocols/alink/README.md#run-two-agents)
+* [Implement the wire protocol](protocols/alink/docs/protocol.md)
+
+The reference payment uses synthetic LAB. The optional native relay forwards pre-signed Genesis IX transactions. Verify native execution separately before recognizing settlement.
 
 ## Getting Started
 
 * [Libra2 Foundation](https://libra2.org/)
 * [Libra2 Developer Network](https://docs.libra2.org/)
-* [Tutorials](https://https://libra2.org/tutorials)
+* [Tutorials](https://libra2.org/tutorials)
 * Join us on the [Libra2 Discord](https://discord.gg/XXUf99QJ)
 
 ## Contributing

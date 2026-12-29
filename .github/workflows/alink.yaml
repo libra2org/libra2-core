@@ -4,12 +4,22 @@ on:
     paths:
       - "protocols/alink/**"
       - "consensus/src/agent_bft.rs"
+      - "consensus/src/liveness/proposal_generator.rs"
+      - "consensus/src/lib.rs"
+      - "consensus/Cargo.toml"
+      - "libra2-node/src/lib.rs"
+      - "libra2-node/Cargo.toml"
       - ".github/workflows/alink.yaml"
   push:
     branches: [main]
     paths:
       - "protocols/alink/**"
       - "consensus/src/agent_bft.rs"
+      - "consensus/src/liveness/proposal_generator.rs"
+      - "consensus/src/lib.rs"
+      - "consensus/Cargo.toml"
+      - "libra2-node/src/lib.rs"
+      - "libra2-node/Cargo.toml"
       - ".github/workflows/alink.yaml"
 permissions:
   contents: read

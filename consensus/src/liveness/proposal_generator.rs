@@ -661,6 +661,8 @@ impl ProposalGenerator {
                 && proposal_delay.is_zero()
                 && max_txns_from_block_to_execute.is_none()
                 && block_gas_limit_override.is_none()
+                && max_block_txns.count() == self.max_block_txns.count()
+                && max_block_txns.size_in_bytes() == self.max_block_txns.size_in_bytes()
                 && max_block_txns_after_filtering == self.max_block_txns_after_filtering;
             policy.lock().begin(round, max_poll_time, idle)
         });
