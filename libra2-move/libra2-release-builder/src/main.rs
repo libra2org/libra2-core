@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{bail, Context};
+use clap::{Parser, Subcommand};
 use libra2_crypto::{ed25519::Ed25519PrivateKey, ValidCryptoMaterialStringExt};
 use libra2_framework::natives::code::PackageRegistry;
 use libra2_gas_schedule::LATEST_GAS_FEATURE_VERSION;
@@ -14,13 +15,12 @@ use libra2_release_builder::{
     simulate::simulate_all_proposals,
     validate::{DEFAULT_RESOLUTION_TIME, FAST_RESOLUTION_TIME},
 };
-use libra2_rest_client::{Libra2BaseUrl, Client};
+use libra2_rest_client::{Client, Libra2BaseUrl};
 use libra2_types::{
     account_address::AccountAddress,
     chain_id::ChainId,
     jwks::{ObservedJWKs, SupportedOIDCProviders},
 };
-use clap::{Parser, Subcommand};
 use std::{path::PathBuf, str::FromStr};
 use url::Url;
 
@@ -394,7 +394,11 @@ async fn main() -> anyhow::Result<()> {
                 }
             }
 
-            print_configs!(OnChainConsensusConfig, OnChainExecutionConfig, Libra2Version);
+            print_configs!(
+                OnChainConsensusConfig,
+                OnChainExecutionConfig,
+                Libra2Version
+            );
 
             if print_gas_schedule {
                 print_configs!(GasScheduleV2, StorageGasSchedule);

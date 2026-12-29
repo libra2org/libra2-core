@@ -5,14 +5,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::server::utils::CONTENT_TYPE_TEXT;
-use libra2_config::config::NodeConfig;
-use libra2_data_client::client::Libra2DataClient;
-use libra2_logger::debug;
-use libra2_network::application::storage::PeersAndMetadata;
 use hyper::{
     service::{make_service_fn, service_fn},
     Body, Method, Request, Response, Server, StatusCode,
 };
+use libra2_config::config::NodeConfig;
+use libra2_data_client::client::Libra2DataClient;
+use libra2_logger::debug;
+use libra2_network::application::storage::PeersAndMetadata;
 use std::{
     convert::Infallible,
     net::{SocketAddr, ToSocketAddrs},

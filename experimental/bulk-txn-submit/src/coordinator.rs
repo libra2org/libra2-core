@@ -10,13 +10,15 @@ use crate::{
     workloads::SignedTransactionBuilder,
 };
 use anyhow::{bail, Result};
+use clap::Parser;
+use futures::{future::join_all, StreamExt};
 use libra2_config::config::DEFAULT_MAX_SUBMIT_TRANSACTION_BATCH_SIZE;
 use libra2_logger::{error, info, sample, sample::SampleRate, warn};
 use libra2_sdk::{
     move_types::account_address::AccountAddress,
     rest_client::{
-        libra2_api_types::{Libra2Error, Libra2ErrorCode, TransactionOnChainData},
         error::{Libra2ErrorResponse, RestError},
+        libra2_api_types::{Libra2Error, Libra2ErrorCode, TransactionOnChainData},
         Client,
     },
     transaction_builder::{libra2_stdlib, TransactionFactory},
@@ -34,8 +36,6 @@ use libra2_transaction_emitter_lib::{
     Cluster, ClusterArgs,
 };
 use libra2_transaction_generator_lib::ReliableTransactionSubmitter;
-use clap::Parser;
-use futures::{future::join_all, StreamExt};
 use rand::{rngs::StdRng, seq::SliceRandom, Rng, SeedableRng};
 use std::{
     collections::BTreeMap,

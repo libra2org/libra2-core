@@ -13,9 +13,9 @@ use crate::{
     },
 };
 use anyhow::{Context, Result};
-use libra2_build_info::BUILD_OS;
 use async_trait::async_trait;
 use clap::Parser;
+use libra2_build_info::BUILD_OS;
 use move_prover_boogie_backend::options::{
     BoogieOptions, MAX_BOOGIE_VERSION, MAX_Z3_VERSION, MIN_BOOGIE_VERSION, MIN_Z3_VERSION,
 };

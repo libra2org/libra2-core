@@ -31,6 +31,10 @@ use crate::{
     },
     CliCommand, CliResult,
 };
+use async_trait::async_trait;
+use clap::{Parser, Subcommand, ValueEnum};
+use colored::Colorize;
+use itertools::Itertools;
 use libra2_api_types::Libra2ErrorCode;
 use libra2_crypto::HashValue;
 use libra2_framework::{
@@ -46,9 +50,9 @@ use libra2_framework::{
 use libra2_gas_schedule::{MiscGasParameters, NativeGasParameters};
 use libra2_move_debugger::libra2_debugger::Libra2Debugger;
 use libra2_rest_client::{
-    libra2_api_types::{EntryFunctionId, HexEncodedBytes, IdentifierWrapper, MoveModuleId},
     error::RestError,
-    Libra2BaseUrl, Client,
+    libra2_api_types::{EntryFunctionId, HexEncodedBytes, IdentifierWrapper, MoveModuleId},
+    Client, Libra2BaseUrl,
 };
 use libra2_types::{
     account_address::{create_resource_address, AccountAddress},
@@ -59,10 +63,6 @@ use libra2_types::{
     },
 };
 use libra2_vm::data_cache::AsMoveResolver;
-use async_trait::async_trait;
-use clap::{Parser, Subcommand, ValueEnum};
-use colored::Colorize;
-use itertools::Itertools;
 use move_cli::{self, base::test::UnitTestResult};
 use move_command_line_common::{address::NumericalAddress, env::MOVE_HOME};
 use move_core_types::{identifier::Identifier, language_storage::ModuleId, u256::U256};
@@ -82,10 +82,10 @@ pub use stored_package::*;
 use tokio::task;
 use url::Url;
 
-pub mod libra2_debug_natives;
 mod bytecode;
 pub mod coverage;
 mod fmt;
+pub mod libra2_debug_natives;
 mod lint;
 mod manifest;
 pub mod package_hooks;

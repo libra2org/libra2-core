@@ -14,7 +14,7 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+clap = { workspace = true }
 libra2-faucet-core = { workspace = true }
 libra2-logger = { workspace = true }
-clap = { workspace = true }
 tokio = { workspace = true }

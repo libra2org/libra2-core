@@ -4,13 +4,13 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use bytes::Bytes;
 use libra2_aggregator::resolver::{AggregatorV1Resolver, DelayedFieldResolver};
 use libra2_table_natives::TableResolver;
 use libra2_types::{on_chain_config::ConfigStorage, state_store::state_key::StateKey};
 use libra2_vm_types::resolver::{
     ExecutorView, ResourceGroupSize, ResourceGroupView, StateStorageView,
 };
-use bytes::Bytes;
 use move_binary_format::errors::PartialVMResult;
 use move_core_types::language_storage::StructTag;
 use move_vm_types::resolver::ResourceResolver;

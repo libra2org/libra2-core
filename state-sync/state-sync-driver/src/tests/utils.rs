@@ -6,6 +6,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::driver::DriverConfiguration;
+use futures::{channel::mpsc, StreamExt};
 use libra2_config::config::{ConsensusObserverConfig, RoleType, StateSyncDriverConfig};
 use libra2_crypto::{
     ed25519::{Ed25519PrivateKey, Ed25519Signature},
@@ -45,7 +46,6 @@ use libra2_types::{
     waypoint::Waypoint,
     write_set::WriteSet,
 };
-use futures::{channel::mpsc, StreamExt};
 use move_core_types::language_storage::TypeTag;
 use rand::{rngs::OsRng, Rng};
 

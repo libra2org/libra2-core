@@ -9,16 +9,16 @@ use crate::types::{
     Incarnation, MVDataError, MVDataOutput, ShiftedTxnIndex, TxnIndex, ValueWithLayout,
 };
 use anyhow::Result;
+use claims::assert_some;
+use crossbeam::utils::CachePadded;
+use dashmap::DashMap;
+use equivalent::Equivalent;
 use libra2_aggregator::delta_change_set::DeltaOp;
 use libra2_infallible::Mutex;
 use libra2_types::{
     error::{code_invariant_error, PanicError},
     write_set::TransactionWrite,
 };
-use claims::assert_some;
-use crossbeam::utils::CachePadded;
-use dashmap::DashMap;
-use equivalent::Equivalent;
 use move_core_types::value::MoveTypeLayout;
 use std::{
     collections::{
@@ -814,15 +814,15 @@ impl<K: Hash + Clone + Debug + Eq, V: TransactionWrite + PartialEq> VersionedDat
 mod tests {
     use super::*;
     use crate::types::StorageVersion;
+    use bytes::Bytes;
+    use claims::{assert_err, assert_ok_eq};
+    use fail::FailScenario;
     use libra2_aggregator::{bounded_math::SignedU128, delta_math::DeltaHistory};
     use libra2_types::{
         on_chain_config::CurrentTimeMicroseconds,
         state_store::state_value::{StateValue, StateValueMetadata},
         write_set::{TransactionWrite, WriteOpKind},
     };
-    use bytes::Bytes;
-    use claims::{assert_err, assert_ok_eq};
-    use fail::FailScenario;
     use test_case::test_case;
 
     #[derive(Debug, Clone, PartialEq, Eq)]

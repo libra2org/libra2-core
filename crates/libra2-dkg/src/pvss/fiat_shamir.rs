@@ -15,9 +15,9 @@ use crate::{
     utils::random::random_scalar_from_uniform_bytes,
     SCALAR_NUM_BYTES,
 };
-use libra2_crypto::ValidCryptoMaterial;
 use blstrs::Scalar;
 use ff::PrimeField;
+use libra2_crypto::ValidCryptoMaterial;
 use serde::Serialize;
 
 pub const PVSS_DOM_SEP: &[u8; 21] = b"LIBRA_SCRAPE_PVSS_DST";

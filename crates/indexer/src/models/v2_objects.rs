@@ -17,10 +17,10 @@ use crate::{
     models::move_resources::MoveResource,
     schema::{current_objects, objects},
 };
-use libra2_api_types::{DeleteResource, WriteResource};
 use bigdecimal::BigDecimal;
 use diesel::prelude::*;
 use field_count::FieldCount;
+use libra2_api_types::{DeleteResource, WriteResource};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

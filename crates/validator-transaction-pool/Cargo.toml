@@ -12,16 +12,16 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+fuzzing = []
+
 [dependencies]
+futures-util = { workspace = true }
 libra2-channels = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-infallible = { workspace = true }
 libra2-types = { workspace = true }
-futures-util = { workspace = true }
 tokio = { workspace = true }
 
 [dev-dependencies]
 libra2-types = { workspace = true, features = ["fuzzing"] }
-
-[features]
-fuzzing = []

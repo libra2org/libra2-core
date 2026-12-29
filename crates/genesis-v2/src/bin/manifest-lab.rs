@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Separate, local utility experiment. No main-network capabilities or funds.
 use anyhow::{bail, ensure, Result};
 use ed25519_dalek::{Keypair, Signer};
@@ -64,9 +67,9 @@ fn serve(worker: Keypair, buyer: Key, network: Key, expected: Key) -> Result<()>
     Ok(())
 }
 fn key(s: &str) -> Result<Key> {
-    Ok(hex::decode(s)?
+    hex::decode(s)?
         .try_into()
-        .map_err(|_| anyhow::anyhow!("key"))?)
+        .map_err(|_| anyhow::anyhow!("key"))
 }
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();

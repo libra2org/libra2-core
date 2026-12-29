@@ -15,8 +15,8 @@ use crate::{
     util::{standardize_address, truncate_str},
 };
 use anyhow::Context;
-use libra2_api_types::WriteResource;
 use field_count::FieldCount;
+use libra2_api_types::WriteResource;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 

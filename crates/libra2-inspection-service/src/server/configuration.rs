@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::server::utils::CONTENT_TYPE_TEXT;
-use libra2_config::config::NodeConfig;
 use hyper::{Body, StatusCode};
+use libra2_config::config::NodeConfig;
 
 // The message to display when the configuration endpoint is disabled
 pub const CONFIGURATION_DISABLED_MESSAGE: &str =

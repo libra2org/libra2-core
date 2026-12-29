@@ -26,6 +26,7 @@ use crate::{
     txn_notifier::MempoolNotifier,
     util::time_service::ClockTimeService,
 };
+use futures::channel::mpsc;
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_channels::libra2_channel::Receiver;
 use libra2_config::config::NodeConfig;
@@ -39,7 +40,6 @@ use libra2_storage_interface::DbReaderWriter;
 use libra2_time_service::TimeService;
 use libra2_validator_transaction_pool::VTxnPoolState;
 use libra2_vm::libra2_vm::Libra2VMBlockExecutor;
-use futures::channel::mpsc;
 use move_core_types::account_address::AccountAddress;
 use std::{collections::HashMap, sync::Arc};
 use tokio::runtime::Runtime;
@@ -58,7 +58,10 @@ pub fn start_consensus(
     consensus_publisher: Option<Arc<ConsensusPublisher>>,
 ) -> (Runtime, Arc<StorageWriteProxy>, Arc<QuorumStoreDB>) {
     let runtime = libra2_runtimes::spawn_named_runtime("consensus".into(), None);
-    let storage = Arc::new(StorageWriteProxy::new(node_config, libra2_db.reader.clone()));
+    let storage = Arc::new(StorageWriteProxy::new(
+        node_config,
+        libra2_db.reader.clone(),
+    ));
     let quorum_store_db = Arc::new(QuorumStoreDB::new(node_config.storage.dir()));
 
     let txn_notifier = Arc::new(MempoolNotifier::new(
@@ -159,7 +162,9 @@ pub fn start_consensus_observer(
             node_config.consensus.mempool_executed_txn_timeout_ms,
         ));
         let execution_proxy = ExecutionProxy::new(
-            Arc::new(BlockExecutor::<Libra2VMBlockExecutor>::new(libra2_db.clone())),
+            Arc::new(BlockExecutor::<Libra2VMBlockExecutor>::new(
+                libra2_db.clone(),
+            )),
             txn_notifier,
             state_sync_notifier,
             node_config.transaction_filters.execution_filter.clone(),

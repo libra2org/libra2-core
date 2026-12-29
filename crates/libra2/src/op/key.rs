@@ -17,6 +17,8 @@ use crate::{
     },
     CliCommand, CliResult,
 };
+use async_trait::async_trait;
+use clap::{Parser, Subcommand};
 use libra2_config::config::{Peer, PeerRole};
 use libra2_crypto::{
     bls12381, ed25519, ed25519::Ed25519PrivateKey, encoding_type::EncodingType, x25519, PrivateKey,
@@ -26,8 +28,6 @@ use libra2_genesis::config::HostAndPort;
 use libra2_types::account_address::{
     create_multisig_account_address, from_identity_public_key, AccountAddress,
 };
-use async_trait::async_trait;
-use clap::{Parser, Subcommand};
 use std::{
     collections::{HashMap, HashSet},
     path::{Path, PathBuf},

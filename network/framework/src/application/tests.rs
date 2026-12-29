@@ -28,6 +28,7 @@ use crate::{
     },
     transport::ConnectionMetadata,
 };
+use futures_util::StreamExt;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{Peer, PeerRole, PeerSet},
@@ -35,7 +36,6 @@ use libra2_config::{
 };
 use libra2_peer_monitoring_service_types::PeerMonitoringMetadata;
 use libra2_types::{account_address::AccountAddress, PeerId};
-use futures_util::StreamExt;
 use maplit::hashmap;
 use serde::{Deserialize, Serialize};
 use std::{

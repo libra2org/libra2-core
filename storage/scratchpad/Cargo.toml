@@ -12,25 +12,34 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[lib]
+# Allow Criterion benchmarks to take command line arguments
+# https://bheisler.github.io/criterion.rs/book/faq.html#cargo-bench-gives-unrecognized-option-errors-for-valid-command-line-options
+bench = false
+
+[features]
+fuzzing = ["libra2-types/fuzzing", "proptest"]
+bench = ["proptest", "criterion"]
+
 [dependencies]
+bitvec = { workspace = true }
+criterion = { workspace = true, optional = true }
+dashmap = { workspace = true }
+itertools = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-drop-helper = { workspace = true }
 libra2-infallible = { workspace = true }
 libra2-metrics-core = { workspace = true }
 libra2-types = { workspace = true }
 libra2-vm = { workspace = true }
-bitvec = { workspace = true }
-criterion = { workspace = true, optional = true }
-dashmap = { workspace = true }
-itertools = { workspace = true }
 once_cell = { workspace = true }
 proptest = { workspace = true, optional = true }
 rayon = { workspace = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
-libra2-types = { workspace = true, features = ["fuzzing"] }
 bitvec = { workspace = true }
+libra2-types = { workspace = true, features = ["fuzzing"] }
 once_cell = { workspace = true }
 proptest = { workspace = true }
 rand = { workspace = true }
@@ -41,16 +50,7 @@ jemallocator = { version = "0.5.0", features = [
     "unprefixed_malloc_on_supported_platforms",
 ] }
 
-[features]
-fuzzing = ["libra2-types/fuzzing", "proptest"]
-bench = ["proptest", "criterion"]
-
 [[bench]]
 name = "sparse_merkle"
 harness = false
 required-features = ["bench"]
-
-[lib]
-# Allow Criterion benchmarks to take command line arguments
-# https://bheisler.github.io/criterion.rs/book/faq.html#cargo-bench-gives-unrecognized-option-errors-for-valid-command-line-options
-bench = false

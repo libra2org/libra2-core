@@ -16,6 +16,7 @@ use crate::{
     responses::{CompleteDataRange, DataSummary, ProtocolMetadata},
     Epoch, StorageServiceRequest,
 };
+use claims::{assert_err, assert_ok};
 use libra2_config::config::Libra2DataClientConfig;
 use libra2_crypto::hash::HashValue;
 use libra2_time_service::{TimeService, TimeServiceTrait};
@@ -25,7 +26,6 @@ use libra2_types::{
     ledger_info::{LedgerInfo, LedgerInfoWithSignatures},
     transaction::Version,
 };
-use claims::{assert_err, assert_ok};
 use proptest::{arbitrary::any, prelude::*};
 use rand::{thread_rng, Rng};
 

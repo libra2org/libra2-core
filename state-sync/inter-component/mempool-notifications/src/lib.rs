@@ -7,6 +7,8 @@
 
 #![forbid(unsafe_code)]
 
+use async_trait::async_trait;
+use futures::{channel::mpsc, stream::FusedStream, SinkExt, Stream};
 use libra2_types::{
     account_address::AccountAddress,
     transaction::{
@@ -14,8 +16,6 @@ use libra2_types::{
         ReplayProtector, Transaction,
     },
 };
-use async_trait::async_trait;
-use futures::{channel::mpsc, stream::FusedStream, SinkExt, Stream};
 use serde::{Deserialize, Serialize};
 use std::{
     fmt,
@@ -186,6 +186,8 @@ impl fmt::Display for CommittedTransaction {
 #[cfg(test)]
 mod tests {
     use crate::{CommittedTransaction, Error, MempoolNotificationSender};
+    use claims::{assert_matches, assert_ok};
+    use futures::{FutureExt, StreamExt};
     use libra2_crypto::{ed25519::Ed25519PrivateKey, HashValue, PrivateKey, SigningKey, Uniform};
     use libra2_types::{
         account_address::AccountAddress,
@@ -197,8 +199,6 @@ mod tests {
         },
         write_set::WriteSetMut,
     };
-    use claims::{assert_matches, assert_ok};
-    use futures::{FutureExt, StreamExt};
     use std::time::Duration;
     use tokio::time::timeout;
 

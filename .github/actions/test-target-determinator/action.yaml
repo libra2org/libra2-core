@@ -19,10 +19,10 @@ runs:
     - uses: actions/checkout@v4
       with:
         ref: ${{ github.event.pull_request.head.sha }}
+        persist-credentials: false
         fetch-depth: 0 # Fetch all git history for accurate target determination
-    - uses: libra2org/libra2-core/.github/actions/rust-setup@main
-      with:
-        GIT_CREDENTIALS: ${{ inputs.GIT_CREDENTIALS }}
+    - uses: ./.github/actions/hosted-rust
+    - uses: ./.github/actions/merge-base-metadata
 
     # Output the changed files
     - name: Output the changed files

@@ -9,8 +9,8 @@ pub mod json_transactions;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use libra2_protos::transaction::v1::Transaction;
     use json_transactions::generated_transactions::IMPORTED_TESTNET_TXNS_5979639459_COIN_REGISTER;
+    use libra2_protos::transaction::v1::Transaction;
     #[test]
     fn test_generate_transactions() {
         let json_bytes = IMPORTED_TESTNET_TXNS_5979639459_COIN_REGISTER;

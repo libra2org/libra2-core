@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{network::ApplicationNetworkInterfaces, services};
+use futures::channel::mpsc::Sender;
 use libra2_admin_service::AdminService;
 use libra2_channels::libra2_channel::Receiver;
 use libra2_config::config::NodeConfig;
@@ -34,7 +35,6 @@ use libra2_mempool::QuorumStoreRequest;
 use libra2_network::application::interface::{NetworkClient, NetworkServiceEvents};
 use libra2_storage_interface::DbReaderWriter;
 use libra2_validator_transaction_pool::VTxnPoolState;
-use futures::channel::mpsc::Sender;
 use std::sync::Arc;
 use tokio::runtime::Runtime;
 

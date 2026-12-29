@@ -11,6 +11,7 @@ use crate::{
         mock_module_modify,
     },
 };
+use claims::{assert_err, assert_matches, assert_ok};
 use libra2_aggregator::delta_change_set::serialize;
 use libra2_transaction_simulation::{InMemoryStateStore, SimulationStateStore};
 use libra2_types::{
@@ -18,7 +19,6 @@ use libra2_types::{
     transaction::TransactionOutput,
     write_set::WriteOp,
 };
-use claims::{assert_err, assert_matches, assert_ok};
 use move_core_types::vm_status::{AbortLocation, VMStatus};
 use std::collections::BTreeMap;
 

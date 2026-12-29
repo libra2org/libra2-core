@@ -14,6 +14,8 @@ use super::{
     *,
 };
 use crate::types::ValueWithLayout;
+use bytes::Bytes;
+use claims::{assert_err_eq, assert_none, assert_ok_eq, assert_some_eq};
 use libra2_aggregator::{
     bounded_math::SignedU128,
     delta_change_set::{delta_add, delta_sub, DeltaOp},
@@ -24,8 +26,6 @@ use libra2_types::{
     state_store::state_value::{StateValue, StateValueMetadata},
     write_set::WriteOpKind,
 };
-use bytes::Bytes;
-use claims::{assert_err_eq, assert_none, assert_ok_eq, assert_some_eq};
 use std::sync::Arc;
 
 mod dependencies;

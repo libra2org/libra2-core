@@ -7,6 +7,7 @@
 
 #![forbid(unsafe_code)]
 use anyhow::{anyhow, Result};
+use futures::{channel::mpsc::SendError, stream::FusedStream, Stream};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_id_generator::{IdGenerator, U64IdGenerator};
 use libra2_infallible::RwLock;
@@ -22,7 +23,6 @@ use libra2_types::{
     state_store::state_key::StateKey,
     transaction::Version,
 };
-use futures::{channel::mpsc::SendError, stream::FusedStream, Stream};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{HashMap, HashSet},

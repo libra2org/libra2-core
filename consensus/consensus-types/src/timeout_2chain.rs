@@ -7,6 +7,7 @@
 
 use crate::{common::Author, quorum_cert::QuorumCert};
 use anyhow::ensure;
+use itertools::Itertools;
 use libra2_crypto::{bls12381, CryptoMaterialError};
 use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use libra2_types::{
@@ -16,7 +17,6 @@ use libra2_types::{
     validator_signer::ValidatorSigner,
     validator_verifier::{ValidatorVerifier, VerifyError},
 };
-use itertools::Itertools;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{BTreeMap, HashMap},

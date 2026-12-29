@@ -9,11 +9,11 @@
 
 use crate::check::{IncompleteNetworkAddress, NodeInfo, SingleCheck, SingleCheckResult};
 use anyhow::{Context, Result};
+use clap::Parser;
 use libra2_sdk::{
     crypto::{x25519, ValidCryptoMaterialStringExt},
     types::account_address::AccountAddress,
 };
-use clap::Parser;
 use reqwest::Url;
 use serde::Deserialize;
 use std::{collections::HashMap, convert::TryInto, fs::File, path::PathBuf};

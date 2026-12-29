@@ -5,14 +5,16 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{config::GRPC_MANAGER, data_manager::DataManager};
-use libra2_indexer_grpc_utils::status_page::{get_throughput_from_samples, render_status_page, Tab};
-use libra2_protos::{
-    indexer::v1::{FullnodeInfo, HistoricalDataServiceInfo, LiveDataServiceInfo, StreamInfo},
-    util::timestamp::Timestamp,
-};
 use build_html::{
     Container, ContainerType, HtmlContainer, HtmlElement, HtmlTag, Table, TableCell, TableCellType,
     TableRow,
+};
+use libra2_indexer_grpc_utils::status_page::{
+    get_throughput_from_samples, render_status_page, Tab,
+};
+use libra2_protos::{
+    indexer::v1::{FullnodeInfo, HistoricalDataServiceInfo, LiveDataServiceInfo, StreamInfo},
+    util::timestamp::Timestamp,
 };
 use std::{
     collections::{HashMap, VecDeque},

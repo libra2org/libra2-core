@@ -9,7 +9,7 @@ use crate::{Result, Version};
 use anyhow::anyhow;
 use libra2_config::{config::NodeConfig, network_id::NetworkId};
 use libra2_inspection_service::inspection_client::InspectionClient;
-use libra2_rest_client::{Libra2BaseUrl, Client as RestClient};
+use libra2_rest_client::{Client as RestClient, Libra2BaseUrl};
 use libra2_sdk::types::PeerId;
 use std::{
     collections::HashMap,

@@ -12,6 +12,7 @@ use crate::{
     tests::common::{batch_add_signed_txn, TestTransaction},
     QuorumStoreRequest,
 };
+use futures::{channel::oneshot, sink::SinkExt};
 use libra2_config::config::MempoolConfig;
 use libra2_consensus_types::common::RejectedTransactionSummary;
 use libra2_mempool_notifications::MempoolNotificationSender;
@@ -19,7 +20,6 @@ use libra2_types::{
     transaction::{ReplayProtector, Transaction},
     vm_status::DiscardedVMStatus,
 };
-use futures::{channel::oneshot, sink::SinkExt};
 use tokio::time::timeout;
 
 #[tokio::test]

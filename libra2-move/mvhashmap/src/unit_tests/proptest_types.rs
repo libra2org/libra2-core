@@ -10,14 +10,14 @@ use super::{
     MVHashMap,
 };
 use crate::types::ValueWithLayout;
+use bytes::Bytes;
+use claims::assert_none;
 use libra2_aggregator::delta_change_set::{delta_add, delta_sub, DeltaOp};
 use libra2_types::{
     state_store::state_value::StateValue,
     write_set::{TransactionWrite, WriteOpKind},
 };
 use libra2_vm_types::resolver::ResourceGroupSize;
-use bytes::Bytes;
-use claims::assert_none;
 use proptest::{collection::vec, prelude::*, sample::Index, strategy::Strategy};
 use std::{
     collections::{BTreeMap, HashMap, HashSet},

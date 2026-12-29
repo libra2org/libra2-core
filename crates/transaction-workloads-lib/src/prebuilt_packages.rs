@@ -4,7 +4,6 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-
 // This file was generated. Do not modify!
 //
 // To update this code, run `testsuite/benchmark-workloads/generate.py`.

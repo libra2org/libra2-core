@@ -4,7 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::traits::{Libra2GasMeter, GasAlgebra};
+use crate::traits::{GasAlgebra, Libra2GasMeter};
 use libra2_gas_algebra::{Fee, FeePerGasUnit, NumTypeNodes};
 use libra2_gas_schedule::{
     gas_feature_versions::*,

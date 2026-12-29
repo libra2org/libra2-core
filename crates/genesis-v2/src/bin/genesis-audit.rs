@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Read-only independent parity accounting. No call to State::apply, policy or driver.
 use anyhow::{bail, ensure, Context, Result};
 use genesis_v2::{digest, verify, Action, Key, Request, State, Status, DOMAIN, SERVICE};

@@ -18,6 +18,9 @@ use crate::{
     DbReader,
 };
 use anyhow::Result;
+use arr_macro::arr;
+use derive_more::Deref;
+use itertools::Itertools;
 use libra2_experimental_layered_map::{LayeredMap, MapLayer};
 use libra2_metrics_core::TimerHelper;
 use libra2_types::{
@@ -27,9 +30,6 @@ use libra2_types::{
     },
     transaction::Version,
 };
-use arr_macro::arr;
-use derive_more::Deref;
-use itertools::Itertools;
 use rayon::prelude::*;
 use std::{collections::HashMap, sync::Arc};
 

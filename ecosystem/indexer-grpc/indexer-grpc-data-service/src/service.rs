@@ -11,6 +11,7 @@ use crate::metrics::{
     PROCESSED_VERSIONS_COUNT_PER_PROCESSOR, SHORT_CONNECTION_COUNT,
 };
 use anyhow::{Context, Result};
+use futures::Stream;
 use libra2_indexer_grpc_utils::{
     cache_operator::{CacheBatchGetStatus, CacheCoverageStatus, CacheOperator},
     chunk_transactions,
@@ -33,7 +34,6 @@ use libra2_protos::{
     transaction::v1::{transaction::TxnData, Transaction},
 };
 use libra2_transaction_filter::{BooleanTransactionFilter, Filterable};
-use futures::Stream;
 use prost::Message;
 use redis::Client;
 use std::{

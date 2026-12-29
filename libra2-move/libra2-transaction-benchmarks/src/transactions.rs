@@ -11,11 +11,11 @@ use crate::{
     },
     transaction_bench_state::TransactionBenchState,
 };
+use criterion::{measurement::Measurement, BatchSize, Bencher};
 use libra2_language_e2e_tests::{
     account_universe::{AUTransactionGen, AccountPickStyle, AccountUniverseGen},
     gas_costs::TXN_RESERVED,
 };
-use criterion::{measurement::Measurement, BatchSize, Bencher};
 use proptest::strategy::Strategy;
 use std::net::SocketAddr;
 

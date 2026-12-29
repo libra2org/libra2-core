@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 #![forbid(unsafe_code)]
 //! Genesis v0.2.0. Validation and reduction share no ambient settings, I/O or clock.
 pub mod policy;
@@ -185,6 +188,7 @@ impl Profile {
             escrow: if s.pending.is_some() { 9 } else { 0 },
         })
     }
+
     pub fn args(&self, request: &Request) -> Result<Vec<Vec<u8>>> {
         Ok(vec![
             bcs::to_bytes(&self.rev)?,
@@ -195,6 +199,7 @@ impl Profile {
             bcs::to_bytes(&self.escrow)?,
         ])
     }
+
     pub fn validate(&self, sender: Key, args: &[Vec<u8>]) -> Result<()> {
         ensure!(
             sender == self.relay && args.len() == 6 && args[1].len() <= 4096,
@@ -263,11 +268,13 @@ impl State {
             previous: vec![],
         })
     }
+
     pub fn acct(&self, i: Id) -> Result<&Account> {
         self.accounts
             .get(i as usize)
             .ok_or_else(|| anyhow!("unadmitted"))
     }
+
     fn role(&self, i: Id, role: usize) -> Result<Key> {
         let a = &self.acct(i)?.identity;
         ensure!(
@@ -278,6 +285,7 @@ impl State {
         );
         Ok(a.roles[role])
     }
+
     pub fn intent(&self, actor: Id, action: Action) -> Result<Intent> {
         Ok(Intent {
             domain: digest(&(DOMAIN, &self.charter)),
@@ -289,6 +297,7 @@ impl State {
             action,
         })
     }
+
     pub fn ballot(&self) -> ([Id; 3], [bool; 3]) {
         let seats = std::array::from_fn(|r| {
             let family: Vec<_> = self
@@ -301,6 +310,7 @@ impl State {
         });
         (seats, self.performance.map(|[ok, n]| ok * 10 < n * 9))
     }
+
     pub fn purchase(&self) -> Result<(Id, Action)> {
         ensure!(
             self.pending.is_none()
@@ -320,22 +330,21 @@ impl State {
             self.focus,
             &self.stats,
         )?;
-        Ok((
-            buyer as Id,
-            Action::Open {
-                seller: seller as Id,
-                price: 9,
-                input,
-                fuel,
-            },
-        ))
+        Ok((buyer as Id, Action::Open {
+            seller: seller as Id,
+            price: 9,
+            input,
+            fuel,
+        }))
     }
+
     pub fn job(&self, id: Key) -> Result<&Job> {
         self.pending
             .as_ref()
             .filter(|p| p.id == id && p.left > 0)
             .ok_or_else(|| anyhow!("no reservation"))
     }
+
     pub fn right(&self, id: Key) -> Result<Key> {
         let p = self.job(id)?;
         self.role(p.buyer, 0)?;
@@ -351,6 +360,7 @@ impl State {
             self.acct(p.seller)?.identity.generation,
         )))
     }
+
     pub fn keys(&self, intent: &Intent) -> Result<Vec<Key>> {
         let i = intent.actor;
         ensure!(
@@ -380,6 +390,7 @@ impl State {
             _ => vec![self.role(i, 0)?],
         })
     }
+
     pub fn apply(&self, r: &Request) -> Result<Self> {
         ensure!(
             self.charter.policy == measurement()
@@ -589,6 +600,7 @@ impl State {
         );
         Ok(s)
     }
+
     fn close(&mut self, p: &Job, paid: bool) {
         self.pending = None;
         let root = self.accounts[p.buyer as usize].root as usize;

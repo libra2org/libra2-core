@@ -5,10 +5,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::common::types::{CliCommand, CliTypedResult, TransactionOptions, TransactionSummary};
-use libra2_cached_packages::libra2_stdlib;
-use libra2_types::account_address::AccountAddress;
 use async_trait::async_trait;
 use clap::Parser;
+use libra2_cached_packages::libra2_stdlib;
+use libra2_types::account_address::AccountAddress;
 
 // 1 LBT
 pub const DEFAULT_FUNDED_COINS: u64 = 100_000_000;

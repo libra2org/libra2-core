@@ -10,6 +10,7 @@ use crate::{
     db_bootstrapper::{generate_waypoint, maybe_bootstrap},
     workflow::{do_get_execution_output::DoGetExecutionOutput, ApplyExecutionOutput},
 };
+use itertools::Itertools;
 use libra2_crypto::{ed25519::Ed25519PrivateKey, HashValue, PrivateKey, SigningKey, Uniform};
 use libra2_db::Libra2DB;
 use libra2_executor_types::{
@@ -44,7 +45,6 @@ use libra2_types::{
     write_set::{WriteOp, WriteSet, WriteSetMut},
 };
 use libra2_vm::VMBlockExecutor;
-use itertools::Itertools;
 use mock_vm::{
     encode_mint_transaction, encode_reconfiguration_transaction, encode_transfer_transaction,
     MockVM, DISCARD_STATUS, KEEP_STATUS,

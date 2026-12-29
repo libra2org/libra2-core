@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use bytes::Bytes;
 use libra2_aggregator::resolver::{TAggregatorV1View, TDelayedFieldView};
 use libra2_types::{
     serde_helper::bcs_utils::size_u32_as_uleb128,
@@ -16,7 +17,6 @@ use libra2_types::{
     },
     write_set::WriteOp,
 };
-use bytes::Bytes;
 use move_binary_format::errors::{PartialVMError, PartialVMResult};
 use move_core_types::{language_storage::StructTag, value::MoveTypeLayout, vm_status::StatusCode};
 use move_vm_types::delayed_values::delayed_field_id::DelayedFieldID;

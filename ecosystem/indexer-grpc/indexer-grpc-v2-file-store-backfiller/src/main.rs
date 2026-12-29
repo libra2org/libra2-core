@@ -5,9 +5,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
+use clap::Parser;
 use libra2_indexer_grpc_server_framework::ServerArgs;
 use libra2_indexer_grpc_v2_file_store_backfiller::IndexerGrpcV2FileStoreBackfillerConfig;
-use clap::Parser;
 
 #[cfg(unix)]
 #[global_allocator]

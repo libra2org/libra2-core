@@ -69,6 +69,7 @@ impl TransactionImporterPerNetworkConfig {
 #[cfg(test)]
 mod tests {
     use crate::config::TransactionImporterPerNetworkConfig;
+    use futures::Stream;
     use libra2_protos::{
         indexer::v1::{
             raw_data_server::{RawData, RawDataServer},
@@ -76,7 +77,6 @@ mod tests {
         },
         transaction::v1::Transaction,
     };
-    use futures::Stream;
     use std::pin::Pin;
     use tonic::{Request, Response, Status};
 

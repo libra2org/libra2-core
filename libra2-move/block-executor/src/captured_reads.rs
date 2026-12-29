@@ -10,6 +10,7 @@ use crate::{
     view::{GroupReadResult, LatestView, ReadResult},
 };
 use anyhow::bail;
+use derivative::Derivative;
 use libra2_aggregator::{
     delta_change_set::serialize,
     delta_math::DeltaHistory,
@@ -33,7 +34,6 @@ use libra2_types::{
     write_set::TransactionWrite,
 };
 use libra2_vm_types::resolver::ResourceGroupSize;
-use derivative::Derivative;
 use move_binary_format::errors::{PartialVMError, PartialVMResult};
 use move_core_types::value::MoveTypeLayout;
 use move_vm_types::{
@@ -1290,10 +1290,10 @@ mod test {
             types::{raw_metadata, KeyType, ValueType},
         },
     };
-    use libra2_mvhashmap::{types::StorageVersion, MVHashMap};
     use claims::{
         assert_err, assert_matches, assert_none, assert_ok, assert_ok_eq, assert_some_eq,
     };
+    use libra2_mvhashmap::{types::StorageVersion, MVHashMap};
     use move_vm_types::{
         code::{
             mock_deserialized_code, mock_verified_code, MockDeserializedCode, MockExtension,

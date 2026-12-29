@@ -5,10 +5,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{LoadDestination, NetworkLoadTest};
+use async_trait::async_trait;
 use libra2_forge::{
     NetworkContext, NetworkContextSynchronizer, NetworkTest, Result, Swarm, Test, TestReport,
 };
-use async_trait::async_trait;
 use rand::{seq::SliceRandom, thread_rng};
 use std::{sync::Arc, time::Duration};
 use tokio::time::Instant;

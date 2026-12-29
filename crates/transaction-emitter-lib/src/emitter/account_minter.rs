@@ -10,6 +10,8 @@ use super::{
 };
 use crate::{emitter::create_private_key_account_generator, EmitJobRequest};
 use anyhow::{anyhow, bail, format_err, Context, Result};
+use core::result::Result::{Err, Ok};
+use futures::{future::try_join_all, StreamExt};
 use libra2_config::config::DEFAULT_MAX_SUBMIT_TRANSACTION_BATCH_SIZE;
 use libra2_crypto::{ed25519::Ed25519PrivateKey, encoding_type::EncodingType};
 use libra2_sdk::{
@@ -20,8 +22,6 @@ use libra2_transaction_generator_lib::{
     CounterState, ReliableTransactionSubmitter, RootAccountHandle,
 };
 use libra2_types::account_address::AccountAddress;
-use core::result::Result::{Err, Ok};
-use futures::{future::try_join_all, StreamExt};
 use log::{error, info};
 use rand::{rngs::StdRng, Rng, SeedableRng};
 use std::{

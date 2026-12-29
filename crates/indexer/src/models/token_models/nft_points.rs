@@ -12,10 +12,10 @@ use crate::{
     schema::nft_points,
     util::{parse_timestamp, standardize_address},
 };
-use libra2_api_types::{Transaction as APITransaction, TransactionPayload};
 use bigdecimal::BigDecimal;
 use diesel::prelude::*;
 use field_count::FieldCount;
+use libra2_api_types::{Transaction as APITransaction, TransactionPayload};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize, FieldCount, Identifiable, Insertable, Serialize)]

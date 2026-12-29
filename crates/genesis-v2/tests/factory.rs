@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use ed25519_dalek::{Keypair, Signer};
 use genesis_v2::{
     lab::{factory::*, keypair},
@@ -54,6 +57,7 @@ impl Lab {
         d.commit(p, 1);
         d
     }
+
     fn cmd(&self, i: usize, act: Action) -> Command {
         Command(
             self.state.deployment.clone(),
@@ -65,10 +69,12 @@ impl Lab {
             act,
         )
     }
+
     fn authorize(cmd: Command, keys: &[&Keypair]) -> Packet {
         let h = hash("intent", &cmd).unwrap();
         Packet(cmd, keys.iter().map(|k| sign(k, &h)).collect())
     }
+
     fn commit(&mut self, r: Packet, now: u64) {
         let m = self.state.next(&r, now).unwrap();
         let pre = self.state.profile().unwrap();
@@ -77,6 +83,7 @@ impl Lab {
         assert_eq!(m.cash.iter().sum::<u64>() + m.escrow, 300);
         self.state = m;
     }
+
     fn open(&self, b: usize, s: usize, id: u16, price: u64) -> (Packet, Task, Plan, String) {
         let t = Task(16 + id, 16, vec![[0, 4, 4, 0, 0], [1, 3, 4, 0, 0]]);
         let initial = vec![[0, 0, 0, 0, 0], [1, 1, 0, 0, 0]];
@@ -98,15 +105,15 @@ impl Lab {
         let qh = hash("quote", &q).unwrap();
         let sig = sign(&self.work[s], &qh);
         (
-            Self::authorize(
-                self.cmd(b, Action::Open(q, sig, t.clone(), initial)),
-                &[&self.buy[b]],
-            ),
+            Self::authorize(self.cmd(b, Action::Open(q, sig, t.clone(), initial)), &[
+                &self.buy[b],
+            ]),
             t,
             valid,
             hex::encode(qh),
         )
     }
+
     fn sale(&mut self, b: usize, s: usize, id: u16, price: u64) {
         let (p, t, l, h) = self.open(b, s, id, price);
         self.commit(p, 1);
@@ -168,10 +175,9 @@ fn rotation_carries_live_rights_and_rejects_old_generation() {
     for i in [0, 1] {
         let (a, b) = (keypair(), keypair());
         let cmd = d.cmd(i, Action::Rotate(pk(&a), pk(&b)));
-        let conflict = Lab::authorize(
-            d.cmd(i, Action::Rotate(pk(&keypair()), pk(&keypair()))),
-            &[&d.buy[i]],
-        );
+        let conflict = Lab::authorize(d.cmd(i, Action::Rotate(pk(&keypair()), pk(&keypair()))), &[
+            &d.buy[i],
+        ]);
         let good = Lab::authorize(cmd, &[&d.buy[i], &d.issuer, &a, &b]);
         d.commit(good, 2);
         assert!(d.state.next(&conflict, 2).is_err());
@@ -191,17 +197,15 @@ fn lost_key_does_not_create_a_rescuer() {
     let mut d = Lab::new();
     let (p, t, l, h) = d.open(0, 1, 8, 5);
     d.commit(p, 1);
-    let revoke = Lab::authorize(
-        d.cmd(1, Action::Status(1, 512, "revoked".into())),
-        &[&d.issuer],
-    );
+    let revoke = Lab::authorize(d.cmd(1, Action::Status(1, 512, "revoked".into())), &[
+        &d.issuer
+    ]);
     d.commit(revoke, 2);
     let fake = Lab::authorize(d.cmd(1, Action::Deliver(h.clone(), t, l)), &[&d.issuer]);
     assert!(d.state.next(&fake, 3).is_err());
-    let renew = Lab::authorize(
-        d.cmd(1, Action::Status(1, 512, "active".into())),
-        &[&d.issuer, &d.buy[1]],
-    );
+    let renew = Lab::authorize(d.cmd(1, Action::Status(1, 512, "active".into())), &[
+        &d.issuer, &d.buy[1],
+    ]);
     assert!(d.state.next(&renew, 3).is_err());
     let mut refund = d.cmd(2, Action::Expire(h));
     refund.5 = 105;
@@ -290,10 +294,9 @@ fn mandate_limits() {
         1
     )
     .is_err());
-    let status = Lab::authorize(
-        d.cmd(1, Action::Status(1, 2, "active".into())),
-        &[&d.issuer, &d.buy[1]],
-    );
+    let status = Lab::authorize(d.cmd(1, Action::Status(1, 2, "active".into())), &[
+        &d.issuer, &d.buy[1],
+    ]);
     d.commit(status, 2);
     assert!(d.state.next(&d.open(0, 1, 2, 3).0, 3).is_err());
 }
@@ -325,10 +328,9 @@ fn signed_command_is_bound_even_with_identical_members_and_sequence() {
 fn issuer_revocation_invalidates_an_unaccepted_bid() {
     let mut d = Lab::new();
     let (mut r, ..) = d.open(0, 1, 3, 1);
-    let revoke = Lab::authorize(
-        d.cmd(1, Action::Status(1, 512, "revoked".into())),
-        &[&d.issuer],
-    );
+    let revoke = Lab::authorize(d.cmd(1, Action::Status(1, 512, "revoked".into())), &[
+        &d.issuer
+    ]);
     d.commit(revoke, 2);
     r.0 .1 += 1;
     let acceptance = Lab::authorize(r.0, &[&d.buy[0]]);

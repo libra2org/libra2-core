@@ -6,9 +6,9 @@
 
 use super::{health_checker::HealthChecker, traits::ServiceManager, RunLocalnet};
 use anyhow::Result;
-use libra2_faucet_core::server::{FunderKeyEnum, RunConfig};
 use async_trait::async_trait;
 use clap::Parser;
+use libra2_faucet_core::server::{FunderKeyEnum, RunConfig};
 use maplit::hashset;
 use reqwest::Url;
 use std::{collections::HashSet, net::Ipv4Addr, path::PathBuf};

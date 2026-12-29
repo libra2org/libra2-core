@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{
-    libra2_vm::SerializedSigners,
     errors::{convert_epilogue_error, convert_prologue_error, expect_only_successful_execution},
+    libra2_vm::SerializedSigners,
     move_vm_ext::{Libra2MoveResolver, SessionExt},
     system_module_names::{
         EMIT_FEE_STATEMENT, MULTISIG_ACCOUNT_MODULE, TRANSACTION_FEE_MODULE,
@@ -15,6 +15,7 @@ use crate::{
     testing::{maybe_raise_injected_error, InjectedError},
     transaction_metadata::TransactionMetadata,
 };
+use fail::fail_point;
 use libra2_gas_algebra::Gas;
 use libra2_types::{
     account_config::constants::CORE_CODE_ADDRESS,
@@ -24,7 +25,6 @@ use libra2_types::{
     transaction::{MultisigTransactionPayload, ReplayProtector, TransactionExecutableRef},
 };
 use libra2_vm_logging::log_schema::AdapterLogSchema;
-use fail::fail_point;
 use move_binary_format::errors::VMResult;
 use move_core_types::{
     account_address::AccountAddress,

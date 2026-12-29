@@ -5,11 +5,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::tests::{mock::MockClient, utils};
+use claims::assert_matches;
 use libra2_storage_service_types::{
     requests::DataRequest,
     responses::{DataResponse, ServerProtocolVersion, StorageServiceResponse},
 };
-use claims::assert_matches;
 
 // Useful test constants
 const PROTOCOL_VERSION: u64 = 1;

@@ -14,10 +14,10 @@ use crate::{
     },
 };
 use anyhow::{bail, Result};
+use clap::Parser;
 use libra2_consensus_types::{block::Block, common::Payload};
 use libra2_crypto::HashValue;
 use libra2_types::transaction::{SignedTransaction, Transaction};
-use clap::Parser;
 use std::{collections::HashMap, path::PathBuf};
 
 #[derive(Parser)]

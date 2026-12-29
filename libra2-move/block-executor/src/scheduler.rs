@@ -6,11 +6,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::explicit_sync_wrapper::ExplicitSyncWrapper;
+use concurrent_queue::{ConcurrentQueue, PopError};
+use crossbeam::utils::CachePadded;
 use libra2_infallible::Mutex;
 use libra2_mvhashmap::types::{Incarnation, TxnIndex};
 use libra2_types::error::{code_invariant_error, PanicError};
-use concurrent_queue::{ConcurrentQueue, PopError};
-use crossbeam::utils::CachePadded;
 use parking_lot::{RwLock, RwLockUpgradableReadGuard};
 use std::{
     cmp::{max, min},

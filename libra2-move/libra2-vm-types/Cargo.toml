@@ -15,14 +15,14 @@ rust-version = { workspace = true }
 [dependencies]
 ambassador = { workspace = true }
 anyhow = { workspace = true }
-libra2-aggregator = { workspace = true }
-libra2-gas-algebra = { workspace = true }
-libra2-gas-schedule = { workspace = true }
-libra2-types = { workspace = true }
 bcs = { workspace = true }
 bytes = { workspace = true }
 claims = { workspace = true }
 either = { workspace = true }
+libra2-aggregator = { workspace = true }
+libra2-gas-algebra = { workspace = true }
+libra2-gas-schedule = { workspace = true }
+libra2-types = { workspace = true }
 move-binary-format = { workspace = true }
 move-core-types = { workspace = true }
 move-vm-runtime = { workspace = true }

@@ -9,6 +9,7 @@ use crate::{
     counters::UNABLE_TO_FETCH_TRANSACTION,
     runtime::{DEFAULT_NUM_RETRIES, RETRY_TIME_MILLIS},
 };
+use itertools::Itertools;
 use libra2_api::context::Context;
 use libra2_api_types::{AsConverter, Transaction as APITransaction, TransactionOnChainData};
 use libra2_indexer_grpc_utils::{
@@ -26,7 +27,6 @@ use libra2_protos::{
     },
     util::timestamp::Timestamp,
 };
-use itertools::Itertools;
 use serde::Serialize;
 use std::{sync::Arc, time::Duration};
 use tokio::sync::mpsc;

@@ -6,8 +6,8 @@
 
 use super::FunderTrait;
 use crate::endpoints::Libra2TapError;
-use libra2_sdk::types::{account_address::AccountAddress, transaction::SignedTransaction};
 use async_trait::async_trait;
+use libra2_sdk::types::{account_address::AccountAddress, transaction::SignedTransaction};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]

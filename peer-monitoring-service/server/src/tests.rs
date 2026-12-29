@@ -11,6 +11,7 @@ use crate::{
     PeerMonitoringServiceNetworkEvents, PeerMonitoringServiceServer, MAX_DISTANCE_FROM_VALIDATORS,
     PEER_MONITORING_SERVER_VERSION,
 };
+use futures::channel::oneshot;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{BaseConfig, NodeConfig, PeerMonitoringServiceConfig, PeerRole, RoleType},
@@ -63,7 +64,6 @@ use libra2_types::{
     },
     PeerId,
 };
-use futures::channel::oneshot;
 use maplit::btreemap;
 use mockall::mock;
 use rand::{rngs::OsRng, Rng};

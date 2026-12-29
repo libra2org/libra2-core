@@ -13,6 +13,7 @@ use crate::{
     validator_verifier::{ValidatorConsensusInfo, ValidatorVerifier},
 };
 use anyhow::{anyhow, bail, ensure, Context};
+use fixed::types::U64F64;
 #[cfg(any(test, feature = "testing"))]
 use libra2_crypto::Uniform;
 use libra2_crypto::{bls12381, bls12381::PrivateKey};
@@ -23,7 +24,6 @@ use libra2_dkg::{
         Player,
     },
 };
-use fixed::types::U64F64;
 use move_core_types::account_address::AccountAddress;
 use num_traits::Zero;
 use rand::{CryptoRng, RngCore};

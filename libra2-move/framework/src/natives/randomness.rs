@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use better_any::{Tid, TidAble};
 use libra2_gas_schedule::{
     gas_feature_versions::RELEASE_V1_23,
     gas_params::natives::libra2_framework::RANDOMNESS_FETCH_AND_INC_COUNTER,
@@ -11,7 +12,6 @@ use libra2_gas_schedule::{
 use libra2_native_interface::{
     RawSafeNative, SafeNativeBuilder, SafeNativeContext, SafeNativeError, SafeNativeResult,
 };
-use better_any::{Tid, TidAble};
 use move_vm_runtime::native_functions::NativeFunction;
 use move_vm_types::{loaded_data::runtime_types::Type, values::Value};
 use smallvec::{smallvec, SmallVec};

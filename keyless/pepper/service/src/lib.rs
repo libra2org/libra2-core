@@ -12,6 +12,9 @@ use crate::{
     vuf_keys::VUF_SK,
     ProcessingFailure::{BadRequest, InternalError},
 };
+use firestore::{async_trait, paths, struct_path::path};
+use jsonwebtoken::{Algorithm::RS256, DecodingKey, Validation};
+use jwk::get_federated_jwk;
 use libra2_crypto::{
     asymmetric_encryption::{
         elgamal_curve25519_aes256_gcm::ElGamalCurve25519Aes256Gcm, AsymmetricEncryption,
@@ -41,9 +44,6 @@ use libra2_types::{
         AnyPublicKey, AnySignature, AuthenticationKey, EphemeralPublicKey,
     },
 };
-use firestore::{async_trait, paths, struct_path::path};
-use jsonwebtoken::{Algorithm::RS256, DecodingKey, Validation};
-use jwk::get_federated_jwk;
 use rand::thread_rng;
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};

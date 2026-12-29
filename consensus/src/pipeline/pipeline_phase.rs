@@ -9,9 +9,9 @@ use crate::{
     counters::BUFFER_MANAGER_PHASE_PROCESS_SECONDS,
     pipeline::buffer_manager::{Receiver, Sender},
 };
-use libra2_logger::debug;
 use async_trait::async_trait;
 use futures::{SinkExt, StreamExt};
+use libra2_logger::debug;
 use std::sync::{
     atomic::{AtomicBool, AtomicU64, Ordering},
     Arc,

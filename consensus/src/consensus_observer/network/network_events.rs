@@ -7,6 +7,13 @@
 use crate::consensus_observer::network::observer_message::{
     ConsensusObserverMessage, ConsensusObserverResponse,
 };
+use bytes::Bytes;
+use futures::{
+    future,
+    stream::{select_all, BoxStream, StreamExt},
+    Stream,
+};
+use futures_channel::oneshot;
 use libra2_config::network_id::{NetworkId, PeerNetworkId};
 use libra2_network::{
     application::interface::NetworkServiceEvents,
@@ -15,13 +22,6 @@ use libra2_network::{
         wire::handshake::v1::ProtocolId,
     },
 };
-use bytes::Bytes;
-use futures::{
-    future,
-    stream::{select_all, BoxStream, StreamExt},
-    Stream,
-};
-use futures_channel::oneshot;
 use std::{
     pin::Pin,
     task::{Context, Poll},

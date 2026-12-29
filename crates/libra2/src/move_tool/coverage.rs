@@ -8,10 +8,10 @@ use crate::{
     common::types::{CliCommand, CliError, CliResult, CliTypedResult, MovePackageOptions},
     move_tool::fix_bytecode_version,
 };
-use libra2_framework::extended_checks;
 use async_trait::async_trait;
 use clap::{Parser, Subcommand};
 use legacy_move_compiler::compiled_unit::{CompiledUnit, NamedCompiledModule};
+use libra2_framework::extended_checks;
 use move_coverage::{
     coverage_map::CoverageMap,
     format_csv_summary, format_human_summary,

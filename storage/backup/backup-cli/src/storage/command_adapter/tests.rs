@@ -13,8 +13,8 @@ use crate::storage::{
         test_write_and_read_impl,
     },
 };
-use libra2_temppath::TempPath;
 use futures::Future;
+use libra2_temppath::TempPath;
 use proptest::prelude::*;
 use std::str::FromStr;
 use tokio::runtime::Runtime;

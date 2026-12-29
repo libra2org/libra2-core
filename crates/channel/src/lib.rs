@@ -17,13 +17,13 @@
 //! with backpressure (senders will block if the queue is full instead of evicting
 //! another item in the queue) that only implements FIFO (vs. LIFO or KLAST).
 
-use libra2_metrics_core::IntGauge;
 use futures::{
     channel::mpsc,
     sink::Sink,
     stream::{FusedStream, Stream},
     task::{Context, Poll},
 };
+use libra2_metrics_core::IntGauge;
 use std::pin::Pin;
 
 #[cfg(test)]

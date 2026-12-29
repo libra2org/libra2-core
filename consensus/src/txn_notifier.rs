@@ -6,11 +6,11 @@
 
 use crate::{error::MempoolError, monitor};
 use anyhow::{format_err, Result};
+use futures::channel::{mpsc, oneshot};
+use itertools::Itertools;
 use libra2_consensus_types::common::RejectedTransactionSummary;
 use libra2_mempool::QuorumStoreRequest;
 use libra2_types::transaction::{SignedTransaction, TransactionStatus};
-use futures::channel::{mpsc, oneshot};
-use itertools::Itertools;
 use std::time::Duration;
 use tokio::time::timeout;
 

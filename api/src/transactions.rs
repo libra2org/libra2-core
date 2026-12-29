@@ -26,8 +26,8 @@ use crate::{
 use anyhow::Context as AnyhowContext;
 use libra2_api_types::{
     transaction::TransactionSummary, verify_function_identifier, verify_module_identifier, Address,
-    Libra2Error, Libra2ErrorCode, AsConverter, EncodeSubmissionRequest, GasEstimation,
-    GasEstimationBcs, HashValue, HexEncodedBytes, LedgerInfo, MoveType, PendingTransaction,
+    AsConverter, EncodeSubmissionRequest, GasEstimation, GasEstimationBcs, HashValue,
+    HexEncodedBytes, LedgerInfo, Libra2Error, Libra2ErrorCode, MoveType, PendingTransaction,
     SubmitTransactionRequest, Transaction, TransactionData, TransactionOnChainData,
     TransactionsBatchSingleSubmissionFailure, TransactionsBatchSubmissionResult, UserTransaction,
     VerifyInput, VerifyInputWithRecursion, U64,
@@ -43,7 +43,7 @@ use libra2_types::{
         TransactionPayload, TransactionPayloadInner,
     },
     vm_status::StatusCode,
-    Libra2CoinType, CoinType,
+    CoinType, Libra2CoinType,
 };
 use libra2_vm::{Libra2SimulationVM, Libra2VM};
 use move_core_types::{ident_str, language_storage::ModuleId, vm_status::VMStatus};
@@ -1370,7 +1370,10 @@ impl TransactionsApi {
             .await
             .context("Mempool failed to initially evaluate submitted transaction")
             .map_err(|err| {
-                libra2_api_types::Libra2Error::new_with_error_code(err, Libra2ErrorCode::InternalError)
+                libra2_api_types::Libra2Error::new_with_error_code(
+                    err,
+                    Libra2ErrorCode::InternalError,
+                )
             })?;
         match mempool_status.code {
             MempoolStatusCode::Accepted => Ok(()),

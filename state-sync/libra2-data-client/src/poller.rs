@@ -15,6 +15,8 @@ use crate::{
     metrics::{set_gauge, DataType, PRIORITIZED_PEER, REGULAR_PEER},
     utils,
 };
+use dashmap::DashSet;
+use futures::StreamExt;
 use libra2_config::{
     config::{Libra2DataClientConfig, Libra2DataPollerConfig},
     network_id::PeerNetworkId,
@@ -27,8 +29,6 @@ use libra2_storage_service_types::{
     responses::StorageServerSummary,
 };
 use libra2_time_service::{TimeService, TimeServiceTrait};
-use dashmap::DashSet;
-use futures::StreamExt;
 use maplit::hashset;
 use rand::Rng;
 use std::{cmp, collections::HashSet, sync::Arc, time::Duration};
@@ -284,7 +284,9 @@ pub async fn start_poller(poller: DataSummaryPoller) {
 
     // Start the poller
     let mut polling_round: u64 = 0;
-    info!((LogSchema::new(LogEntry::DataSummaryPoller).message("Starting the Libra2 data poller!")));
+    info!(
+        (LogSchema::new(LogEntry::DataSummaryPoller).message("Starting the Libra2 data poller!"))
+    );
     loop {
         // Wait for the next round before polling
         poll_loop_ticker.next().await;

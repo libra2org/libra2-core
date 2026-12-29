@@ -466,7 +466,10 @@ pub struct Builder {
     init_config: Option<InitConfigFn>,
     init_genesis_stake: Option<InitGenesisStakeFn>,
     init_genesis_config: Option<InitGenesisConfigFn>,
-    profile: Option<(genesis_v2::Charter, libra2_types::account_address::AccountAddress)>,
+    profile: Option<(
+        genesis_v2::Charter,
+        libra2_types::account_address::AccountAddress,
+    )>,
 }
 
 impl Builder {
@@ -487,7 +490,10 @@ impl Builder {
         })
     }
 
-    pub fn with_loopback(mut self) -> Self { self.loopback=true; self }
+    pub fn with_loopback(mut self) -> Self {
+        self.loopback = true;
+        self
+    }
 
     pub fn with_randomize_first_validator_ports(mut self, value: bool) -> Self {
         self.randomize_first_validator_ports = value;
@@ -521,7 +527,11 @@ impl Builder {
     }
 
     /// Explicit local opt-in. Bind the charter to the generated BLS roster before genesis.
-    pub fn with_agent_market(mut self, charter: genesis_v2::Charter, relay: libra2_types::account_address::AccountAddress) -> Self {
+    pub fn with_agent_market(
+        mut self,
+        charter: genesis_v2::Charter,
+        relay: libra2_types::account_address::AccountAddress,
+    ) -> Self {
         self.profile = Some((charter, relay));
         self
     }
@@ -562,9 +572,11 @@ impl Builder {
         // all peer listeners together, outside both ephemeral and service
         // ranges, until their addresses have been committed and serialized.
         let mut reserved = Vec::new();
-        if self.profile.as_ref().is_some_and(|(c, _)| {
-            c.policy == genesis_v2::lab::evolution::policy()
-        }) {
+        if self
+            .profile
+            .as_ref()
+            .is_some_and(|(c, _)| c.policy == genesis_v2::lab::evolution::policy())
+        {
             use std::net::{Ipv4Addr, TcpListener};
 
             for validator in &mut validators {
@@ -677,16 +689,29 @@ impl Builder {
         }
 
         if self.loopback || self.profile.is_some() {
-            config.api.address.set_ip(std::net::Ipv4Addr::LOCALHOST.into());
-            config.storage.backup_service_address.set_ip(std::net::Ipv4Addr::LOCALHOST.into());
+            config
+                .api
+                .address
+                .set_ip(std::net::Ipv4Addr::LOCALHOST.into());
+            config
+                .storage
+                .backup_service_address
+                .set_ip(std::net::Ipv4Addr::LOCALHOST.into());
             config.inspection_service.address = "127.0.0.1".to_owned();
             config.admin_service.enabled = Some(false);
             config.execution.concurrency_level = 2;
             config.execution.num_proof_reading_threads = 2;
             config.indexer_grpc.enabled = false;
-            for network in config.full_node_networks.iter_mut().chain(config.validator_network.iter_mut()) {
-                network.listen_address = network.listen_address.to_string()
-                    .replace("/ip4/0.0.0.0/", "/ip4/127.0.0.1/").parse()?;
+            for network in config
+                .full_node_networks
+                .iter_mut()
+                .chain(config.validator_network.iter_mut())
+            {
+                network.listen_address = network
+                    .listen_address
+                    .to_string()
+                    .replace("/ip4/0.0.0.0/", "/ip4/127.0.0.1/")
+                    .parse()?;
             }
         }
 
@@ -747,9 +772,17 @@ impl Builder {
             &genesis_config,
         )?;
         if let Some((mut charter, relay)) = self.profile.clone() {
-            ensure!(genesis_info.validators.len() == 7, "seven validators required");
-            charter.seats = std::array::from_fn(|i| genesis_v2::digest(&genesis_info.validators[i].consensus_pubkey));
-            std::fs::write(self.config_dir.join("charter.bcs"), bcs::to_bytes(&charter)?)?;
+            ensure!(
+                genesis_info.validators.len() == 7,
+                "seven validators required"
+            );
+            charter.seats = std::array::from_fn(|i| {
+                genesis_v2::digest(&genesis_info.validators[i].consensus_pubkey)
+            });
+            std::fs::write(
+                self.config_dir.join("charter.bcs"),
+                bcs::to_bytes(&charter)?,
+            )?;
             genesis_info.profile = Some((charter, relay));
         }
         let waypoint = genesis_info.generate_waypoint()?;

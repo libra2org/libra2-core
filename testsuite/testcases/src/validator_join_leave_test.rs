@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{LoadDestination, NetworkLoadTest};
+use async_trait::async_trait;
 use libra2::{account::create::DEFAULT_FUNDED_COINS, test::CliTestFramework};
 use libra2_forge::{
     reconfig, NetworkContext, NetworkContextSynchronizer, NetworkTest, NodeExt, Result, Swarm,
@@ -12,8 +13,9 @@ use libra2_forge::{
 };
 use libra2_keygen::KeyGen;
 use libra2_sdk::crypto::{ed25519::Ed25519PrivateKey, PrivateKey};
-use libra2_types::{account_address::AccountAddress, transaction::authenticator::AuthenticationKey};
-use async_trait::async_trait;
+use libra2_types::{
+    account_address::AccountAddress, transaction::authenticator::AuthenticationKey,
+};
 use log::info;
 use std::{sync::Arc, time::Duration};
 

@@ -7,8 +7,8 @@
 #[macro_use]
 extern crate criterion;
 
-use libra2_crypto::test_utils::random_bytes;
 use criterion::{measurement::Measurement, BenchmarkGroup, Criterion, Throughput};
+use libra2_crypto::test_utils::random_bytes;
 use rand::{prelude::ThreadRng, thread_rng};
 
 fn benchmark_groups(c: &mut Criterion) {

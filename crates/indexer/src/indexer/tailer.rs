@@ -18,8 +18,6 @@ use crate::{
     schema::{ledger_infos, processor_status},
 };
 use anyhow::{ensure, Context, Result};
-use libra2_api::context::Context as ApiContext;
-use libra2_logger::{debug, info};
 use chrono::ParseError;
 use diesel::{
     pg::upsert::excluded,
@@ -28,6 +26,8 @@ use diesel::{
     ExpressionMethods, RunQueryDsl,
 };
 use diesel_migrations::{EmbeddedMigrations, MigrationHarness};
+use libra2_api::context::Context as ApiContext;
+use libra2_logger::{debug, info};
 use std::{fmt::Debug, sync::Arc};
 use tokio::{sync::Mutex, task::JoinHandle};
 
@@ -313,10 +313,10 @@ mod test {
         models::transactions::TransactionQuery,
         processors::default_processor::DefaultTransactionProcessor,
     };
+    use diesel::RunQueryDsl;
     use libra2_api_test_context::new_test_context;
     use libra2_api_types::{LedgerInfo as APILedgerInfo, Transaction, U64};
     use libra2_config::config::NodeConfig;
-    use diesel::RunQueryDsl;
     use serde_json::json;
 
     struct FakeFetcher {

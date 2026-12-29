@@ -19,6 +19,7 @@ use crate::{
         },
     },
 };
+use fail::fail_point;
 use libra2_config::{
     config::{MempoolConfig, NodeType},
     network_id::PeerNetworkId,
@@ -33,7 +34,6 @@ use libra2_network::{
 use libra2_time_service::TimeService;
 use libra2_types::transaction::SignedTransaction;
 use libra2_vm_validator::vm_validator::TransactionValidation;
-use fail::fail_point;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{BTreeMap, BTreeSet, HashMap},

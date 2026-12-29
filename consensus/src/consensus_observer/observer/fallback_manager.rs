@@ -170,13 +170,13 @@ impl ObserverFallbackManager {
 #[cfg(test)]
 mod test {
     use super::*;
+    use claims::assert_matches;
     use libra2_crypto::HashValue;
     use libra2_storage_interface::Result;
     use libra2_types::{
         aggregate_signature::AggregateSignature, block_info::BlockInfo, ledger_info::LedgerInfo,
         transaction::Version,
     };
-    use claims::assert_matches;
     use mockall::mock;
 
     // This is a simple mock of the DbReader (it generates a MockDatabaseReader)

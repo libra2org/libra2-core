@@ -16,6 +16,7 @@ use crate::{
     transaction_metadata::TransactionMetadata,
     verifier, Libra2VM,
 };
+use derive_more::{Deref, DerefMut};
 use libra2_gas_meter::Libra2GasMeter;
 use libra2_gas_schedule::gas_feature_versions::RELEASE_V1_30;
 use libra2_types::{on_chain_config::Features, transaction::ModuleBundle};
@@ -23,7 +24,6 @@ use libra2_vm_types::{
     change_set::VMChangeSet, module_and_script_storage::module_storage::Libra2ModuleStorage,
     module_write_set::ModuleWriteSet, storage::change_set_configs::ChangeSetConfigs,
 };
-use derive_more::{Deref, DerefMut};
 use move_binary_format::{compatibility::Compatibility, errors::Location, CompiledModule};
 use move_core_types::{
     account_address::AccountAddress, ident_str, value::MoveValue, vm_status::VMStatus,

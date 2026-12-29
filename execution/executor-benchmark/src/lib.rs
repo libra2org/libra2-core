@@ -23,6 +23,8 @@ use crate::{
     db_access::DbAccessUtil, pipeline::Pipeline, transaction_committer::TransactionCommitter,
     transaction_executor::TransactionExecutor, transaction_generator::TransactionGenerator,
 };
+use db_generator::create_db_with_accounts;
+use db_reliable_submitter::DbReliableTransactionSubmitter;
 use libra2_config::config::{NodeConfig, PrunerConfig, NO_OP_STORAGE_PRUNER_CONFIG};
 use libra2_db::Libra2DB;
 use libra2_executor::block_executor::BlockExecutor;
@@ -40,8 +42,6 @@ use libra2_transaction_generator_lib::{
 };
 use libra2_types::on_chain_config::{FeatureFlag, Features};
 use libra2_vm::{libra2_vm::Libra2VMBlockExecutor, Libra2VM, VMBlockExecutor};
-use db_generator::create_db_with_accounts;
-use db_reliable_submitter::DbReliableTransactionSubmitter;
 use measurements::{EventMeasurements, OverallMeasurement, OverallMeasuring};
 use pipeline::PipelineConfig;
 use std::{
@@ -106,7 +106,8 @@ pub enum BenchmarkWorkload {
 
 enum InitializedBenchmarkWorkload {
     TransactionMix {
-        transaction_generators: Vec<Box<dyn libra2_transaction_generator_lib::TransactionGenerator>>,
+        transaction_generators:
+            Vec<Box<dyn libra2_transaction_generator_lib::TransactionGenerator>>,
         phase: Arc<AtomicUsize>,
         workload_name: String,
     },
@@ -648,6 +649,7 @@ mod tests {
         transaction_generator::TransactionGenerator,
         BenchmarkWorkload,
     };
+    use itertools::Itertools;
     use libra2_config::config::NO_OP_STORAGE_PRUNER_CONFIG;
     use libra2_crypto::HashValue;
     use libra2_executor::block_executor::BlockExecutor;
@@ -667,7 +669,6 @@ mod tests {
         },
     };
     use libra2_vm::{libra2_vm::Libra2VMBlockExecutor, Libra2VM, VMBlockExecutor};
-    use itertools::Itertools;
     use move_core_types::language_storage::StructTag;
     use rand::thread_rng;
     use std::{

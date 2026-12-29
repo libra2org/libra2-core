@@ -7,8 +7,8 @@
 
 #![forbid(unsafe_code)]
 
-use libra2_logger::prelude::*;
 use backtrace::Backtrace;
+use libra2_logger::prelude::*;
 use move_core_types::state::{self, VMState};
 use serde::Serialize;
 use std::{

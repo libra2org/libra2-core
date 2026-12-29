@@ -69,8 +69,8 @@ pub fn chain_id() -> Option<ChainId> {
 
 #[cfg(test)]
 mod tests {
-    use libra2_types::{chain_id::ChainId, PeerId};
     use claims::{assert_err, assert_ok};
+    use libra2_types::{chain_id::ChainId, PeerId};
 
     #[test]
     fn test_libra2_node_identity() {

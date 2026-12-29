@@ -238,6 +238,7 @@ impl ConsensusObserverSubscription {
 #[cfg(test)]
 mod test {
     use super::*;
+    use claims::assert_matches;
     use libra2_config::config::PeerRole;
     use libra2_netcore::transport::ConnectionOrigin;
     use libra2_network::{
@@ -248,7 +249,6 @@ mod test {
     use libra2_peer_monitoring_service_types::PeerMonitoringMetadata;
     use libra2_storage_interface::Result;
     use libra2_types::{network_address::NetworkAddress, transaction::Version};
-    use claims::assert_matches;
     use mockall::mock;
 
     // This is a simple mock of the DbReader (it generates a MockDatabaseReader)

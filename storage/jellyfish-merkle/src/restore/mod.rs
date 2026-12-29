@@ -15,6 +15,7 @@ use crate::{
     },
     NibbleExt, TreeReader, TreeWriter, ROOT_NIBBLE_HEIGHT,
 };
+use itertools::Itertools;
 use libra2_crypto::{
     hash::{CryptoHash, SPARSE_MERKLE_PLACEHOLDER_HASH},
     HashValue,
@@ -29,7 +30,6 @@ use libra2_types::{
     proof::{SparseMerkleInternalNode, SparseMerkleLeafNode, SparseMerkleRangeProof},
     transaction::Version,
 };
-use itertools::Itertools;
 use once_cell::sync::Lazy;
 use std::{
     cmp::Eq,

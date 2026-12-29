@@ -15,8 +15,8 @@ use crate::{
     schema::account_transactions,
     util::standardize_address,
 };
-use libra2_api_types::{DeleteResource, Event, Transaction, WriteResource, WriteSetChange};
 use field_count::FieldCount;
+use libra2_api_types::{DeleteResource, Event, Transaction, WriteResource, WriteSetChange};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

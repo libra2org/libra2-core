@@ -13,6 +13,7 @@ use crate::{
     },
     test_utils::{create_vec_signed_transactions, mock_quorum_store_sender::MockQuorumStoreSender},
 };
+use futures::future::Shared;
 use libra2_consensus_types::proof_of_store::{BatchInfo, SignedBatchInfo, SignedBatchInfoMsg};
 use libra2_crypto::HashValue;
 use libra2_executor_types::ExecutorResult;
@@ -20,7 +21,6 @@ use libra2_types::{
     quorum_store::BatchId, transaction::SignedTransaction,
     validator_verifier::random_validator_verifier, PeerId,
 };
-use futures::future::Shared;
 use mini_moka::sync::Cache;
 use std::{future::Future, pin::Pin, sync::Arc};
 use tokio::sync::mpsc::channel;

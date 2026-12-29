@@ -30,10 +30,10 @@ mod common;
 mod services;
 
 use anyhow::{anyhow, Context, Result};
-use libra2_localnet::docker::get_docker;
 use clap::Parser;
 use common::make_shared;
 use futures::TryFutureExt;
+use libra2_localnet::docker::get_docker;
 use services::{
     docker_common::create_docker_network_permanent, indexer_api::start_indexer_api,
     processors::start_all_processors,

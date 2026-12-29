@@ -12,8 +12,18 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+failpoints = ["fail/failpoints"]
+fuzzing = ["proptest", "libra2-types/fuzzing", "libra2-crypto/fuzzing"]
+
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+derivative = { workspace = true }
+fail = { workspace = true }
+futures = { workspace = true }
+itertools = { workspace = true }
 libra2-bitvec = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-crypto-derive = { workspace = true }
@@ -22,11 +32,6 @@ libra2-infallible = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-short-hex-str = { workspace = true }
 libra2-types = { workspace = true }
-bcs = { workspace = true }
-derivative = { workspace = true }
-fail = { workspace = true }
-futures = { workspace = true }
-itertools = { workspace = true }
 mini-moka = { workspace = true }
 mirai-annotations = { workspace = true }
 once_cell = { workspace = true }
@@ -40,8 +45,3 @@ tokio = { workspace = true }
 libra2-types = { workspace = true, features = ["fuzzing"] }
 proptest = { workspace = true }
 serde_json = { workspace = true }
-
-[features]
-default = []
-failpoints = ["fail/failpoints"]
-fuzzing = ["proptest", "libra2-types/fuzzing", "libra2-crypto/fuzzing"]

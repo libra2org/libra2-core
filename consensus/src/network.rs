@@ -23,6 +23,14 @@ use crate::{
     },
 };
 use anyhow::{anyhow, bail, ensure};
+use async_trait::async_trait;
+use bytes::Bytes;
+use fail::fail_point;
+use futures::{
+    channel::oneshot,
+    stream::{select, select_all},
+    SinkExt, Stream, StreamExt,
+};
 use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
 use libra2_config::network_id::NetworkId;
 use libra2_consensus_types::{
@@ -47,14 +55,6 @@ use libra2_reliable_broadcast::{RBMessage, RBNetworkSender};
 use libra2_types::{
     account_address::AccountAddress, epoch_change::EpochChangeProof,
     ledger_info::LedgerInfoWithSignatures, validator_verifier::ValidatorVerifier,
-};
-use async_trait::async_trait;
-use bytes::Bytes;
-use fail::fail_point;
-use futures::{
-    channel::oneshot,
-    stream::{select, select_all},
-    SinkExt, Stream, StreamExt,
 };
 use serde::{de::DeserializeOwned, Serialize};
 use std::{

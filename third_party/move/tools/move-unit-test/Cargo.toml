@@ -9,6 +9,16 @@ license = "Apache-2.0"
 publish = false
 edition = "2021"
 
+[[bin]]
+name = "move-unit-test"
+path = "src/main.rs"
+
+[features]
+table-extension = [
+    "move-vm-test-utils/table-extension"
+]
+debugging = ["move-vm-runtime/debugging"]
+
 [dependencies]
 anyhow = { workspace = true }
 better_any = { workspace = true }
@@ -44,16 +54,6 @@ move-model = { path = "../../move-model" }
 move-package = { path = "../move-package" }
 tempfile = { workspace = true }
 
-[[bin]]
-name = "move-unit-test"
-path = "src/main.rs"
-
 [[test]]
 name = "move_unit_test_testsuite"
 harness = false
-
-[features]
-table-extension = [
-    "move-vm-test-utils/table-extension"
-]
-debugging = ["move-vm-runtime/debugging"]

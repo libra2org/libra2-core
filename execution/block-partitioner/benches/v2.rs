@@ -7,11 +7,11 @@
 #[macro_use]
 extern crate criterion;
 
+use criterion::Criterion;
 use libra2_block_partitioner::{
     pre_partition::connected_component::ConnectedComponentPartitioner,
     test_utils::P2PBlockGenerator, v2::PartitionerV2, BlockPartitioner,
 };
-use criterion::Criterion;
 use rand::thread_rng;
 
 fn bench_group(c: &mut Criterion) {

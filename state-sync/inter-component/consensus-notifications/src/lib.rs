@@ -7,14 +7,14 @@
 
 #![forbid(unsafe_code)]
 
-use libra2_types::{
-    contract_event::ContractEvent, ledger_info::LedgerInfoWithSignatures, transaction::Transaction,
-};
 use async_trait::async_trait;
 use futures::{
     channel::{mpsc, oneshot},
     stream::FusedStream,
     SinkExt, Stream,
+};
+use libra2_types::{
+    contract_event::ContractEvent, ledger_info::LedgerInfoWithSignatures, transaction::Transaction,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -408,6 +408,8 @@ impl ConsensusSyncTargetNotification {
 #[cfg(test)]
 mod tests {
     use crate::{ConsensusNotification, ConsensusNotificationSender, Error};
+    use claims::{assert_err, assert_matches, assert_ok};
+    use futures::{executor::block_on, FutureExt, StreamExt};
     use libra2_crypto::{ed25519::Ed25519PrivateKey, HashValue, PrivateKey, SigningKey, Uniform};
     use libra2_types::{
         account_address::AccountAddress,
@@ -419,8 +421,6 @@ mod tests {
         ledger_info::{LedgerInfo, LedgerInfoWithSignatures},
         transaction::{RawTransaction, Script, SignedTransaction, Transaction, TransactionPayload},
     };
-    use claims::{assert_err, assert_matches, assert_ok};
-    use futures::{executor::block_on, FutureExt, StreamExt};
     use move_core_types::language_storage::TypeTag;
     use std::time::Duration;
     use tokio::runtime::Runtime;

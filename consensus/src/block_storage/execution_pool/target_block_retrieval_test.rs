@@ -9,6 +9,7 @@ use crate::block_storage::{
     execution_pool::common_test::create_block_tree_with_forks_unordered_parents, BlockReader,
     BlockStore,
 };
+use claims::assert_ok;
 use libra2_consensus_types::{
     block_retrieval::{
         BlockRetrievalRequest, BlockRetrievalRequestV1, BlockRetrievalRequestV2,
@@ -17,7 +18,6 @@ use libra2_consensus_types::{
     quorum_cert::QuorumCert,
     wrapped_ledger_info::WrappedLedgerInfo,
 };
-use claims::assert_ok;
 use std::sync::Arc;
 
 #[tokio::test]

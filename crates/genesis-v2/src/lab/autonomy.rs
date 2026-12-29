@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Closed three-principal software profile. All effects validated during VM execution.
 use crate::{digest, verify, Charter, Key, Profile, Status};
 use anyhow::{ensure, Context, Result};
@@ -23,6 +26,7 @@ impl Anchor {
     pub fn id(&self) -> Key {
         digest(&("LIBRA2::GENESIS::0.2.1::DEPLOY", self))
     }
+
     pub fn check(&self, c: &Charter) -> Result<()> {
         ensure!(
             self.chain == 4
@@ -56,6 +60,7 @@ impl Terms {
         self.size == self.artifact.len() as u64
             && Key::from(Sha256::digest(&self.artifact)) == self.expected
     }
+
     pub fn id(&self, network: Key) -> Key {
         digest(&("LIBRA2::CAP::021", network, self))
     }
@@ -96,6 +101,7 @@ impl Intent {
     pub fn input(&self) -> Vec<u8> {
         bcs::to_bytes(&("LIBRA2::GENESIS::0.2.1::INTENT", self)).unwrap()
     }
+
     pub fn message(&self) -> Key {
         Sha256::digest(&self.input()).into()
     }
@@ -158,14 +164,17 @@ impl Market {
             sequence: [0; 3],
         })
     }
+
     pub fn network(&self) -> Result<Key> {
         Ok(self.anchor.as_ref().context("unactivated")?.id())
     }
+
     pub fn active(&self) -> Option<&Ticket> {
         self.orders
             .last()
             .filter(|x| matches!(x.phase, Phase::Reserved | Phase::Claimed))
     }
+
     pub fn profile(&self) -> Result<Profile> {
         let mut raw = PREFIX.to_vec();
         raw.extend(bcs::to_bytes(self)?);
@@ -178,11 +187,13 @@ impl Market {
             escrow: if self.active().is_some() { PRICE } else { 0 },
         })
     }
+
     pub fn decode(p: &Profile) -> Result<Self> {
         let m: Self = bcs::from_bytes(p.raw.strip_prefix(PREFIX).context("legacy")?)?;
         ensure!(m.profile()? == *p, "accounting");
         Ok(m)
     }
+
     pub fn args(&self, r: &Signed) -> Result<Vec<Vec<u8>>> {
         let p = self.profile()?;
         Ok(vec![
@@ -194,6 +205,7 @@ impl Market {
             bcs::to_bytes(&p.escrow)?,
         ])
     }
+
     pub fn intent(&self, actor: u8, action: Action) -> Result<Intent> {
         let a = self.charter.founders.get(actor as usize).context("actor")?;
         let (deployment, role, until) = match &action {
@@ -217,6 +229,7 @@ impl Market {
             until,
         })
     }
+
     pub fn authenticate(&self, r: &Signed) -> Result<()> {
         let i = &r.intent;
         let expected = self.intent(i.actor, i.action.clone())?;
@@ -241,6 +254,7 @@ impl Market {
         }
         Ok(())
     }
+
     pub fn next(&self, r: &Signed, now: u64) -> Result<Self> {
         self.authenticate(r)?;
         let i = &r.intent;

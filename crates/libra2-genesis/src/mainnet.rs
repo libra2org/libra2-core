@@ -167,6 +167,8 @@ impl MainnetGenesisInfo {
             None,
         )?;
         let db_rw = DbReaderWriter::new(libra2db);
-        libra2_executor::db_bootstrapper::generate_waypoint::<Libra2VMBlockExecutor>(&db_rw, genesis)
+        libra2_executor::db_bootstrapper::generate_waypoint::<Libra2VMBlockExecutor>(
+            &db_rw, genesis,
+        )
     }
 }

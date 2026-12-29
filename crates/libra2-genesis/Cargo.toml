@@ -12,17 +12,17 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+testing = []
+fuzzing = ["libra2-config/fuzzing"]
+
 [dependencies]
+anyhow = { workspace = true }
+bcs = { workspace = true }
 ed25519-dalek.workspace = true
-sha2.workspace = true
 fs2.workspace = true
 genesis-v2 = { path = "../genesis-v2" }
-libra2-rest-client.workspace = true
-move-core-types.workspace = true
-tokio.workspace = true
 hex.workspace = true
-serde_json.workspace = true
-anyhow = { workspace = true }
 libra2-cached-packages = { workspace = true }
 libra2-config = { workspace = true }
 libra2-crypto = { workspace = true }
@@ -31,19 +31,19 @@ libra2-executor = { workspace = true }
 libra2-framework = { workspace = true }
 libra2-keygen = { workspace = true }
 libra2-logger = { workspace = true }
+libra2-rest-client.workspace = true
 libra2-storage-interface = { workspace = true }
 libra2-temppath = { workspace = true }
 libra2-types = { workspace = true }
 libra2-vm = { workspace = true }
 libra2-vm-genesis = { workspace = true }
-bcs = { workspace = true }
+move-core-types.workspace = true
 rand = { workspace = true }
 serde = { workspace = true }
+serde_json.workspace = true
 serde_yaml = { workspace = true }
+sha2.workspace = true
+tokio.workspace = true
 
 [dev-dependencies]
 libra2-config = { workspace = true }
-
-[features]
-testing = []
-fuzzing = ["libra2-config/fuzzing"]

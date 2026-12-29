@@ -6,6 +6,7 @@
 
 use crate::metrics::OTHER_TIMERS;
 use anyhow::Result;
+use itertools::{izip, Itertools};
 use libra2_crypto::{hash::CryptoHash, HashValue};
 use libra2_executor_types::{
     execution_output::ExecutionOutput, state_checkpoint_output::StateCheckpointOutput,
@@ -17,7 +18,6 @@ use libra2_types::{
     proof::accumulator::{InMemoryEventAccumulator, InMemoryTransactionAccumulator},
     transaction::{PersistedAuxiliaryInfo, TransactionInfo, TransactionOutput},
 };
-use itertools::{izip, Itertools};
 use rayon::prelude::*;
 use std::sync::Arc;
 

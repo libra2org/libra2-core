@@ -12,7 +12,13 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+fuzzing = ["libra2-db/fuzzing"]
+
 [dependencies]
+bcs = { workspace = true }
+bytes = { workspace = true }
+hyper = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-db = { workspace = true }
 libra2-logger = { workspace = true }
@@ -20,9 +26,6 @@ libra2-metrics-core = { workspace = true }
 libra2-runtimes = { workspace = true }
 libra2-storage-interface = { workspace = true }
 libra2-types = { workspace = true }
-bcs = { workspace = true }
-bytes = { workspace = true }
-hyper = { workspace = true }
 once_cell = { workspace = true }
 serde = { workspace = true }
 tokio = { workspace = true }
@@ -34,6 +37,3 @@ libra2-config = { workspace = true }
 libra2-db = { workspace = true, features = ["fuzzing"] }
 libra2-temppath = { workspace = true }
 reqwest = { workspace = true }
-
-[features]
-fuzzing = ["libra2-db/fuzzing"]

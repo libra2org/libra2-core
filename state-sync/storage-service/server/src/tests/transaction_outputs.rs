@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::tests::{mock, mock::MockClient, utils};
+use claims::assert_matches;
 use libra2_config::config::StorageServiceConfig;
 use libra2_storage_service_types::{
     requests::{DataRequest, TransactionOutputsWithProofRequest},
@@ -12,7 +13,6 @@ use libra2_storage_service_types::{
     StorageServiceError,
 };
 use libra2_types::transaction::TransactionOutputListWithProofV2;
-use claims::assert_matches;
 use mockall::{predicate::eq, Sequence};
 
 #[tokio::test]

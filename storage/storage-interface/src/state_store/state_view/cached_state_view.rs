@@ -18,6 +18,8 @@ use crate::{
     DbReader,
 };
 use anyhow::Result;
+use core::fmt;
+use dashmap::{mapref::entry::Entry, DashMap};
 use libra2_metrics_core::{IntCounterHelper, TimerHelper};
 use libra2_types::{
     state_store::{
@@ -27,8 +29,6 @@ use libra2_types::{
     },
     transaction::Version,
 };
-use core::fmt;
-use dashmap::{mapref::entry::Entry, DashMap};
 use once_cell::sync::Lazy;
 use parking_lot::RwLock;
 use rayon::prelude::*;

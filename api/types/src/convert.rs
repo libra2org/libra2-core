@@ -20,6 +20,7 @@ use crate::{
     TransactionPayload, VersionedEvent, WriteSet, WriteSetChange, WriteSetPayload,
 };
 use anyhow::{bail, ensure, format_err, Context as AnyhowContext, Result};
+use bytes::Bytes;
 use libra2_crypto::{hash::CryptoHash, HashValue};
 use libra2_logger::{sample, sample::SampleRate};
 use libra2_resource_viewer::Libra2ValueAnnotator;
@@ -42,7 +43,6 @@ use libra2_types::{
     vm_status::AbortLocation,
     write_set::WriteOp,
 };
-use bytes::Bytes;
 use move_core_types::{
     account_address::AccountAddress,
     ident_str,

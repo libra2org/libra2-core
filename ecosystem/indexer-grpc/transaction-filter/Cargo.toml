@@ -14,9 +14,9 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
-libra2-protos = { workspace = true }
 derivative = { workspace = true }
 derive_builder = { workspace = true }
+libra2-protos = { workspace = true }
 memchr = { workspace = true }
 once_cell = { workspace = true }
 prost = { workspace = true }

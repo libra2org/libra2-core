@@ -52,9 +52,11 @@ impl CaptchaApi {
         let (key, image) = match captcha_manager.create_challenge() {
             Ok((key, image)) => (key, image),
             Err(e) => {
-                return Err(
-                    Libra2TapError::new_with_error_code(e, Libra2TapErrorCode::CheckerError).into(),
-                );
+                return Err(Libra2TapError::new_with_error_code(
+                    e,
+                    Libra2TapErrorCode::CheckerError,
+                )
+                .into());
             },
         };
         Ok(Response::new(Binary(image)).header(CAPTCHA_KEY, key))

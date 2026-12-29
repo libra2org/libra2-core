@@ -86,7 +86,9 @@ pub mod restore;
 #[cfg(any(test, feature = "fuzzing"))]
 pub mod test_helper;
 
-use crate::metrics::{LIBRA2_JELLYFISH_LEAF_COUNT, LIBRA2_JELLYFISH_LEAF_DELETION_COUNT, COUNTER};
+use crate::metrics::{COUNTER, LIBRA2_JELLYFISH_LEAF_COUNT, LIBRA2_JELLYFISH_LEAF_DELETION_COUNT};
+use arr_macro::arr;
+use itertools::{EitherOrBoth, Itertools};
 use libra2_crypto::{hash::CryptoHash, HashValue};
 use libra2_experimental_runtimes::thread_manager::THREAD_MANAGER;
 use libra2_metrics_core::IntCounterHelper;
@@ -97,8 +99,6 @@ use libra2_types::{
     state_store::{state_key::StateKey, state_value::StateValue},
     transaction::Version,
 };
-use arr_macro::arr;
-use itertools::{EitherOrBoth, Itertools};
 use node_type::{Child, Children, InternalNode, LeafNode, Node, NodeKey, NodeType};
 #[cfg(any(test, feature = "fuzzing"))]
 use proptest::arbitrary::Arbitrary;

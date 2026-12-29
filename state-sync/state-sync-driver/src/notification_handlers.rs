@@ -9,6 +9,7 @@ use crate::{
     error::Error,
     logging::{LogEntry, LogSchema},
 };
+use futures::{channel::mpsc, stream::FusedStream, Stream};
 use libra2_consensus_notifications::{
     ConsensusCommitNotification, ConsensusNotification, ConsensusNotificationListener,
     ConsensusSyncDurationNotification, ConsensusSyncTargetNotification,
@@ -25,7 +26,6 @@ use libra2_types::{
     ledger_info::LedgerInfoWithSignatures,
     transaction::{Transaction, Version},
 };
-use futures::{channel::mpsc, stream::FusedStream, Stream};
 use serde::Serialize;
 use std::{
     pin::Pin,
@@ -358,7 +358,10 @@ impl ConsensusNotificationHandler {
     ) -> Result<(), Error> {
         // Wrap the result in an error that consensus can process
         let result = result.map_err(|error| {
-            libra2_consensus_notifications::Error::UnexpectedErrorEncountered(format!("{:?}", error))
+            libra2_consensus_notifications::Error::UnexpectedErrorEncountered(format!(
+                "{:?}",
+                error
+            ))
         });
 
         // Send the result
@@ -390,7 +393,10 @@ impl ConsensusNotificationHandler {
     ) -> Result<(), Error> {
         // Wrap the result in an error that consensus can process
         let result = result.map_err(|error| {
-            libra2_consensus_notifications::Error::UnexpectedErrorEncountered(format!("{:?}", error))
+            libra2_consensus_notifications::Error::UnexpectedErrorEncountered(format!(
+                "{:?}",
+                error
+            ))
         });
 
         // Send the result
@@ -418,7 +424,10 @@ impl ConsensusNotificationHandler {
     ) -> Result<(), Error> {
         // Wrap the result in an error that consensus can process
         let result = result.map_err(|error| {
-            libra2_consensus_notifications::Error::UnexpectedErrorEncountered(format!("{:?}", error))
+            libra2_consensus_notifications::Error::UnexpectedErrorEncountered(format!(
+                "{:?}",
+                error
+            ))
         });
 
         // Send the result

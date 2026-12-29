@@ -11,8 +11,8 @@ use crate::{
     firebase_jwt::X_IS_JWT_HEADER,
 };
 use anyhow::Result;
-use libra2_logger::info;
 use async_trait::async_trait;
+use libra2_logger::info;
 use poem::http::header::AUTHORIZATION;
 
 pub struct AuthTokenChecker {

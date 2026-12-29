@@ -4,6 +4,8 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use bytes::Bytes;
+use dashmap::{DashMap, DashSet};
 /// This file is a copy of the file storage/indexer/src/lib.rs.
 /// At the end of the migration to migrate table info mapping
 /// from storage critical path to indexer, the other file will be removed
@@ -16,8 +18,8 @@ use libra2_logger::{info, sample, sample::SampleRate};
 use libra2_resource_viewer::{AnnotatedMoveValue, Libra2ValueAnnotator};
 use libra2_schemadb::{batch::SchemaBatch, DB};
 use libra2_storage_interface::{
-    db_other_bail as bail, state_store::state_view::db_state_view::DbStateViewAtVersion,
-    Libra2DbError, DbReader, Result,
+    db_other_bail as bail, state_store::state_view::db_state_view::DbStateViewAtVersion, DbReader,
+    Libra2DbError, Result,
 };
 use libra2_types::{
     access_path::Path,
@@ -30,8 +32,6 @@ use libra2_types::{
     transaction::Version,
     write_set::{WriteOp, WriteSet},
 };
-use bytes::Bytes;
-use dashmap::{DashMap, DashSet};
 use move_core_types::{
     ident_str,
     language_storage::{StructTag, TypeTag},

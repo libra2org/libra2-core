@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Genesis 0.2.1 isolated software agents. No signing RPC.
 #![forbid(unsafe_code)]
 use anyhow::{bail, ensure, Context, Result};
@@ -79,6 +82,7 @@ impl Keys {
         save(dir.join("keys"), &bytes)?;
         put(dir.join("public.json"), &k.identity())
     }
+
     fn load(dir: &Path) -> Result<Self> {
         let b = fs::read(dir.join("keys"))?;
         ensure!(b.len() == 160, "key continuity");
@@ -88,6 +92,7 @@ impl Keys {
             gas: Ed25519PrivateKey::try_from(&b[128..])?,
         })
     }
+
     fn identity(&self) -> Identity {
         Identity {
             roles: [
@@ -622,9 +627,9 @@ fn agent(d: &Path, id: u8, mode: &str) -> Result<()> {
         let packet = d.join(format!("out-{}.bcs", m.rev));
         save(&packet, &bcs::to_bytes(&tx)?)?;
         pause(110);
-        if !rt
+        if rt
             .block_on(client.get_transaction_by_hash_bcs(tx.committed_hash()))
-            .is_ok()
+            .is_err()
         {
             match rt.block_on(client.submit_bcs(&tx)) {
                 Ok(_) => println!("direct {} {hash}", m.rev),

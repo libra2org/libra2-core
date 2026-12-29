@@ -12,9 +12,9 @@ use crate::{
     },
     testutils::fake_socket::ReadOnlyTestSocketVec,
 };
+use futures::executor::block_on;
 use libra2_config::network_id::NetworkId;
 use libra2_types::chain_id::ChainId;
-use futures::executor::block_on;
 use proptest::{collection::btree_map, prelude::*};
 
 //

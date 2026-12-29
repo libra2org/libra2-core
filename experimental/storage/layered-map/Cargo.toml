@@ -12,25 +12,18 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[lib]
+bench = false
+
 [dependencies]
 ahash = { workspace = true }
+bitvec = "1.0.1"
+itertools = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-drop-helper = { workspace = true }
 libra2-infallible = { workspace = true }
 libra2-metrics-core = { workspace = true }
-bitvec = "1.0.1"
-itertools = { workspace = true }
 once_cell = { workspace = true }
-
-[dev-dependencies]
-anyhow = { workspace = true }
-libra2-schemadb = { workspace = true }
-libra2-temppath = { workspace = true }
-criterion = { workspace = true }
-itertools = { workspace = true }
-proptest = { workspace = true }
-rand = { workspace = true }
-rocksdb = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
 jemallocator = { version = "0.5.0", features = [
@@ -38,8 +31,15 @@ jemallocator = { version = "0.5.0", features = [
     "unprefixed_malloc_on_supported_platforms",
 ] }
 
-[lib]
-bench = false
+[dev-dependencies]
+anyhow = { workspace = true }
+criterion = { workspace = true }
+itertools = { workspace = true }
+libra2-schemadb = { workspace = true }
+libra2-temppath = { workspace = true }
+proptest = { workspace = true }
+rand = { workspace = true }
+rocksdb = { workspace = true }
 
 [[bench]]
 name = "sorting"

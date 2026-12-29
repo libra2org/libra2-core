@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use curve25519_dalek::edwards::CompressedEdwardsY;
 #[cfg(feature = "testing")]
 use libra2_crypto::ed25519::{Ed25519PrivateKey, Ed25519PublicKey};
 #[cfg(feature = "testing")]
@@ -15,7 +16,6 @@ use libra2_native_interface::{
     SafeNativeResult,
 };
 use libra2_types::on_chain_config::FeatureFlag;
-use curve25519_dalek::edwards::CompressedEdwardsY;
 use move_core_types::gas_algebra::{
     InternalGas, InternalGasPerArg, InternalGasPerByte, NumArgs, NumBytes,
 };

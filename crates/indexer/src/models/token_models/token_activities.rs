@@ -13,9 +13,9 @@ use crate::{
     schema::token_activities,
     util::{parse_timestamp, standardize_address},
 };
-use libra2_api_types::{Event as APIEvent, Transaction as APITransaction};
 use bigdecimal::{BigDecimal, Zero};
 use field_count::FieldCount;
+use libra2_api_types::{Event as APIEvent, Transaction as APITransaction};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize, FieldCount, Identifiable, Insertable, Serialize)]

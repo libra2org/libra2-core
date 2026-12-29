@@ -6,6 +6,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
+use fail::fail_point;
 use libra2_logger::info;
 use libra2_storage_interface::{
     state_store::state_view::{
@@ -24,7 +25,6 @@ use libra2_types::{
 use libra2_vm::Libra2VM;
 use libra2_vm_environment::environment::Libra2Environment;
 use libra2_vm_logging::log_schema::AdapterLogSchema;
-use fail::fail_point;
 use move_binary_format::{
     errors::{Location, PartialVMError, VMResult},
     CompiledModule,

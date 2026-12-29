@@ -18,7 +18,7 @@ use crate::{
 };
 use anyhow::Context as AnyhowContext;
 use libra2_api_types::{
-    AccountData, Address, Libra2ErrorCode, AsConverter, AssetType, LedgerInfo, MoveModuleBytecode,
+    AccountData, Address, AsConverter, AssetType, LedgerInfo, Libra2ErrorCode, MoveModuleBytecode,
     MoveModuleId, MoveResource, MoveStructTag, StateKeyWrapper, U64,
 };
 use libra2_sdk::types::{get_paired_fa_metadata_address, get_paired_fa_primary_store_address};

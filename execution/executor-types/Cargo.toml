@@ -12,8 +12,17 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+fuzzing = ["libra2-crypto/fuzzing", "libra2-types/fuzzing"]
+bench = []
+
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+criterion = { workspace = true }
+derive_more = { workspace = true }
+itertools = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-drop-helper = { workspace = true }
 libra2-infallible = { workspace = true }
@@ -22,10 +31,6 @@ libra2-scratchpad = { workspace = true }
 libra2-secure-net = { workspace = true }
 libra2-storage-interface = { workspace = true }
 libra2-types = { workspace = true }
-bcs = { workspace = true }
-criterion = { workspace = true }
-derive_more = { workspace = true }
-itertools = { workspace = true }
 once_cell = { workspace = true }
 ouroboros = { workspace = true }
 rayon = { workspace = true }
@@ -34,11 +39,6 @@ thiserror = { workspace = true }
 
 [dev-dependencies]
 libra2-types = { workspace = true, features = ["fuzzing"] }
-
-[features]
-default = []
-fuzzing = ["libra2-crypto/fuzzing", "libra2-types/fuzzing"]
-bench = []
 
 [[bench]]
 name = "default"

@@ -14,8 +14,10 @@ use crate::{
         StreamRequest, StreamRequestMessage, StreamingServiceListener, TerminateStreamRequest,
     },
 };
+use arc_swap::ArcSwap;
+use futures::StreamExt;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
-use libra2_config::config::{Libra2DataClientConfig, DataStreamingServiceConfig};
+use libra2_config::config::{DataStreamingServiceConfig, Libra2DataClientConfig};
 use libra2_data_client::{
     global_summary::{GlobalDataSummary, OptimalChunkSizes},
     interface::Libra2DataClientInterface,
@@ -23,8 +25,6 @@ use libra2_data_client::{
 use libra2_id_generator::{IdGenerator, U64IdGenerator};
 use libra2_logger::prelude::*;
 use libra2_time_service::TimeService;
-use arc_swap::ArcSwap;
-use futures::StreamExt;
 use std::{collections::HashMap, ops::Deref, sync::Arc, time::Duration};
 use tokio::time::interval;
 use tokio_stream::wrappers::IntervalStream;
@@ -515,12 +515,12 @@ mod streaming_service_tests {
             },
         },
     };
-    use libra2_channels::{libra2_channel, message_queues::QueueStyle};
-    use libra2_config::config::DataStreamingServiceConfig;
     use futures::{
         channel::{oneshot, oneshot::Receiver},
         FutureExt, StreamExt,
     };
+    use libra2_channels::{libra2_channel, message_queues::QueueStyle};
+    use libra2_config::config::DataStreamingServiceConfig;
     use std::{
         ops::Add,
         time::{Duration, Instant},

@@ -5,11 +5,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
+use clap::{Parser, Subcommand};
 use libra2_comparison_testing::{
-    prepare_libra2_packages, DataCollection, Execution, ExecutionMode, OnlineExecutor, LIBRA2_COMMONS,
+    prepare_libra2_packages, DataCollection, Execution, ExecutionMode, OnlineExecutor,
+    LIBRA2_COMMONS,
 };
 use libra2_rest_client::Client;
-use clap::{Parser, Subcommand};
 use move_core_types::account_address::AccountAddress;
 use std::path::PathBuf;
 use url::Url;

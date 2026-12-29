@@ -8,10 +8,10 @@ use crate::{
     block_storage::block_store::sync_manager::TargetBlockRetrieval,
     counters::BLOCK_RETRIEVAL_LOCAL_FULFILL_COUNT,
 };
+use futures_channel::oneshot;
 use libra2_consensus_types::{block::Block, common::Round};
 use libra2_crypto::HashValue;
 use libra2_logger::info;
-use futures_channel::oneshot;
 use std::collections::{BTreeMap, HashMap};
 
 /// A local buffer to hold incoming blocks before it reaches round manager.

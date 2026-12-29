@@ -76,6 +76,7 @@ fn run_cmd(args: &[&str]) {
 #[cfg(test)]
 mod dbtool_tests {
     use crate::DBTool;
+    use clap::Parser;
     use libra2_backup_cli::{
         coordinators::backup::BackupCompactor,
         metadata,
@@ -93,7 +94,6 @@ mod dbtool_tests {
         state_store::state_key::{inner::StateKeyTag::AccessPath, prefix::StateKeyPrefix},
         transaction::Version,
     };
-    use clap::Parser;
     use std::{
         default::Default,
         fs,

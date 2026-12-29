@@ -11,6 +11,7 @@ use crate::{
         STRUCT_NAME_INDEX_MAP_NUM_ENTRIES,
     },
 };
+use cfg_if::cfg_if;
 use libra2_gas_schedule::gas_feature_versions::RELEASE_V1_34;
 use libra2_types::{
     block_executor::{
@@ -24,7 +25,6 @@ use libra2_types::{
 use libra2_vm_environment::environment::Libra2Environment;
 use libra2_vm_logging::alert;
 use libra2_vm_types::module_and_script_storage::AsLibra2CodeStorage;
-use cfg_if::cfg_if;
 use move_binary_format::{
     errors::{Location, VMError},
     CompiledModule,
@@ -336,12 +336,12 @@ fn prefetch_libra2_framework(
 #[cfg(test)]
 mod test {
     use super::*;
+    use claims::assert_ok;
     use libra2_transaction_simulation::InMemoryStateStore;
     use libra2_types::{
         on_chain_config::{FeatureFlag, Features, OnChainConfig},
         state_store::{state_key::StateKey, state_value::StateValue, MockStateView},
     };
-    use claims::assert_ok;
     use move_core_types::identifier::Identifier;
     use move_vm_types::{
         code::{mock_verified_code, MockExtension},

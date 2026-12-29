@@ -6,6 +6,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::sparse_merkle::utils::partition;
+use bitvec::prelude::*;
+use dashmap::DashMap;
 use libra2_crypto::{
     hash::{CryptoHash, SPARSE_MERKLE_PLACEHOLDER_HASH},
     HashValue,
@@ -13,8 +15,6 @@ use libra2_crypto::{
 use libra2_types::proof::{
     definition::NodeInProof, SparseMerkleInternalNode, SparseMerkleLeafNode, SparseMerkleProofExt,
 };
-use bitvec::prelude::*;
-use dashmap::DashMap;
 use std::collections::BTreeMap;
 
 type Cache = DashMap<BitVec<u8, Msb0>, NodeInProof>;

@@ -5,16 +5,16 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::quorum_store::direct_mempool_quorum_store::DirectMempoolQuorumStore;
+use futures::{
+    channel::{mpsc, oneshot},
+    StreamExt,
+};
 use libra2_consensus_types::{
     common::PayloadFilter,
     request_response::{GetPayloadCommand, GetPayloadRequest, GetPayloadResponse},
     utils::PayloadTxnsSize,
 };
 use libra2_mempool::{QuorumStoreRequest, QuorumStoreResponse};
-use futures::{
-    channel::{mpsc, oneshot},
-    StreamExt,
-};
 use std::time::Duration;
 use tokio::time::timeout;
 

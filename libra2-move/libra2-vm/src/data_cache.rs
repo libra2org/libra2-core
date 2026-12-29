@@ -7,9 +7,10 @@
 //! Scratchpad for on chain values during the execution.
 
 use crate::move_vm_ext::{
-    resource_state_key, Libra2MoveResolver, AsExecutorView, AsResourceGroupView,
+    resource_state_key, AsExecutorView, AsResourceGroupView, Libra2MoveResolver,
     ResourceGroupResolver,
 };
+use bytes::Bytes;
 use libra2_aggregator::{
     bounded_math::SignedU128,
     resolver::{TAggregatorV1View, TDelayedFieldView},
@@ -35,7 +36,6 @@ use libra2_vm_types::{
     },
     resource_group_adapter::ResourceGroupAdapter,
 };
-use bytes::Bytes;
 use move_binary_format::errors::*;
 use move_core_types::{
     account_address::AccountAddress, language_storage::StructTag, metadata::Metadata,

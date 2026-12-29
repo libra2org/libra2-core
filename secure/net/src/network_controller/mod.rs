@@ -7,8 +7,8 @@
 use crate::network_controller::{
     inbound_handler::InboundHandler, outbound_handler::OutboundHandler,
 };
-use libra2_logger::{info, warn};
 use crossbeam_channel::{unbounded, Receiver, Sender};
+use libra2_logger::{info, warn};
 use serde::{Deserialize, Serialize};
 use std::{
     net::SocketAddr,

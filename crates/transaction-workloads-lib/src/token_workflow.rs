@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::EntryPoints;
+use async_trait::async_trait;
 use libra2_sdk::transaction_builder::TransactionFactory;
 use libra2_transaction_generator_lib::{
     call_custom_modules::{
@@ -15,7 +16,6 @@ use libra2_transaction_generator_lib::{
     workflow_delegator::{StageTracking, WorkflowKind, WorkflowTxnGeneratorCreator},
     ReliableTransactionSubmitter, RootAccountHandle,
 };
-use async_trait::async_trait;
 use std::sync::Arc;
 
 #[derive(Debug, Copy, Clone)]

@@ -7,8 +7,8 @@
 
 #![forbid(unsafe_code)]
 
-use libra2_node::{utils::ERROR_MSG_BAD_FEATURE_FLAGS, Libra2NodeArgs};
 use clap::Parser;
+use libra2_node::{utils::ERROR_MSG_BAD_FEATURE_FLAGS, Libra2NodeArgs};
 
 #[cfg(unix)]
 #[global_allocator]

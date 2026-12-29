@@ -12,6 +12,7 @@ use crate::{
     },
     RosettaContext,
 };
+use futures::future::BoxFuture;
 use libra2_crypto::{ValidCryptoMaterial, ValidCryptoMaterialStringExt};
 use libra2_logger::debug;
 use libra2_rest_client::{Account, Response};
@@ -20,7 +21,6 @@ use libra2_sdk::move_types::{
     language_storage::{StructTag, TypeTag},
 };
 use libra2_types::{account_address::AccountAddress, chain_id::ChainId};
-use futures::future::BoxFuture;
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use std::{collections::HashSet, convert::Infallible, fmt::LowerHex, future::Future, str::FromStr};
 use warp::Filter;

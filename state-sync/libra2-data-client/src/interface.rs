@@ -5,13 +5,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{error, error::Error, global_summary::GlobalDataSummary};
+use async_trait::async_trait;
 use libra2_storage_service_types::{responses::TransactionOrOutputListWithProofV2, Epoch};
 use libra2_types::{
     ledger_info::LedgerInfoWithSignatures,
     state_store::state_value::StateValueChunkWithProof,
     transaction::{TransactionListWithProofV2, TransactionOutputListWithProofV2, Version},
 };
-use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
 use std::{fmt, time::Instant};
 

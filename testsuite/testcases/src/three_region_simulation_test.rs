@@ -5,12 +5,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{LoadDestination, NetworkLoadTest};
+use async_trait::async_trait;
 use libra2_forge::{
     GroupNetworkBandwidth, GroupNetworkDelay, NetworkContext, NetworkContextSynchronizer,
     NetworkTest, SwarmChaos, SwarmNetworkBandwidth, SwarmNetworkDelay, Test,
 };
 use libra2_types::account_address::AccountAddress;
-use async_trait::async_trait;
 use log::info;
 
 /// Represents a test that simulates a network with 3 regions, all in the same cloud.

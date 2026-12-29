@@ -12,6 +12,7 @@ use crate::{
     system_information::create_system_info_telemetry_event,
     telemetry_log_sender::TelemetryLogSender, utils::create_build_info_telemetry_event,
 };
+use futures::channel::mpsc::{self, Receiver};
 use libra2_config::config::NodeConfig;
 use libra2_logger::{
     libra2_logger::RUST_LOG_TELEMETRY, prelude::*, telemetry_log_writer::TelemetryLog,
@@ -19,7 +20,6 @@ use libra2_logger::{
 };
 use libra2_telemetry_service::types::telemetry::{TelemetryDump, TelemetryEvent};
 use libra2_types::chain_id::ChainId;
-use futures::channel::mpsc::{self, Receiver};
 use once_cell::sync::Lazy;
 use rand::Rng;
 use rand_core::OsRng;

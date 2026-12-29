@@ -109,7 +109,6 @@
 pub mod counters;
 pub mod data_cache;
 
-pub mod libra2_vm;
 pub mod block_executor;
 mod errors;
 pub mod gas;
@@ -117,6 +116,7 @@ pub mod gas;
 mod keyless_validation;
 #[cfg(feature = "testing")]
 pub mod keyless_validation;
+pub mod libra2_vm;
 pub mod move_vm_ext;
 pub mod natives;
 pub mod sharded_block_executor;

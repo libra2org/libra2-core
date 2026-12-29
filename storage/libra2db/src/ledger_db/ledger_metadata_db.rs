@@ -16,6 +16,7 @@ use crate::{
     utils::{get_progress, iterators::EpochEndingLedgerInfoIter},
 };
 use anyhow::anyhow;
+use arc_swap::ArcSwap;
 use libra2_schemadb::{batch::SchemaBatch, DB};
 use libra2_storage_interface::{block_info::BlockInfo, db_ensure as ensure, Libra2DbError, Result};
 use libra2_types::{
@@ -23,7 +24,6 @@ use libra2_types::{
     epoch_state::EpochState, ledger_info::LedgerInfoWithSignatures,
     state_store::state_storage_usage::StateStorageUsage, transaction::Version,
 };
-use arc_swap::ArcSwap;
 use std::{ops::Deref, path::Path, sync::Arc};
 
 fn get_latest_ledger_info_in_db_impl(db: &DB) -> Result<Option<LedgerInfoWithSignatures>> {

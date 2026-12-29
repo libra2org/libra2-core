@@ -24,9 +24,9 @@ use crate::common::{
     types::{CliCommand, CliResult, CliTypedResult},
     utils::cli_build_information,
 };
-use libra2_workspace_server::WorkspaceCommand;
 use async_trait::async_trait;
 use clap::Parser;
+use libra2_workspace_server::WorkspaceCommand;
 use std::collections::BTreeMap;
 
 /// Command Line Interface (CLI) for developing and interacting with the Libra2 blockchain

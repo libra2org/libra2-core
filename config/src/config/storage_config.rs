@@ -13,9 +13,9 @@ use crate::{
     utils,
 };
 use anyhow::{bail, ensure, Result};
+use arr_macro::arr;
 use libra2_logger::warn;
 use libra2_types::chain_id::ChainId;
-use arr_macro::arr;
 use serde::{Deserialize, Serialize};
 use serde_yaml::Value;
 use std::{

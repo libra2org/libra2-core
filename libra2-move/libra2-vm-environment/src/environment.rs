@@ -8,8 +8,8 @@ use crate::{
     gas::get_gas_parameters,
     natives::libra2_natives_with_builder,
     prod_configs::{
-        libra2_default_ty_builder, libra2_prod_ty_builder, libra2_prod_vm_config,
-        get_timed_feature_override,
+        get_timed_feature_override, libra2_default_ty_builder, libra2_prod_ty_builder,
+        libra2_prod_vm_config,
     },
 };
 use libra2_gas_algebra::DynamicExpression;

@@ -6,9 +6,9 @@
 
 #![allow(dead_code)]
 
-use libra2_types::keyless::{AnyKeylessPublicKey, EphemeralCertificate};
 use arbitrary::Arbitrary;
 use fuzzer::UserAccount;
+use libra2_types::keyless::{AnyKeylessPublicKey, EphemeralCertificate};
 use serde::{Deserialize, Serialize};
 use serde_json;
 

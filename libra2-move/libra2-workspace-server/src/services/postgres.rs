@@ -10,13 +10,13 @@ use crate::{
     services::docker_common::{create_docker_volume, create_start_and_inspect_container},
 };
 use anyhow::{anyhow, Context, Result};
-use libra2_localnet::health_checker::HealthChecker;
 use bollard::{
     container::{CreateContainerOptions, WaitContainerOptions},
     secret::{ContainerInspectResponse, HostConfig, PortBinding},
     Docker,
 };
 use futures::TryStreamExt;
+use libra2_localnet::health_checker::HealthChecker;
 use maplit::hashmap;
 use std::{future::Future, sync::Arc};
 use tokio::{sync::Mutex, try_join};

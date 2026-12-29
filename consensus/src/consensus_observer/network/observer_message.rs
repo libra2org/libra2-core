@@ -1040,6 +1040,7 @@ fn verify_batch(
 #[cfg(test)]
 mod test {
     use super::*;
+    use claims::{assert_matches, assert_ok};
     use libra2_bitvec::BitVec;
     use libra2_consensus_types::{
         block::Block,
@@ -1063,7 +1064,6 @@ mod test {
         validator_verifier::{ValidatorConsensusInfo, ValidatorVerifier},
         PeerId,
     };
-    use claims::{assert_matches, assert_ok};
     use move_core_types::account_address::AccountAddress;
     use std::ops::Deref;
 

@@ -25,6 +25,12 @@ use crate::{
     },
     ProtocolId,
 };
+use futures::{
+    channel::oneshot,
+    io::{AsyncRead, AsyncWrite, AsyncWriteExt},
+    sink::SinkExt,
+    stream::StreamExt,
+};
 use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
 use libra2_config::network_id::{NetworkContext, PeerNetworkId};
 use libra2_logger::prelude::*;
@@ -32,12 +38,6 @@ use libra2_netcore::transport::{ConnectionOrigin, Transport};
 use libra2_short_hex_str::AsShortHexStr;
 use libra2_time_service::{TimeService, TimeServiceTrait};
 use libra2_types::{network_address::NetworkAddress, PeerId};
-use futures::{
-    channel::oneshot,
-    io::{AsyncRead, AsyncWrite, AsyncWriteExt},
-    sink::SinkExt,
-    stream::StreamExt,
-};
 use std::{
     collections::{hash_map::Entry, HashMap},
     marker::PhantomData,

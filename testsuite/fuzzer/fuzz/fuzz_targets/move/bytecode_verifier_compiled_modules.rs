@@ -6,9 +6,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #![no_main]
+use libfuzzer_sys::{fuzz_target, Corpus};
 use libra2_types::on_chain_config::Features;
 use libra2_vm_environment::{prod_configs, prod_configs::LATEST_GAS_FEATURE_VERSION};
-use libfuzzer_sys::{fuzz_target, Corpus};
 use move_binary_format::errors::VMError;
 use move_core_types::vm_status::StatusType;
 mod utils;

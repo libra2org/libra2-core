@@ -11,12 +11,12 @@ use crate::{
     resolver::BlockSynchronizationKillSwitch,
 };
 use ambassador::{delegate_to_methods, Delegate};
+use bytes::Bytes;
 use libra2_types::{
     error::PanicError,
     state_store::{state_key::StateKey, state_value::StateValueMetadata, StateView, TStateView},
     vm::modules::Libra2ModuleExtension,
 };
-use bytes::Bytes;
 use move_binary_format::{
     errors::{PartialVMResult, VMResult},
     file_format::CompiledScript,

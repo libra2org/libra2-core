@@ -12,8 +12,8 @@ use crate::dag::{
     types::{DagSnapshotBitmask, FetchResponse, RemoteFetchRequest},
     RpcHandler,
 };
-use libra2_types::{epoch_state::EpochState, validator_verifier::random_validator_verifier};
 use claims::assert_ok_eq;
+use libra2_types::{epoch_state::EpochState, validator_verifier::random_validator_verifier};
 use std::sync::Arc;
 
 #[tokio::test]

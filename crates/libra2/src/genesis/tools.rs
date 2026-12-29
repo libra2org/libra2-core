@@ -16,11 +16,11 @@ use crate::{
     },
     CliCommand, CliTypedResult,
 };
+use async_trait::async_trait;
+use clap::Parser;
 use libra2_genesis::config::{EmployeePoolMap, Layout};
 use libra2_sdk::move_types::account_address::AccountAddress;
 use libra2_types::account_address::{create_vesting_pool_address, default_stake_pool_address};
-use async_trait::async_trait;
-use clap::Parser;
 use std::{
     collections::BTreeMap,
     path::{Path, PathBuf},

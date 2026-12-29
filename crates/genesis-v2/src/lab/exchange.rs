@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Opt-in 070. Only admitted keys can authorize a bounded resource transition.
 //! Every authorization binds to a single finalized revision. Economic rights
 //! cannot be detached from their beneficiary, stock, term or escrow.
@@ -111,6 +114,7 @@ impl Book {
         }
         Ok(())
     }
+
     fn exchange(&mut self, terms: &[Terms], extra: &str, required: &mut [bool; 14]) -> Result<()> {
         // Tuple is (old right, seller, new supplier, exercise price).
         let changes: Vec<[u64; 4]> = serde_json::from_str(extra)?;
@@ -149,10 +153,12 @@ impl Book {
         }
         Ok(())
     }
+
     pub fn genesis(c: &Charter) -> Result<Self> {
         ensure!(c.policy == policy(), "policy");
         Self::audit_origin(c)
     }
+
     pub fn audit_origin(c: &Charter) -> Result<Self> {
         ensure!(c.lab && c.max_orders == 32 && c.nonce != [0; 32], "charter");
         let mut seen = std::collections::BTreeSet::new();
@@ -190,6 +196,7 @@ impl Book {
             version: [0; 32],
         })
     }
+
     pub fn profile(&self) -> Result<Profile> {
         let mut raw = PREFIX.to_vec();
         raw.extend(encode(self)?);
@@ -203,11 +210,13 @@ impl Book {
             escrow: self.escrow,
         })
     }
+
     pub fn decode(p: &Profile) -> Result<Self> {
         let b: Self = serde_json::from_slice(p.raw.strip_prefix(PREFIX).context("domain")?)?;
         ensure!(b.profile()? == *p, "profile");
         Ok(b)
     }
+
     pub fn args(&self, p: &Packet) -> Result<Vec<Vec<u8>>> {
         let v = self.profile()?;
         let req = encode(p)?;
@@ -221,6 +230,7 @@ impl Book {
             bcs::to_bytes(&v.escrow)?,
         ])
     }
+
     fn lock(&mut self, i: usize, v: u64) -> Result<u64> {
         ensure!(self.cash[i] >= v, "insufficient cash");
         let r = v.min(self.retained[i]);
@@ -229,12 +239,14 @@ impl Book {
         self.escrow += v;
         Ok(r)
     }
+
     fn release(&mut self, i: usize, v: u64, r: u64) -> Result<()> {
         self.escrow = self.escrow.checked_sub(v).context("escrow")?;
         self.cash[i] += v;
         self.retained[i] += r;
         Ok(())
     }
+
     fn reserve(&mut self, t: Terms, required: &mut [bool; 14]) -> Result<()> {
         let [id, b, stock, version, lane, start, fee, bond, premium, alt] = t;
         let buyer = b as usize;
@@ -305,6 +317,7 @@ impl Book {
         });
         Ok(())
     }
+
     fn step(&mut self, t: Terms, op: &str, required: &mut [bool; 14]) -> Result<()> {
         let idx = self
             .jobs
@@ -414,6 +427,7 @@ impl Book {
         self.jobs[idx] = j;
         Ok(())
     }
+
     pub fn next(&self, p: &Packet, now: u64) -> Result<Self> {
         let Packet(cmd, sigs, payer) = p;
         let Command(net, until, g, tick, op, terms, extra, base) = cmd;

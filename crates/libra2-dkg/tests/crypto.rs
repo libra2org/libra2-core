@@ -4,6 +4,9 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use blstrs::{G1Projective, G2Projective, Scalar};
+use ff::Field;
+use group::Group;
 use libra2_dkg::{
     algebra::polynomials::{
         poly_eval, poly_mul_fft, poly_mul_less_slow, poly_mul_slow, poly_xnmul,
@@ -15,9 +18,6 @@ use libra2_dkg::{
     weighted_vuf::pinkas::MIN_MULTIPAIR_NUM_JOBS,
 };
 use libra2_runtimes::spawn_rayon_thread_pool;
-use blstrs::{G1Projective, G2Projective, Scalar};
-use ff::Field;
-use group::Group;
 use rand::thread_rng;
 use std::ops::Mul;
 

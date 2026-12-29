@@ -107,7 +107,10 @@ mod tests {
         let mut p = trained();
         for round in 9..=16 {
             let probe = round % 4 == 0;
-            assert_eq!(p.begin(round, STOCK, true), if probe { STOCK } else { SHORT });
+            assert_eq!(
+                p.begin(round, STOCK, true),
+                if probe { STOCK } else { SHORT }
+            );
             p.finish(round, false);
         }
         // Two non-empty unbiased probes return the estimate below 80%.

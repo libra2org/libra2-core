@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! The service checks a signed native transaction and its exact write independently.
 //! The local supervisor pins the fresh deployment at bootstrap. Epoch rollover
 //! beyond the initial reconfiguration requires a fresh chain of epoch proofs.

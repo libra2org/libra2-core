@@ -7,6 +7,11 @@
 #![allow(clippy::ptr_arg)]
 #![allow(clippy::needless_borrow)]
 
+use criterion::{
+    criterion_group, criterion_main,
+    measurement::{Measurement, WallTime},
+    BenchmarkGroup, Criterion, Throughput,
+};
 use libra2_crypto::Uniform;
 use libra2_dkg::{
     algebra::evaluation_domain::BatchEvaluationDomain,
@@ -23,11 +28,6 @@ use libra2_dkg::{
         },
         LowDegreeTest, WeightedConfig,
     },
-};
-use criterion::{
-    criterion_group, criterion_main,
-    measurement::{Measurement, WallTime},
-    BenchmarkGroup, Criterion, Throughput,
 };
 use more_asserts::assert_le;
 use rand::{rngs::ThreadRng, thread_rng, Rng};

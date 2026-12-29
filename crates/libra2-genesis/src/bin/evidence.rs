@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Genesis 0.6.0 isolated software agents. No signing RPC.
 #![forbid(unsafe_code)]
 use anyhow::{bail, ensure, Context, Result};
@@ -25,13 +28,13 @@ use libra2_types::{
 use move_core_types::{identifier::Identifier, language_storage::ModuleId};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
-use std::time::Duration;
 use std::{
     fs::{self, File},
     io::Write,
     net::SocketAddr,
     num::NonZeroUsize,
     path::Path,
+    time::Duration,
 };
 use tokio::runtime::Runtime;
 const BOOK: &str = "0x1::genesis_v2::Profile";
@@ -76,6 +79,7 @@ impl Keys {
         save(dir.join("keys"), &bytes)?;
         put(dir.join("public.json"), &k.identity())
     }
+
     fn load(dir: &Path) -> Result<Self> {
         let b = fs::read(dir.join("keys"))?;
         ensure!(b.len() == 160, "key continuity");
@@ -85,6 +89,7 @@ impl Keys {
             gas: Ed25519PrivateKey::try_from(&b[128..])?,
         })
     }
+
     fn identity(&self) -> Identity {
         Identity {
             roles: [

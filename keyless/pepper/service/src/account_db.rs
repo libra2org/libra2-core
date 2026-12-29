@@ -4,8 +4,8 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_logger::warn;
 use firestore::{FirestoreDb, FirestoreDbOptions, FirestoreResult};
+use libra2_logger::warn;
 use once_cell::sync::Lazy;
 use tokio::sync::OnceCell;
 

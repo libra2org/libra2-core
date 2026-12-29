@@ -7,6 +7,8 @@
 
 use crate::{counters, pipeline::hashable::Hashable};
 use anyhow::anyhow;
+use futures::future::BoxFuture;
+use itertools::zip_eq;
 use libra2_consensus_types::{
     common::{Author, Round},
     pipeline::commit_vote::CommitVote,
@@ -21,8 +23,6 @@ use libra2_types::{
     ledger_info::{LedgerInfo, LedgerInfoWithSignatures, SignatureAggregator},
     validator_verifier::ValidatorVerifier,
 };
-use futures::future::BoxFuture;
-use itertools::zip_eq;
 use std::{collections::HashMap, sync::Arc};
 use tokio::time::Instant;
 

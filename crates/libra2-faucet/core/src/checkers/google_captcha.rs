@@ -7,8 +7,8 @@
 use super::{CheckerData, CheckerTrait};
 use crate::endpoints::{Libra2TapError, Libra2TapErrorCode, RejectionReason, RejectionReasonCode};
 use anyhow::Result;
-use libra2_logger::debug;
 use async_trait::async_trait;
+use libra2_logger::debug;
 use serde::{Deserialize, Serialize};
 use std::{env, str::FromStr};
 
@@ -87,13 +87,14 @@ impl CheckerTrait for CaptchaChecker {
             })
             .send()
             .await
-            .map_err(|e| Libra2TapError::new_with_error_code(e, Libra2TapErrorCode::CheckerError))?;
+            .map_err(|e| {
+                Libra2TapError::new_with_error_code(e, Libra2TapErrorCode::CheckerError)
+            })?;
 
         let status_code = verify_result.status();
-        let resp = verify_result
-            .text()
-            .await
-            .map_err(|e| Libra2TapError::new_with_error_code(e, Libra2TapErrorCode::CheckerError))?;
+        let resp = verify_result.text().await.map_err(|e| {
+            Libra2TapError::new_with_error_code(e, Libra2TapErrorCode::CheckerError)
+        })?;
         if !status_code.is_success() {
             debug!(
                 message = "Google captcha API returned error status code",

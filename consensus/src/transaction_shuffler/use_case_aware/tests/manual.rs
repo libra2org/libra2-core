@@ -10,6 +10,7 @@ use crate::transaction_shuffler::use_case_aware::{
     tests::{Account, Contract},
     Config,
 };
+use itertools::Itertools;
 use libra2_crypto::{ed25519::Ed25519PrivateKey, PrivateKey, SigningKey, Uniform};
 use libra2_types::{
     account_address::AccountAddress,
@@ -19,7 +20,6 @@ use libra2_types::{
         TransactionExtraConfig, TransactionPayload, TransactionPayloadInner,
     },
 };
-use itertools::Itertools;
 use move_core_types::{identifier::Identifier, language_storage::ModuleId};
 use std::str::FromStr;
 

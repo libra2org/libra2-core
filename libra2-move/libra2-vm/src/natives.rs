@@ -6,6 +6,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #[cfg(feature = "testing")]
+use bytes::Bytes;
+#[cfg(feature = "testing")]
 use libra2_aggregator::resolver::TAggregatorV1View;
 #[cfg(feature = "testing")]
 use libra2_aggregator::{bounded_math::SignedU128, types::DelayedFieldsSpeculativeError};
@@ -30,8 +32,6 @@ use libra2_types::{
     },
 };
 use libra2_vm_environment::natives::libra2_natives_with_builder;
-#[cfg(feature = "testing")]
-use bytes::Bytes;
 #[cfg(feature = "testing")]
 use move_binary_format::errors::PartialVMResult;
 #[cfg(feature = "testing")]

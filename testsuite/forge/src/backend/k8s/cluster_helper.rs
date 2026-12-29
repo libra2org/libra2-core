@@ -9,16 +9,14 @@ use super::GENESIS_HELM_RELEASE_NAME;
 use crate::{
     get_validator_fullnodes, get_validators, k8s_wait_nodes_strategy, nodes_healthcheck,
     wait_stateful_set, ForgeDeployerManager, ForgeRunnerMode, GenesisConfigFn, K8sApi, K8sNode,
-    NodeConfigFn, ReadWrite, Result, LIBRA2_NODE_HELM_RELEASE_NAME, DEFAULT_ROOT_KEY,
-    DEFAULT_TEST_SUITE_NAME, DEFAULT_USERNAME, FORGE_KEY_SEED,
-    FORGE_TESTNET_DEPLOYER_DOCKER_IMAGE_REPO, FULLNODE_HAPROXY_SERVICE_SUFFIX,
-    FULLNODE_SERVICE_SUFFIX, HELM_BIN, KUBECTL_BIN, MANAGEMENT_CONFIGMAP_PREFIX,
-    NAMESPACE_CLEANUP_THRESHOLD_SECS, ORPHAN_POD_CLEANUP_THRESHOLD_SECS,
-    VALIDATOR_HAPROXY_SERVICE_SUFFIX, VALIDATOR_SERVICE_SUFFIX,
+    NodeConfigFn, ReadWrite, Result, DEFAULT_ROOT_KEY, DEFAULT_TEST_SUITE_NAME, DEFAULT_USERNAME,
+    FORGE_KEY_SEED, FORGE_TESTNET_DEPLOYER_DOCKER_IMAGE_REPO, FULLNODE_HAPROXY_SERVICE_SUFFIX,
+    FULLNODE_SERVICE_SUFFIX, HELM_BIN, KUBECTL_BIN, LIBRA2_NODE_HELM_RELEASE_NAME,
+    MANAGEMENT_CONFIGMAP_PREFIX, NAMESPACE_CLEANUP_THRESHOLD_SECS,
+    ORPHAN_POD_CLEANUP_THRESHOLD_SECS, VALIDATOR_HAPROXY_SERVICE_SUFFIX, VALIDATOR_SERVICE_SUFFIX,
 };
 use again::RetryPolicy;
 use anyhow::{anyhow, bail, format_err};
-use libra2_sdk::types::PeerId;
 use k8s_openapi::api::{
     apps::v1::{Deployment, StatefulSet},
     batch::v1::Job,
@@ -30,6 +28,7 @@ use kube::{
     config::{KubeConfigOptions, Kubeconfig},
     Config, Error as KubeError, ResourceExt,
 };
+use libra2_sdk::types::PeerId;
 use log::info;
 use rand::Rng;
 use serde::de::DeserializeOwned;
@@ -620,7 +619,10 @@ pub async fn install_testnet_resources(
         serde_yaml::to_string(&libra2_node_helm_values_override).unwrap()
     );
 
-    merge_yaml(&mut libra2_node_helm_values, libra2_node_helm_values_override);
+    merge_yaml(
+        &mut libra2_node_helm_values,
+        libra2_node_helm_values_override,
+    );
     merge_yaml(&mut genesis_helm_values, genesis_helm_values_override);
 
     info!(

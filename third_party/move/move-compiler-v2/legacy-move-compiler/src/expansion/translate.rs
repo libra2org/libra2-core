@@ -476,7 +476,8 @@ fn module_is_in_libra2_libs(module_address: Option<Spanned<Address>>) -> bool {
                 {
                     Some(spanned_symbol) => {
                         ((&spanned_symbol.value as &str) == LIBRA2_STDLIB_NAME
-                            && (spanned_numerical_address.value == *LIBRA2_STDLIB_NUMERICAL_ADDRESS))
+                            && (spanned_numerical_address.value
+                                == *LIBRA2_STDLIB_NUMERICAL_ADDRESS))
                             || ((&spanned_symbol.value as &str) == LIBRA2_FRAMEWORK_NAME
                                 && (spanned_numerical_address.value
                                     == *LIBRA2_FRAMEWORK_NUMERICAL_ADDRESS))

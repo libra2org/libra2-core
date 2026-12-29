@@ -12,9 +12,11 @@ use crate::{
     poller::DataSummaryPoller,
     priority::PeerPriority,
 };
+use async_trait::async_trait;
+use futures::StreamExt;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
-    config::{Libra2DataClientConfig, BaseConfig, RoleType},
+    config::{BaseConfig, Libra2DataClientConfig, RoleType},
     network_id::{NetworkId, PeerNetworkId},
 };
 use libra2_netcore::transport::ConnectionOrigin;
@@ -43,8 +45,6 @@ use libra2_types::{
     transaction::{TransactionListWithProofV2, TransactionOutputListWithProofV2, Version},
     PeerId,
 };
-use async_trait::async_trait;
-use futures::StreamExt;
 use mockall::mock;
 use rand::{rngs::OsRng, Rng};
 use std::{collections::HashMap, sync::Arc};

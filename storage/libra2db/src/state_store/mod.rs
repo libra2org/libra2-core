@@ -34,6 +34,8 @@ use crate::{
         ShardedStateKvSchemaBatch,
     },
 };
+use claims::{assert_ge, assert_le};
+use itertools::Itertools;
 use libra2_crypto::{
     hash::{CryptoHash, CORRUPTION_SENTINEL, SPARSE_MERKLE_PLACEHOLDER_HASH},
     HashValue,
@@ -62,7 +64,7 @@ use libra2_storage_interface::{
         state_with_summary::{LedgerStateWithSummary, StateWithSummary},
         versioned_state_value::StateUpdateRef,
     },
-    Libra2DbError, DbReader, Result, StateSnapshotReceiver,
+    DbReader, Libra2DbError, Result, StateSnapshotReceiver,
 };
 use libra2_types::{
     proof::{definition::LeafCount, SparseMerkleProofExt, SparseMerkleRangeProof},
@@ -78,8 +80,6 @@ use libra2_types::{
     },
     transaction::Version,
 };
-use claims::{assert_ge, assert_le};
-use itertools::Itertools;
 use rayon::prelude::*;
 use std::{
     ops::Deref,
@@ -1269,6 +1269,7 @@ impl StateValueWriter<StateKey, StateValue> for StateStore {
 #[cfg(test)]
 mod test_only {
     use crate::state_store::StateStore;
+    use itertools::Itertools;
     use libra2_crypto::HashValue;
     use libra2_schemadb::batch::SchemaBatch;
     use libra2_storage_interface::state_store::{
@@ -1280,7 +1281,6 @@ mod test_only {
         transaction::Version,
         write_set::{BaseStateOp, WriteOp},
     };
-    use itertools::Itertools;
 
     impl StateStore {
         /// assumes state checkpoint at the last version

@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
+use itertools::Itertools;
 use libra2_types::{
     account_address::AccountAddress,
     account_config::{
@@ -15,9 +16,8 @@ use libra2_types::{
     event::{EventHandle, EventKey},
     state_store::{state_key::StateKey, StateView},
     write_set::TOTAL_SUPPLY_STATE_KEY,
-    Libra2CoinType, CoinType,
+    CoinType, Libra2CoinType,
 };
-use itertools::Itertools;
 use move_core_types::{
     identifier::Identifier,
     language_storage::{StructTag, TypeTag},

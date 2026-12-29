@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::bail;
-use libra2_transaction_generator_lib::{create_prebuilt_packages_bundle, PrebuiltPackageConfig};
 use clap::Parser;
+use libra2_transaction_generator_lib::{create_prebuilt_packages_bundle, PrebuiltPackageConfig};
 use std::{
     fs, io,
     path::{Path, PathBuf},

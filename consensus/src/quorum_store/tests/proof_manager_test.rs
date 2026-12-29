@@ -7,6 +7,7 @@
 use crate::quorum_store::{
     proof_manager::ProofManager, tests::batch_store_test::batch_store_for_test,
 };
+use futures::channel::oneshot;
 use libra2_consensus_types::{
     common::{Payload, PayloadFilter},
     proof_of_store::{BatchInfo, ProofOfStore},
@@ -15,7 +16,6 @@ use libra2_consensus_types::{
 };
 use libra2_crypto::HashValue;
 use libra2_types::{aggregate_signature::AggregateSignature, quorum_store::BatchId, PeerId};
-use futures::channel::oneshot;
 use std::{cmp::max, collections::HashSet};
 
 fn create_proof_manager() -> ProofManager {

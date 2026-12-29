@@ -5,12 +5,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::utils;
+use itertools::Itertools;
 use libra2_config::{
     config::BaseConfig,
     network_id::{NetworkId, PeerNetworkId},
 };
 use libra2_network::application::storage::PeersAndMetadata;
-use itertools::Itertools;
 use std::sync::Arc;
 
 /// A simple enum containing the different categories for peer prioritization.

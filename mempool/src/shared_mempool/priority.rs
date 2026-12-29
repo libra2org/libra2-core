@@ -6,6 +6,7 @@
 
 use super::types::MempoolSenderBucket;
 use crate::{counters, network::BroadcastPeerPriority};
+use itertools::Itertools;
 use libra2_config::{
     config::{MempoolConfig, NodeType},
     network_id::{NetworkId, PeerNetworkId},
@@ -14,7 +15,6 @@ use libra2_infallible::RwLock;
 use libra2_logger::prelude::*;
 use libra2_peer_monitoring_service_types::PeerMonitoringMetadata;
 use libra2_time_service::{TimeService, TimeServiceTrait};
-use itertools::Itertools;
 use std::{
     cmp::{max, min, Ordering},
     collections::{hash_map::RandomState, HashMap},
@@ -563,6 +563,7 @@ fn compare_validator_distance(
 #[cfg(test)]
 mod test {
     use super::*;
+    use core::cmp::Ordering;
     use libra2_config::{
         config::{MempoolConfig, NodeType},
         network_id::{NetworkId, PeerNetworkId},
@@ -571,7 +572,6 @@ mod test {
         response::NetworkInformationResponse, PeerMonitoringMetadata,
     };
     use libra2_types::PeerId;
-    use core::cmp::Ordering;
     use std::collections::BTreeMap;
 
     #[test]

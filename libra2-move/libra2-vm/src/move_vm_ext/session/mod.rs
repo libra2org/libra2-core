@@ -10,6 +10,7 @@ use crate::{
         resource_state_key, write_op_converter::WriteOpConverter, Libra2MoveResolver, SessionId,
     },
 };
+use bytes::Bytes;
 use libra2_framework::natives::{
     aggregator_natives::{AggregatorChangeSet, AggregatorChangeV1, NativeAggregatorContext},
     code::{NativeCodeContext, PublishRequest},
@@ -30,7 +31,6 @@ use libra2_vm_types::{
     change_set::VMChangeSet, module_and_script_storage::module_storage::Libra2ModuleStorage,
     module_write_set::ModuleWrite, storage::change_set_configs::ChangeSetConfigs,
 };
-use bytes::Bytes;
 use move_binary_format::errors::{Location, PartialVMError, PartialVMResult, VMResult};
 use move_core_types::{
     effects::{AccountChanges, Changes, Op as MoveStorageOp},

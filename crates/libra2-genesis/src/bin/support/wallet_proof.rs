@@ -206,12 +206,11 @@ fn verify(c: &Config, e: &Evidence, txid: &str, id: &str) -> Result<Value> {
     };
     let resource = |addr, name: &str| -> Result<_> {
         let k = StateKey::resource(&addr, &name.parse()?)?;
-        Ok(e.tx
-            .changes
+        e.tx.changes
             .get_write_op(&k)
             .context("missing write")?
             .as_state_value_opt()
-            .context("deleted")?)
+            .context("deleted")
     };
     let receipt: Receipt =
         bcs::from_bytes(resource(user.sender(), "0x1::agent_wallet::Receipt")?.bytes())?;

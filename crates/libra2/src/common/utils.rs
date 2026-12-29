@@ -15,6 +15,7 @@ use crate::{
     config::GlobalConfig,
     CliResult,
 };
+use itertools::Itertools;
 use libra2_build_info::build_information;
 use libra2_crypto::{
     ed25519::{Ed25519PrivateKey, Ed25519PublicKey},
@@ -30,7 +31,6 @@ use libra2_types::{
     on_chain_config::{FeatureFlag, Features},
     transaction::{authenticator::AuthenticationKey, TransactionPayload},
 };
-use itertools::Itertools;
 use move_core_types::{account_address::AccountAddress, language_storage::CORE_CODE_ADDRESS};
 use reqwest::Url;
 use serde::{ser::Error, Deserialize, Deserializer, Serialize, Serializer};
@@ -597,10 +597,7 @@ pub fn explorer_transaction_link(
             network
         )
     } else {
-        format!(
-            "https://explorer.libra2.org/txn/{}",
-            hash.to_hex_literal()
-        )
+        format!("https://explorer.libra2.org/txn/{}", hash.to_hex_literal())
     }
 }
 

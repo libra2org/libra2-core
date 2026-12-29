@@ -5,7 +5,7 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::{Libra2ValidatorInterface, FilterCondition};
+use crate::{FilterCondition, Libra2ValidatorInterface};
 use anyhow::{ensure, Result};
 use libra2_config::config::{
     RocksdbConfigs, StorageDirPaths, BUFFERED_STATE_TARGET_ITEMS,

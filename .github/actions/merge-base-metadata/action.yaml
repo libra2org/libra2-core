@@ -1,0 +1,17 @@
+name: Merge base metadata
+description: Compute the exact base revision graph for cargo x from the full checkout
+runs:
+  using: composite
+  steps:
+    - name: Resolve the merge base without a cloud bucket or a second clone
+      shell: bash
+      run: |
+        set -euo pipefail
+        base=$(git merge-base HEAD origin/main)
+        target="$PWD/target/libra2-x-tool"
+        mkdir -p "$target"
+        tree=$(mktemp -d "$RUNNER_TEMP/base.XXXXXXXX")
+        git worktree add --detach "$tree" "$base"
+        trap 'git worktree remove --force "$tree"' EXIT
+        (cd "$tree" && cargo metadata --locked --all-features --format-version 1) > "$target/metadata-$base.json.tmp"
+        mv "$target/metadata-$base.json.tmp" "$target/metadata-$base.json"

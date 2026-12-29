@@ -7,8 +7,8 @@
 
 #![forbid(unsafe_code)]
 
-use libra2_framework::{ReleaseOptions, ReleaseTarget};
 use clap::Parser;
+use libra2_framework::{ReleaseOptions, ReleaseTarget};
 
 #[derive(Parser)]
 #[clap(name = "libra2-framework", author, version, propagate_version = true)]

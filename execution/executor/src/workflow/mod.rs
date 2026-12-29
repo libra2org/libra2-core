@@ -9,12 +9,12 @@
 
 use crate::types::partial_state_compute_result::PartialStateComputeResult;
 use anyhow::Result;
+use do_ledger_update::DoLedgerUpdate;
+use do_state_checkpoint::DoStateCheckpoint;
 use libra2_executor_types::execution_output::ExecutionOutput;
 use libra2_storage_interface::{
     state_store::state_summary::ProvableStateSummary, DbReader, LedgerSummary,
 };
-use do_ledger_update::DoLedgerUpdate;
-use do_state_checkpoint::DoStateCheckpoint;
 
 pub mod do_get_execution_output;
 pub mod do_ledger_update;

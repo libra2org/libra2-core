@@ -9,12 +9,16 @@ license = "Apache-2.0"
 publish = false
 edition = "2021"
 
+[features]
+failpoints = ['move-vm-runtime/failpoints']
+fuzzing = ["arbitrary", "dearbitrary", "libra2-framework", "bcs"]
+
 [dependencies]
 anyhow = { workspace = true }
-libra2-framework = { workspace = true, optional = true }
 clap = { workspace = true, features = ["derive"] }
 either = { workspace = true }
 legacy-move-compiler = { workspace = true }
+libra2-framework = { workspace = true, optional = true }
 move-asm = { workspace = true }
 move-binary-format = { workspace = true, features = ["testing"] }
 move-bytecode-source-map = { workspace = true }
@@ -50,7 +54,3 @@ difference = { workspace = true }
 [[test]]
 name = "tests"
 harness = false
-
-[features]
-failpoints = ['move-vm-runtime/failpoints']
-fuzzing = ["arbitrary", "dearbitrary", "libra2-framework", "bcs"]

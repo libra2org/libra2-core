@@ -7,12 +7,12 @@
 #[macro_use]
 extern crate criterion;
 
+use criterion::{measurement::Measurement, BenchmarkGroup, Criterion, Throughput};
 use libra2_types::keyless::{
     get_public_inputs_hash,
     test_utils::{get_sample_groth16_sig_and_pk, get_sample_jwk},
     Configuration,
 };
-use criterion::{measurement::Measurement, BenchmarkGroup, Criterion, Throughput};
 
 /// Runs all the benchmarks.
 fn bench_group(c: &mut Criterion) {

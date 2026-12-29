@@ -6,6 +6,7 @@
 
 use super::fetch_metadata::ValidatorInfo;
 use anyhow::Result;
+use itertools::Itertools;
 use libra2_bitvec::BitVec;
 use libra2_logger::error;
 use libra2_rest_client::VersionedNewBlockEvent;
@@ -14,7 +15,6 @@ use libra2_types::{
     account_address::AccountAddress,
     account_config::{new_block_event_key, NewBlockEvent},
 };
-use itertools::Itertools;
 use std::{
     cmp::Ordering,
     collections::{BTreeMap, HashMap, VecDeque},
@@ -311,7 +311,10 @@ pub struct AnalyzeValidators {}
 
 impl AnalyzeValidators {
     /// Fetch all events from a single epoch from DB.
-    pub fn fetch_epoch(epoch: u64, libra2_db: &dyn DbReader) -> Result<Vec<VersionedNewBlockEvent>> {
+    pub fn fetch_epoch(
+        epoch: u64,
+        libra2_db: &dyn DbReader,
+    ) -> Result<Vec<VersionedNewBlockEvent>> {
         let batch = 100;
 
         let mut cursor = u64::MAX;

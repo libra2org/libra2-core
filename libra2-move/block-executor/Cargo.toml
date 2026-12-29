@@ -12,9 +12,24 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+testing = []
+fuzzing = ["criterion", "proptest", "proptest-derive"]
+
 [dependencies]
 ambassador = { workspace = true }
 anyhow = { workspace = true }
+arc-swap = { workspace = true }
+bcs = { workspace = true }
+bytes = { workspace = true }
+cfg-if = { workspace = true }
+claims = { workspace = true }
+concurrent-queue = { workspace = true }
+criterion = { workspace = true, optional = true }
+crossbeam = { workspace = true }
+derivative = { workspace = true }
+fail = { workspace = true }
+hashbrown = { workspace = true }
 libra2-aggregator = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-drop-helper = { workspace = true }
@@ -27,17 +42,6 @@ libra2-types = { workspace = true }
 libra2-vm-environment = { workspace = true }
 libra2-vm-logging = { workspace = true }
 libra2-vm-types = { workspace = true }
-arc-swap = { workspace = true }
-bcs = { workspace = true }
-bytes = { workspace = true }
-cfg-if = { workspace = true }
-claims = { workspace = true }
-concurrent-queue = { workspace = true }
-criterion = { workspace = true, optional = true }
-crossbeam = { workspace = true }
-derivative = { workspace = true }
-fail = { workspace = true }
-hashbrown = { workspace = true }
 move-binary-format = { workspace = true }
 move-core-types = { workspace = true }
 move-vm-runtime = { workspace = true }
@@ -52,22 +56,18 @@ rayon = { workspace = true }
 scopeguard = { workspace = true }
 
 [dev-dependencies]
-libra2-aggregator = { workspace = true, features = ["testing"] }
-libra2-transaction-simulation = { workspace = true }
-libra2-types = { workspace = true, features = ["testing"] }
 criterion = { workspace = true }
 fail = { workspace = true, features = ["failpoints"] }
 itertools = { workspace = true }
+libra2-aggregator = { workspace = true, features = ["testing"] }
+libra2-transaction-simulation = { workspace = true }
+libra2-types = { workspace = true, features = ["testing"] }
 move-vm-runtime = { workspace = true, features = ["testing"] }
 move-vm-types = { workspace = true, features = ["testing"] }
 proptest = { workspace = true }
 proptest-derive = { workspace = true }
 rand = { workspace = true }
 test-case = { workspace = true }
-
-[features]
-testing = []
-fuzzing = ["criterion", "proptest", "proptest-derive"]
 
 [[bench]]
 name = "scheduler_benches"

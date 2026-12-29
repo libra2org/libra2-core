@@ -26,7 +26,7 @@ use libra2_db_indexer_schemas::{
 use libra2_logger::warn;
 use libra2_schemadb::{batch::SchemaBatch, DB};
 use libra2_storage_interface::{
-    db_ensure as ensure, db_other_bail as bail, Libra2DbError, DbReader, Result,
+    db_ensure as ensure, db_other_bail as bail, DbReader, Libra2DbError, Result,
 };
 use libra2_types::{
     account_address::AccountAddress,

@@ -6,6 +6,7 @@
 
 use crate::{batch_update, generate_traffic};
 use anyhow::bail;
+use async_trait::async_trait;
 use libra2_forge::{
     NetworkContextSynchronizer, NetworkTest, Result, SwarmExt, Test, DEFAULT_ROOT_PRIV_KEY,
     FORGE_KEY_SEED,
@@ -15,7 +16,6 @@ use libra2_release_builder::ReleaseConfig;
 use libra2_sdk::crypto::{ed25519::Ed25519PrivateKey, PrivateKey};
 use libra2_temppath::TempPath;
 use libra2_types::transaction::authenticator::AuthenticationKey;
-use async_trait::async_trait;
 use log::info;
 use std::{ops::DerefMut, path::Path};
 use tokio::{fs, time::Duration};

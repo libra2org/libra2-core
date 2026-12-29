@@ -18,6 +18,8 @@ use crate::{
     },
 };
 use anyhow::{anyhow, ensure, Result};
+use clap::Parser;
+use futures::StreamExt;
 use libra2_logger::prelude::*;
 use libra2_types::{
     epoch_change::Verifier,
@@ -25,8 +27,6 @@ use libra2_types::{
     transaction::Version,
     waypoint::Waypoint,
 };
-use clap::Parser;
-use futures::StreamExt;
 use std::{collections::HashMap, sync::Arc, time::Instant};
 
 #[derive(Parser)]

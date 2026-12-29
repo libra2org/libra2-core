@@ -12,8 +12,15 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[lib]
+name = "libra2_node_checker_lib"
+path = "src/lib.rs"
+
 [dependencies]
 anyhow = { workspace = true }
+async-trait = { workspace = true }
+clap = { workspace = true }
+futures = { workspace = true }
 libra2-config = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-logger = { workspace = true }
@@ -22,9 +29,6 @@ libra2-rest-client = { workspace = true }
 libra2-sdk = { workspace = true }
 libra2-transaction-emitter-lib = { workspace = true }
 libra2-transaction-workloads-lib = { workspace = true }
-async-trait = { workspace = true }
-clap = { workspace = true }
-futures = { workspace = true }
 once_cell = { workspace = true }
 poem = { workspace = true }
 poem-openapi = { workspace = true }
@@ -36,7 +40,3 @@ serde_yaml = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true }
 url = { workspace = true }
-
-[lib]
-name = "libra2_node_checker_lib"
-path = "src/lib.rs"

@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{db::test_helper::arb_key_universe, state_store::persisted_state::PersistedState};
+use itertools::Itertools;
 use libra2_block_executor::hot_state_op_accumulator::BlockHotStateOpAccumulator;
 use libra2_crypto::{hash::CryptoHash, HashValue};
 use libra2_infallible::Mutex;
@@ -31,7 +32,6 @@ use libra2_types::{
     transaction::Version,
     write_set::{BaseStateOp, HotStateOp, WriteOp},
 };
-use itertools::Itertools;
 use proptest::{collection::vec, prelude::*, sample::Index};
 use rayon::prelude::*;
 use std::{

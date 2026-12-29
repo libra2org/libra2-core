@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Opt-in, foreground, local seven-validator laboratory.
 #![forbid(unsafe_code)]
 use anyhow::{anyhow, bail, ensure, Context, Result};
@@ -59,6 +62,7 @@ impl Swarm {
             let _ = child.wait();
         }
     }
+
     fn start(&mut self, i: usize) -> Result<()> {
         ensure!(self.children[i].is_none(), "already running");
         let folder = self.dir.join(i.to_string());
@@ -81,6 +85,7 @@ impl Swarm {
         );
         Ok(())
     }
+
     fn wait(&mut self, i: usize, expected: &Profile) -> Result<()> {
         let start = Instant::now();
         while start.elapsed() < Duration::from_secs(180) {
@@ -100,6 +105,7 @@ impl Swarm {
         }
         bail!("validator {i} catch-up timeout")
     }
+
     fn build(
         dir: &Path,
         c: &mut Charter,
@@ -166,6 +172,7 @@ impl Swarm {
         println!("verified initial profile on seven replicas, waypoint {waypoint}");
         Ok(s)
     }
+
     fn operator(&self, k: usize) -> Result<()> {
         fs::write(self.dir.join(format!("operator-{k}")), [])?;
         let t = Instant::now();
@@ -178,6 +185,7 @@ impl Swarm {
         }
         Ok(())
     }
+
     fn observed(&self, i: usize) -> Result<Profile> {
         let t = Instant::now();
         loop {
@@ -190,6 +198,7 @@ impl Swarm {
             std::thread::sleep(Duration::from_millis(300));
         }
     }
+
     fn submit(&mut self, pre: &State, r: &Request, post: &State) -> Result<()> {
         let sender = from_public_key(&self.relay.public_key());
         let before = Profile::new(sender.into_bytes(), pre)?;
@@ -394,6 +403,7 @@ impl Swarm {
         }
         Ok(())
     }
+
     fn finish(&mut self, s: &State) -> Result<()> {
         let p = Profile::new(from_public_key(&self.relay.public_key()).into_bytes(), s)?;
         if self.partition {

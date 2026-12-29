@@ -13,6 +13,10 @@ use crate::{
     subscription::{SubscriptionRequest, SubscriptionStreamRequests},
     tests::{mock, mock::MockClient, utils},
 };
+use arc_swap::ArcSwap;
+use claims::assert_matches;
+use dashmap::DashMap;
+use futures::channel::oneshot;
 use libra2_config::{
     config::{Libra2DataClientConfig, StorageServiceConfig},
     network_id::PeerNetworkId,
@@ -28,10 +32,6 @@ use libra2_storage_service_types::{
 };
 use libra2_time_service::TimeService;
 use libra2_types::epoch_change::EpochChangeProof;
-use arc_swap::ArcSwap;
-use claims::assert_matches;
-use dashmap::DashMap;
-use futures::channel::oneshot;
 use mini_moka::sync::Cache;
 use std::sync::Arc;
 use tokio::runtime::Handle;

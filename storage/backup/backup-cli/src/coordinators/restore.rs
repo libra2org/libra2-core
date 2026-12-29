@@ -20,11 +20,11 @@ use crate::{
     utils::{unix_timestamp_sec, GlobalRestoreOptions},
 };
 use anyhow::{anyhow, bail, ensure, Result};
+use clap::Parser;
 use libra2_db::state_restore::StateSnapshotRestoreMode;
 use libra2_executor_types::VerifyExecutionMode;
 use libra2_logger::prelude::*;
 use libra2_types::transaction::Version;
-use clap::Parser;
 use std::sync::Arc;
 
 #[derive(Parser)]

@@ -9,11 +9,6 @@ runs:
   using: composite
   steps:
     # The source code must be checked out by the workflow that invokes this action.
-    - uses: libra2org/libra2-core/.github/actions/rust-setup@main
-      with:
-        GIT_CREDENTIALS: ${{ inputs.GIT_CREDENTIALS }}
-
-    # Check the freshness of the merge base
     - name: Check the freshness of the merge base
       run: cargo x check-merge-base -vvv
       shell: bash

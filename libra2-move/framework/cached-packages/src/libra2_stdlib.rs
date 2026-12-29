@@ -7,7 +7,8 @@
 #![allow(unused_imports)]
 
 pub use crate::{
-    libra2_framework_sdk_builder::*, libra2_token_objects_sdk_builder as libra2_token_objects_stdlib,
+    libra2_framework_sdk_builder::*,
+    libra2_token_objects_sdk_builder as libra2_token_objects_stdlib,
     libra2_token_sdk_builder as libra2_token_stdlib,
 };
 use libra2_framework::{BuildOptions, BuiltPackage};
@@ -15,7 +16,7 @@ use libra2_package_builder::PackageBuilder;
 use libra2_types::{
     account_address::AccountAddress,
     transaction::{EntryFunction, TransactionPayload},
-    Libra2CoinType, CoinType,
+    CoinType, Libra2CoinType,
 };
 use move_core_types::{ident_str, language_storage::ModuleId};
 

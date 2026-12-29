@@ -12,6 +12,11 @@ use crate::{
     shared_mempool::use_case_history::UseCaseHistory,
 };
 use anyhow::Result;
+use futures::{
+    channel::{mpsc, mpsc::UnboundedSender, oneshot},
+    future::Future,
+    task::{Context, Poll},
+};
 use libra2_config::{
     config::{MempoolConfig, NodeType, TransactionFilterConfig},
     network_id::PeerNetworkId,
@@ -28,11 +33,6 @@ use libra2_types::{
     vm_status::DiscardedVMStatus,
 };
 use libra2_vm_validator::vm_validator::TransactionValidation;
-use futures::{
-    channel::{mpsc, mpsc::UnboundedSender, oneshot},
-    future::Future,
-    task::{Context, Poll},
-};
 use serde::{Deserialize, Serialize};
 use std::{
     cmp::Ordering,

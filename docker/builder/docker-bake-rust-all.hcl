@@ -68,8 +68,8 @@ group "forge-images" {
 target "debian-base" {
   dockerfile = "docker/builder/debian-base.Dockerfile"
   contexts = {
-    # Run `docker buildx imagetools inspect debian:bullseye` to find the latest multi-platform hash
-    debian = "docker-image://debian:bullseye@sha256:25c0cab214b810db1b3c8adef5a12a92596979abddf86bb364e8d9c9d111df9f"
+    # Run `docker buildx imagetools inspect debian:bookworm-slim` to find the latest multi-platform hash
+    debian = "docker-image://debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c"
   }
 }
 
@@ -78,8 +78,8 @@ target "builder-base" {
   target     = "builder-base"
   context    = "."
   contexts = {
-    # Run `docker buildx imagetools inspect rust:1.80.1-bullseye` to find the latest multi-platform hash
-    rust = "docker-image://rust:1.80.1-bullseye@sha256:f6f599d3f027a97fb60cb87854199fcde390e25cee216712c3f9eede545b052e"
+    # Run `docker buildx imagetools inspect rust:1.86.0-bookworm` to find the latest multi-platform hash
+    rust = "docker-image://rust:1.86.0-bookworm@sha256:300ec56abce8cc9448ddea2172747d048ed902a3090e6b57babb2bf19f754081"
   }
   args = {
     PROFILE            = "${PROFILE}"
@@ -174,13 +174,6 @@ target "validator" {
   dockerfile = "docker/builder/validator.Dockerfile"
   target     = "validator"
   tags       = generate_tags("validator")
-}
-
-target "tools" {
-  inherits   = ["_common"]
-  dockerfile = "docker/builder/tools.Dockerfile"
-  target     = "tools"
-  tags       = generate_tags("tools")
 }
 
 target "node-checker" {

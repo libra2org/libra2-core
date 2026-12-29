@@ -5,12 +5,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::types::JWKConsensusMsg;
+use bytes::Bytes;
 use libra2_config::network_id::{NetworkId, PeerNetworkId};
 use libra2_network::{
     application::{error::Error, interface::NetworkClientInterface},
     ProtocolId,
 };
-use bytes::Bytes;
 use move_core_types::account_address::AccountAddress as PeerId;
 use std::{collections::HashMap, time::Duration};
 

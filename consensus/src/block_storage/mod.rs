@@ -5,6 +5,10 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
+pub use block_store::{
+    sync_manager::{BlockRetriever, NeedFetchResult},
+    BlockStore,
+};
 use libra2_consensus_types::{
     pipelined_block::{ExecutionSummary, PipelinedBlock},
     quorum_cert::QuorumCert,
@@ -13,10 +17,6 @@ use libra2_consensus_types::{
     wrapped_ledger_info::WrappedLedgerInfo,
 };
 use libra2_crypto::HashValue;
-pub use block_store::{
-    sync_manager::{BlockRetriever, NeedFetchResult},
-    BlockStore,
-};
 use std::{sync::Arc, time::Duration};
 
 mod block_store;

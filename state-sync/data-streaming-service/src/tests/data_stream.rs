@@ -33,9 +33,11 @@ use crate::{
         MIN_ADVERTISED_TRANSACTION, MIN_ADVERTISED_TRANSACTION_OUTPUT,
     },
 };
+use claims::{assert_err, assert_ge, assert_matches, assert_none, assert_ok, assert_some};
+use futures::{FutureExt, StreamExt};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::config::{
-    Libra2DataClientConfig, DataStreamingServiceConfig, DynamicPrefetchingConfig,
+    DataStreamingServiceConfig, DynamicPrefetchingConfig, Libra2DataClientConfig,
 };
 use libra2_data_client::{
     global_summary::{AdvertisedData, GlobalDataSummary, OptimalChunkSizes},
@@ -54,8 +56,6 @@ use libra2_types::{
     },
     transaction::Version,
 };
-use claims::{assert_err, assert_ge, assert_matches, assert_none, assert_ok, assert_some};
-use futures::{FutureExt, StreamExt};
 use std::{sync::Arc, time::Duration};
 use tokio::time::timeout;
 
@@ -3489,7 +3489,8 @@ fn create_data_stream(
     let advertised_data = create_advertised_data();
 
     // Create an libra2 data client mock and notification generator
-    let libra2_data_client = MockLibra2DataClient::new(data_client_config, true, false, true, false);
+    let libra2_data_client =
+        MockLibra2DataClient::new(data_client_config, true, false, true, false);
     let notification_generator = Arc::new(U64IdGenerator::new());
 
     // Create the data stream and listener pair

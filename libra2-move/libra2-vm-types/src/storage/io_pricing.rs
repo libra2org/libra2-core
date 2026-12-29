@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use either::Either;
 use libra2_gas_algebra::GasExpression;
 use libra2_gas_schedule::{
     gas_params::txn::{
@@ -19,7 +20,6 @@ use libra2_types::{
     state_store::state_key::StateKey,
     write_set::WriteOpSize,
 };
-use either::Either;
 use move_core_types::gas_algebra::{
     InternalGas, InternalGasPerArg, InternalGasPerByte, InternalGasUnit, NumArgs, NumBytes,
 };

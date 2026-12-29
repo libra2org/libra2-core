@@ -65,7 +65,7 @@ env:
   BUILD_ADDL_TESTING_IMAGES: ${{ inputs.BUILD_ADDL_TESTING_IMAGES }}
   AWS_ECR_ACCOUNT_NUM: ${{ secrets.ENV_ECR_AWS_ACCOUNT_NUM }}
   GCP_DOCKER_ARTIFACT_REPO: ${{ vars.GCP_DOCKER_ARTIFACT_REPO }}
-  TARGET_REGISTRY: ${{ inputs.TARGET_REGISTRY }}
+  TARGET_REGISTRY: ${{ (github.event_name == 'pull_request' || !vars.GCP_DOCKER_ARTIFACT_REPO) && 'local' || inputs.TARGET_REGISTRY }}
 
 permissions:
   contents: read
@@ -73,28 +73,20 @@ permissions:
 
 jobs:
   rust-all:
-    runs-on: runs-on,cpu=64,family=c7,image=aptos-ubuntu-x64,run-id=${{ github.run_id }},spot=co,disk=large
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.GIT_SHA }}
-
-      - name: Setup Runs On Cache for Docker
-        uses: runs-on/cache@v4
+          ref: ${{ inputs.GIT_SHA }}
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+        if: env.TARGET_REGISTRY == 'local'
         with:
-          path: |
-            /home/runner/docker-cache.tzst
-          key: docker-buildkit-cache-${{ env.PROFILE }}-${{ env.FEATURES }}${{ hashFiles('Cargo.lock') }}
-
-      - name: Untar cache if present
-        run: |
-          if [ -f /home/runner/docker-cache.tzst ]; then
-            sudo systemctl stop docker
-            sudo tar --posix -xf /home/runner/docker-cache.tzst -P -C /var/lib/docker --use-compress-program zstdmt .
-            sudo systemctl start docker
-          fi          
-
-      - uses: libra2org/libra2-core/.github/actions/docker-setup@main
+          buildkitd-config-inline: |
+            [worker.oci]
+              max-parallelism = 1
+      - uses: ./.github/actions/docker-setup
+        if: env.TARGET_REGISTRY != 'local' && github.event_name != 'pull_request'
         with:
           GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           GCP_SERVICE_ACCOUNT_EMAIL: ${{ secrets.GCP_SERVICE_ACCOUNT_EMAIL }}
@@ -103,19 +95,28 @@ jobs:
           AWS_DOCKER_ARTIFACT_REPO: ${{ secrets.AWS_DOCKER_ARTIFACT_REPO }}
           GIT_CREDENTIALS: ${{ secrets.GIT_CREDENTIALS }}
 
-      - name: Build and Push Rust images
+
+      - name: Build all images with the selected profile
         run: docker/builder/docker-bake-rust-all.sh
         env:
-          PROFILE: ${{ env.PROFILE }}
-          FEATURES: ${{ env.FEATURES }}
-          BUILD_ADDL_TESTING_IMAGES: ${{ env.BUILD_ADDL_TESTING_IMAGES }}
-          GIT_CREDENTIALS: ${{ secrets.GIT_CREDENTIALS }}
-          TARGET_REGISTRY: ${{ env.TARGET_REGISTRY }}
-      
-      - name: Prepare Docker for Caching
+          GIT_CREDENTIALS: ${{ env.TARGET_REGISTRY != 'local' && secrets.GIT_CREDENTIALS || '' }}
+      - name: Exercise the built validator
+        if: env.TARGET_REGISTRY == 'local'
         run: |
-          if [ ! -f /home/runner/docker-cache.tzst ]; then
-            sudo systemctl stop docker
-            sudo tar --posix -cf /home/runner/docker-cache.tzst -P -C /var/lib/docker --use-compress-program zstdmt .
-          fi
-
+          prefix=""
+          if [[ "$PROFILE" != release ]]; then prefix="${PROFILE}_"; fi
+          if [[ -n "$FEATURES" ]]; then prefix+="${FEATURES//[^a-zA-Z0-9]/_}_"; fi
+          docker run --rm --entrypoint libra2-node "libra2-core/validator:${prefix}${GIT_SHA}-from-local" --help
+      - name: Export the candidate tools image for compatibility tests
+        if: env.TARGET_REGISTRY == 'local' && inputs.PROFILE == 'release' && !inputs.FEATURES
+        run: |
+          docker tag "libra2-core/tools:${GIT_SHA}-from-local" "libra2-core/tools:$GIT_SHA"
+          docker save "libra2-core/tools:$GIT_SHA" | zstd -T2 -o "$RUNNER_TEMP/tools.tar.zst"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: env.TARGET_REGISTRY == 'local' && inputs.PROFILE == 'release' && !inputs.FEATURES
+        with:
+          name: tools-${{ inputs.GIT_SHA }}
+          path: ${{ runner.temp }}/tools.tar.zst
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0

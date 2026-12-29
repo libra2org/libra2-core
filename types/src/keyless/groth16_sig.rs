@@ -15,11 +15,11 @@ use crate::{
     transaction::authenticator::EphemeralSignature,
 };
 use anyhow::bail;
-use libra2_crypto::CryptoMaterialError;
-use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use ark_bn254::{Bn254, Fr};
 use ark_ff::{BigInteger, PrimeField};
 use ark_groth16::{Groth16, PreparedVerifyingKey, Proof};
+use libra2_crypto::CryptoMaterialError;
+use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// NOTE: We do not deserialize these into affine points because we want to avoid doing unnecessary

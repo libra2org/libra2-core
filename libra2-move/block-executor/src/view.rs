@@ -24,6 +24,11 @@ use crate::{
     scheduler_wrapper::SchedulerWrapper,
     value_exchange::TemporaryValueToIdentifierMapping,
 };
+use bytes::Bytes;
+use claims::assert_ok;
+// Cfg due to delayed_field_mock_serialization use and to avoid warning.
+#[cfg(test)]
+use fail::fail_point;
 use libra2_aggregator::{
     bounded_math::{ok_overflow, BoundedMath, SignedU128},
     delta_change_set::serialize,
@@ -59,11 +64,6 @@ use libra2_vm_types::resolver::{
     BlockSynchronizationKillSwitch, ResourceGroupSize, StateStorageView, TResourceGroupView,
     TResourceView,
 };
-use bytes::Bytes;
-use claims::assert_ok;
-// Cfg due to delayed_field_mock_serialization use and to avoid warning.
-#[cfg(test)]
-use fail::fail_point;
 use move_binary_format::{
     errors::{PartialVMError, PartialVMResult},
     CompiledModule,
@@ -1995,6 +1995,7 @@ mod test {
         scheduler::{DependencyResult, Scheduler, TWaitForDependency},
         view::{delayed_field_try_add_delta_outcome_impl, get_delayed_field_value_impl, ViewState},
     };
+    use claims::{assert_err_eq, assert_none, assert_ok_eq, assert_some_eq};
     use libra2_aggregator::{
         bounded_math::{BoundedMath, SignedU128},
         delta_math::DeltaHistory,
@@ -2013,7 +2014,6 @@ mod test {
         write_set::TransactionWrite,
     };
     use libra2_vm_types::resolver::TResourceView;
-    use claims::{assert_err_eq, assert_none, assert_ok_eq, assert_some_eq};
     use move_core_types::value::{IdentifierMappingKind, MoveStructLayout, MoveTypeLayout};
     use move_vm_types::{
         delayed_values::{

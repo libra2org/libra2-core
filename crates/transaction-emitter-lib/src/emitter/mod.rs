@@ -21,10 +21,13 @@ use crate::emitter::{
 };
 use again::RetryPolicy;
 use anyhow::{ensure, format_err, Result};
+use futures::future::{try_join_all, FutureExt};
 use libra2_config::config::DEFAULT_MAX_SUBMIT_TRANSACTION_BATCH_SIZE;
 use libra2_crypto::ed25519::Ed25519PrivateKey;
 use libra2_logger::{sample, sample::SampleRate};
-use libra2_rest_client::{libra2_api_types::Libra2ErrorCode, error::RestError, Client as RestClient};
+use libra2_rest_client::{
+    error::RestError, libra2_api_types::Libra2ErrorCode, Client as RestClient,
+};
 use libra2_sdk::{
     move_types::account_address::AccountAddress,
     transaction_builder::{libra2_stdlib, TransactionFactory},
@@ -34,7 +37,6 @@ use libra2_transaction_generator_lib::{
     create_txn_generator_creator, AccountType, TransactionType, SEND_AMOUNT,
 };
 use libra2_types::account_config::libra2_test_root_address;
-use futures::future::{try_join_all, FutureExt};
 use log::{error, info, warn};
 use once_cell::sync::Lazy;
 use rand::{

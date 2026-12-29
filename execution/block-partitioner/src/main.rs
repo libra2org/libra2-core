@@ -4,11 +4,11 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use clap::Parser;
 use libra2_block_partitioner::{
     test_utils::P2PBlockGenerator, v2::config::PartitionerV2Config, PartitionerConfig,
 };
 use libra2_logger::info;
-use clap::Parser;
 use rand::thread_rng;
 use std::time::Instant;
 

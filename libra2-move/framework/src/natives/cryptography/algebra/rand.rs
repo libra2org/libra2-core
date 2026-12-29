@@ -12,11 +12,11 @@ use crate::{
     },
     structure_from_ty_arg,
 };
-use libra2_native_interface::{SafeNativeContext, SafeNativeError, SafeNativeResult};
 #[cfg(feature = "testing")]
 use ark_ff::Field;
 #[cfg(feature = "testing")]
 use ark_std::{test_rng, UniformRand};
+use libra2_native_interface::{SafeNativeContext, SafeNativeError, SafeNativeResult};
 #[cfg(feature = "testing")]
 use move_vm_types::{loaded_data::runtime_types::Type, values::Value};
 #[cfg(feature = "testing")]

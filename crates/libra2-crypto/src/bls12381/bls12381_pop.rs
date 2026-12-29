@@ -18,8 +18,8 @@ use crate::{
     CryptoMaterialError, Length, ValidCryptoMaterial, ValidCryptoMaterialStringExt,
 };
 use anyhow::{anyhow, Result};
-use libra2_crypto_derive::{DeserializeKey, SerializeKey};
 use blst::BLST_ERROR;
+use libra2_crypto_derive::{DeserializeKey, SerializeKey};
 use std::{convert::TryFrom, fmt};
 
 /// Domain separation tag (DST) for hashing a public key before computing its proof-of-possesion (PoP),

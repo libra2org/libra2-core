@@ -6,8 +6,8 @@
 
 use crate::{log::TransactionGasLog, render::Render};
 use anyhow::Result;
-use libra2_gas_algebra::{Fee, InternalGas};
 use handlebars::Handlebars;
+use libra2_gas_algebra::{Fee, InternalGas};
 use serde_json::{json, Map, Value};
 use std::{
     fmt::{self, Write},

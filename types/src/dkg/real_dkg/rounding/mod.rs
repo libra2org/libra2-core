@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{bail, ensure};
-use libra2_dkg::pvss::WeightedConfig;
 use fixed::types::U64F64;
+use libra2_dkg::pvss::WeightedConfig;
 use once_cell::sync::Lazy;
 use std::{
     cmp::{max, min},

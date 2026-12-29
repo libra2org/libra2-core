@@ -12,10 +12,10 @@ use crate::{
     },
     round_manager::VerifiedEvent,
 };
+use futures::StreamExt;
 use libra2_channels::libra2_channel;
 use libra2_logger::prelude::*;
 use libra2_types::PeerId;
-use futures::StreamExt;
 use tokio::sync::mpsc::Sender;
 
 pub(crate) struct NetworkListener {

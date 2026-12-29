@@ -4,6 +4,12 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use bytes::Bytes;
+use futures::{
+    channel::oneshot,
+    future,
+    stream::{select_all, BoxStream, Stream, StreamExt},
+};
 use libra2_config::network_id::{NetworkId, PeerNetworkId};
 use libra2_network::{
     application::interface::NetworkServiceEvents,
@@ -13,12 +19,6 @@ use libra2_network::{
 use libra2_peer_monitoring_service_types::{
     request::PeerMonitoringServiceRequest, response::PeerMonitoringServiceResponse,
     PeerMonitoringServiceMessage, Result,
-};
-use bytes::Bytes;
-use futures::{
-    channel::oneshot,
-    future,
-    stream::{select_all, BoxStream, Stream, StreamExt},
 };
 use std::{
     pin::Pin,

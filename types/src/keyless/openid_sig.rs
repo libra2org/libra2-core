@@ -13,8 +13,8 @@ use crate::{
     transaction::authenticator::EphemeralPublicKey,
 };
 use anyhow::{ensure, Context};
-use libra2_crypto::{poseidon_bn254, CryptoMaterialError};
 use ark_bn254::Fr;
+use libra2_crypto::{poseidon_bn254, CryptoMaterialError};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use serde_with::skip_serializing_none;

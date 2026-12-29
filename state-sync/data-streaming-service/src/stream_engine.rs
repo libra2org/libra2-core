@@ -30,6 +30,7 @@ use crate::{
         Epoch, GetAllEpochEndingLedgerInfosRequest, GetAllStatesRequest, StreamRequest,
     },
 };
+use enum_dispatch::enum_dispatch;
 use libra2_config::config::DataStreamingServiceConfig;
 use libra2_data_client::{
     global_summary::{AdvertisedData, GlobalDataSummary},
@@ -38,7 +39,6 @@ use libra2_data_client::{
 use libra2_id_generator::{IdGenerator, U64IdGenerator};
 use libra2_logger::prelude::*;
 use libra2_types::{ledger_info::LedgerInfoWithSignatures, transaction::Version};
-use enum_dispatch::enum_dispatch;
 use std::{cmp, cmp::min, sync::Arc};
 
 macro_rules! invalid_client_request {

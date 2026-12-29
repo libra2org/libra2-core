@@ -8,14 +8,16 @@ use crate::{
     account::derive_resource_account::ResourceAccountSeed,
     common::types::{CliCommand, CliTypedResult, TransactionOptions, TransactionSummary},
 };
+use async_trait::async_trait;
+use clap::Parser;
 use libra2_cached_packages::libra2_stdlib::resource_account_create_resource_account;
 use libra2_rest_client::{
     libra2_api_types::{WriteResource, WriteSetChange},
     Transaction,
 };
-use libra2_types::{account_address::AccountAddress, transaction::authenticator::AuthenticationKey};
-use async_trait::async_trait;
-use clap::Parser;
+use libra2_types::{
+    account_address::AccountAddress, transaction::authenticator::AuthenticationKey,
+};
 use serde::Serialize;
 use std::str::FromStr;
 

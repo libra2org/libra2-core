@@ -10,19 +10,19 @@
 # See targets in docker/builder/docker-bake-rust-all.hcl
 #   e.g. docker/docker-bake-rust-all.sh forge-images
 
-set -ex
+set -euo pipefail
 
 export GIT_SHA=$(git rev-parse HEAD)
-export GIT_BRANCH=$(git symbolic-ref --short HEAD)
+export GIT_BRANCH=$(git symbolic-ref --short HEAD || git rev-parse --short HEAD)
 export GIT_TAG=$(git tag -l --contains HEAD)
 export GIT_CREDENTIALS="${GIT_CREDENTIALS:-}"
 export BUILD_DATE="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 export BUILT_VIA_BUILDKIT="true"
-export NORMALIZED_GIT_BRANCH_OR_PR=$(printf "$TARGET_CACHE_ID" | sed -e 's/[^a-zA-Z0-9]/-/g')
+export NORMALIZED_GIT_BRANCH_OR_PR=$(printf '%s' "${TARGET_CACHE_ID:-$GIT_SHA}" | sed -e 's/[^a-zA-Z0-9]/-/g')
 
 export PROFILE=${PROFILE:-release}
 export FEATURES=${FEATURES:-""}
-export NORMALIZED_FEATURES_LIST=$(printf "$FEATURES" | sed -e 's/[^a-zA-Z0-9]/_/g')
+export NORMALIZED_FEATURES_LIST=$(printf '%s' "$FEATURES" | sed -e 's/[^a-zA-Z0-9]/_/g')
 export CUSTOM_IMAGE_TAG_PREFIX=${CUSTOM_IMAGE_TAG_PREFIX:-""}
 export CARGO_TARGET_DIR="target/${FEATURES:-"default"}"
 
@@ -51,14 +51,14 @@ echo "Building target: ${BUILD_TARGET}"
 echo "To build only a specific target, run: docker/builder/docker-bake-rust-all.sh <target>"
 echo "E.g. docker/builder/docker-bake-rust-all.sh forge-images"
 
-if [ "$CI" == "true" ]; then
+if [[ "${CI:-}" == true && "${TARGET_REGISTRY:-}" != local ]]; then
   publish=(--push)
-  if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" == push ]]; then
+  if [[ "${GITHUB_REF:-}" == refs/heads/main && "${GITHUB_EVENT_NAME:-}" == push ]]; then
     publish=()
   fi
-  docker buildx bake --progress=plain --file docker/builder/docker-bake-rust-all.hcl "${publish[@]}" $BUILD_TARGET
+  docker buildx bake --progress=plain --file docker/builder/docker-bake-rust-all.hcl "${publish[@]}" "$BUILD_TARGET"
 else
-  docker buildx bake --file docker/builder/docker-bake-rust-all.hcl $BUILD_TARGET --load
+  docker buildx bake --file docker/builder/docker-bake-rust-all.hcl "$BUILD_TARGET" --load
 fi
 
 echo "Build complete. Docker buildx cache usage:"

@@ -12,9 +12,9 @@ use crate::{
     tests::common,
     BlockSplit, SUCCESS,
 };
+use claims::assert_ok_eq;
 use libra2_language_e2e_tests::executor::ExecutorMode;
 use libra2_types::{transaction::ExecutionStatus, vm_status::StatusCode};
-use claims::assert_ok_eq;
 use proptest::prelude::*;
 use test_case::test_case;
 

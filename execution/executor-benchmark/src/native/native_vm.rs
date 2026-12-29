@@ -12,6 +12,7 @@ use crate::{
         native_transaction::{compute_deltas_for_batch, NativeTransaction},
     },
 };
+use bytes::Bytes;
 use libra2_aggregator::{
     bounded_math::SignedU128,
     delayed_change::{DelayedApplyChange, DelayedChange},
@@ -64,7 +65,6 @@ use libra2_vm_types::{
     resolver::{ExecutorView, ResourceGroupView},
     resource_group_adapter::group_size_as_sum,
 };
-use bytes::Bytes;
 use move_core_types::{
     language_storage::StructTag,
     value::{IdentifierMappingKind, MoveStructLayout, MoveTypeLayout},

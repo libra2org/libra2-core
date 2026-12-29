@@ -40,7 +40,7 @@ use crate::{
                 TokenOwnershipV2,
             },
             v2_token_utils::{
-                Libra2Collection, BurnEvent, FixedSupply, ObjectWithMetadata, PropertyMap, TokenV2,
+                BurnEvent, FixedSupply, Libra2Collection, ObjectWithMetadata, PropertyMap, TokenV2,
                 TokenV2AggregatedData, TokenV2AggregatedDataMapping, TokenV2Burned, TransferEvent,
                 UnlimitedSupply,
             },
@@ -49,10 +49,10 @@ use crate::{
     schema,
     util::{parse_timestamp, standardize_address, truncate_str},
 };
-use libra2_api_types::{Transaction, TransactionPayload, WriteSetChange};
 use async_trait::async_trait;
 use diesel::{pg::upsert::excluded, result::Error, ExpressionMethods, PgConnection};
 use field_count::FieldCount;
+use libra2_api_types::{Transaction, TransactionPayload, WriteSetChange};
 use std::{
     collections::{HashMap, HashSet},
     fmt::Debug,

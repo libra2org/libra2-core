@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use ed25519_dalek::{Keypair, Signer};
 use genesis_v2::lab::{keypair, operators::*, Agents};
 
@@ -15,8 +18,8 @@ impl Harness {
             32,
         );
         let keys: Vec<_> = (0..10).map(|_| keypair()).collect();
-        for j in 0..6 {
-            charter.founders[j % 3].roles[j / 3] = keys[j].public.to_bytes();
+        for (j, key) in keys[..6].iter().enumerate() {
+            charter.founders[j % 3].roles[j / 3] = key.public.to_bytes();
         }
         charter.policy = policy();
         charter.gate = keys[6].public.to_bytes();
@@ -28,6 +31,7 @@ impl Harness {
         rig.commit("open", &[], &[0, 1, 2], "live");
         rig
     }
+
     fn request(&self, op: &str, terms: &[Terms], ids: &[usize], extra: &str) -> Packet {
         let cmd = Command(
             "12".repeat(32),
@@ -45,11 +49,13 @@ impl Harness {
             .collect();
         Packet(cmd, proofs, 0)
     }
+
     fn commit(&mut self, op: &str, terms: &[Terms], ids: &[usize], extra: &str) {
         let p = self.request(op, terms, ids, extra);
         self.state = self.state.next(&p, 1).unwrap();
         assert_eq!(self.state.cash.iter().sum::<u64>() + self.state.escrow, 300);
     }
+
     fn denied(&self, op: &str, terms: &[Terms], ids: &[usize], extra: &str) {
         assert!(
             self.state
@@ -58,12 +64,15 @@ impl Harness {
             "{op}"
         );
     }
+
     fn reserve(&mut self) {
         self.commit("reserve", &[ONE], &[0, 1, 2], "");
     }
+
     fn cut(&mut self) {
         self.commit("cut", &[ONE], &[3], "");
     }
+
     fn tick(&mut self) {
         self.commit("tick", &[], &[3], "");
     }

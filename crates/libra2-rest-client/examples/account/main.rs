@@ -5,10 +5,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{Context, Result};
+use clap::Parser;
 use libra2_logger::{debug, info};
 use libra2_rest_client::Client;
 use libra2_types::{account_address::AccountAddress, chain_id::ChainId};
-use clap::Parser;
 use reqwest::Url;
 
 #[derive(Debug, Parser)]

@@ -12,11 +12,18 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[package.metadata.cargo-machete]
+ignored = ["proptest"]
+
+[features]
+default = []
+fuzzing = ["proptest", "proptest-derive"]
+
 [dependencies]
+bcs = { workspace = true }
 libra2-framework = { workspace = true }
 libra2-package-builder = { workspace = true }
 libra2-types = { workspace = true }
-bcs = { workspace = true }
 move-core-types = { workspace = true }
 once_cell = { workspace = true }
 proptest = { workspace = true, optional = true }
@@ -25,10 +32,3 @@ proptest-derive = { workspace = true, optional = true }
 [build-dependencies]
 anyhow = { workspace = true }
 libra2-framework = { workspace = true }
-
-[features]
-default = []
-fuzzing = ["proptest", "proptest-derive"]
-
-[package.metadata.cargo-machete]
-ignored = ["proptest"]

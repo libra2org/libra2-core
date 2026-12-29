@@ -8,8 +8,8 @@ use crate::{
     grpc_network_service::GRPCNetworkMessageServiceServerWrapper,
     network_controller::{Message, MessageType},
 };
-use libra2_logger::warn;
 use crossbeam_channel::Sender;
+use libra2_logger::warn;
 use std::{
     collections::HashMap,
     net::SocketAddr,

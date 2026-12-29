@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::common::types::{CliCommand, CliTypedResult};
-use libra2_workspace_server::WorkspaceCommand;
 use async_trait::async_trait;
+use libra2_workspace_server::WorkspaceCommand;
 
 #[async_trait]
 impl CliCommand<()> for WorkspaceCommand {

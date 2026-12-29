@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{Context, Result};
+use clap::Parser;
 use libra2_faucet_core::funder::{
     ApiConnectionConfig, FunderTrait, MintFunder, TransactionSubmissionConfig,
 };
@@ -15,7 +16,6 @@ use libra2_sdk::{
         LocalAccount,
     },
 };
-use clap::Parser;
 use std::{collections::HashSet, str::FromStr};
 
 #[tokio::main]

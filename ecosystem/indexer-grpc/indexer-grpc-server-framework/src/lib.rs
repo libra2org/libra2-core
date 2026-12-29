@@ -5,14 +5,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{Context, Result};
-#[cfg(target_os = "linux")]
-use libra2_system_utils::profiling::start_cpu_profiling;
 use backtrace::Backtrace;
 use clap::Parser;
 use figment::{
     providers::{Env, Format, Yaml},
     Figment,
 };
+#[cfg(target_os = "linux")]
+use libra2_system_utils::profiling::start_cpu_profiling;
 use prometheus::{Encoder, TextEncoder};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 #[cfg(target_os = "linux")]

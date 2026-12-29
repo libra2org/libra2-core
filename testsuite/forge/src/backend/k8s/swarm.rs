@@ -18,13 +18,6 @@ use crate::{
     REST_API_HAPROXY_SERVICE_PORT, REST_API_SERVICE_PORT,
 };
 use anyhow::{anyhow, bail, format_err};
-use libra2_config::config::{NodeConfig, OverrideNodeConfig};
-use libra2_retrier::fixed_retry_strategy;
-use libra2_sdk::{
-    crypto::ed25519::Ed25519PrivateKey,
-    move_types::account_address::AccountAddress,
-    types::{chain_id::ChainId, AccountKey, LocalAccount, PeerId},
-};
 use k8s_openapi::api::{
     apps::v1::StatefulSet,
     core::v1::{ConfigMap, PersistentVolumeClaim, Service},
@@ -32,6 +25,13 @@ use k8s_openapi::api::{
 use kube::{
     api::{Api, ListParams},
     client::Client as K8sClient,
+};
+use libra2_config::config::{NodeConfig, OverrideNodeConfig};
+use libra2_retrier::fixed_retry_strategy;
+use libra2_sdk::{
+    crypto::ed25519::Ed25519PrivateKey,
+    move_types::account_address::AccountAddress,
+    types::{chain_id::ChainId, AccountKey, LocalAccount, PeerId},
 };
 use log::{debug, info, warn};
 use prometheus_http_query::{

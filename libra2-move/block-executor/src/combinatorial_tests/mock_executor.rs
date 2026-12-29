@@ -15,6 +15,8 @@ use crate::{
         deserialize_to_delayed_field_id, serialize_from_delayed_field_id,
     },
 };
+use bytes::Bytes;
+use claims::{assert_none, assert_ok};
 use libra2_aggregator::{
     bounded_math::SignedU128,
     delayed_change::{DelayedApplyChange, DelayedChange},
@@ -42,8 +44,6 @@ use libra2_vm_types::{
         decrement_size_for_remove_tag, group_tagged_resource_size, increment_size_for_add_tag,
     },
 };
-use bytes::Bytes;
-use claims::{assert_none, assert_ok};
 use move_core_types::{
     language_storage::ModuleId,
     value::{MoveStructLayout, MoveTypeLayout},

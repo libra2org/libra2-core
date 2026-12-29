@@ -14,6 +14,7 @@ use crate::{
     },
     QuorumStoreRequest,
 };
+use futures::channel::mpsc::{Receiver, UnboundedSender};
 use libra2_config::config::{NodeConfig, NodeType};
 use libra2_event_notifications::{DbBackedOnChainConfig, ReconfigNotificationListener};
 use libra2_infallible::{Mutex, RwLock};
@@ -26,7 +27,6 @@ use libra2_network::application::{
 use libra2_storage_interface::DbReader;
 use libra2_types::on_chain_config::OnChainConfigProvider;
 use libra2_vm_validator::vm_validator::{PooledVMValidator, TransactionValidation};
-use futures::channel::mpsc::{Receiver, UnboundedSender};
 use std::sync::Arc;
 use tokio::runtime::{Handle, Runtime};
 

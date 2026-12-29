@@ -283,7 +283,9 @@ impl From<FeatureFlag> for Libra2FeatureFlag {
             },
             FeatureFlag::SaferResourceGroups => Libra2FeatureFlag::SAFER_RESOURCE_GROUPS,
             FeatureFlag::SaferMetadata => Libra2FeatureFlag::SAFER_METADATA,
-            FeatureFlag::SingleSenderAuthenticator => Libra2FeatureFlag::SINGLE_SENDER_AUTHENTICATOR,
+            FeatureFlag::SingleSenderAuthenticator => {
+                Libra2FeatureFlag::SINGLE_SENDER_AUTHENTICATOR
+            },
             FeatureFlag::SponsoredAutomaticAccountCreation => {
                 Libra2FeatureFlag::SPONSORED_AUTOMATIC_ACCOUNT_V1_CREATION
             },
@@ -293,7 +295,9 @@ impl From<FeatureFlag> for Libra2FeatureFlag {
             },
             FeatureFlag::ConcurrentTokenV2 => Libra2FeatureFlag::CONCURRENT_TOKEN_V2,
             FeatureFlag::LimitMaxIdentifierLength => Libra2FeatureFlag::LIMIT_MAX_IDENTIFIER_LENGTH,
-            FeatureFlag::OperatorBeneficiaryChange => Libra2FeatureFlag::OPERATOR_BENEFICIARY_CHANGE,
+            FeatureFlag::OperatorBeneficiaryChange => {
+                Libra2FeatureFlag::OPERATOR_BENEFICIARY_CHANGE
+            },
             FeatureFlag::ResourceGroupsSplitInVmChangeSet => {
                 Libra2FeatureFlag::RESOURCE_GROUPS_SPLIT_IN_VM_CHANGE_SET
             },
@@ -334,7 +338,9 @@ impl From<FeatureFlag> for Libra2FeatureFlag {
             FeatureFlag::ObjectNativeDerivedAddress => {
                 Libra2FeatureFlag::OBJECT_NATIVE_DERIVED_ADDRESS
             },
-            FeatureFlag::DispatchableFungibleAsset => Libra2FeatureFlag::DISPATCHABLE_FUNGIBLE_ASSET,
+            FeatureFlag::DispatchableFungibleAsset => {
+                Libra2FeatureFlag::DISPATCHABLE_FUNGIBLE_ASSET
+            },
             FeatureFlag::NewAccountsDefaultToFaAptStore => {
                 Libra2FeatureFlag::NEW_ACCOUNTS_DEFAULT_TO_FA_LBT_STORE
             },
@@ -344,7 +350,9 @@ impl From<FeatureFlag> for Libra2FeatureFlag {
             FeatureFlag::AggregatorV2IsAtLeastApi => {
                 Libra2FeatureFlag::AGGREGATOR_V2_IS_AT_LEAST_API
             },
-            FeatureFlag::ConcurrentFungibleBalance => Libra2FeatureFlag::CONCURRENT_FUNGIBLE_BALANCE,
+            FeatureFlag::ConcurrentFungibleBalance => {
+                Libra2FeatureFlag::CONCURRENT_FUNGIBLE_BALANCE
+            },
             FeatureFlag::DefaultToConcurrentFungibleBalance => {
                 Libra2FeatureFlag::DEFAULT_TO_CONCURRENT_FUNGIBLE_BALANCE
             },
@@ -456,7 +464,9 @@ impl From<Libra2FeatureFlag> for FeatureFlag {
             },
             Libra2FeatureFlag::SAFER_RESOURCE_GROUPS => FeatureFlag::SaferResourceGroups,
             Libra2FeatureFlag::SAFER_METADATA => FeatureFlag::SaferMetadata,
-            Libra2FeatureFlag::SINGLE_SENDER_AUTHENTICATOR => FeatureFlag::SingleSenderAuthenticator,
+            Libra2FeatureFlag::SINGLE_SENDER_AUTHENTICATOR => {
+                FeatureFlag::SingleSenderAuthenticator
+            },
             Libra2FeatureFlag::SPONSORED_AUTOMATIC_ACCOUNT_V1_CREATION => {
                 FeatureFlag::SponsoredAutomaticAccountCreation
             },
@@ -466,7 +476,9 @@ impl From<Libra2FeatureFlag> for FeatureFlag {
             },
             Libra2FeatureFlag::CONCURRENT_TOKEN_V2 => FeatureFlag::ConcurrentTokenV2,
             Libra2FeatureFlag::LIMIT_MAX_IDENTIFIER_LENGTH => FeatureFlag::LimitMaxIdentifierLength,
-            Libra2FeatureFlag::OPERATOR_BENEFICIARY_CHANGE => FeatureFlag::OperatorBeneficiaryChange,
+            Libra2FeatureFlag::OPERATOR_BENEFICIARY_CHANGE => {
+                FeatureFlag::OperatorBeneficiaryChange
+            },
             Libra2FeatureFlag::RESOURCE_GROUPS_SPLIT_IN_VM_CHANGE_SET => {
                 FeatureFlag::ResourceGroupsSplitInVmChangeSet
             },
@@ -507,7 +519,9 @@ impl From<Libra2FeatureFlag> for FeatureFlag {
             Libra2FeatureFlag::OBJECT_NATIVE_DERIVED_ADDRESS => {
                 FeatureFlag::ObjectNativeDerivedAddress
             },
-            Libra2FeatureFlag::DISPATCHABLE_FUNGIBLE_ASSET => FeatureFlag::DispatchableFungibleAsset,
+            Libra2FeatureFlag::DISPATCHABLE_FUNGIBLE_ASSET => {
+                FeatureFlag::DispatchableFungibleAsset
+            },
             Libra2FeatureFlag::NEW_ACCOUNTS_DEFAULT_TO_FA_LBT_STORE => {
                 FeatureFlag::NewAccountsDefaultToFaAptStore
             },
@@ -517,7 +531,9 @@ impl From<Libra2FeatureFlag> for FeatureFlag {
             Libra2FeatureFlag::AGGREGATOR_V2_IS_AT_LEAST_API => {
                 FeatureFlag::AggregatorV2IsAtLeastApi
             },
-            Libra2FeatureFlag::CONCURRENT_FUNGIBLE_BALANCE => FeatureFlag::ConcurrentFungibleBalance,
+            Libra2FeatureFlag::CONCURRENT_FUNGIBLE_BALANCE => {
+                FeatureFlag::ConcurrentFungibleBalance
+            },
             Libra2FeatureFlag::DEFAULT_TO_CONCURRENT_FUNGIBLE_BALANCE => {
                 FeatureFlag::DefaultToConcurrentFungibleBalance
             },

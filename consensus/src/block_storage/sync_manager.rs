@@ -28,6 +28,9 @@ use crate::{
     util::calculate_window_start_round,
 };
 use anyhow::{anyhow, bail, ensure, Context};
+use fail::fail_point;
+use futures::{stream::FuturesUnordered, FutureExt, StreamExt};
+use futures_channel::oneshot;
 use libra2_consensus_types::{
     block::Block,
     block_retrieval::{
@@ -47,9 +50,6 @@ use libra2_types::{
     account_address::AccountAddress, epoch_change::EpochChangeProof,
     ledger_info::LedgerInfoWithSignatures,
 };
-use fail::fail_point;
-use futures::{stream::FuturesUnordered, FutureExt, StreamExt};
-use futures_channel::oneshot;
 use rand::{prelude::*, Rng};
 use std::{clone::Clone, cmp::min, fmt::Display, sync::Arc, time::Duration};
 use tokio::{time, time::timeout};

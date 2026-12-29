@@ -78,7 +78,10 @@ pub fn libra2_prod_deserializer_config(features: &Features) -> DeserializerConfi
 }
 
 /// Returns [VerifierConfig] used by the Libra2 blockchain in production.
-pub fn libra2_prod_verifier_config(gas_feature_version: u64, features: &Features) -> VerifierConfig {
+pub fn libra2_prod_verifier_config(
+    gas_feature_version: u64,
+    features: &Features,
+) -> VerifierConfig {
     let use_signature_checker_v2 = features.is_enabled(FeatureFlag::SIGNATURE_CHECKER_V2);
     let sig_checker_v2_fix_script_ty_param_count =
         features.is_enabled(FeatureFlag::SIGNATURE_CHECKER_V2_SCRIPT_FIX);

@@ -6,6 +6,8 @@
 
 use crate::{counters, network::NetworkSender, network_interface::ConsensusMsg};
 use anyhow::bail;
+use async_trait::async_trait;
+use bytes::Bytes;
 use libra2_consensus_types::{
     common::Author,
     pipeline::{commit_decision::CommitDecision, commit_vote::CommitVote},
@@ -13,8 +15,6 @@ use libra2_consensus_types::{
 use libra2_infallible::Mutex;
 use libra2_reliable_broadcast::{BroadcastStatus, RBMessage, RBNetworkSender};
 use libra2_types::{validator_verifier::ValidatorVerifier, PeerId};
-use async_trait::async_trait;
-use bytes::Bytes;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{HashMap, HashSet},

@@ -13,6 +13,11 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+arc-swap = { workspace = true }
+async-trait = { workspace = true }
+dashmap = { workspace = true }
+futures = { workspace = true }
+itertools = { workspace = true }
 libra2-config = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-id-generator = { workspace = true }
@@ -26,11 +31,6 @@ libra2-storage-service-client = { workspace = true }
 libra2-storage-service-types = { workspace = true }
 libra2-time-service = { workspace = true }
 libra2-types = { workspace = true }
-arc-swap = { workspace = true }
-async-trait = { workspace = true }
-dashmap = { workspace = true }
-futures = { workspace = true }
-itertools = { workspace = true }
 maplit = { workspace = true }
 ordered-float = { workspace = true }
 # Note: we cannot rely on the workspace version of rand because it's out-of-date
@@ -46,14 +46,14 @@ tokio = { workspace = true }
 
 [dev-dependencies]
 anyhow = { workspace = true }
+async-trait = { workspace = true }
+bcs = { workspace = true }
+claims = { workspace = true }
 libra2-channels = { workspace = true }
 libra2-network = { workspace = true, features = ["fuzzing"] }
 libra2-peer-monitoring-service-types = { workspace = true }
 libra2-storage-service-server = { workspace = true }
 libra2-time-service = { workspace = true, features = ["async", "testing"] }
-async-trait = { workspace = true }
-bcs = { workspace = true }
-claims = { workspace = true }
 maplit = { workspace = true }
 mockall = { workspace = true }
 tokio = { workspace = true }

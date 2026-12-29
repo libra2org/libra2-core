@@ -281,6 +281,7 @@ impl BlockPayloadStore {
 mod test {
     use super::*;
     use crate::consensus_observer::network::observer_message::BlockTransactionPayload;
+    use claims::assert_matches;
     use libra2_bitvec::BitVec;
     use libra2_consensus_types::{
         block::Block,
@@ -301,7 +302,6 @@ mod test {
         validator_verifier::{ValidatorConsensusInfo, ValidatorVerifier},
         PeerId,
     };
-    use claims::assert_matches;
 
     #[test]
     fn test_all_payloads_exist() {

@@ -9,14 +9,14 @@
 //! VFN information on chain or PFN information from a file, and has converted
 //! it into a common format that these functions can ingest.
 
+use clap::Parser;
+use futures::{stream::FuturesUnordered, StreamExt};
 use libra2_logger::{debug, info};
 use libra2_node_checker_lib::CheckSummary;
 use libra2_sdk::{
     crypto::{x25519, ValidCryptoMaterialStringExt},
     types::account_address::AccountAddress,
 };
-use clap::Parser;
-use futures::{stream::FuturesUnordered, StreamExt};
 use reqwest::{Client as ReqwestClient, Url};
 use serde::Serialize;
 use std::{

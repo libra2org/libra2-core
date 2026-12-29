@@ -5,12 +5,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{multi_region_network_test::chunk_peers, LoadDestination, NetworkLoadTest};
+use async_trait::async_trait;
 use libra2_forge::{
     GroupCpuStress, NetworkContext, NetworkContextSynchronizer, NetworkTest, Swarm, SwarmChaos,
     SwarmCpuStress, SwarmExt, Test,
 };
 use libra2_types::PeerId;
-use async_trait::async_trait;
 use log::info;
 use rand::Rng;
 use std::sync::Arc;

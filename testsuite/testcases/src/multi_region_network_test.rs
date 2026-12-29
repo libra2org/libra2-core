@@ -5,13 +5,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{LoadDestination, NetworkLoadTest};
+use async_trait::async_trait;
+use itertools::{self, EitherOrBoth, Itertools};
 use libra2_forge::{
     GroupNetEm, NetworkContext, NetworkContextSynchronizer, NetworkTest, Swarm, SwarmChaos,
     SwarmNetEm, Test,
 };
 use libra2_types::PeerId;
-use async_trait::async_trait;
-use itertools::{self, EitherOrBoth, Itertools};
 use log::info;
 use std::{collections::BTreeMap, sync::Arc};
 

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Genesis 0.3.0 isolated software agents. No signing RPC.
 #![forbid(unsafe_code)]
 use anyhow::{bail, ensure, Context, Result};
@@ -31,9 +34,9 @@ use std::{
     net::SocketAddr,
     num::NonZeroUsize,
     path::Path,
+    time::Duration,
 };
 use tokio::runtime::Runtime;
-use std::time::Duration;
 const BOOK: &str = "0x1::genesis_v2::Profile";
 #[path = "support/factory_audit.rs"]
 mod inspect;
@@ -75,6 +78,7 @@ impl Keys {
         save(dir.join("keys"), &bytes)?;
         put(dir.join("public.json"), &k.identity())
     }
+
     fn load(dir: &Path) -> Result<Self> {
         let b = fs::read(dir.join("keys"))?;
         ensure!(b.len() == 160, "key continuity");
@@ -84,6 +88,7 @@ impl Keys {
             gas: Ed25519PrivateKey::try_from(&b[128..])?,
         })
     }
+
     fn identity(&self) -> Identity {
         Identity {
             roles: [

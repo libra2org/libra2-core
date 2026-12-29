@@ -4,6 +4,8 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use clap::Parser;
+use itertools::Itertools;
 use libra2_backup_cli::{
     metadata::{
         cache::{sync_and_load, MetadataCacheOpt},
@@ -13,8 +15,6 @@ use libra2_backup_cli::{
     utils::ConcurrentDownloadsOpt,
 };
 use libra2_types::transaction::Version;
-use clap::Parser;
-use itertools::Itertools;
 use std::{
     io::Write,
     iter::{once, zip},

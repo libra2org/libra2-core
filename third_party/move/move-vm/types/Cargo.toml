@@ -9,6 +9,11 @@ license = "Apache-2.0"
 publish = false
 edition = "2021"
 
+[features]
+default = []
+testing = []
+fuzzing = ["proptest", "move-binary-format/fuzzing"]
+
 [dependencies]
 ambassador = { workspace = true }
 bcs = { workspace = true }
@@ -35,8 +40,3 @@ mockall = { workspace = true }
 move-binary-format = { workspace = true, features = ["fuzzing"] }
 proptest = { workspace = true }
 rand = { workspace = true }
-
-[features]
-default = []
-testing = []
-fuzzing = ["proptest", "move-binary-format/fuzzing"]

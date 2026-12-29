@@ -215,10 +215,13 @@ impl OnChainConsensusConfig {
         matches!(self, Self::V4 {
             alg: ConsensusAlgorithmConfig::JolteonV2 {
                 main: ConsensusConfigV1 {
-                    proposer_election_type: ProposerElectionType::AgentBftV1(_), ..
+                    proposer_election_type: ProposerElectionType::AgentBftV1(_),
+                    ..
                 },
-                quorum_store_enabled: true, order_vote_enabled: true,
-            }, ..
+                quorum_store_enabled: true,
+                order_vote_enabled: true,
+            },
+            ..
         })
     }
 
@@ -636,8 +639,10 @@ mod test {
         assert_eq!(bcs::to_bytes(&policy).unwrap(), vec![4, 5]);
         assert!(bcs::from_bytes::<ProposerElectionType>(&[4, 255]).is_err());
         if let OnChainConsensusConfig::V4 {
-            alg: ConsensusAlgorithmConfig::JolteonV2 { main, .. }, ..
-        } = &mut config {
+            alg: ConsensusAlgorithmConfig::JolteonV2 { main, .. },
+            ..
+        } = &mut config
+        {
             main.proposer_election_type = policy;
         }
         let encoded = bcs::to_bytes(&config).unwrap();

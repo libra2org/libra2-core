@@ -12,12 +12,12 @@
 //!
 //! [handshake]: crate::noise::handshake
 
-use libra2_crypto::{noise, x25519};
-use libra2_logger::prelude::*;
 use futures::{
     io::{AsyncRead, AsyncWrite},
     ready,
 };
+use libra2_crypto::{noise, x25519};
+use libra2_logger::prelude::*;
 use std::{
     convert::TryInto,
     io,
@@ -529,14 +529,14 @@ mod test {
         noise::{AntiReplayTimestamps, HandshakeAuthMode, NoiseUpgrader},
         testutils::fake_socket::{ReadOnlyTestSocket, ReadWriteTestSocket},
     };
-    use libra2_config::network_id::NetworkContext;
-    use libra2_crypto::{test_utils::TEST_SEED, traits::Uniform as _, x25519};
-    use libra2_memsocket::MemorySocket;
     use futures::{
         executor::block_on,
         future::join,
         io::{AsyncReadExt, AsyncWriteExt},
     };
+    use libra2_config::network_id::NetworkContext;
+    use libra2_crypto::{test_utils::TEST_SEED, traits::Uniform as _, x25519};
+    use libra2_memsocket::MemorySocket;
     use rand::SeedableRng as _;
     use std::io;
 

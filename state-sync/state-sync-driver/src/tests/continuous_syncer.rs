@@ -21,6 +21,8 @@ use crate::{
     },
     utils::OutputFallbackHandler,
 };
+use claims::assert_matches;
+use futures::SinkExt;
 use libra2_config::config::ContinuousSyncingMode;
 use libra2_consensus_notifications::{
     ConsensusSyncDurationNotification, ConsensusSyncTargetNotification,
@@ -35,8 +37,6 @@ use libra2_time_service::TimeService;
 use libra2_types::transaction::{
     TransactionOutputListWithProof, TransactionOutputListWithProofV2, Version,
 };
-use claims::assert_matches;
-use futures::SinkExt;
 use mockall::{predicate::eq, Sequence};
 use std::{
     sync::Arc,

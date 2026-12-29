@@ -4,7 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_rest_client::{libra2_api_types, Libra2BaseUrl, Client as RestClient};
+use libra2_rest_client::{libra2_api_types, Client as RestClient, Libra2BaseUrl};
 use reqwest::Url;
 use std::fmt;
 

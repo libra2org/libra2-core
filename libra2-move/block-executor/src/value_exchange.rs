@@ -10,6 +10,10 @@ use crate::types::delayed_field_mock_serialization::{
     deserialize_to_delayed_field_id, mock_layout,
 };
 use crate::view::{LatestView, ViewState};
+use bytes::Bytes;
+// Cfg due to delayed_field_mock_serialization use and to avoid warning.
+#[cfg(test)]
+use fail::fail_point;
 use libra2_aggregator::{
     resolver::TDelayedFieldView,
     types::{DelayedFieldValue, ReadPosition},
@@ -21,10 +25,6 @@ use libra2_types::{
     transaction::BlockExecutableTransaction as Transaction,
     write_set::TransactionWrite,
 };
-use bytes::Bytes;
-// Cfg due to delayed_field_mock_serialization use and to avoid warning.
-#[cfg(test)]
-use fail::fail_point;
 use move_binary_format::errors::PartialVMResult;
 use move_core_types::value::{IdentifierMappingKind, MoveTypeLayout};
 use move_vm_runtime::AsFunctionValueExtension;

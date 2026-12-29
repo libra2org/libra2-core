@@ -10,6 +10,7 @@ use crate::{
     pending_votes::{PendingVotes, VoteReceptionResult, VoteStatus},
     util::time_service::{SendTask, TimeService},
 };
+use futures::future::AbortHandle;
 use libra2_consensus_types::{
     common::Round,
     round_timeout::{RoundTimeout, RoundTimeoutReason},
@@ -20,7 +21,6 @@ use libra2_consensus_types::{
 use libra2_crypto::HashValue;
 use libra2_logger::{prelude::*, Schema};
 use libra2_types::validator_verifier::ValidatorVerifier;
-use futures::future::AbortHandle;
 use serde::Serialize;
 use std::{fmt, sync::Arc, time::Duration};
 

@@ -13,6 +13,7 @@ use crate::{
     priority::PeerPriority,
     tests::{mock::MockNetwork, utils},
 };
+use claims::assert_matches;
 use libra2_config::{config::Libra2DataClientConfig, network_id::PeerNetworkId};
 use libra2_storage_service_types::{
     requests::{DataRequest, TransactionsWithProofRequest},
@@ -20,7 +21,6 @@ use libra2_storage_service_types::{
 };
 use libra2_time_service::MockTimeService;
 use libra2_types::transaction::{TransactionListWithProofV2, Version};
-use claims::assert_matches;
 use std::time::Duration;
 use tokio::time::timeout;
 

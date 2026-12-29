@@ -12,13 +12,11 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+integration-tests = []
+
 [dependencies]
 anyhow = { workspace = true }
-libra2-config = { workspace = true }
-libra2-faucet-metrics-server = { workspace = true }
-libra2-logger = { workspace = true }
-libra2-metrics-core  = { workspace = true }
-libra2-sdk = { workspace = true }
 async-trait = { workspace = true }
 captcha = { version = "0.0.9" }
 clap = { workspace = true }
@@ -29,6 +27,11 @@ futures = { workspace = true }
 hex = { workspace = true }
 ipnet = { workspace = true }
 iprange = "0.6.7"
+libra2-config = { workspace = true }
+libra2-faucet-metrics-server = { workspace = true }
+libra2-logger = { workspace = true }
+libra2-metrics-core  = { workspace = true }
+libra2-sdk = { workspace = true }
 lru = { workspace = true }
 once_cell = { workspace = true }
 poem = { workspace = true }
@@ -40,6 +43,3 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 serde_yaml = { workspace = true }
 tokio = { workspace = true }
-
-[features]
-integration-tests = []

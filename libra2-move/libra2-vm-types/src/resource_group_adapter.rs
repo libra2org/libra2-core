@@ -5,11 +5,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::resolver::{ResourceGroupSize, ResourceGroupView, TResourceGroupView, TResourceView};
+use bytes::Bytes;
 use libra2_types::{
     error::code_invariant_error, serde_helper::bcs_utils::bcs_size_of_byte_array,
     state_store::state_key::StateKey,
 };
-use bytes::Bytes;
 use move_binary_format::errors::{PartialVMError, PartialVMResult};
 use move_core_types::{language_storage::StructTag, value::MoveTypeLayout, vm_status::StatusCode};
 use serde::Serialize;
@@ -414,11 +414,11 @@ pub fn check_size_and_existence_match(
 mod tests {
     use super::*;
     use crate::tests::utils::{mock_tag_0, mock_tag_1, mock_tag_2};
+    use claims::{assert_gt, assert_none, assert_ok_eq, assert_some, assert_some_eq};
     use libra2_types::state_store::{
         errors::StateViewError, state_storage_usage::StateStorageUsage, state_value::StateValue,
         TStateView,
     };
-    use claims::{assert_gt, assert_none, assert_ok_eq, assert_some, assert_some_eq};
     use std::cmp::max;
     use test_case::test_case;
 

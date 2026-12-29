@@ -6,6 +6,7 @@
 
 use crate::{create_emitter_and_request, LoadDestination, NetworkLoadTest};
 use anyhow::Context;
+use async_trait::async_trait;
 use libra2_forge::{
     args::TransactionTypeArg,
     emitter::NumAccountsMode,
@@ -14,7 +15,6 @@ use libra2_forge::{
     EmitJob, EmitJobMode, EmitJobRequest, NetworkContext, NetworkContextSynchronizer, NetworkTest,
     Result, Test, TxnStats, WorkflowProgress,
 };
-use async_trait::async_trait;
 use log::{error, info};
 use rand::SeedableRng;
 use std::{fmt::Debug, ops::DerefMut, time::Duration};

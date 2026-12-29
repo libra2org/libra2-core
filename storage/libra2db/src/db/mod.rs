@@ -41,7 +41,7 @@ use libra2_metrics_core::TimerHelper;
 use libra2_resource_viewer::Libra2ValueAnnotator;
 use libra2_schemadb::batch::SchemaBatch;
 use libra2_storage_interface::{
-    db_ensure as ensure, db_other_bail as bail, Libra2DbError, DbReader, DbWriter, LedgerSummary,
+    db_ensure as ensure, db_other_bail as bail, DbReader, DbWriter, LedgerSummary, Libra2DbError,
     Order, Result, StateSnapshotReceiver, MAX_REQUEST_LIMIT,
 };
 use libra2_types::{

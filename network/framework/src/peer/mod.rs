@@ -38,12 +38,6 @@ use crate::{
     transport::{self, Connection, ConnectionMetadata},
     ProtocolId,
 };
-use libra2_channels::{libra2_channel, message_queues::QueueStyle};
-use libra2_config::network_id::{NetworkContext, PeerNetworkId};
-use libra2_logger::prelude::*;
-use libra2_short_hex_str::AsShortHexStr;
-use libra2_time_service::{TimeService, TimeServiceTrait};
-use libra2_types::PeerId;
 use futures::{
     self,
     channel::oneshot,
@@ -52,6 +46,12 @@ use futures::{
     SinkExt,
 };
 use futures_util::stream::select;
+use libra2_channels::{libra2_channel, message_queues::QueueStyle};
+use libra2_config::network_id::{NetworkContext, PeerNetworkId};
+use libra2_logger::prelude::*;
+use libra2_short_hex_str::AsShortHexStr;
+use libra2_time_service::{TimeService, TimeServiceTrait};
+use libra2_types::PeerId;
 use serde::Serialize;
 use std::{collections::HashMap, fmt, panic, sync::Arc, time::Duration};
 use tokio::{runtime::Handle, time::timeout};

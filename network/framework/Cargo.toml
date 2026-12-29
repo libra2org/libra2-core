@@ -12,8 +12,24 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[package.metadata.cargo-machete]
+ignored = ["serde_bytes"]
+
+[features]
+default = []
+fuzzing = ["libra2-bitvec/fuzzing", "libra2-config/fuzzing", "libra2-crypto/fuzzing", "libra2-types/fuzzing", "libra2-proptest-helpers", "libra2-time-service/testing", "libra2-types/fuzzing", "libra2-memsocket/testing", "libra2-netcore/fuzzing", "proptest", "proptest-derive"]
+testing = ["libra2-config/testing", "libra2-time-service/testing", "libra2-memsocket/testing", "libra2-netcore/testing"]
+
 [dependencies]
 anyhow = { workspace = true }
+arc-swap = { workspace = true }
+async-trait = { workspace = true }
+bcs = { workspace = true }
+bytes = { workspace = true }
+futures = { workspace = true }
+futures-util = { workspace = true }
+hex = { workspace = true }
+itertools = { workspace = true }
 libra2-bitvec = { workspace = true }
 libra2-channels = { workspace = true }
 libra2-compression = { workspace = true }
@@ -31,14 +47,6 @@ libra2-proptest-helpers = { workspace = true, optional = true }
 libra2-short-hex-str = { workspace = true }
 libra2-time-service = { workspace = true }
 libra2-types = { workspace = true }
-arc-swap = { workspace = true }
-async-trait = { workspace = true }
-bcs = { workspace = true }
-bytes = { workspace = true }
-futures = { workspace = true }
-futures-util = { workspace = true }
-hex = { workspace = true }
-itertools = { workspace = true }
 maplit = { workspace = true }
 once_cell = { workspace = true }
 ordered-float = { workspace = true }
@@ -70,11 +78,3 @@ libra2-types = { workspace = true, features = ["fuzzing"] }
 proptest = { workspace = true }
 proptest-derive = { workspace = true }
 rand_core = { workspace = true }
-
-[features]
-default = []
-fuzzing = ["libra2-bitvec/fuzzing", "libra2-config/fuzzing", "libra2-crypto/fuzzing", "libra2-types/fuzzing", "libra2-proptest-helpers", "libra2-time-service/testing", "libra2-types/fuzzing", "libra2-memsocket/testing", "libra2-netcore/fuzzing", "proptest", "proptest-derive"]
-testing = ["libra2-config/testing", "libra2-time-service/testing", "libra2-memsocket/testing", "libra2-netcore/testing"]
-
-[package.metadata.cargo-machete]
-ignored = ["serde_bytes"]

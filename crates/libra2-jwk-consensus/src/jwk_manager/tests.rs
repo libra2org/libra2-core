@@ -13,6 +13,7 @@ use crate::{
     types::{JWKConsensusMsg, ObservedUpdate, ObservedUpdateRequest, ObservedUpdateResponse},
     update_certifier::TUpdateCertifier,
 };
+use futures_util::future::AbortHandle;
 use libra2_bitvec::BitVec;
 use libra2_channels::libra2_channel;
 use libra2_crypto::{
@@ -33,7 +34,6 @@ use libra2_types::{
     validator_verifier::{ValidatorConsensusInfo, ValidatorVerifier},
 };
 use libra2_validator_transaction_pool::{TransactionFilter, VTxnPoolState};
-use futures_util::future::AbortHandle;
 use std::{
     collections::{HashMap, HashSet},
     sync::Arc,

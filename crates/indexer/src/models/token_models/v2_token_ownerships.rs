@@ -26,13 +26,13 @@ use crate::{
     util::{ensure_not_negative, standardize_address},
 };
 use anyhow::Context;
+use bigdecimal::{BigDecimal, One, Zero};
+use diesel::{prelude::*, ExpressionMethods};
+use field_count::FieldCount;
 use libra2_api_types::{
     DeleteResource, DeleteTableItem as APIDeleteTableItem, WriteResource,
     WriteTableItem as APIWriteTableItem,
 };
-use bigdecimal::{BigDecimal, One, Zero};
-use diesel::{prelude::*, ExpressionMethods};
-use field_count::FieldCount;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

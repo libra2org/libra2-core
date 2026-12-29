@@ -19,6 +19,7 @@ use crate::{
     logging::NetworkSchema,
     noise::{error::NoiseHandshakeError, stream::NoiseStream},
 };
+use futures::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use libra2_config::{
     config::{Peer, PeerRole},
     network_id::{NetworkContext, NetworkId},
@@ -28,7 +29,6 @@ use libra2_infallible::{duration_since_epoch, RwLock};
 use libra2_logger::{error, trace};
 use libra2_short_hex_str::{AsShortHexStr, ShortHexStr};
 use libra2_types::PeerId;
-use futures::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use std::{collections::HashMap, convert::TryFrom as _, fmt::Debug, sync::Arc};
 
 /// In a mutually authenticated network, a client message is accompanied with a timestamp.
@@ -513,6 +513,7 @@ impl NoiseUpgrader {
 mod test {
     use super::*;
     use crate::{testutils, testutils::fake_socket::ReadWriteTestSocket};
+    use futures::{executor::block_on, future::join};
     use libra2_config::config::{Peer, PeerRole, RoleType};
     use libra2_crypto::{
         test_utils::TEST_SEED,
@@ -521,7 +522,6 @@ mod test {
     };
     use libra2_memsocket::MemorySocket;
     use libra2_types::account_address::AccountAddress;
-    use futures::{executor::block_on, future::join};
     use rand::{prelude::StdRng, SeedableRng as _};
 
     const TEST_SEED_2: [u8; 32] = [42; 32];

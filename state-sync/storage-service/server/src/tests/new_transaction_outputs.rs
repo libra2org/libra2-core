@@ -5,6 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::tests::{mock, mock::MockClient, utils};
+use claims::assert_none;
+use futures::channel::oneshot::Receiver;
 use libra2_config::{
     config::StorageServiceConfig,
     network_id::{NetworkId, PeerNetworkId},
@@ -13,8 +15,6 @@ use libra2_storage_service_types::requests::{
     DataRequest, NewTransactionOutputsWithProofRequest, StorageServiceRequest,
 };
 use libra2_types::{epoch_change::EpochChangeProof, PeerId};
-use claims::assert_none;
-use futures::channel::oneshot::Receiver;
 
 #[tokio::test(flavor = "multi_thread")]
 async fn test_get_new_transaction_outputs() {

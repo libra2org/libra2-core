@@ -4,8 +4,8 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_cargo_cli::{Libra2CargoCommand, SelectedPackageArgs};
 use clap::Parser;
+use libra2_cargo_cli::{Libra2CargoCommand, SelectedPackageArgs};
 use std::process::exit;
 
 #[derive(Parser)] // requires `derive` feature

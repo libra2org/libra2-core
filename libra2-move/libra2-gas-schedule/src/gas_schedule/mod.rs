@@ -7,16 +7,16 @@
 use crate::traits::{FromOnChainGasSchedule, InitialGasSchedule, ToOnChainGasSchedule};
 use std::collections::BTreeMap;
 
-mod libra2_framework;
 mod instr;
+mod libra2_framework;
 mod macros;
 mod misc;
 mod move_stdlib;
 mod table;
 mod transaction;
 
-pub use libra2_framework::Libra2FrameworkGasParameters;
 pub use instr::InstructionGasParameters;
+pub use libra2_framework::Libra2FrameworkGasParameters;
 pub use misc::{AbstractValueSizeGasParameters, MiscGasParameters};
 pub use move_stdlib::MoveStdlibGasParameters;
 pub use table::TableGasParameters;

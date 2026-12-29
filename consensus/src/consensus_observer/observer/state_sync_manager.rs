@@ -14,11 +14,11 @@ use crate::{
     },
     pipeline::execution_client::TExecutionClient,
 };
+use futures::future::{AbortHandle, Abortable};
 use libra2_config::config::ConsensusObserverConfig;
 use libra2_logger::{error, info};
 use libra2_reliable_broadcast::DropGuard;
 use libra2_types::ledger_info::LedgerInfoWithSignatures;
-use futures::future::{AbortHandle, Abortable};
 use std::{sync::Arc, time::Duration};
 use tokio::sync::mpsc::UnboundedSender;
 

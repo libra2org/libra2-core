@@ -7,8 +7,8 @@
 
 use crate::{batch_update_gradually, generate_traffic};
 use anyhow::bail;
-use libra2_forge::{NetworkContextSynchronizer, NetworkTest, Result, SwarmExt, Test};
 use async_trait::async_trait;
+use libra2_forge::{NetworkContextSynchronizer, NetworkTest, Result, SwarmExt, Test};
 use log::info;
 use std::ops::DerefMut;
 use tokio::time::Duration;

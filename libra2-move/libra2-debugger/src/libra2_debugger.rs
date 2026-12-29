@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{bail, format_err};
+use itertools::Itertools;
 use libra2_block_executor::txn_provider::{default::DefaultTxnProvider, TxnProvider};
 use libra2_gas_profiling::{GasProfiler, TransactionGasLog};
 use libra2_rest_client::Client;
@@ -24,15 +25,14 @@ use libra2_types::{
     vm_status::VMStatus,
 };
 use libra2_validator_interface::{
-    Libra2ValidatorInterface, DBDebuggerInterface, DebuggerStateView, RestDebuggerInterface,
+    DBDebuggerInterface, DebuggerStateView, Libra2ValidatorInterface, RestDebuggerInterface,
 };
 use libra2_vm::{
-    libra2_vm::Libra2VMBlockExecutor, data_cache::AsMoveResolver, Libra2VM, VMBlockExecutor,
+    data_cache::AsMoveResolver, libra2_vm::Libra2VMBlockExecutor, Libra2VM, VMBlockExecutor,
 };
 use libra2_vm_environment::environment::Libra2Environment;
 use libra2_vm_logging::log_schema::AdapterLogSchema;
 use libra2_vm_types::{module_and_script_storage::AsLibra2CodeStorage, output::VMOutput};
-use itertools::Itertools;
 use std::{path::Path, sync::Arc, time::Instant};
 
 pub struct Libra2Debugger {

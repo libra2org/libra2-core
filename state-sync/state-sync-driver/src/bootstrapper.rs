@@ -16,6 +16,7 @@ use crate::{
     utils,
     utils::{OutputFallbackHandler, SpeculativeStreamState, PENDING_DATA_LOG_FREQ_SECS},
 };
+use futures::channel::oneshot;
 use libra2_config::config::BootstrappingMode;
 use libra2_data_client::global_summary::GlobalDataSummary;
 use libra2_data_streaming_service::{
@@ -33,7 +34,6 @@ use libra2_types::{
     transaction::{TransactionListWithProofV2, TransactionOutputListWithProofV2, Version},
     waypoint::Waypoint,
 };
-use futures::channel::oneshot;
 use std::{collections::BTreeMap, sync::Arc, time::Duration};
 
 // Useful bootstrapper constants

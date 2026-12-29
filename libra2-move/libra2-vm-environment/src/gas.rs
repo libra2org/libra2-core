@@ -4,7 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_gas_schedule::{Libra2GasParameters, FromOnChainGasSchedule};
+use libra2_gas_schedule::{FromOnChainGasSchedule, Libra2GasParameters};
 use libra2_types::{
     on_chain_config::{Features, GasSchedule, GasScheduleV2, OnChainConfig},
     state_store::StateView,

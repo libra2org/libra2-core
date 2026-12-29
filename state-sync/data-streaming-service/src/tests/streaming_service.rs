@@ -22,13 +22,13 @@ use crate::{
         MIN_ADVERTISED_TRANSACTION, MIN_ADVERTISED_TRANSACTION_OUTPUT, TOTAL_NUM_STATE_VALUES,
     },
 };
-use libra2_config::config::{Libra2DataClientConfig, DataStreamingServiceConfig};
+use claims::{assert_le, assert_matches, assert_ok};
+use libra2_config::config::{DataStreamingServiceConfig, Libra2DataClientConfig};
 use libra2_time_service::TimeService;
 use libra2_types::{
     ledger_info::LedgerInfoWithSignatures,
     transaction::{TransactionListWithProofV2, TransactionOutputListWithProofV2},
 };
-use claims::{assert_le, assert_matches, assert_ok};
 
 macro_rules! unexpected_payload_type {
     ($received:expr) => {

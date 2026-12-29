@@ -12,8 +12,33 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+fuzzing = []
+no-upload-proposal = []
+indexer = ["libra2-node/indexer"]
+cli-framework-test-move = []
+
 [dependencies]
 anyhow = { workspace = true }
+async-trait = { workspace = true }
+backoff = { workspace = true }
+base64 = { workspace = true }
+bcs = { workspace = true }
+bollard = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true, features = ["env", "unstable-styles", "wrap_help"] }
+clap_complete = { workspace = true }
+colored = { workspace = true }
+dashmap = { workspace = true }
+diesel = { workspace = true, features = ["postgres_backend"] }
+diesel-async = { workspace = true }
+dirs = { workspace = true }
+futures = { workspace = true }
+hex = { workspace = true }
+indoc = { workspace = true }
+itertools = { workspace = true }
+legacy-move-compiler = { workspace = true }
 libra2-api-types = { workspace = true }
 libra2-backup-cli = { workspace = true }
 libra2-bitvec = { workspace = true }
@@ -38,16 +63,14 @@ libra2-localnet = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-move-debugger = { workspace = true }
 libra2-network-checker = { workspace = true }
-libra2-txnstream-server = { workspace = true }
-libra2-protos = { workspace = true }
-tonic = { workspace = true }
-tonic-health = { workspace = true }
 libra2-node = { workspace = true }
+libra2-protos = { workspace = true }
 libra2-rest-client = { workspace = true }
 libra2-sdk = { workspace = true }
 libra2-storage-interface = { workspace = true }
 libra2-telemetry = { workspace = true }
 libra2-temppath = { workspace = true }
+libra2-txnstream-server = { workspace = true }
 libra2-types = { workspace = true }
 libra2-vm = { workspace = true, features = ["testing"] }
 libra2-vm-environment = { workspace = true }
@@ -55,24 +78,6 @@ libra2-vm-genesis = { workspace = true }
 libra2-vm-logging = { workspace = true }
 libra2-vm-types = { workspace = true }
 libra2-workspace-server = { workspace = true }
-async-trait = { workspace = true }
-backoff = { workspace = true }
-base64 = { workspace = true }
-bcs = { workspace = true }
-bollard = { workspace = true }
-chrono = { workspace = true }
-clap = { workspace = true, features = ["env", "unstable-styles", "wrap_help"] }
-clap_complete = { workspace = true }
-colored = { workspace = true }
-dashmap = { workspace = true }
-diesel = { workspace = true, features = ["postgres_backend"] }
-diesel-async = { workspace = true }
-dirs = { workspace = true }
-futures = { workspace = true }
-hex = { workspace = true }
-indoc = { workspace = true }
-itertools = { workspace = true }
-legacy-move-compiler = { workspace = true }
 maplit = { workspace = true }
 move-binary-format = { workspace = true }
 move-bytecode-source-map = { workspace = true }
@@ -109,6 +114,8 @@ tempfile = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true }
 toml = { workspace = true }
+tonic = { workspace = true }
+tonic-health = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 url = { workspace = true }
@@ -118,13 +125,6 @@ jemallocator = { version = "0.5.0", features = [
     "profiling",
     "unprefixed_malloc_on_supported_platforms",
 ] }
-
-[features]
-default = []
-fuzzing = []
-no-upload-proposal = []
-indexer = ["libra2-node/indexer"]
-cli-framework-test-move = []
 
 [build-dependencies]
 shadow-rs = { workspace = true }

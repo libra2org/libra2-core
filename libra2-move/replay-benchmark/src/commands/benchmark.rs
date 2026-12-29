@@ -11,9 +11,9 @@ use crate::{
     workload::TransactionBlock,
 };
 use anyhow::{anyhow, bail};
+use clap::Parser;
 use libra2_logger::Level;
 use libra2_vm_environment::prod_configs::set_paranoid_type_checks;
-use clap::Parser;
 use std::path::PathBuf;
 use tokio::fs;
 

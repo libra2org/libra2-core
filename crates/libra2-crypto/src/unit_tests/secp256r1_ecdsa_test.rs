@@ -15,8 +15,8 @@ use crate::{
     test_utils::{random_serializable_struct, uniform_keypair_strategy},
     traits::{Signature as SignatureTrait, *},
 };
-use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use core::convert::TryFrom;
+use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use p256::{EncodedPoint, NonZeroScalar};
 use proptest::{collection::vec, prelude::*};
 use serde::{Deserialize, Serialize};

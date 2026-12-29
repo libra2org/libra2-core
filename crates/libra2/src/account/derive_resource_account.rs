@@ -5,10 +5,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::common::types::{CliCommand, CliError, CliTypedResult};
-use libra2_sdk::rest_client::libra2_api_types::HexEncodedBytes;
-use libra2_types::account_address::{create_resource_address, AccountAddress};
 use async_trait::async_trait;
 use clap::Parser;
+use libra2_sdk::rest_client::libra2_api_types::HexEncodedBytes;
+use libra2_types::account_address::{create_resource_address, AccountAddress};
 use std::{fmt::Formatter, str::FromStr};
 
 /// Encoding for the Resource account seed

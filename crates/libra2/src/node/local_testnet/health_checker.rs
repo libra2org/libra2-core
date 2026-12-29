@@ -6,21 +6,22 @@
 
 use super::indexer_api::confirm_metadata_applied;
 use anyhow::{anyhow, Context, Result};
-use libra2_indexer_processor_sdk::{
-    libra2_indexer_transaction_stream::{transaction_stream::get_chain_id, TransactionStreamConfig},
-    postgres::processor_metadata_schema::processor_metadata::processor_status,
-};
 use diesel::{ExpressionMethods, OptionalExtension, QueryDsl};
 use diesel_async::{pg::AsyncPgConnection, AsyncConnection, RunQueryDsl};
+use libra2_indexer_processor_sdk::{
+    libra2_indexer_transaction_stream::{
+        transaction_stream::get_chain_id, TransactionStreamConfig,
+    },
+    postgres::processor_metadata_schema::processor_metadata::processor_status,
+};
+use libra2_protos::txnstream::v1::{txn_stream_client::TxnStreamClient, Empty};
 use reqwest::Url;
 use serde::Serialize;
 use std::time::Duration;
 use tokio::time::Instant;
-use tracing::info;
-use libra2_protos::txnstream::v1::{txn_stream_client::TxnStreamClient, Empty};
-use tonic::Request;
-use tonic::transport::Endpoint;
+use tonic::{transport::Endpoint, Request};
 use tonic_health::pb::health_client::HealthClient;
+use tracing::info;
 
 const MAX_WAIT_S: u64 = 120;
 const WAIT_INTERVAL_MS: u64 = 200;

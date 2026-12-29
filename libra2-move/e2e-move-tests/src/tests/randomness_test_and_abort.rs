@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{assert_abort, assert_success, tests::common, MoveHarness};
+use claims::assert_ok;
 use libra2_framework::BuiltPackage;
 use libra2_language_e2e_tests::account::{Account, TransactionBuilder};
 use libra2_types::{
@@ -13,7 +14,6 @@ use libra2_types::{
     randomness::PerBlockRandomness,
     transaction::{ExecutionStatus, Script, TransactionStatus},
 };
-use claims::assert_ok;
 use move_core_types::{ident_str, language_storage::ModuleId, vm_status::AbortLocation};
 
 // Error codes from randomness module.

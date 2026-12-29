@@ -5,12 +5,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::mpsc::Receiver;
+use futures::channel::mpsc;
 use libra2_build_info::build_information;
 use libra2_config::config::NodeConfig;
 use libra2_logger::{
-    libra2_logger::FileWriter, info, telemetry_log_writer::TelemetryLog, LoggerFilterUpdater,
+    info, libra2_logger::FileWriter, telemetry_log_writer::TelemetryLog, LoggerFilterUpdater,
 };
-use futures::channel::mpsc;
 use std::path::PathBuf;
 
 const TELEMETRY_LOG_INGEST_BUFFER_SIZE: usize = 128;

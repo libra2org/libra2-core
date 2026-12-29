@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use ed25519_dalek::{Keypair, Signer};
 use genesis_v2::lab::{evolution::*, keypair, Agents};
 
@@ -13,8 +16,8 @@ impl Harness {
             32,
         );
         let keys: Vec<_> = (0..15).map(|_| keypair()).collect();
-        for j in 0..6 {
-            charter.founders[j % 3].roles[j / 3] = keys[j].public.to_bytes();
+        for (j, key) in keys[..6].iter().enumerate() {
+            charter.founders[j % 3].roles[j / 3] = key.public.to_bytes();
         }
         charter.policy = policy();
         charter.gate = keys[6].public.to_bytes();
@@ -40,6 +43,7 @@ impl Harness {
         assert_eq!(rig.state.cash, [110, 110, 30, 20, 10, 10, 10, 0]);
         rig
     }
+
     fn request(&self, op: &str, ts: &[Terms], ids: &[usize], data: &str) -> Packet {
         let b = &self.state;
         let cmd = Command(
@@ -61,6 +65,7 @@ impl Harness {
             0,
         )
     }
+
     fn commit(&mut self, op: &str, ts: &[Terms], ids: &[usize], data: &str) {
         let req = self.request(op, ts, ids, data);
         let next = self.state.next(&req, 100).unwrap();
@@ -74,6 +79,7 @@ impl Harness {
         assert!(next.next(&req, 100).is_err());
         self.state = next;
     }
+
     fn deny(&self, op: &str, ts: &[Terms], ids: &[usize]) {
         assert!(
             self.state
@@ -88,10 +94,9 @@ const BOTH: &[usize] = &[0, 1, 2, 3, 9];
 const START: &[usize] = &[0, 1, 2, 3, 7, 8, 9];
 const X: &[usize] = &[0, 2, 3, 9];
 const Y: &[usize] = &[1, 2, 3, 9];
-const PAIR: [Terms; 2] = [
-    [0, 0, 7, 10, 1, 8, 0, 5, 1, 1],
-    [1, 1, 5, 10, 1, 8, 0, 5, 1, 1],
-];
+const PAIR: [Terms; 2] = [[0, 0, 7, 10, 1, 8, 0, 5, 1, 1], [
+    1, 1, 5, 10, 1, 8, 0, 5, 1, 1,
+]];
 fn artifact() -> String {
     "ab".repeat(32)
 }

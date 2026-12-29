@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::pending_votes::TwoChainTimeoutVotes;
+use itertools::Itertools;
 use libra2_bitvec::BitVec;
 use libra2_consensus_types::{
     quorum_cert::QuorumCert, round_timeout::RoundTimeoutReason, timeout_2chain::TwoChainTimeout,
@@ -12,7 +13,6 @@ use libra2_consensus_types::{
 use libra2_types::validator_verifier::{
     random_validator_verifier, random_validator_verifier_with_voting_power,
 };
-use itertools::Itertools;
 
 #[test]
 fn test_two_chain_timeout_votes_aggregation() {

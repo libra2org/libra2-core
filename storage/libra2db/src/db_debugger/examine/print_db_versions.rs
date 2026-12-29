@@ -21,11 +21,11 @@ use crate::{
     },
     Libra2DB,
 };
+use clap::Parser;
 use libra2_config::config::{RocksdbConfigs, StorageDirPaths};
 use libra2_schemadb::{schema::Schema, DB};
 use libra2_storage_interface::Result;
 use libra2_types::transaction::Version;
-use clap::Parser;
 use std::path::PathBuf;
 
 #[derive(Parser)]

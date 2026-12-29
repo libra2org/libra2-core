@@ -17,6 +17,7 @@ use crate::{
     transaction_metadata::TransactionMetadata,
     Libra2VM,
 };
+use derive_more::{Deref, DerefMut};
 use libra2_gas_algebra::Fee;
 use libra2_types::{
     fee_statement::FeeStatement,
@@ -27,7 +28,6 @@ use libra2_vm_types::{
     module_write_set::ModuleWriteSet, output::VMOutput,
     storage::change_set_configs::ChangeSetConfigs,
 };
-use derive_more::{Deref, DerefMut};
 use move_core_types::vm_status::VMStatus;
 
 #[derive(Deref, DerefMut)]

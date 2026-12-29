@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{
-    libra2_vm::get_system_transaction_output,
     errors::expect_only_successful_execution,
+    libra2_vm::get_system_transaction_output,
     move_vm_ext::{Libra2MoveResolver, SessionId},
     system_module_names::{FINISH_WITH_DKG_RESULT, RECONFIGURATION_WITH_DKG_MODULE},
     validator_txns::dkg::{

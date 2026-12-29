@@ -212,8 +212,8 @@ fn peer_location_labels(context: &Context, peer_id: &PeerId) -> Vec<String> {
 mod test {
     use super::*;
     use crate::{peer_location::PeerLocation, tests::test_context, MetricsClient};
-    use libra2_types::{chain_id::ChainId, PeerId};
     use httpmock::MockServer;
+    use libra2_types::{chain_id::ChainId, PeerId};
     use reqwest::Url;
     use std::str::FromStr;
     use uuid::Uuid;

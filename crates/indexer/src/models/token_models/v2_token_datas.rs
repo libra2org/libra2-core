@@ -19,10 +19,10 @@ use crate::{
     util::standardize_address,
 };
 use anyhow::Context;
-use libra2_api_types::{WriteResource as APIWriteResource, WriteTableItem as APIWriteTableItem};
 use bigdecimal::{BigDecimal, Zero};
 use diesel::{prelude::*, sql_query, sql_types::Text};
 use field_count::FieldCount;
+use libra2_api_types::{WriteResource as APIWriteResource, WriteTableItem as APIWriteTableItem};
 use serde::{Deserialize, Serialize};
 
 // PK of current_token_datas_v2, i.e. token_data_id

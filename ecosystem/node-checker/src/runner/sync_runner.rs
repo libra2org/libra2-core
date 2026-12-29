@@ -15,9 +15,9 @@ use crate::{
     CheckSummary,
 };
 use anyhow::Result;
-use libra2_logger::{error, info, warn};
 use async_trait::async_trait;
 use futures::future::try_join_all;
+use libra2_logger::{error, info, warn};
 use serde::{Deserialize, Serialize};
 use std::{sync::Arc, time::Duration};
 

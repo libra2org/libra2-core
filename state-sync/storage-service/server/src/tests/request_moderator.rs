@@ -8,6 +8,8 @@ use crate::{
     moderator::UnhealthyPeerState,
     tests::{mock::MockClient, utils},
 };
+use claims::assert_matches;
+use dashmap::DashMap;
 use libra2_config::{
     config::{PeerRole, StorageServiceConfig},
     network_id::{NetworkId, PeerNetworkId},
@@ -25,8 +27,6 @@ use libra2_storage_service_types::{
 };
 use libra2_time_service::MockTimeService;
 use libra2_types::{account_address::AccountAddress, network_address::NetworkAddress, PeerId};
-use claims::assert_matches;
-use dashmap::DashMap;
 use std::{str::FromStr, sync::Arc, time::Duration};
 
 #[tokio::test]

@@ -4,8 +4,8 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_types::error::PanicError;
 use hashbrown::HashMap;
+use libra2_types::error::PanicError;
 use move_vm_types::code::{ModuleCode, WithSize};
 use std::{
     hash::Hash,

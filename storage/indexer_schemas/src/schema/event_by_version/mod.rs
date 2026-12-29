@@ -16,12 +16,12 @@
 
 use crate::{schema::EVENT_BY_VERSION_CF_NAME, utils::ensure_slice_len_eq};
 use anyhow::Result;
+use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
 use libra2_schemadb::{
     define_pub_schema,
     schema::{KeyCodec, ValueCodec},
 };
 use libra2_types::{event::EventKey, transaction::Version};
-use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
 use std::mem::size_of;
 
 define_pub_schema!(EventByVersionSchema, Key, Value, EVENT_BY_VERSION_CF_NAME);

@@ -14,6 +14,12 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+async-trait = { workspace = true }
+bcs = { workspace = true }
+csv = { workspace = true }
+futures = { workspace = true }
+hex = { workspace = true }
+itertools = { workspace = true }
 libra2 = { workspace = true, features = ["fuzzing"] }
 libra2-config = { workspace = true }
 libra2-forge = { workspace = true }
@@ -26,12 +32,6 @@ libra2-runtimes = { workspace = true }
 libra2-sdk = { workspace = true }
 libra2-temppath = { workspace = true }
 libra2-types = { workspace = true }
-async-trait = { workspace = true }
-bcs = { workspace = true }
-csv = { workspace = true }
-futures = { workspace = true }
-hex = { workspace = true }
-itertools = { workspace = true }
 log = { workspace = true }
 rand = { workspace = true }
 reqwest = { workspace = true }

@@ -9,6 +9,7 @@ use crate::{
     StorageServiceServer,
 };
 use anyhow::Result;
+use futures::channel::{oneshot, oneshot::Receiver};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{StateSyncConfig, StorageServiceConfig},
@@ -50,7 +51,6 @@ use libra2_types::{
     },
     PeerId,
 };
-use futures::channel::{oneshot, oneshot::Receiver};
 use mockall::mock;
 use rand::{rngs::OsRng, Rng};
 use std::{collections::HashMap, sync::Arc, time::Duration};

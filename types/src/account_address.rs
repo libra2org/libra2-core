@@ -273,8 +273,8 @@ impl HashAccountAddress for AccountAddress {
 #[cfg(test)]
 mod test {
     use super::{AccountAddress, HashAccountAddress};
-    use libra2_crypto::hash::HashValue;
     use hex::FromHex;
+    use libra2_crypto::hash::HashValue;
 
     #[test]
     fn address_hash() {

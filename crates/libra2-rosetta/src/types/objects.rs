@@ -25,6 +25,7 @@ use crate::{
     ApiError, RosettaContext,
 };
 use anyhow::anyhow;
+use itertools::Itertools;
 use libra2_cached_packages::libra2_stdlib;
 use libra2_crypto::{ed25519::Ed25519PublicKey, ValidCryptoMaterialStringExt};
 use libra2_logger::warn;
@@ -44,7 +45,6 @@ use libra2_types::{
     transaction::{EntryFunction, TransactionPayload},
     write_set::{WriteOp, WriteSet},
 };
-use itertools::Itertools;
 use move_core_types::{
     ident_str,
     language_storage::{ModuleId, StructTag, TypeTag},
@@ -2633,7 +2633,10 @@ impl InternalOperation {
 
     pub fn payload(
         &self,
-    ) -> ApiResult<(libra2_types::transaction::TransactionPayload, AccountAddress)> {
+    ) -> ApiResult<(
+        libra2_types::transaction::TransactionPayload,
+        AccountAddress,
+    )> {
         Ok(match self {
             InternalOperation::CreateAccount(create_account) => (
                 libra2_stdlib::libra2_account_create_account(create_account.new_account),
@@ -2646,7 +2649,10 @@ impl InternalOperation {
                 // We special case LBT, because we don't want the behavior to change
                 if currency == &native_coin() {
                     return Ok((
-                        libra2_stdlib::libra2_account_transfer(transfer.receiver, transfer.amount.0),
+                        libra2_stdlib::libra2_account_transfer(
+                            transfer.receiver,
+                            transfer.amount.0,
+                        ),
                         transfer.sender,
                     ));
                 }

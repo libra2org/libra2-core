@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::response::BadRequestError;
-use libra2_api_types::{Libra2ErrorCode, LedgerInfo};
+use libra2_api_types::{LedgerInfo, Libra2ErrorCode};
 use serde::Deserialize;
 
 const DEFAULT_PAGE_SIZE: u16 = 25;

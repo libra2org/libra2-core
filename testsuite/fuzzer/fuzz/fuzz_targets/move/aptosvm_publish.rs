@@ -7,12 +7,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 mod utils;
+use fuzzer::{ExecVariant, RunnableState};
+use libfuzzer_sys::{fuzz_target, Corpus};
 use libra2_language_e2e_tests::executor::FakeExecutor;
 use libra2_transaction_simulation::GENESIS_CHANGE_SET_HEAD;
 use libra2_types::{chain_id::ChainId, write_set::WriteSet};
 use libra2_vm::Libra2VM;
-use fuzzer::{ExecVariant, RunnableState};
-use libfuzzer_sys::{fuzz_target, Corpus};
 use move_binary_format::{
     access::ModuleAccess,
     deserializer::DeserializerConfig,

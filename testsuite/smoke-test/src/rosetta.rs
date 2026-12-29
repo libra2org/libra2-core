@@ -18,7 +18,7 @@ use libra2_crypto::{
     HashValue, PrivateKey,
 };
 use libra2_forge::{Libra2PublicInfo, LocalSwarm, Node, NodeExt, Swarm};
-use libra2_gas_schedule::{Libra2GasParameters, FromOnChainGasSchedule};
+use libra2_gas_schedule::{FromOnChainGasSchedule, Libra2GasParameters};
 use libra2_genesis::builder::InitConfigFn;
 use libra2_global_constants::GAS_UNIT_PRICE;
 use libra2_rest_client::{

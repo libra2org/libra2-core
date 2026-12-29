@@ -4,13 +4,13 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::{libra2_core_path, components::get_execution_hash};
+use crate::{components::get_execution_hash, libra2_core_path};
 use anyhow::Result;
+use git2::Repository;
 use libra2_crypto::HashValue;
 use libra2_framework::{BuildOptions, BuiltPackage, ReleasePackage};
 use libra2_temppath::TempPath;
 use libra2_types::account_address::AccountAddress;
-use git2::Repository;
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Clone, Eq, PartialEq, Debug)]

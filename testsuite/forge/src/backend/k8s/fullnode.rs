@@ -11,15 +11,6 @@ use crate::{
     VALIDATOR_0_STATEFUL_SET_NAME,
 };
 use anyhow::Context;
-use libra2_config::{
-    config::{
-        ApiConfig, BaseConfig, DiscoveryMethod, ExecutionConfig, NetworkConfig, NodeConfig,
-        OverrideNodeConfig, RoleType, WaypointConfig,
-    },
-    network_id::NetworkId,
-};
-use libra2_sdk::types::PeerId;
-use libra2_short_hex_str::AsShortHexStr;
 use k8s_openapi::{
     api::{
         apps::v1::{StatefulSet, StatefulSetSpec},
@@ -32,6 +23,15 @@ use k8s_openapi::{
     apimachinery::pkg::apis::meta::v1::LabelSelector,
 };
 use kube::api::{ObjectMeta, PostParams};
+use libra2_config::{
+    config::{
+        ApiConfig, BaseConfig, DiscoveryMethod, ExecutionConfig, NetworkConfig, NodeConfig,
+        OverrideNodeConfig, RoleType, WaypointConfig,
+    },
+    network_id::NetworkId,
+};
+use libra2_sdk::types::PeerId;
+use libra2_short_hex_str::AsShortHexStr;
 use log::info;
 use std::{
     collections::BTreeMap,
@@ -55,8 +55,8 @@ const GENESIS_CONFIG_VOLUME_PATH: &str = "/opt/libra2/genesis";
 const GENESIS_CONFIG_WRITABLE_VOLUME_NAME: &str = "writable-genesis";
 
 // the path where the config file is mounted in the fullnode
-const libra2_config_VOLUME_NAME: &str = "libra2-config";
-const libra2_config_VOLUME_PATH: &str = "/opt/libra2/etc";
+const LIBRA2_CONFIG_VOLUME_NAME: &str = "libra2-config";
+const LIBRA2_CONFIG_VOLUME_PATH: &str = "/opt/libra2/etc";
 
 // the path where the data volume is mounted in the fullnode
 const LIBRA2_DATA_VOLUME_NAME: &str = "libra2-data";
@@ -179,8 +179,8 @@ fn create_fullnode_container(
         ]),
         volume_mounts: Some(vec![
             VolumeMount {
-                mount_path: libra2_config_VOLUME_PATH.to_string(),
-                name: libra2_config_VOLUME_NAME.to_string(),
+                mount_path: LIBRA2_CONFIG_VOLUME_PATH.to_string(),
+                name: LIBRA2_CONFIG_VOLUME_NAME.to_string(),
                 ..VolumeMount::default()
             },
             VolumeMount {
@@ -214,7 +214,7 @@ fn create_fullnode_volumes(
             ..Volume::default()
         },
         Volume {
-            name: libra2_config_VOLUME_NAME.to_string(),
+            name: LIBRA2_CONFIG_VOLUME_NAME.to_string(),
             config_map: Some(ConfigMapVolumeSource {
                 name: Some(fullnode_node_config_config_map_name),
                 ..ConfigMapVolumeSource::default()
@@ -517,9 +517,9 @@ pub async fn install_public_fullnode<'a>(
 mod tests {
     use super::*;
     use crate::MockK8sResourceApi;
+    use k8s_openapi::apimachinery::pkg::api::resource::Quantity;
     use libra2_config::config::Identity;
     use libra2_sdk::crypto::{x25519::PrivateKey, Uniform};
-    use k8s_openapi::apimachinery::pkg::api::resource::Quantity;
 
     /// Get a dummy validator persistent volume claim that looks like one created by terraform/helm/libra2-node/templates/validator.yaml
     fn get_dummy_validator_persistent_volume_claim() -> PersistentVolumeClaim {
@@ -593,8 +593,8 @@ mod tests {
                             ]),
                             volume_mounts: Some(vec![
                                 VolumeMount {
-                                    mount_path: libra2_config_VOLUME_PATH.to_string(),
-                                    name: libra2_config_VOLUME_NAME.to_string(),
+                                    mount_path: LIBRA2_CONFIG_VOLUME_PATH.to_string(),
+                                    name: LIBRA2_CONFIG_VOLUME_NAME.to_string(),
                                     ..VolumeMount::default()
                                 },
                                 VolumeMount {

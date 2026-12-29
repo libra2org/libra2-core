@@ -11,6 +11,7 @@ use crate::{
     },
     util::mock_time_service::SimulatedTimeService,
 };
+use futures::StreamExt;
 use libra2_consensus_types::{
     common::Round,
     quorum_cert::QuorumCert,
@@ -26,7 +27,6 @@ use libra2_types::{
     ledger_info::{LedgerInfo, LedgerInfoWithSignatures},
     validator_verifier::random_validator_verifier,
 };
-use futures::StreamExt;
 use std::{sync::Arc, time::Duration};
 
 #[test]

@@ -5,12 +5,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{assert_success, tests::common, MoveHarness};
+use claims::{assert_matches, assert_ok};
 use libra2_language_e2e_tests::account::Account;
 use libra2_types::{
     on_chain_config::FeatureFlag,
     transaction::{ExecutionStatus, SignedTransaction},
 };
-use claims::{assert_matches, assert_ok};
 use move_core_types::{
     account_address::AccountAddress,
     ident_str,

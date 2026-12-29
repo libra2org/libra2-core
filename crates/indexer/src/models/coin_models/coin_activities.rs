@@ -18,13 +18,13 @@ use crate::{
     schema::coin_activities,
     util::{parse_timestamp, standardize_address, truncate_str},
 };
+use bigdecimal::BigDecimal;
+use field_count::FieldCount;
 use libra2_api_types::{
     Event as APIEvent, Transaction as APITransaction, TransactionInfo as APITransactionInfo,
     TransactionPayload, UserTransactionRequest, WriteSetChange as APIWriteSetChange,
 };
-use libra2_types::{Libra2CoinType, CoinType as CoinTypeTrait};
-use bigdecimal::BigDecimal;
-use field_count::FieldCount;
+use libra2_types::{CoinType as CoinTypeTrait, Libra2CoinType};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

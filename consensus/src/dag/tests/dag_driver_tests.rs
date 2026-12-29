@@ -26,6 +26,10 @@ use crate::{
     },
     test_utils::MockPayloadManager as MockPayloadClient,
 };
+use async_trait::async_trait;
+use bytes::Bytes;
+use claims::{assert_ok, assert_ok_eq};
+use futures_channel::mpsc::unbounded;
 use libra2_bounded_executor::BoundedExecutor;
 use libra2_config::config::DagPayloadConfig;
 use libra2_consensus_types::common::{Author, Round};
@@ -38,10 +42,6 @@ use libra2_types::{
     validator_signer::ValidatorSigner,
     validator_verifier::{random_validator_verifier, ValidatorVerifier},
 };
-use async_trait::async_trait;
-use bytes::Bytes;
-use claims::{assert_ok, assert_ok_eq};
-use futures_channel::mpsc::unbounded;
 use std::{collections::HashMap, sync::Arc, time::Duration};
 use tokio::{runtime::Handle, sync::oneshot};
 use tokio_retry::strategy::ExponentialBackoff;

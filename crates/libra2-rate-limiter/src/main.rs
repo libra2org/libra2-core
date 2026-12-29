@@ -5,16 +5,16 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_infallible::Mutex;
-use libra2_rate_limiter::{
-    async_lib::AsyncRateLimiter,
-    rate_limit::{Bucket, SharedBucket},
-};
 use futures::{
     channel::mpsc::channel,
     executor::block_on,
     io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt},
     Future, SinkExt, StreamExt,
+};
+use libra2_infallible::Mutex;
+use libra2_rate_limiter::{
+    async_lib::AsyncRateLimiter,
+    rate_limit::{Bucket, SharedBucket},
 };
 use std::{
     sync::Arc,

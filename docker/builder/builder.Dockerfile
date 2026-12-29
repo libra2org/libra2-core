@@ -4,11 +4,10 @@ FROM rust as rust-base
 WORKDIR /libra2
 
 
-RUN rm -f /etc/lbt/lbt.conf.d/docker-clean; echo 'Binary::lbt::LBT::Keep-Downloaded-Packages "true";' > /etc/lbt/lbt.conf.d/keep-cache
+RUN rm -f /etc/apt/apt.conf.d/docker-clean; echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/keep-cache
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
-    sed -i 's|http://deb.debian.org/debian|http://cloudfront.debian.net/debian|g' /etc/lbt/sources.list &&  \
-    apt update && apt-get --no-install-recommends install -y \
+    apt-get update && apt-get --no-install-recommends install -y \
         binutils \
         clang \
         cmake \
@@ -19,7 +18,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         libssl-dev \
         libudev-dev \
         lld \
-        pkg-config
+        pkg-config \
+        protobuf-compiler
 
 ### Build Rust code ###
 FROM rust-base as builder-base
@@ -39,13 +39,10 @@ ENV FEATURES ${FEATURES}
 ARG CARGO_TARGET_DIR
 ENV CARGO_TARGET_DIR ${CARGO_TARGET_DIR}
 
-RUN ARCHITECTURE=$(uname -m | sed -e "s/arm64/arm_64/g" | sed -e "s/aarch64/aarch_64/g") \
-    && curl -LOs "https://github.com/protocolbuffers/protobuf/releases/download/v21.5/protoc-21.5-linux-$ARCHITECTURE.zip" \
-    && unzip -o "protoc-21.5-linux-$ARCHITECTURE.zip" -d /usr/local bin/protoc \
-    && unzip -o "protoc-21.5-linux-$ARCHITECTURE.zip" -d /usr/local 'include/*' \
-    && chmod +x "/usr/local/bin/protoc" \
-    && rm "protoc-21.5-linux-$ARCHITECTURE.zip"
-RUN --mount=type=secret,id=GIT_CREDENTIALS,target=/root/.git_credentials \
+# Keep all three builders on the pinned workspace toolchain.
+ENV CARGO_BUILD_JOBS=3 CARGO_INCREMENTAL=0 CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_PROFILE_PERFORMANCE_DEBUG=0
+ENV CXXFLAGS="-include cstdint"
+RUN --mount=type=secret,id=GIT_CREDENTIALS,target=/root/.git-credentials \
     git config --global credential.helper store
 
 COPY --link . /libra2/

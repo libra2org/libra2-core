@@ -13,13 +13,13 @@ use crate::{
     parser::{config::ParserConfig, ParserContext},
     utils::database::{establish_connection_pool, run_migrations},
 };
-use libra2_indexer_grpc_server_framework::RunnableConfig;
 use axum::Router;
 use diesel::{
     r2d2::{ConnectionManager, Pool},
     PgConnection,
 };
 use enum_dispatch::enum_dispatch;
+use libra2_indexer_grpc_server_framework::RunnableConfig;
 use serde::{Deserialize, Serialize};
 use tokio::net::TcpListener;
 use tracing::info;

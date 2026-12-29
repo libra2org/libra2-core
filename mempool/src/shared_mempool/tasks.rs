@@ -23,6 +23,7 @@ use crate::{
     QuorumStoreRequest, QuorumStoreResponse, SubmissionStatus,
 };
 use anyhow::Result;
+use futures::{channel::oneshot, stream::FuturesUnordered};
 use libra2_config::{config::TransactionFilterConfig, network_id::PeerNetworkId};
 use libra2_consensus_types::common::RejectedTransactionSummary;
 use libra2_crypto::HashValue;
@@ -40,7 +41,6 @@ use libra2_types::{
     vm_status::{DiscardedVMStatus, StatusCode},
 };
 use libra2_vm_validator::vm_validator::{get_account_sequence_number, TransactionValidation};
-use futures::{channel::oneshot, stream::FuturesUnordered};
 use rayon::prelude::*;
 use std::{
     cmp,

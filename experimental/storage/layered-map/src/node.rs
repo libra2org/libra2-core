@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{metrics::TIMER, r#ref::Ref, KeyHash};
-use libra2_metrics_core::TimerHelper;
 use itertools::Either;
+use libra2_metrics_core::TimerHelper;
 use std::{collections::BTreeMap, sync::Arc};
 
 #[derive(Debug)]

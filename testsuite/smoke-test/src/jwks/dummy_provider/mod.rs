@@ -4,11 +4,11 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_infallible::RwLock;
 use hyper::{
     service::{make_service_fn, service_fn},
     Body, Request, Response, Server,
 };
+use libra2_infallible::RwLock;
 use request_handler::RequestHandler;
 use std::{convert::Infallible, mem, net::SocketAddr, sync::Arc};
 use tokio::{

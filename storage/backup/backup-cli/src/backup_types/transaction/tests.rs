@@ -18,12 +18,12 @@ use crate::{
         RocksdbOpt, TrustedWaypointOpt,
     },
 };
+use itertools::zip_eq;
 use libra2_db::Libra2DB;
 use libra2_executor_types::VerifyExecutionMode;
 use libra2_storage_interface::DbReader;
 use libra2_temppath::TempPath;
 use libra2_types::transaction::Version;
-use itertools::zip_eq;
 use std::{convert::TryInto, mem::size_of, sync::Arc};
 use tokio::time::Duration;
 

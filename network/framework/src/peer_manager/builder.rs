@@ -17,7 +17,7 @@ use crate::{
         network::{NetworkClientConfig, NetworkServiceConfig, ReceivedMessage},
         wire::handshake::v1::ProtocolIdSet,
     },
-    transport::{self, Libra2NetTransport, Connection, LIBRA2_TCP_TRANSPORT},
+    transport::{self, Connection, Libra2NetTransport, LIBRA2_TCP_TRANSPORT},
     ProtocolId,
 };
 use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};

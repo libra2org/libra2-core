@@ -16,6 +16,8 @@ use crate::{
     },
     utils,
 };
+use async_trait::async_trait;
+use futures::{channel::mpsc, SinkExt, StreamExt};
 use libra2_config::config::StateSyncDriverConfig;
 use libra2_data_streaming_service::data_notification::NotificationId;
 use libra2_event_notifications::EventSubscriptionService;
@@ -37,8 +39,6 @@ use libra2_types::{
         TransactionOutputListWithProofV2, Version,
     },
 };
-use async_trait::async_trait;
-use futures::{channel::mpsc, SinkExt, StreamExt};
 use std::{
     future::Future,
     sync::{

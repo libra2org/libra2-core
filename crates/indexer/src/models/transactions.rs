@@ -20,12 +20,12 @@ use crate::{
     schema::{block_metadata_transactions, transactions, user_transactions},
     util::u64_to_bigdecimal,
 };
-use libra2_api_types::{Transaction as APITransaction, TransactionInfo};
 use bigdecimal::BigDecimal;
 use diesel::{
     BelongingToDsl, ExpressionMethods, GroupedBy, OptionalExtension, QueryDsl, RunQueryDsl,
 };
 use field_count::FieldCount;
+use libra2_api_types::{Transaction as APITransaction, TransactionInfo};
 use serde::{Deserialize, Serialize};
 
 const DEFAULT_ACCOUNT_ADDRESS: &str =

@@ -6,7 +6,6 @@
 
 use super::traits::ShutdownStep;
 use anyhow::{Context, Result};
-pub use libra2_localnet::docker::get_docker;
 use async_trait::async_trait;
 use bollard::{
     container::{RemoveContainerOptions, StopContainerOptions},
@@ -16,6 +15,7 @@ use bollard::{
     volume::{CreateVolumeOptions, RemoveVolumeOptions},
 };
 use futures::TryStreamExt;
+pub use libra2_localnet::docker::get_docker;
 use std::{fs::create_dir_all, path::Path};
 use tracing::{info, warn};
 

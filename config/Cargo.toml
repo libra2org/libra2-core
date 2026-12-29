@@ -12,8 +12,24 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[package.metadata.cargo-machete]
+ignored = ["strum"]
+
+[features]
+default = []
+failpoints = []
+fuzzing = ["libra2-crypto/fuzzing", "libra2-types/fuzzing"]
+smoke-test = []
+testing = []
+tokio-console = []
+
 [dependencies]
 anyhow = { workspace = true }
+arr_macro = { workspace = true }
+bcs = { workspace = true }
+byteorder = { workspace = true }
+cfg-if = { workspace = true }
+get_if_addrs = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-global-constants = { workspace = true }
 libra2-logger = { workspace = true }
@@ -22,11 +38,6 @@ libra2-short-hex-str = { workspace = true }
 libra2-temppath = { workspace = true }
 libra2-transaction-filters = { workspace = true }
 libra2-types = { workspace = true }
-arr_macro = { workspace = true }
-bcs = { workspace = true }
-byteorder = { workspace = true }
-cfg-if = { workspace = true }
-get_if_addrs = { workspace = true }
 maplit = { workspace = true }
 num_cpus = { workspace = true }
 poem-openapi = { workspace = true }
@@ -44,14 +55,3 @@ url = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-types = { workspace = true, features = ["fuzzing"] }
 tempfile = { workspace = true }
-
-[features]
-default = []
-failpoints = []
-fuzzing = ["libra2-crypto/fuzzing", "libra2-types/fuzzing"]
-smoke-test = []
-testing = []
-tokio-console = []
-
-[package.metadata.cargo-machete]
-ignored = ["strum"]

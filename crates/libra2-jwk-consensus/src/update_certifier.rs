@@ -9,6 +9,7 @@ use crate::{
     types::JWKConsensusMsg,
 };
 use anyhow::Context;
+use futures_util::future::{AbortHandle, Abortable};
 use libra2_channels::libra2_channel;
 use libra2_logger::error;
 use libra2_reliable_broadcast::ReliableBroadcast;
@@ -16,7 +17,6 @@ use libra2_types::{
     epoch_state::EpochState,
     jwks::{ProviderJWKs, QuorumCertifiedUpdate},
 };
-use futures_util::future::{AbortHandle, Abortable};
 use std::sync::Arc;
 use tokio_retry::strategy::ExponentialBackoff;
 

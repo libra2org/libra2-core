@@ -7,6 +7,8 @@
 #![forbid(unsafe_code)]
 
 use anyhow::Result;
+pub use error::{ExecutorError, ExecutorResult};
+pub use ledger_update_output::LedgerUpdateOutput;
 use libra2_crypto::HashValue;
 use libra2_scratchpad::SparseMerkleTree;
 use libra2_types::{
@@ -23,8 +25,6 @@ use libra2_types::{
     },
     write_set::WriteSet,
 };
-pub use error::{ExecutorError, ExecutorResult};
-pub use ledger_update_output::LedgerUpdateOutput;
 use state_compute_result::StateComputeResult;
 use std::{
     collections::BTreeSet,

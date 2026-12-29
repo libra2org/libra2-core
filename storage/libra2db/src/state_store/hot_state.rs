@@ -6,6 +6,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::metrics::{COUNTER, GAUGE, OTHER_TIMERS_SECONDS};
+use arr_macro::arr;
+use dashmap::{
+    mapref::one::{Ref, RefMut},
+    DashMap,
+};
 use libra2_infallible::Mutex;
 use libra2_logger::prelude::*;
 use libra2_metrics_core::{IntCounterHelper, IntGaugeHelper, TimerHelper};
@@ -14,11 +19,6 @@ use libra2_storage_interface::state_store::{
 };
 use libra2_types::state_store::{
     hot_state::THotStateSlot, state_key::StateKey, state_slot::StateSlot, NUM_STATE_SHARDS,
-};
-use arr_macro::arr;
-use dashmap::{
-    mapref::one::{Ref, RefMut},
-    DashMap,
 };
 use std::sync::{
     mpsc::{Receiver, SyncSender, TryRecvError},

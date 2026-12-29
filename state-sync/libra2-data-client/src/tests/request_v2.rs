@@ -10,6 +10,7 @@ use crate::{
     priority::PeerPriority,
     tests::{mock::MockNetwork, utils},
 };
+use claims::assert_matches;
 use libra2_config::{config::Libra2DataClientConfig, network_id::NetworkId};
 use libra2_crypto::{ed25519::Ed25519PrivateKey, HashValue, PrivateKey, SigningKey, Uniform};
 use libra2_storage_service_types::{
@@ -34,7 +35,6 @@ use libra2_types::{
     },
     write_set::WriteSet,
 };
-use claims::assert_matches;
 
 #[tokio::test]
 async fn test_get_transactions() {

@@ -19,6 +19,8 @@ use crate::{
     pipeline::buffer_manager::OrderedBlocks,
 };
 use anyhow::{anyhow, bail, format_err};
+use async_trait::async_trait;
+use futures_channel::mpsc::UnboundedSender;
 use libra2_bitvec::BitVec;
 use libra2_consensus_types::{
     block::Block,
@@ -41,8 +43,6 @@ use libra2_types::{
     on_chain_config::CommitHistoryResource,
     state_store::state_key::StateKey,
 };
-use async_trait::async_trait;
-use futures_channel::mpsc::UnboundedSender;
 use std::{
     collections::{BTreeMap, HashMap},
     sync::Arc,

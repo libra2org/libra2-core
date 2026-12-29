@@ -18,6 +18,7 @@ use crate::{
     },
     test_utils::{consensus_runtime, timed_block_on, TreeInserter},
 };
+use futures::{channel::oneshot, StreamExt};
 use libra2_config::config::ConsensusConfig;
 use libra2_consensus_types::{
     block::{
@@ -38,7 +39,6 @@ use libra2_network::{protocols::network::Event, ProtocolId};
 use libra2_safety_rules::{PersistentSafetyStorage, SafetyRulesManager};
 use libra2_secure_storage::Storage;
 use libra2_types::validator_verifier::generate_validator_verifier;
-use futures::{channel::oneshot, StreamExt};
 use std::{sync::Arc, time::Duration};
 use tokio::{runtime::Runtime, time::timeout};
 

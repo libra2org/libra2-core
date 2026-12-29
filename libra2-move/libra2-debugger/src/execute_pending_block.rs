@@ -4,12 +4,12 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::{libra2_debugger::Libra2Debugger, common::Opts};
+use crate::{common::Opts, libra2_debugger::Libra2Debugger};
 use anyhow::Result;
+use clap::Parser;
 use libra2_crypto::HashValue;
 use libra2_logger::info;
 use libra2_rest_client::Client;
-use clap::Parser;
 use std::path::PathBuf;
 use url::Url;
 

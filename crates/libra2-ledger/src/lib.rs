@@ -10,14 +10,14 @@
 
 #![deny(missing_docs)]
 
+use hex::encode;
+use ledger_apdu::APDUCommand;
+use ledger_transport_hid::{hidapi::HidApi, LedgerHIDError, TransportNativeHID};
 use libra2_crypto::ed25519::Ed25519Signature;
 pub use libra2_crypto::{ed25519::Ed25519PublicKey, ValidCryptoMaterialStringExt};
 pub use libra2_types::{
     account_address::AccountAddress, transaction::authenticator::AuthenticationKey,
 };
-use hex::encode;
-use ledger_apdu::APDUCommand;
-use ledger_transport_hid::{hidapi::HidApi, LedgerHIDError, TransportNativeHID};
 use std::{
     collections::BTreeMap,
     fmt,
@@ -148,7 +148,9 @@ impl Libra2LedgerStatusCode {
             Libra2LedgerStatusCode::InsNotSupported => "Ins(Instruction) not supported",
             Libra2LedgerStatusCode::ClaNotSupported => "Cla not supported",
             Libra2LedgerStatusCode::WrongResponseLength => "Wrong response length",
-            Libra2LedgerStatusCode::DisplayBip32PathFail => "BIP32 path conversion to string failed",
+            Libra2LedgerStatusCode::DisplayBip32PathFail => {
+                "BIP32 path conversion to string failed"
+            },
             Libra2LedgerStatusCode::DisplayAddressFail => "Address conversion to string failed",
             Libra2LedgerStatusCode::DisplayAmountFail => "Amount conversion to string failed",
             Libra2LedgerStatusCode::WrongTxnLength => "Wrong raw transaction length",

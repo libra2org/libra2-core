@@ -18,6 +18,7 @@ use crate::{
     txn_commit_hook::NoOpTransactionCommitHook,
     txn_provider::default::DefaultTxnProvider,
 };
+use criterion::{BatchSize, Bencher as CBencher};
 use libra2_types::{
     block_executor::{
         config::BlockExecutorConfig, transaction_slice_metadata::TransactionSliceMetadata,
@@ -25,7 +26,6 @@ use libra2_types::{
     contract_event::TransactionEvent,
     state_store::MockStateView,
 };
-use criterion::{BatchSize, Bencher as CBencher};
 use num_cpus;
 use proptest::{
     arbitrary::Arbitrary,

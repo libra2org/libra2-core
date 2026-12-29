@@ -12,9 +12,9 @@ use crate::{
         telemetry::{TelemetryDump, TelemetryEvent},
     },
 };
+use chrono::Utc;
 use libra2_config::config::PeerSet;
 use libra2_types::{chain_id::ChainId, PeerId};
-use chrono::Utc;
 use serde_json::json;
 use std::collections::BTreeMap;
 use uuid::Uuid;

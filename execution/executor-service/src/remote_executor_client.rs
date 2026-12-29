@@ -8,6 +8,7 @@ use crate::{
     remote_state_view_service::RemoteStateViewService, ExecuteBlockCommand, RemoteExecutionRequest,
     RemoteExecutionResult,
 };
+use crossbeam_channel::{Receiver, Sender};
 use libra2_logger::{info, trace};
 use libra2_secure_net::network_controller::{Message, NetworkController};
 use libra2_storage_interface::state_store::state_view::cached_state_view::CachedStateView;
@@ -23,7 +24,6 @@ use libra2_vm::sharded_block_executor::{
     executor_client::{ExecutorClient, ShardedExecutionOutput},
     ShardedBlockExecutor,
 };
-use crossbeam_channel::{Receiver, Sender};
 use once_cell::sync::{Lazy, OnceCell};
 use std::{
     net::{IpAddr, Ipv4Addr, SocketAddr},

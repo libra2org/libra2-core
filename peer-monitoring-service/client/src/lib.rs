@@ -7,6 +7,8 @@
 #![forbid(unsafe_code)]
 
 use crate::logging::{LogEntry, LogEvent, LogSchema};
+use error::Error;
+use futures::StreamExt;
 use libra2_config::{
     config::{NodeConfig, PeerMonitoringServiceConfig},
     network_id::PeerNetworkId,
@@ -19,8 +21,6 @@ use libra2_network::application::{
 };
 use libra2_peer_monitoring_service_types::{PeerMonitoringMetadata, PeerMonitoringServiceMessage};
 use libra2_time_service::{TimeService, TimeServiceTrait};
-use error::Error;
-use futures::StreamExt;
 use network::PeerMonitoringServiceClient;
 use peer_states::peer_state::PeerState;
 use std::{collections::HashMap, sync::Arc, time::Duration};

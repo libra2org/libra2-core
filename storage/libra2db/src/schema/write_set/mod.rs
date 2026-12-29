@@ -19,12 +19,12 @@
 
 use crate::schema::{ensure_slice_len_eq, WRITE_SET_CF_NAME};
 use anyhow::Result;
+use byteorder::{BigEndian, ReadBytesExt};
 use libra2_schemadb::{
     define_schema,
     schema::{KeyCodec, ValueCodec},
 };
 use libra2_types::{transaction::Version, write_set::WriteSet};
-use byteorder::{BigEndian, ReadBytesExt};
 use std::mem::size_of;
 
 define_schema!(WriteSetSchema, Version, WriteSet, WRITE_SET_CF_NAME);

@@ -19,8 +19,8 @@
 //! - An address space that doesn't match the size expected is rejected e.g. too big for IPv4
 //! - Address space that's larger than the current supported requests is rejected
 
-use libra2_types::network_address::NetworkAddress;
 use futures::io::{AsyncRead, AsyncReadExt};
+use libra2_types::network_address::NetworkAddress;
 use std::{
     convert::TryInto,
     io,
@@ -138,8 +138,8 @@ pub async fn read_header<T: AsyncRead + std::marker::Unpin>(
 #[cfg(test)]
 mod test {
     use super::*;
-    use libra2_memsocket::MemorySocket;
     use futures::{executor::block_on, future::join, io::AsyncWriteExt};
+    use libra2_memsocket::MemorySocket;
     use std::net::ToSocketAddrs;
 
     const TEST_DATA: &[u8; 4] = &[0xDE, 0xAD, 0xBE, 0xEF];

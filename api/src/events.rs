@@ -19,7 +19,7 @@ use crate::{
 };
 use anyhow::Context as AnyhowContext;
 use libra2_api_types::{
-    verify_field_identifier, Address, Libra2ErrorCode, AsConverter, IdentifierWrapper, LedgerInfo,
+    verify_field_identifier, Address, AsConverter, IdentifierWrapper, LedgerInfo, Libra2ErrorCode,
     MoveStructTag, VerifyInputWithRecursion, VersionedEvent, U64,
 };
 use libra2_types::event::EventKey;

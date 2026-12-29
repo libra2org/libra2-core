@@ -21,6 +21,8 @@ use crate::{
     move_tool::{FrameworkPackageArgs, IncludedArtifacts},
     CliCommand, CliResult,
 };
+use async_trait::async_trait;
+use clap::Parser;
 use libra2_api_types::ViewFunction;
 use libra2_cached_packages::libra2_stdlib;
 use libra2_crypto::HashValue;
@@ -40,8 +42,6 @@ use libra2_types::{
     state_store::table::TableHandle,
     transaction::{Script, TransactionPayload},
 };
-use async_trait::async_trait;
-use clap::Parser;
 use move_core_types::{
     ident_str, language_storage::ModuleId, parser::parse_type_tag,
     transaction_argument::TransactionArgument,
@@ -451,21 +451,20 @@ async fn get_metadata_from_url(metadata_url: &Url) -> CliTypedResult<Vec<u8>> {
 fn extract_proposal_id(txn: &Transaction) -> CliTypedResult<Option<u64>> {
     if let Transaction::UserTransaction(inner) = txn {
         // Find event with proposal id
-        let proposal_id =
-            if let Some(event) = inner.events.iter().find(|event| {
-                is_libra2_governance_create_proposal_event(event.typ.to_string().as_str())
-            }) {
-                let data: CreateProposalEvent = serde_json::from_value(event.data.clone())
-                    .map_err(|_| {
-                        CliError::UnexpectedError(
-                            "Failed to parse Proposal event to get ProposalId".to_string(),
-                        )
-                    })?;
-                Some(data.proposal_id.0)
-            } else {
-                warn!("No proposal event found to find proposal id");
-                None
-            };
+        let proposal_id = if let Some(event) = inner.events.iter().find(|event| {
+            is_libra2_governance_create_proposal_event(event.typ.to_string().as_str())
+        }) {
+            let data: CreateProposalEvent =
+                serde_json::from_value(event.data.clone()).map_err(|_| {
+                    CliError::UnexpectedError(
+                        "Failed to parse Proposal event to get ProposalId".to_string(),
+                    )
+                })?;
+            Some(data.proposal_id.0)
+        } else {
+            warn!("No proposal event found to find proposal id");
+            None
+        };
 
         return Ok(proposal_id);
     }

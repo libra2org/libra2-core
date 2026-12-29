@@ -835,17 +835,38 @@ async fn test_proof_queue_pull_full_utilization() {
 
 #[tokio::test]
 async fn xi_fit_skips_blocked_author_without_exceeding_capacity() {
-    let mut queue = BatchProofQueue::new(PeerId::random(), batch_store_for_test(5 * 1024 * 1024), 1);
+    let mut queue =
+        BatchProofQueue::new(PeerId::random(), batch_store_for_test(5 * 1024 * 1024), 1);
     queue.fair_packing = true;
     let large = PeerId::random();
     let small = PeerId::random();
     for (i, author, size, deadline) in [(0, large, 5, 5), (1, small, 2, 6)] {
-        queue.insert_proof(proof_of_store_with_size(author, BatchId::new_for_test(i), 100, deadline, size));
+        queue.insert_proof(proof_of_store_with_size(
+            author,
+            BatchId::new_for_test(i),
+            100,
+            deadline,
+            size,
+        ));
     }
-    let (chosen, _, n, _) = queue.pull_proofs(&hashset![], PayloadTxnsSize::new(3, 3), 3, 3, true, Duration::ZERO);
+    let (chosen, _, n, _) = queue.pull_proofs(
+        &hashset![],
+        PayloadTxnsSize::new(3, 3),
+        3,
+        3,
+        true,
+        Duration::ZERO,
+    );
     assert_eq!(n, 2);
     assert_eq!(chosen.len(), 1);
     assert_eq!(chosen[0].author(), small);
-    let (later, _, _, _) = queue.pull_proofs(&hashset![], PayloadTxnsSize::new(5, 5), 5, 5, true, Duration::ZERO);
+    let (later, _, _, _) = queue.pull_proofs(
+        &hashset![],
+        PayloadTxnsSize::new(5, 5),
+        5,
+        5,
+        true,
+        Duration::ZERO,
+    );
     assert_eq!(later[0].author(), large);
 }

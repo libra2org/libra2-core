@@ -12,8 +12,8 @@ use crate::{
     },
     transaction::Version,
 };
-use libra2_crypto::{hash::CryptoHash, HashValue};
 use derivative::Derivative;
+use libra2_crypto::{hash::CryptoHash, HashValue};
 use StateSlot::*;
 
 /// Represents the content of a state slot, or the lack there of, along with information indicating

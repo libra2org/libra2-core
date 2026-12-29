@@ -8,13 +8,13 @@ use crate::{
     error::QuorumStoreError,
     payload_client::{user::UserPayloadClient, PayloadClient},
 };
+use fail::fail_point;
 use libra2_consensus_types::{
     common::Payload, payload_pull_params::PayloadPullParameters, utils::PayloadTxnsSize,
 };
 use libra2_logger::debug;
 use libra2_types::{on_chain_config::ValidatorTxnConfig, validator_txn::ValidatorTransaction};
 use libra2_validator_transaction_pool::TransactionFilter;
-use fail::fail_point;
 use std::{cmp::min, sync::Arc, time::Instant};
 
 pub struct MixedPayloadClient {

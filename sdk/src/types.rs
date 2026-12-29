@@ -19,7 +19,13 @@ use crate::{
     },
 };
 use anyhow::{Context, Result};
-use libra2_crypto::{ed25519::Ed25519Signature, secp256r1_ecdsa, HashValue, PrivateKey, SigningKey};
+use bip39::{Language, Mnemonic, Seed};
+use ed25519_dalek_bip32::{DerivationPath, ExtendedSecretKey};
+use keyless::FederatedKeylessPublicKey;
+use lazy_static::lazy_static;
+use libra2_crypto::{
+    ed25519::Ed25519Signature, secp256r1_ecdsa, HashValue, PrivateKey, SigningKey,
+};
 use libra2_ledger::Libra2LedgerError;
 use libra2_rest_client::{libra2_api_types::MoveStructTag, Client, PepperRequest, ProverRequest};
 pub use libra2_types::*;
@@ -35,10 +41,6 @@ use libra2_types::{
         Auth,
     },
 };
-use bip39::{Language, Mnemonic, Seed};
-use ed25519_dalek_bip32::{DerivationPath, ExtendedSecretKey};
-use keyless::FederatedKeylessPublicKey;
-use lazy_static::lazy_static;
 use rand::Rng;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -147,7 +149,8 @@ pub fn get_paired_fa_primary_store_address(
     let mut bytes = address.to_vec();
     bytes.append(&mut fa_metadata_address.to_vec());
     bytes.push(0xFC);
-    AccountAddress::from_bytes(libra2_crypto::hash::HashValue::sha3_256_of(&bytes).to_vec()).unwrap()
+    AccountAddress::from_bytes(libra2_crypto::hash::HashValue::sha3_256_of(&bytes).to_vec())
+        .unwrap()
 }
 
 pub fn get_paired_fa_metadata_address(coin_type_name: &MoveStructTag) -> AccountAddress {
@@ -1232,7 +1235,7 @@ mod tests {
     use super::*;
     use crate::coin_client::CoinClient;
     use libra2_crypto::ed25519::Ed25519PrivateKey;
-    use libra2_rest_client::{Libra2BaseUrl, FaucetClient};
+    use libra2_rest_client::{FaucetClient, Libra2BaseUrl};
     use reqwest::Url;
 
     #[test]
@@ -1290,9 +1293,10 @@ mod tests {
         let esk = Ed25519PrivateKey::try_from(sk_bytes.as_slice()).unwrap();
         let ephemeral_key_pair =
             EphemeralKeyPair::new_ed25519(esk, 1735475012, vec![0; 31]).unwrap();
-        let mut account = derive_keyless_account(&libra2_rest_client, jwt, ephemeral_key_pair, None)
-            .await
-            .unwrap();
+        let mut account =
+            derive_keyless_account(&libra2_rest_client, jwt, ephemeral_key_pair, None)
+                .await
+                .unwrap();
         println!("Address: {}", account.address().to_hex_literal());
         let balance = libra2_rest_client
             .view_apt_account_balance(account.address())

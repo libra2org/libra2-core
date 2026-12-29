@@ -16,6 +16,8 @@ use crate::{
     TConsensusManager,
 };
 use anyhow::{anyhow, bail, Context, Result};
+use futures_channel::oneshot;
+use futures_util::{future::join_all, FutureExt, StreamExt};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_crypto::{bls12381::PrivateKey, SigningKey};
 use libra2_logger::{debug, error, info, warn};
@@ -31,8 +33,6 @@ use libra2_types::{
     validator_txn::{Topic, ValidatorTransaction},
 };
 use libra2_validator_transaction_pool::VTxnPoolState;
-use futures_channel::oneshot;
-use futures_util::{future::join_all, FutureExt, StreamExt};
 use std::{
     collections::{HashMap, HashSet},
     sync::Arc,

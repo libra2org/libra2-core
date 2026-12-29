@@ -16,10 +16,10 @@ use crate::{
         network::Event,
     },
 };
+use futures::{stream::FusedStream, Stream};
 use libra2_config::network_id::PeerNetworkId;
 use libra2_infallible::RwLock;
 use libra2_types::PeerId;
-use futures::{stream::FusedStream, Stream};
 use std::{
     collections::HashMap,
     pin::Pin,

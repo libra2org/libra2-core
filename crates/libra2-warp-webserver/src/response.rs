@@ -6,13 +6,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
+use hyper::{header::CONTENT_TYPE, http::HeaderValue};
 use libra2_api_types::{
     mime_types::{BCS, JSON},
     LedgerInfo, X_LIBRA2_BLOCK_HEIGHT, X_LIBRA2_CHAIN_ID, X_LIBRA2_EPOCH,
     X_LIBRA2_LEDGER_OLDEST_VERSION, X_LIBRA2_LEDGER_TIMESTAMP, X_LIBRA2_LEDGER_VERSION,
     X_LIBRA2_OLDEST_BLOCK_HEIGHT,
 };
-use hyper::{header::CONTENT_TYPE, http::HeaderValue};
 use serde::Serialize;
 
 pub struct Response {
@@ -63,7 +63,10 @@ impl warp::Reply for Response {
             self.ledger_info.ledger_timestamp.0.into(),
         );
         headers.insert(X_LIBRA2_EPOCH, self.ledger_info.epoch.0.into());
-        headers.insert(X_LIBRA2_BLOCK_HEIGHT, self.ledger_info.block_height.0.into());
+        headers.insert(
+            X_LIBRA2_BLOCK_HEIGHT,
+            self.ledger_info.block_height.0.into(),
+        );
         headers.insert(
             X_LIBRA2_OLDEST_BLOCK_HEIGHT,
             self.ledger_info.oldest_block_height.0.into(),

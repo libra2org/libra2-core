@@ -4,13 +4,13 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_inspection_service::utils::get_encoded_metrics;
-use libra2_metrics_core::{exponential_buckets, register_histogram_vec, HistogramVec, TextEncoder};
 use hyper::{
     header::CONTENT_TYPE,
     service::{make_service_fn, service_fn},
     Body, Method, Server, StatusCode,
 };
+use libra2_inspection_service::utils::get_encoded_metrics;
+use libra2_metrics_core::{exponential_buckets, register_histogram_vec, HistogramVec, TextEncoder};
 use once_cell::sync::Lazy;
 use std::{convert::Infallible, net::SocketAddr};
 

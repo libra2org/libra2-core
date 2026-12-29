@@ -10,9 +10,9 @@ use crate::{
     constants::G2_PROJ_NUM_BYTES,
     pvss::{encryption_elgamal, traits},
 };
+use blstrs::{G1Projective, G2Projective};
 use libra2_crypto::{CryptoMaterialError, ValidCryptoMaterial, ValidCryptoMaterialStringExt};
 use libra2_crypto_derive::{DeserializeKey, SerializeKey};
-use blstrs::{G1Projective, G2Projective};
 use pairing::group::Group;
 
 /// The size, in number of bytes, of a serialized `PublicParameters` struct.

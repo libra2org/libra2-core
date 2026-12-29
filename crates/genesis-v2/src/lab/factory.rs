@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Libra2 Contributors
+// SPDX-License-Identifier: Apache-2.0
+
 //! Private sheet.layout.v1. Closed integer-only JSON, fixed declaration order.
 //! User arguments are untrusted. All economic changes are recomputed by the VM.
 use crate::{digest, verify, Charter, Key, Profile};
@@ -22,9 +25,9 @@ pub fn hash<T: Serialize>(tag: &str, x: &T) -> Result<Key> {
     Ok(h.finalize().into())
 }
 pub fn unhex(k: &str) -> Result<Key> {
-    Ok(hex::decode(k)?
+    hex::decode(k)?
         .try_into()
-        .map_err(|_| anyhow::anyhow!("key width"))?)
+        .map_err(|_| anyhow::anyhow!("key width"))
 }
 fn sig(key: &str, h: &Key, s: &str) -> Result<()> {
     verify(&unhex(key)?, h, &hex::decode(s)?)
@@ -213,6 +216,7 @@ impl Book {
             preference: 0,
         })
     }
+
     pub fn profile(&self) -> Result<Profile> {
         let mut raw = PREFIX.to_vec();
         raw.extend(encode(self)?);
@@ -226,11 +230,13 @@ impl Book {
             escrow: self.escrow,
         })
     }
+
     pub fn decode(p: &Profile) -> Result<Self> {
         let b: Self = serde_json::from_slice(p.raw.strip_prefix(PREFIX).context("profile")?)?;
         ensure!(b.profile()? == *p, "profile binding");
         Ok(b)
     }
+
     pub fn args(&self, r: &Packet) -> Result<Vec<Vec<u8>>> {
         let p = self.profile()?;
         Ok(vec![
@@ -242,6 +248,7 @@ impl Book {
             bcs::to_bytes(&p.escrow)?,
         ])
     }
+
     pub fn next(&self, p: &Packet, now: u64) -> Result<Self> {
         let Packet(cmd, proofs) = p;
         let Command(network, rev, a, g, payer, until, action) = cmd;
@@ -267,13 +274,15 @@ impl Book {
             ensure!(network == &self.deployment, "deployment");
         }
         ensure!(admin || live(m), "credential");
-        let mut keys = vec![if admin {
-            self.issuer.as_str()
-        } else if matches!(action, Action::Deliver(..)) {
-            &m.work
-        } else {
-            &m.buy
-        }];
+        let mut keys = vec![
+            if admin {
+                self.issuer.as_str()
+            } else if matches!(action, Action::Deliver(..)) {
+                &m.work
+            } else {
+                &m.buy
+            },
+        ];
         let operation = hash("intent", cmd)?;
         match action {
             Action::Activate(id) => {

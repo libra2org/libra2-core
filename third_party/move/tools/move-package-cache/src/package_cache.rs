@@ -10,11 +10,11 @@ use crate::{
     listener::{EmptyPackageCacheListener, PackageCacheListener},
 };
 use anyhow::{bail, Result};
-use libra2_framework::natives::code::PackageRegistry;
 use futures::future;
 use git2::{
     build::RepoBuilder, FetchOptions, ObjectType, Oid, RemoteCallbacks, Repository, TreeWalkResult,
 };
+use libra2_framework::natives::code::PackageRegistry;
 use move_core_types::account_address::AccountAddress;
 use percent_encoding::{AsciiSet, CONTROLS};
 use std::{
@@ -254,7 +254,7 @@ impl<L> PackageCache<L> {
         })?;
 
         remove_dir_if_exists(&checkout_path)?;
-        fs::rename(temp.into_path(), &checkout_path)?;
+        fs::rename(temp.keep(), &checkout_path)?;
 
         Ok(checkout_path)
     }
@@ -386,7 +386,7 @@ impl<L> PackageCache<L> {
         future::try_join_all(fetch_futures).await?;
 
         remove_dir_if_exists(&cached_package_path)?;
-        fs::rename(temp.into_path(), cached_package_path)?;
+        fs::rename(temp.keep(), cached_package_path)?;
 
         self.listener
             .on_bytecode_package_download_complete(address, package_name);

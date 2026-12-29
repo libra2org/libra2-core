@@ -5,11 +5,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{bail, Result};
+use clap::{Parser, Subcommand};
 use libra2_move_debugger::libra2_debugger::Libra2Debugger;
 use libra2_rest_client::Client;
 use libra2_types::transaction::Transaction;
 use libra2_vm::Libra2VM;
-use clap::{Parser, Subcommand};
 use std::path::{Path, PathBuf};
 use url::Url;
 

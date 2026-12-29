@@ -24,14 +24,14 @@ use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use std::{collections::HashMap, fmt, fmt::Debug, str::FromStr, sync::Arc};
 
 mod approved_execution_hashes;
-mod libra2_features;
-mod libra2_version;
 mod chain_id;
 mod commit_history;
 mod consensus_config;
 mod execution_config;
 mod gas_schedule;
 mod jwk_consensus_config;
+mod libra2_features;
+mod libra2_version;
 pub mod randomness_api_v0_config;
 mod randomness_config;
 mod timed_features;
@@ -41,15 +41,11 @@ mod validator_set;
 
 pub use self::{
     approved_execution_hashes::ApprovedExecutionHashes,
-    libra2_features::*,
-    libra2_version::{
-        Libra2Version, LIBRA2_MAX_KNOWN_VERSION, LIBRA2_VERSION_2, LIBRA2_VERSION_3, LIBRA2_VERSION_4,
-    },
     commit_history::CommitHistoryResource,
     consensus_config::{
-        AgentBftMode, AnchorElectionMode, ConsensusAlgorithmConfig, ConsensusConfigV1, DagConsensusConfigV1,
-        LeaderReputationType, OnChainConsensusConfig, ProposerAndVoterConfig, ProposerElectionType,
-        ValidatorTxnConfig, DEFAULT_ENABLED_WINDOW_SIZE, DEFAULT_WINDOW_SIZE,
+        AgentBftMode, AnchorElectionMode, ConsensusAlgorithmConfig, ConsensusConfigV1,
+        DagConsensusConfigV1, LeaderReputationType, OnChainConsensusConfig, ProposerAndVoterConfig,
+        ProposerElectionType, ValidatorTxnConfig, DEFAULT_ENABLED_WINDOW_SIZE, DEFAULT_WINDOW_SIZE,
     },
     execution_config::{
         BlockGasLimitType, ExecutionConfigV1, ExecutionConfigV2, ExecutionConfigV4,
@@ -58,6 +54,11 @@ pub use self::{
     gas_schedule::{DiffItem, GasSchedule, GasScheduleV2, StorageGasSchedule},
     jwk_consensus_config::{
         ConfigV1 as JWKConsensusConfigV1, OIDCProvider, OnChainJWKConsensusConfig,
+    },
+    libra2_features::*,
+    libra2_version::{
+        Libra2Version, LIBRA2_MAX_KNOWN_VERSION, LIBRA2_VERSION_2, LIBRA2_VERSION_3,
+        LIBRA2_VERSION_4,
     },
     randomness_config::{
         OnChainRandomnessConfig, RandomnessConfigMoveStruct, RandomnessConfigSeqNum,

@@ -14,6 +14,12 @@ use crate::{
     pipeline::{buffer_manager::OrderedBlocks, execution_client::DummyExecutionClient},
     test_utils::{consensus_runtime, MockPayloadManager, MockStorage},
 };
+use claims::assert_gt;
+use futures::{
+    stream::{select, Select},
+    StreamExt,
+};
+use futures_channel::mpsc::UnboundedReceiver;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::network_id::{NetworkId, PeerNetworkId};
 use libra2_consensus_types::common::Author;
@@ -35,12 +41,6 @@ use libra2_types::{
     validator_signer::ValidatorSigner,
     validator_verifier::{random_validator_verifier, ValidatorVerifier},
 };
-use claims::assert_gt;
-use futures::{
-    stream::{select, Select},
-    StreamExt,
-};
-use futures_channel::mpsc::UnboundedReceiver;
 use maplit::hashmap;
 use std::sync::Arc;
 use tokio::task::JoinHandle;
@@ -50,7 +50,10 @@ struct DagBootstrapUnit {
     df_task_handle: JoinHandle<()>,
     dag_rpc_tx: libra2_channel::Sender<Author, IncomingDAGRequest>,
     network_events: Box<
-        Select<NetworkEvents<ConsensusMsg>, libra2_channels::UnboundedReceiver<Event<ConsensusMsg>>>,
+        Select<
+            NetworkEvents<ConsensusMsg>,
+            libra2_channels::UnboundedReceiver<Event<ConsensusMsg>>,
+        >,
     >,
 }
 
@@ -140,7 +143,10 @@ fn create_network(
 ) -> (
     NetworkSender,
     Box<
-        Select<NetworkEvents<ConsensusMsg>, libra2_channels::UnboundedReceiver<Event<ConsensusMsg>>>,
+        Select<
+            NetworkEvents<ConsensusMsg>,
+            libra2_channels::UnboundedReceiver<Event<ConsensusMsg>>,
+        >,
     >,
 ) {
     let (network_reqs_tx, network_reqs_rx) = libra2_channel::new(QueueStyle::FIFO, 8, None);

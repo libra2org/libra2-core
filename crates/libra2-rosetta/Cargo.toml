@@ -14,6 +14,11 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+clap = { workspace = true }
+futures = { workspace = true }
+hex = { workspace = true }
+itertools = { workspace = true }
 libra2-cached-packages = { workspace = true }
 libra2-config = { workspace = true }
 libra2-crypto = { workspace = true }
@@ -25,11 +30,6 @@ libra2-runtimes = { workspace = true }
 libra2-sdk = { workspace = true }
 libra2-types = { workspace = true }
 libra2-warp-webserver = { workspace = true }
-bcs = { workspace = true }
-clap = { workspace = true }
-futures = { workspace = true }
-hex = { workspace = true }
-itertools = { workspace = true }
 move-core-types = { workspace = true }
 once_cell = { workspace = true }
 reqwest = { workspace = true }

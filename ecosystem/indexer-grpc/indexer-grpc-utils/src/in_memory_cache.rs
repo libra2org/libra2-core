@@ -6,9 +6,9 @@
 
 use crate::compression_util::{CacheEntry, StorageFormat};
 use anyhow::Context;
-use libra2_protos::transaction::v1::Transaction;
 use dashmap::DashMap;
 use itertools::Itertools;
+use libra2_protos::transaction::v1::Transaction;
 use prost::Message;
 use redis::AsyncCommands;
 use serde::{Deserialize, Serialize};

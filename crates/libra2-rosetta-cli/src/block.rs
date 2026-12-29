@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::common::{format_output, BlockArgs, NetworkArgs, UrlArgs};
-use libra2_rosetta::types::{BlockRequest, BlockRequestMetadata, BlockResponse};
 use clap::{Parser, Subcommand};
+use libra2_rosetta::types::{BlockRequest, BlockRequestMetadata, BlockResponse};
 
 /// Block APIs
 ///

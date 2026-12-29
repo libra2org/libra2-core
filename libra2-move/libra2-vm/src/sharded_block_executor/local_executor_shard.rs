@@ -15,6 +15,7 @@ use crate::sharded_block_executor::{
     sharded_executor_service::ShardedExecutorService,
     ExecutorShardCommand, ShardedBlockExecutor,
 };
+use crossbeam_channel::{unbounded, Receiver, Sender};
 use libra2_logger::trace;
 use libra2_types::{
     block_executor::{
@@ -27,7 +28,6 @@ use libra2_types::{
     state_store::StateView,
     transaction::TransactionOutput,
 };
-use crossbeam_channel::{unbounded, Receiver, Sender};
 use move_core_types::vm_status::VMStatus;
 use std::{sync::Arc, thread};
 

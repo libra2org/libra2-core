@@ -25,12 +25,12 @@ use crate::{
     },
 };
 use anyhow::Result;
+use bytes::Bytes;
+use inner::StateKeyInner;
 use libra2_crypto::{
     hash::{CryptoHash, DummyHasher},
     HashValue,
 };
-use bytes::Bytes;
-use inner::StateKeyInner;
 use move_core_types::{
     account_address::AccountAddress,
     identifier::IdentStr,

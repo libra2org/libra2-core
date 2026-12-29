@@ -12,8 +12,18 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+fuzzing = ["libra2-consensus-types/fuzzing", "libra2-crypto/fuzzing", "libra2-types/fuzzing", "libra2-storage-interface/fuzzing"]
+failpoints = ["fail/failpoints", "libra2-vm/failpoints"]
+consensus-only-perf-test = []
+
 [dependencies]
 anyhow = { workspace = true }
+bcs = { workspace = true }
+bytes = { workspace = true }
+fail = { workspace = true }
+itertools = { workspace = true }
 libra2-block-executor = { workspace = true }
 libra2-consensus-types = { workspace = true }
 libra2-crypto = { workspace = true }
@@ -29,16 +39,14 @@ libra2-sdk = { workspace = true }
 libra2-storage-interface = { workspace = true }
 libra2-types = { workspace = true }
 libra2-vm = { workspace = true }
-bcs = { workspace = true }
-bytes = { workspace = true }
-fail = { workspace = true }
-itertools = { workspace = true }
 move-core-types = { workspace = true }
 once_cell = { workspace = true }
 rayon = { workspace = true }
 serde = { workspace = true }
 
 [dev-dependencies]
+arr_macro = { workspace = true }
+criterion = { workspace = true }
 libra2-cached-packages = { workspace = true }
 libra2-config = { workspace = true }
 libra2-db = { workspace = true }
@@ -49,16 +57,8 @@ libra2-temppath = { workspace = true }
 libra2-transaction-simulation = { workspace = true }
 libra2-types = { workspace = true, features = ["testing"] }
 libra2-vm-genesis = { workspace = true }
-arr_macro = { workspace = true }
-criterion = { workspace = true }
 proptest = { workspace = true }
 rand = { workspace = true }
-
-[features]
-default = []
-fuzzing = ["libra2-consensus-types/fuzzing", "libra2-crypto/fuzzing", "libra2-types/fuzzing", "libra2-storage-interface/fuzzing"]
-failpoints = ["fail/failpoints", "libra2-vm/failpoints"]
-consensus-only-perf-test = []
 
 [[bench]]
 name = "data_collection"

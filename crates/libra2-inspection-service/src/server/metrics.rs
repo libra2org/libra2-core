@@ -9,8 +9,8 @@ use crate::server::{
     utils,
     utils::{CONTENT_TYPE_JSON, CONTENT_TYPE_TEXT},
 };
-use libra2_config::config::NodeConfig;
 use hyper::{Body, StatusCode};
+use libra2_config::config::NodeConfig;
 use prometheus::TextEncoder;
 
 // The metric key for the consensus execution gauge

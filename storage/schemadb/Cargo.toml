@@ -12,22 +12,22 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+fuzzing = ["proptest"]
+
 [dependencies]
 anyhow = { workspace = true }
+dunce = { workspace = true }
 libra2-drop-helper = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-metrics-core = { workspace = true }
 libra2-storage-interface = { workspace = true }
-dunce = { workspace = true }
 once_cell = { workspace = true }
 proptest = { workspace = true, optional = true }
 rand = { workspace = true }
 rocksdb = { workspace = true }
 
 [dev-dependencies]
-libra2-temppath = { workspace = true }
 byteorder = { workspace = true }
+libra2-temppath = { workspace = true }
 proptest = { workspace = true }
-
-[features]
-fuzzing = ["proptest"]

@@ -15,7 +15,7 @@ use libra2_crypto::{
     test_utils::KeyPair,
 };
 use libra2_gas_algebra::{FeePerGasUnit, Gas, GasExpression};
-use libra2_gas_schedule::{Libra2GasParameters, InitialGasSchedule, LATEST_GAS_FEATURE_VERSION};
+use libra2_gas_schedule::{InitialGasSchedule, Libra2GasParameters, LATEST_GAS_FEATURE_VERSION};
 use libra2_proptest_helpers::Index;
 use libra2_types::{
     transaction::{Script, SignedTransaction, TransactionStatus},

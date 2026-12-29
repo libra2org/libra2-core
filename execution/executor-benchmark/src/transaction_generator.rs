@@ -9,6 +9,9 @@ use crate::{
     account_generator::{AccountCache, AccountGenerator},
     metrics::{NUM_TXNS, TIMER},
 };
+use chrono::Local;
+use indicatif::{ProgressBar, ProgressStyle};
+use itertools::Itertools;
 use libra2_crypto::ed25519::Ed25519PrivateKey;
 use libra2_logger::info;
 use libra2_sdk::{
@@ -25,9 +28,6 @@ use libra2_types::{
     state_store::MoveResourceExt,
     transaction::{EntryFunction, Transaction, TransactionPayload},
 };
-use chrono::Local;
-use indicatif::{ProgressBar, ProgressStyle};
-use itertools::Itertools;
 use move_core_types::{ident_str, language_storage::ModuleId};
 #[cfg(test)]
 use rand::SeedableRng;
@@ -317,7 +317,9 @@ impl TransactionGenerator {
         &mut self,
         block_size: usize,
         num_blocks: usize,
-        transaction_generators: Vec<Box<dyn libra2_transaction_generator_lib::TransactionGenerator>>,
+        transaction_generators: Vec<
+            Box<dyn libra2_transaction_generator_lib::TransactionGenerator>,
+        >,
         phase: Arc<AtomicUsize>,
         transactions_per_sender: usize,
     ) -> usize {

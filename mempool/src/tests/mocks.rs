@@ -12,6 +12,7 @@ use crate::{
     MempoolClientSender, QuorumStoreRequest,
 };
 use anyhow::{format_err, Result};
+use futures::channel::mpsc;
 use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{NetworkConfig, NodeConfig},
@@ -40,7 +41,6 @@ use libra2_types::{
 use libra2_vm_validator::{
     mocks::mock_vm_validator::MockVMValidator, vm_validator::TransactionValidation,
 };
-use futures::channel::mpsc;
 use maplit::hashmap;
 use std::{
     collections::{BTreeMap, HashMap},
@@ -124,7 +124,8 @@ impl MockSharedMempool {
         let mempool = Arc::new(Mutex::new(CoreMempool::new(&config)));
         let (network_reqs_tx, _network_reqs_rx) = libra2_channel::new(QueueStyle::FIFO, 8, None);
         let (connection_reqs_tx, _) = libra2_channel::new(QueueStyle::FIFO, 8, None);
-        let (_network_notifs_tx, network_notifs_rx) = libra2_channel::new(QueueStyle::FIFO, 8, None);
+        let (_network_notifs_tx, network_notifs_rx) =
+            libra2_channel::new(QueueStyle::FIFO, 8, None);
         let network_sender = NetworkSender::new(
             PeerManagerRequestSender::new(network_reqs_tx),
             ConnectionRequestSender::new(connection_reqs_tx),

@@ -4,12 +4,12 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use fail::fail_point;
 use libra2_aggregator::{delta_change_set::DeltaOp, types::DelayedFieldsSpeculativeError};
 use libra2_types::{
     error::PanicOr,
     write_set::{TransactionWrite, WriteOpKind},
 };
-use fail::fail_point;
 use move_core_types::value::MoveTypeLayout;
 use std::sync::{atomic::AtomicU32, Arc};
 
@@ -189,14 +189,14 @@ pub enum UnknownOrLayout<'a> {
 #[cfg(test)]
 pub(crate) mod test {
     use super::*;
+    use bytes::Bytes;
+    use claims::{assert_err, assert_ok_eq};
     use libra2_aggregator::delta_change_set::serialize;
     use libra2_types::{
         executable::ModulePath,
         state_store::state_value::StateValue,
         write_set::{TransactionWrite, WriteOpKind},
     };
-    use bytes::Bytes;
-    use claims::{assert_err, assert_ok_eq};
     use move_core_types::{account_address::AccountAddress, identifier::IdentStr};
     use std::{fmt::Debug, hash::Hash, sync::Arc};
 

@@ -6,10 +6,6 @@
 
 use crate::vuf::VUF;
 use anyhow::{anyhow, ensure};
-use libra2_crypto::hash::CryptoHash;
-use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
-use libra2_dkg::utils::multi_pairing;
-use libra2_types::keyless::Pepper;
 use ark_bls12_381::{Bls12_381, Fq12, Fr, G1Affine, G2Affine, G2Projective};
 use ark_ec::{
     hashing::HashToCurve, pairing::Pairing, short_weierstrass::Projective, AffineRepr, CurveGroup,
@@ -22,6 +18,10 @@ use ark_std::{
     UniformRand,
 };
 use blstrs::{self, Compress};
+use libra2_crypto::hash::CryptoHash;
+use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
+use libra2_dkg::utils::multi_pairing;
+use libra2_types::keyless::Pepper;
 use once_cell::sync::Lazy;
 use serde::{Deserialize, Serialize};
 use serde_big_array::BigArray;

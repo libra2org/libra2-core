@@ -11,6 +11,9 @@ use crate::common::{
     },
     utils::view_json_option_str,
 };
+use async_trait::async_trait;
+use bcs::to_bytes;
+use clap::Parser;
 use libra2_api_types::ViewFunction;
 use libra2_cached_packages::libra2_stdlib;
 use libra2_crypto::HashValue;
@@ -22,9 +25,6 @@ use libra2_types::{
     account_address::AccountAddress,
     transaction::{Multisig, MultisigTransactionPayload, TransactionPayload},
 };
-use async_trait::async_trait;
-use bcs::to_bytes;
-use clap::Parser;
 use move_core_types::{ident_str, language_storage::ModuleId};
 use serde::Serialize;
 use serde_json::json;
@@ -364,9 +364,11 @@ impl CliCommand<TransactionSummary> for ExecuteReject {
 
     async fn execute(self) -> CliTypedResult<TransactionSummary> {
         self.txn_options
-            .submit_transaction(libra2_stdlib::multisig_account_execute_rejected_transaction(
-                self.multisig_account.multisig_address,
-            ))
+            .submit_transaction(
+                libra2_stdlib::multisig_account_execute_rejected_transaction(
+                    self.multisig_account.multisig_address,
+                ),
+            )
             .await
             .map(|inner| inner.into())
     }

@@ -9,6 +9,8 @@ use crate::{
     utils::{additional_headers::AdditionalHeaders, time::timestamp_to_iso},
 };
 use anyhow::{anyhow, Result};
+use futures_util::StreamExt;
+use idxsample::{idxsample, IDXSampleRate};
 use libra2_moving_average::MovingAverage;
 use libra2_protos::{
     indexer::v1::{raw_data_client::RawDataClient, GetTransactionsRequest, TransactionsResponse},
@@ -16,9 +18,7 @@ use libra2_protos::{
     util::timestamp::Timestamp,
 };
 use libra2_transaction_filter::BooleanTransactionFilter;
-use futures_util::StreamExt;
 use prost::Message;
-use idxsample::{idxsample, IDXSampleRate};
 use std::time::Duration;
 use tokio::time::timeout;
 use tonic::{Response, Streaming};

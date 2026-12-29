@@ -16,6 +16,7 @@
 
 use crate::schema::{ensure_slice_len_eq, TRANSACTION_SUMMARIES_BY_ACCOUNT_CF_NAME};
 use anyhow::Result;
+use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
 use libra2_schemadb::{
     define_pub_schema,
     schema::{KeyCodec, ValueCodec},
@@ -24,7 +25,6 @@ use libra2_types::{
     account_address::AccountAddress,
     transaction::{IndexedTransactionSummary, Version},
 };
-use byteorder::{BigEndian, ReadBytesExt, WriteBytesExt};
 use std::{convert::TryFrom, mem::size_of};
 
 define_pub_schema!(

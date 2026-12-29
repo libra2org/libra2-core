@@ -15,11 +15,6 @@ use crate::{
     protocols::wire::messaging::v1::{IncomingRequest, NetworkMessage},
     ProtocolId,
 };
-use libra2_channels::libra2_channel;
-use libra2_config::network_id::PeerNetworkId;
-use libra2_logger::prelude::*;
-use libra2_short_hex_str::AsShortHexStr;
-use libra2_types::{network_address::NetworkAddress, PeerId};
 use bytes::Bytes;
 use futures::{
     channel::oneshot,
@@ -27,6 +22,11 @@ use futures::{
     task::{Context, Poll},
 };
 use futures_util::ready;
+use libra2_channels::libra2_channel;
+use libra2_config::network_id::PeerNetworkId;
+use libra2_logger::prelude::*;
+use libra2_short_hex_str::AsShortHexStr;
+use libra2_types::{network_address::NetworkAddress, PeerId};
 use pin_project::pin_project;
 use serde::{de::DeserializeOwned, Serialize};
 use std::{cmp::min, fmt::Debug, future, marker::PhantomData, pin::Pin, sync::Arc, time::Duration};

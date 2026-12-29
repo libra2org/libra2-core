@@ -13,6 +13,8 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+bcs = { workspace = true }
+futures = { workspace = true }
 libra2-channels = { workspace = true }
 libra2-config = { workspace = true }
 libra2-crypto = { workspace = true }
@@ -23,8 +25,6 @@ libra2-network = { workspace = true }
 libra2-network-discovery = { workspace = true }
 libra2-time-service = { workspace = true }
 libra2-types = { workspace = true }
-bcs = { workspace = true }
-futures = { workspace = true }
 maplit = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true }

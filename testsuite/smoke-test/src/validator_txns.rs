@@ -8,11 +8,11 @@ use crate::{
     smoke_test_environment::SwarmBuilder,
     utils::{get_current_consensus_config, get_current_version},
 };
+use futures::future::join_all;
 use libra2_forge::{NodeExt, SwarmExt};
 use libra2_logger::{debug, info};
 use libra2_rest_client::Client;
 use libra2_types::on_chain_config::OnChainRandomnessConfig;
-use futures::future::join_all;
 use std::{sync::Arc, time::Duration};
 
 /// Chain should not be blocked by failing validator txns.

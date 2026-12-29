@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::bail;
+use async_trait::async_trait;
+use futures::StreamExt;
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 use libra2_crypto::ed25519::Ed25519PrivateKey;
@@ -13,8 +15,6 @@ use libra2_types::{
     keyless,
     keyless::{Claims, OpenIdSig, Pepper, ZeroKnowledgeSig},
 };
-use async_trait::async_trait;
-use futures::StreamExt;
 use rand::rngs::StdRng;
 use std::{
     fs::File,

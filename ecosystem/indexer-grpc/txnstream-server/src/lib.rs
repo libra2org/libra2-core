@@ -1,24 +1,21 @@
 // Copyright (c) Aptos Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use std::{
-    net::SocketAddr,
-    sync::Arc,
-    time::{Duration, SystemTime, UNIX_EPOCH},
-};
-
 use anyhow::{Context, Result};
-use tokio::time::sleep;
-use tonic::{Request, Response, Status};
-use tonic_health::server::health_reporter;
-
 use libra2_protos::txnstream::v1::{
     txn_stream_server::{TxnStream, TxnStreamServer},
     ChainIdResponse, Empty, ServerInfoResponse, TransactionOutput, TransactionsRequest,
     TransactionsResponse,
 };
-
 use libra2_rest_client::Client;
+use std::{
+    net::SocketAddr,
+    sync::Arc,
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
+use tokio::time::sleep;
+use tonic::{Request, Response, Status};
+use tonic_health::server::health_reporter;
 
 #[derive(Clone)]
 pub struct ServiceContext {
@@ -69,6 +66,9 @@ impl TxnStreamSvc {
 
 #[tonic::async_trait]
 impl TxnStream for TxnStreamSvc {
+    type StreamTransactionsStream =
+        tokio_stream::wrappers::ReceiverStream<Result<TransactionsResponse, Status>>;
+
     async fn get_chain_id(
         &self,
         _req: Request<Empty>,
@@ -96,9 +96,6 @@ impl TxnStream for TxnStreamSvc {
             build_timestamp: build_ts,
         }))
     }
-
-    type StreamTransactionsStream =
-        tokio_stream::wrappers::ReceiverStream<Result<TransactionsResponse, Status>>;
 
     async fn stream_transactions(
         &self,

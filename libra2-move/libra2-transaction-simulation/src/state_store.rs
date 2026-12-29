@@ -6,6 +6,7 @@
 
 use crate::{genesis::GENESIS_CHANGE_SET_HEAD, Account, AccountData};
 use anyhow::{anyhow, bail, Result};
+use bytes::Bytes;
 use libra2_types::{
     chain_id::ChainId,
     on_chain_config::{FeatureFlag, Features, OnChainConfig},
@@ -16,7 +17,6 @@ use libra2_types::{
     transaction::Version,
     write_set::{TransactionWrite, WriteSet},
 };
-use bytes::Bytes;
 use move_binary_format::{deserializer::DeserializerConfig, CompiledModule};
 use move_core_types::{
     account_address::AccountAddress, language_storage::ModuleId, move_resource::MoveResource,

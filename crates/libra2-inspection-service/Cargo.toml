@@ -14,6 +14,8 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+futures = { workspace = true }
+hyper = { workspace = true }
 libra2-build-info = { workspace = true }
 libra2-config = { workspace = true }
 libra2-data-client = { workspace = true }
@@ -25,8 +27,6 @@ libra2-storage-interface = { workspace = true }
 libra2-storage-service-client = { workspace = true }
 libra2-telemetry = { workspace = true }
 libra2-time-service = { workspace = true }
-futures = { workspace = true }
-hyper = { workspace = true }
 once_cell = { workspace = true }
 prometheus = { workspace = true }
 reqwest = { workspace = true }
@@ -34,6 +34,6 @@ serde_json = { workspace = true }
 tokio = { workspace = true }
 
 [dev-dependencies]
-libra2-time-service = { workspace = true, features = ["testing"] }
 assert_approx_eq = { workspace = true }
+libra2-time-service = { workspace = true, features = ["testing"] }
 rusty-fork = { workspace = true }

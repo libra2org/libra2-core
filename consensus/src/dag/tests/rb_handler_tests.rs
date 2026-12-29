@@ -18,6 +18,8 @@ use crate::dag::{
     types::NodeCertificate,
     NodeId, RpcHandler, Vote,
 };
+use claims::{assert_ok, assert_ok_eq};
+use futures::executor::block_on;
 use libra2_config::config::DagPayloadConfig;
 use libra2_types::{
     aggregate_signature::PartialSignatures,
@@ -25,8 +27,6 @@ use libra2_types::{
     on_chain_config::{OnChainJWKConsensusConfig, OnChainRandomnessConfig, ValidatorTxnConfig},
     validator_verifier::random_validator_verifier,
 };
-use claims::{assert_ok, assert_ok_eq};
-use futures::executor::block_on;
 use std::{collections::BTreeMap, sync::Arc};
 
 struct MockFetchRequester {}

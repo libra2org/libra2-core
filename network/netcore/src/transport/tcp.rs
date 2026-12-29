@@ -7,16 +7,16 @@
 
 //! TCP Transport
 use crate::transport::Transport;
-use libra2_proxy::Proxy;
-use libra2_types::{
-    network_address::{parse_dns_tcp, parse_ip_tcp, parse_tcp, IpFilter, NetworkAddress},
-    PeerId,
-};
 use futures::{
     future::{self, Either, Future},
     io::{AsyncRead, AsyncWrite},
     ready,
     stream::Stream,
+};
+use libra2_proxy::Proxy;
+use libra2_types::{
+    network_address::{parse_dns_tcp, parse_ip_tcp, parse_tcp, IpFilter, NetworkAddress},
+    PeerId,
 };
 use std::{
     fmt::Debug,
@@ -414,12 +414,12 @@ impl AsyncWrite for TcpSocket {
 mod test {
     use super::*;
     use crate::transport::{ConnectionOrigin, Transport, TransportExt};
-    use libra2_types::PeerId;
     use futures::{
         future::{join, FutureExt},
         io::{AsyncReadExt, AsyncWriteExt},
         stream::StreamExt,
     };
+    use libra2_types::PeerId;
     use tokio::runtime::Runtime;
 
     #[tokio::test]

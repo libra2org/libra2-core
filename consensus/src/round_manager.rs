@@ -37,6 +37,8 @@ use crate::{
     util::is_vtxn_expected,
 };
 use anyhow::{bail, ensure, Context};
+use fail::fail_point;
+use futures::{channel::oneshot, stream::FuturesUnordered, Future, FutureExt, SinkExt, StreamExt};
 use libra2_channels::libra2_channel;
 use libra2_config::config::{BlockTransactionFilterConfig, ConsensusConfig};
 use libra2_consensus_types::{
@@ -77,8 +79,6 @@ use libra2_types::{
     validator_verifier::ValidatorVerifier,
     PeerId,
 };
-use fail::fail_point;
-use futures::{channel::oneshot, stream::FuturesUnordered, Future, FutureExt, SinkExt, StreamExt};
 use lru::LruCache;
 use serde::Serialize;
 use std::{
@@ -396,9 +396,15 @@ impl RoundManager {
 
         #[cfg(feature = "agent-bft-lab")]
         if crate::agent_bft::lab_authorized() {
-            info!("ABFT_ROUND epoch={} round={} proposer={} timeout={}", self.epoch_state.epoch,
-                new_round, self.proposer_election.get_valid_proposer(new_round).to_hex_literal(),
-                matches!(&new_round_event.reason, NewRoundReason::Timeout(_)));
+            info!(
+                "ABFT_ROUND epoch={} round={} proposer={} timeout={}",
+                self.epoch_state.epoch,
+                new_round,
+                self.proposer_election
+                    .get_valid_proposer(new_round)
+                    .to_hex_literal(),
+                matches!(&new_round_event.reason, NewRoundReason::Timeout(_))
+            );
         }
         counters::CURRENT_ROUND.set(new_round_event.round as i64);
         counters::ROUND_TIMEOUT_MS.set(new_round_event.timeout.as_millis() as i64);

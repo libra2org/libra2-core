@@ -6,6 +6,7 @@
 
 use crate::metrics::{self, increment_log_ingest_failures_by, increment_log_ingest_successes_by};
 use anyhow::{anyhow, Error, Result};
+use flate2::{write::GzEncoder, Compression};
 use libra2_config::config::{NodeConfig, RoleType};
 use libra2_crypto::{
     noise::{self, NoiseConfig},
@@ -19,7 +20,6 @@ use libra2_telemetry_service::types::{
     telemetry::TelemetryDump,
 };
 use libra2_types::{chain_id::ChainId, PeerId};
-use flate2::{write::GzEncoder, Compression};
 use prometheus::{default_registry, Registry};
 use reqwest::{header::CONTENT_ENCODING, Response, StatusCode, Url};
 use reqwest_middleware::{ClientBuilder, ClientWithMiddleware, RequestBuilder};
@@ -425,9 +425,9 @@ mod tests {
 
     use super::*;
     use crate::metrics::{LIBRA2_TELEMETRY_SERVICE_FAILURE, LIBRA2_TELEMETRY_SERVICE_SUCCESS};
+    use httpmock::MockServer;
     use libra2_crypto::Uniform;
     use libra2_telemetry_service::types::telemetry::TelemetryEvent;
-    use httpmock::MockServer;
     use prometheus::{register_int_counter_vec_with_registry, Registry};
     use std::{
         collections::BTreeMap,

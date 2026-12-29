@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::Result;
+use clap::{Parser, Subcommand};
 use libra2_backup_cli::{
     backup_types::{
         epoch_ending::restore::{EpochEndingRestoreController, EpochEndingRestoreOpt},
@@ -16,7 +17,6 @@ use libra2_backup_cli::{
     utils::GlobalRestoreOpt,
 };
 use libra2_executor_types::VerifyExecutionMode;
-use clap::{Parser, Subcommand};
 
 /// Restore the database using either a one-time or continuous backup.
 #[derive(Subcommand)]

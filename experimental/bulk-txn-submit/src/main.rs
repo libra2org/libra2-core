@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anyhow::{Context, Result};
+use clap::{Parser, Subcommand};
 use libra2_experimental_bulk_txn_submit::{
     coordinator::{
         create_sample_addresses, execute_return_worker_funds, execute_submit,
@@ -18,7 +19,6 @@ use libra2_experimental_bulk_txn_submit::{
 use libra2_logger::{Level, Logger};
 use libra2_sdk::move_types::account_address::AccountAddress;
 use libra2_transaction_emitter_lib::Cluster;
-use clap::{Parser, Subcommand};
 use rand::{seq::SliceRandom, thread_rng};
 use std::collections::HashSet;
 

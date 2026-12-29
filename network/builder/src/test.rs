@@ -7,8 +7,8 @@
 
 //! Integration tests for validator_network.
 use crate::dummy::{setup_network, DummyMsg};
-use libra2_network::{application::interface::NetworkClientInterface, protocols::network::Event};
 use futures::{future::join, StreamExt};
+use libra2_network::{application::interface::NetworkClientInterface, protocols::network::Event};
 use std::time::Duration;
 
 #[test]

@@ -11,6 +11,11 @@ use crate::{
     shared_mempool::{start_shared_mempool, types::SharedMempoolNotification},
     tests::common::TestTransaction,
 };
+use enum_dispatch::enum_dispatch;
+use futures::{
+    channel::mpsc::{self, unbounded, UnboundedReceiver},
+    FutureExt, StreamExt,
+};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{Identity, NodeConfig, PeerRole, RoleType},
@@ -42,11 +47,6 @@ use libra2_types::{
     PeerId,
 };
 use libra2_vm_validator::mocks::mock_vm_validator::MockVMValidator;
-use enum_dispatch::enum_dispatch;
-use futures::{
-    channel::mpsc::{self, unbounded, UnboundedReceiver},
-    FutureExt, StreamExt,
-};
 use rand::rngs::StdRng;
 use std::{
     collections::{HashMap, HashSet},

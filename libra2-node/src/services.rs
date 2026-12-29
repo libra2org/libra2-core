@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{bootstrap_api, indexer, mpsc::Receiver, network::ApplicationNetworkInterfaces};
+use futures::channel::{mpsc, mpsc::Sender, oneshot};
 use libra2_admin_service::AdminService;
 use libra2_build_info::build_information;
 use libra2_config::config::NodeConfig;
@@ -39,7 +40,6 @@ use libra2_types::{
     chain_id::ChainId, indexer::indexer_db_reader::IndexerReader, transaction::Version,
 };
 use libra2_validator_transaction_pool::VTxnPoolState;
-use futures::channel::{mpsc, mpsc::Sender, oneshot};
 use std::{sync::Arc, time::Instant};
 use tokio::{
     runtime::{Handle, Runtime},

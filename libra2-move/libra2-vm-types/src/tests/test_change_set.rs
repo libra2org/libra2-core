@@ -19,6 +19,8 @@ use crate::{
         ExpandedVMChangeSetBuilder,
     },
 };
+use bytes::Bytes;
+use claims::{assert_err, assert_matches, assert_ok, assert_some_eq};
 use libra2_aggregator::{
     bounded_math::SignedU128,
     delayed_change::{DelayedApplyChange, DelayedChange},
@@ -31,8 +33,6 @@ use libra2_types::{
     transaction::ChangeSet as StorageChangeSet,
     write_set::{WriteOp, WriteSetMut},
 };
-use bytes::Bytes;
-use claims::{assert_err, assert_matches, assert_ok, assert_some_eq};
 use move_binary_format::errors::PartialVMResult;
 use move_core_types::{
     account_address::AccountAddress,

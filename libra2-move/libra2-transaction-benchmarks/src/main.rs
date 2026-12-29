@@ -5,13 +5,13 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
+use clap::{Parser, Subcommand};
 use libra2_crypto::_once_cell::sync::Lazy;
 use libra2_language_e2e_tests::account_universe::P2PTransferGen;
 use libra2_metrics_core::{register_int_gauge, IntGauge};
 use libra2_push_metrics::MetricsPusher;
 use libra2_transaction_benchmarks::transactions::TransactionBencher;
 use libra2_vm_logging::disable_speculative_logging;
-use clap::{Parser, Subcommand};
 use proptest::prelude::*;
 use std::{
     net::SocketAddr,

@@ -11,13 +11,6 @@ use crate::{
     transport::Connection,
 };
 use anyhow::format_err;
-use libra2_channels::{self};
-use libra2_config::network_id::NetworkContext;
-use libra2_logger::prelude::*;
-use libra2_netcore::transport::{ConnectionOrigin, Transport};
-use libra2_short_hex_str::AsShortHexStr;
-use libra2_time_service::{TimeService, TimeServiceTrait};
-use libra2_types::{network_address::NetworkAddress, PeerId};
 use futures::{
     channel::oneshot,
     future::{BoxFuture, FutureExt},
@@ -25,6 +18,13 @@ use futures::{
     sink::SinkExt,
     stream::{Fuse, FuturesUnordered, StreamExt},
 };
+use libra2_channels::{self};
+use libra2_config::network_id::NetworkContext;
+use libra2_logger::prelude::*;
+use libra2_netcore::transport::{ConnectionOrigin, Transport};
+use libra2_short_hex_str::AsShortHexStr;
+use libra2_time_service::{TimeService, TimeServiceTrait};
+use libra2_types::{network_address::NetworkAddress, PeerId};
 use std::time::Instant;
 
 #[derive(Debug)]

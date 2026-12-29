@@ -11,11 +11,11 @@ use crate::{
     publishing::{entry_point_trait::EntryPointTrait, publish_util::Package},
     ReliableTransactionSubmitter, RootAccountHandle,
 };
+use async_trait::async_trait;
 use libra2_sdk::{
     transaction_builder::TransactionFactory,
     types::{transaction::SignedTransaction, LocalAccount},
 };
-use async_trait::async_trait;
 use rand::{rngs::StdRng, Rng};
 use std::{borrow::Borrow, sync::Arc};
 

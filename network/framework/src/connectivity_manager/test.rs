@@ -10,6 +10,7 @@ use crate::{
     peer_manager::{conn_notifs_channel, ConnectionNotification, ConnectionRequest},
     transport::ConnectionMetadata,
 };
+use futures::{executor::block_on, future, SinkExt};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{Peer, PeerRole, PeerSet, HANDSHAKE_VERSION},
@@ -19,7 +20,6 @@ use libra2_crypto::{test_utils::TEST_SEED, x25519, Uniform};
 use libra2_logger::info;
 use libra2_time_service::{MockTimeService, TimeService};
 use libra2_types::{account_address::AccountAddress, network_address::NetworkAddress};
-use futures::{executor::block_on, future, SinkExt};
 use maplit::{hashmap, hashset};
 use rand::{rngs::StdRng, SeedableRng};
 use std::{io, str::FromStr};

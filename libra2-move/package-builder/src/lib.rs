@@ -4,8 +4,8 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use libra2_framework::natives::code::UpgradePolicy;
 use itertools::Itertools;
+use libra2_framework::natives::code::UpgradePolicy;
 use move_command_line_common::files::MOVE_EXTENSION;
 use move_package::compilation::package_layout::CompiledPackageLayout;
 use std::path::Path;

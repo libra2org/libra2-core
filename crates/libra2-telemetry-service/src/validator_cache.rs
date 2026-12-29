@@ -180,6 +180,7 @@ impl PeerSetCacheUpdater {
 #[cfg(test)]
 mod tests {
     use super::PeerSetCacheUpdater;
+    use httpmock::MockServer;
     use libra2_crypto::{
         bls12381::{PrivateKey, PublicKey},
         test_utils::KeyPair,
@@ -191,7 +192,6 @@ mod tests {
         chain_id::ChainId, network_address::NetworkAddress, on_chain_config::ValidatorSet,
         validator_config::ValidatorConfig, validator_info::ValidatorInfo, PeerId,
     };
-    use httpmock::MockServer;
     use rand_core::OsRng;
     use std::{collections::HashMap, str::FromStr, sync::Arc, time::Duration};
 

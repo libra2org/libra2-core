@@ -13,10 +13,10 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+futures = { workspace = true }
 libra2-infallible = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-metrics-core = { workspace = true }
-futures = { workspace = true }
 pin-project = { workspace = true }
 tokio = { workspace = true }
 tokio-util = { workspace = true }

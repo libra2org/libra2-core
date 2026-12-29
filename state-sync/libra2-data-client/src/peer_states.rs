@@ -10,6 +10,7 @@ use crate::{
     logging::{LogEntry, LogEvent, LogSchema},
     metrics,
 };
+use dashmap::DashMap;
 use libra2_config::{
     config::Libra2DataClientConfig,
     network_id::{NetworkId, PeerNetworkId},
@@ -19,7 +20,6 @@ use libra2_storage_service_types::{
     requests::StorageServiceRequest, responses::StorageServerSummary,
 };
 use libra2_time_service::TimeService;
-use dashmap::DashMap;
 use std::{
     cmp::min,
     collections::{BTreeMap, HashSet},

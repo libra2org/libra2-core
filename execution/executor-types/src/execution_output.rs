@@ -11,6 +11,7 @@ use crate::{
     planned::Planned,
     transactions_with_output::{TransactionsToKeep, TransactionsWithOutput},
 };
+use derive_more::Deref;
 use libra2_drop_helper::DropHelper;
 use libra2_storage_interface::state_store::{
     state::LedgerState, state_view::cached_state_view::ShardedStateCache,
@@ -22,7 +23,6 @@ use libra2_types::{
         block_epilogue::BlockEndInfo, ExecutionStatus, Transaction, TransactionStatus, Version,
     },
 };
-use derive_more::Deref;
 use std::sync::Arc;
 
 #[derive(Clone, Debug, Deref)]

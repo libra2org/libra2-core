@@ -5,7 +5,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{assert_success, tests::common, BlockSplit, MoveHarness, SUCCESS};
-use libra2_cached_packages::libra2_stdlib::{libra2_account_batch_transfer, libra2_account_transfer};
+use libra2_cached_packages::libra2_stdlib::{
+    libra2_account_batch_transfer, libra2_account_transfer,
+};
 use libra2_language_e2e_tests::{
     account::Account,
     executor::{ExecutorMode, FakeExecutor},

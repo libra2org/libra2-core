@@ -11,13 +11,13 @@ use crate::{
     observer::junit::JunitTestObserver,
     result::{TestResult, TestSummary},
     success_criteria::SuccessCriteriaErrors,
-    AdminContext, AdminTest, Libra2Context, Libra2Test, CoreContext, Factory, NetworkContext,
+    AdminContext, AdminTest, CoreContext, Factory, Libra2Context, Libra2Test, NetworkContext,
     NetworkContextSynchronizer, NetworkTest, ShouldFail, Test, TestReport, Version,
     NAMESPACE_CLEANUP_DURATION_BUFFER_SECS,
 };
 use anyhow::{format_err, Error, Result};
-use libra2_config::config::NodeConfig;
 use clap::{Parser, ValueEnum};
+use libra2_config::config::NodeConfig;
 use rand::{rngs::OsRng, Rng, SeedableRng};
 use std::{
     io::{self, Write},

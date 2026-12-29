@@ -23,6 +23,8 @@ use crate::{
     },
     utils::OutputFallbackHandler,
 };
+use claims::{assert_matches, assert_none, assert_ok};
+use futures::{channel::oneshot, FutureExt, SinkExt};
 use libra2_config::config::BootstrappingMode;
 use libra2_data_client::global_summary::GlobalDataSummary;
 use libra2_data_streaming_service::{
@@ -34,8 +36,6 @@ use libra2_types::{
     transaction::{TransactionOutputListWithProofV2, Version},
     waypoint::Waypoint,
 };
-use claims::{assert_matches, assert_none, assert_ok};
-use futures::{channel::oneshot, FutureExt, SinkExt};
 use mockall::{predicate::eq, Sequence};
 use std::{sync::Arc, time::Duration};
 

@@ -22,6 +22,9 @@ use crate::{
     },
     pipeline::execution_client::DummyExecutionClient,
 };
+use async_trait::async_trait;
+use bytes::Bytes;
+use claims::assert_none;
 use libra2_consensus_types::common::{Author, Round};
 use libra2_crypto::HashValue;
 use libra2_reliable_broadcast::RBNetworkSender;
@@ -33,9 +36,6 @@ use libra2_types::{
     ledger_info::{LedgerInfo, LedgerInfoWithSignatures},
     validator_verifier::random_validator_verifier,
 };
-use async_trait::async_trait;
-use bytes::Bytes;
-use claims::assert_none;
 use std::{collections::HashMap, sync::Arc, time::Duration};
 
 struct MockDAGNetworkSender {}

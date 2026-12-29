@@ -16,28 +16,23 @@ permissions:
 
 jobs:
   dispatch_event:
-    runs-on: runs-on,cpu=16,family=c7,disk=large,image=aptos-ubuntu-x64,run-id=${{ github.run_id }}
+    runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout the repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
-
-      - name: Set up Rust
-        uses: libra2org/libra2-core/.github/actions/rust-setup@main
-        with:
-          GIT_CREDENTIALS: ${{ secrets.GIT_CREDENTIALS }}
-
-      # Install necessary system dependencies
-      - name: Install system dependencies
+      - name: Check the Libra2 indexer integration prerequisites
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT_EMAIL }}
         run: |
-          sudo apt-get update
-          sudo apt-get install build-essential libssl-dev pkg-config
-
-      # Ensure Rust is updated
-      - name: Update Rust toolchain
-        run: rustup update
+          if [[ -z "$PROJECT" || -z "$PROVIDER" || -z "$ACCOUNT" ]]; then
+            echo "::error::Processor replay requires a Libra2 GCP project, workload identity provider and service account with access to indexer API keys."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/hosted-rust
 
       - id: auth
         uses: "google-github-actions/auth@v2"
@@ -50,19 +45,26 @@ jobs:
         uses: 'google-github-actions/get-secretmanager-secrets@v2'
         with:
           secrets: |-
-            testnet_api_key:aptos-ci/TESTNET_INDEXER_API_KEY
-            mainnet_api_key:aptos-ci/MAINNET_INDEXER_API_KEY
+            testnet_api_key:${{ vars.GCP_PROJECT_ID }}/TESTNET_INDEXER_API_KEY
+            mainnet_api_key:${{ vars.GCP_PROJECT_ID }}/MAINNET_INDEXER_API_KEY
 
       - name: Run CLI to Generate JSON Files
         id: api_key_update
+        env:
+          TEST_KEY: ${{ steps.api_key_tokens.outputs.testnet_api_key }}
+          MAIN_KEY: ${{ steps.api_key_tokens.outputs.mainnet_api_key }}
         run: |
           cd ecosystem/indexer-grpc/indexer-transaction-generator
-          ls -al ./imported_transactions
-          echo "Updating API keys in YAML files..."
-          sed -i "s/TESTNET_API_KEY/${{ steps.api_key_tokens.outputs.testnet_api_key }}/g" ./imported_transactions/imported_transactions.yaml
-          sed -i "s/MAINNET_API_KEY/${{ steps.api_key_tokens.outputs.mainnet_api_key }}/g" ./imported_transactions/imported_transactions.yaml
-          
-          cat ./imported_transactions/imported_transactions.yaml  # Print the updated file for verification
+          config=imported_transactions/imported_transactions.yaml
+          trap 'git restore -- "$config"' EXIT
+          python3 - "$config" <<'PYTHON'
+          import os, sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          path.write_text(path.read_text().replace('TESTNET_API_KEY', os.environ['TEST_KEY'])
+                                          .replace('MAINNET_API_KEY', os.environ['MAIN_KEY']))
+          PYTHON
+          unset TEST_KEY MAIN_KEY
           cargo run -- --testing-folder ./imported_transactions --output-folder ../indexer-test-transactions/src/new_json_transactions
           cargo run -- --testing-folder ./imported_transactions --output-folder ../indexer-test-transactions/src/new_json_transactions --mode=script
 
@@ -124,7 +126,7 @@ jobs:
           if [ "${{ steps.diff_check.outputs.new_file_found }}" == "true" ]; then
             echo "New JSON files detected:"
             echo "${{ steps.diff_check.outputs.new_files }}"  # Print all new files with paths
-            exit 0  # Fail the workflow to enforce manual review
+            exit 1  # Fail the workflow to enforce manual review
           elif [ "${{ steps.diff_check.outputs.diff_found }}" == "true" ]; then
             echo "Differences detected. Proceeding with dispatch event."
             echo "Modified files:"
@@ -144,7 +146,7 @@ jobs:
         uses: 'google-github-actions/get-secretmanager-secrets@v2'
         with:
           secrets: |-
-            token:aptos-ci/github-actions-repository-dispatch
+            token:${{ vars.GCP_PROJECT_ID }}/github-actions-repository-dispatch
 
       # Conditionally Dispatch Event to Processor Repo if Differences Found
       - name: Dispatch Event to Processor Repo

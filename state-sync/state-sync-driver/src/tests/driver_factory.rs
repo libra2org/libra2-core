@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{driver_factory::DriverFactory, metadata_storage::PersistentMetadataStorage};
+use futures::{FutureExt, StreamExt};
 use libra2_config::{
     config::{
         RocksdbConfigs, StorageDirPaths, BUFFERED_STATE_TARGET_ITEMS,
@@ -28,7 +29,6 @@ use libra2_storage_service_client::StorageServiceClient;
 use libra2_temppath::TempPath;
 use libra2_time_service::TimeService;
 use libra2_vm::libra2_vm::Libra2VMBlockExecutor;
-use futures::{FutureExt, StreamExt};
 use std::{collections::HashMap, sync::Arc};
 
 #[test]

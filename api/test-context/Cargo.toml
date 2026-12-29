@@ -13,6 +13,10 @@ repository = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
+bcs = { workspace = true }
+bytes = { workspace = true }
+goldenfile = { workspace = true }
+hyper = { workspace = true }
 libra2-api = { workspace = true }
 libra2-api-types = { workspace = true }
 libra2-cached-packages = { workspace = true }
@@ -33,10 +37,6 @@ libra2-types = { workspace = true }
 libra2-vm = { workspace = true }
 libra2-vm-logging = { workspace = true }
 libra2-vm-validator = { workspace = true }
-bcs = { workspace = true }
-bytes = { workspace = true }
-goldenfile = { workspace = true }
-hyper = { workspace = true }
 rand = { workspace = true }
 regex = { workspace = true }
 serde_json = { workspace = true }

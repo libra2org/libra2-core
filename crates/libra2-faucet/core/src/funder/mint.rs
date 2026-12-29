@@ -5,38 +5,39 @@
 // Parts of the project are originally copyright © Meta Platforms, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-use super::{FunderHealthMessage, FunderTrait};
+// static MINTER_SCRIPT: &[u8] = include_bytes!(
+//     "../../../../../libra2-move/move-examples/scripts/minter/build/Minter/bytecode_scripts/main.mv"
+// );
+use super::{
+    common::{
+        submit_transaction, update_sequence_numbers, ApiConnectionConfig, GasUnitPriceManager,
+        TransactionSubmissionConfig,
+    },
+    FunderHealthMessage, FunderTrait,
+};
 use crate::endpoints::{Libra2TapError, Libra2TapErrorCode};
 use anyhow::{Context, Result};
+use async_trait::async_trait;
 use libra2_logger::info;
 use libra2_sdk::{
     crypto::ed25519::Ed25519PublicKey,
-    rest_client::{Libra2BaseUrl, Client},
+    rest_client::{Client, Libra2BaseUrl},
     transaction_builder::{libra2_stdlib, TransactionFactory},
     types::{
         account_address::AccountAddress,
         chain_id::ChainId,
         transaction::{
             //authenticator::AuthenticationKey, Script, SignedTransaction, TransactionArgument,
-            authenticator::AuthenticationKey, SignedTransaction,
+            authenticator::AuthenticationKey,
+            SignedTransaction,
         },
         LocalAccount,
     },
 };
-use async_trait::async_trait;
 use reqwest::Url;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use tokio::sync::RwLock;
-
-// static MINTER_SCRIPT: &[u8] = include_bytes!(
-//     "../../../../../libra2-move/move-examples/scripts/minter/build/Minter/bytecode_scripts/main.mv"
-// );
-
-use super::common::{
-    submit_transaction, update_sequence_numbers, ApiConnectionConfig, GasUnitPriceManager,
-    TransactionSubmissionConfig,
-};
 
 /// explain these contain additional args for the mint funder.
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -186,9 +187,11 @@ impl MintFunder {
             let faucet_account = self.faucet_account.write().await;
             client
                 .submit_and_wait(&faucet_account.sign_with_transaction_builder(
-                    transaction_factory.payload(libra2_stdlib::libra2_coin_delegate_mint_capability(
-                        delegated_account.address(),
-                    )),
+                    transaction_factory.payload(
+                        libra2_stdlib::libra2_coin_delegate_mint_capability(
+                            delegated_account.address(),
+                        ),
+                    ),
                 ))
                 .await
                 .context("Failed to delegate minting to the new account")?;
@@ -269,9 +272,7 @@ impl MintFunder {
             // Use Libra2 entry function to mint Libra2Coin directly to the receiver.
             // This avoids legacy scripts and LINKER_ERRORs due to missing modules.
             let payload = libra2_stdlib::libra2_coin_mint(receiver_address, amount);
-            faucet_account.sign_with_transaction_builder(
-                transaction_factory.payload(payload),
-            )
+            faucet_account.sign_with_transaction_builder(transaction_factory.payload(payload))
         };
 
         Ok(vec![

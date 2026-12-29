@@ -12,6 +12,11 @@ use crate::{
     network::StorageServiceNetworkEvents,
     subscription::SubscriptionStreamRequests,
 };
+use arc_swap::ArcSwap;
+use dashmap::DashMap;
+use error::Error;
+use futures::stream::StreamExt;
+use handler::Handler;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{StateSyncConfig, StorageServiceConfig},
@@ -25,11 +30,6 @@ use libra2_storage_service_types::{
     responses::{ProtocolMetadata, StorageServerSummary, StorageServiceResponse},
 };
 use libra2_time_service::{TimeService, TimeServiceTrait};
-use arc_swap::ArcSwap;
-use dashmap::DashMap;
-use error::Error;
-use futures::stream::StreamExt;
-use handler::Handler;
 use mini_moka::sync::Cache;
 use moderator::RequestModerator;
 use optimistic_fetch::OptimisticFetchRequest;

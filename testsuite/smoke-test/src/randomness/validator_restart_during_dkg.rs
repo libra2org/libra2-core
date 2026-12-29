@@ -9,11 +9,11 @@ use crate::{
     smoke_test_environment::SwarmBuilder,
     utils::get_on_chain_resource,
 };
+use futures::future::join_all;
 use libra2_forge::{NodeExt, SwarmExt};
 use libra2_logger::{debug, info};
 use libra2_rest_client::Client;
 use libra2_types::{dkg::DKGState, on_chain_config::OnChainRandomnessConfig};
-use futures::future::join_all;
 use std::{sync::Arc, time::Duration};
 
 #[tokio::test]

@@ -9,6 +9,13 @@ use crate::{
     DKGMessage,
 };
 use anyhow::bail;
+use async_trait::async_trait;
+use bytes::Bytes;
+use futures::{
+    stream::{select, select_all},
+    SinkExt, Stream, StreamExt,
+};
+use futures_channel::oneshot;
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::network_id::NetworkId;
 use libra2_infallible::RwLock;
@@ -19,13 +26,6 @@ use libra2_network::{
     ProtocolId,
 };
 use libra2_reliable_broadcast::RBNetworkSender;
-use async_trait::async_trait;
-use bytes::Bytes;
-use futures::{
-    stream::{select, select_all},
-    SinkExt, Stream, StreamExt,
-};
-use futures_channel::oneshot;
 use move_core_types::account_address::AccountAddress;
 use std::{collections::HashMap, sync::Arc, time::Duration};
 use tokio::time::timeout;

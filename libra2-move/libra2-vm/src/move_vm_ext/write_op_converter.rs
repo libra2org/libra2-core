@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::move_vm_ext::{session::BytesWithResourceLayout, Libra2MoveResolver};
+use bytes::Bytes;
 use libra2_aggregator::delta_change_set::serialize;
 use libra2_types::{
     on_chain_config::{CurrentTimeMicroseconds, OnChainConfig},
@@ -20,7 +21,6 @@ use libra2_vm_types::{
         increment_size_for_add_tag,
     },
 };
-use bytes::Bytes;
 use move_binary_format::errors::{PartialVMError, PartialVMResult};
 use move_core_types::{
     effects::{Op as MoveStorageOp, Op},
@@ -299,6 +299,7 @@ mod tests {
         data_cache::{tests::as_resolver_with_group_size_kind, AsMoveResolver},
         move_vm_ext::resolver::ResourceGroupResolver,
     };
+    use claims::{assert_none, assert_ok, assert_some, assert_some_eq};
     use libra2_types::{
         account_address::AccountAddress,
         state_store::{state_value::StateValue, MockStateView},
@@ -309,7 +310,6 @@ mod tests {
         module_and_script_storage::AsLibra2CodeStorage,
         resource_group_adapter::{group_size_as_sum, GroupSizeKind},
     };
-    use claims::{assert_none, assert_ok, assert_some, assert_some_eq};
     use move_binary_format::{
         file_format::empty_module_with_dependencies_and_friends, CompiledModule,
     };

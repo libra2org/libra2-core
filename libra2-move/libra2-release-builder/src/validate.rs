@@ -4,8 +4,9 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::{libra2_framework_path, components::ProposalMetadata, ExecutionMode, ReleaseConfig};
+use crate::{components::ProposalMetadata, libra2_framework_path, ExecutionMode, ReleaseConfig};
 use anyhow::Result;
+use clap::Parser;
 use libra2::{
     common::types::CliCommand,
     governance::{ExecuteProposal, SubmitProposal, SubmitVote},
@@ -16,7 +17,6 @@ use libra2_crypto::ed25519::Ed25519PrivateKey;
 use libra2_genesis::keys::PrivateIdentity;
 use libra2_temppath::TempPath;
 use libra2_types::account_address::AccountAddress;
-use clap::Parser;
 use std::{
     fs,
     path::{Path, PathBuf},

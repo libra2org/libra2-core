@@ -20,12 +20,12 @@
 
 use crate::schema::{ensure_slice_len_eq, EPOCH_BY_VERSION_CF_NAME};
 use anyhow::Result;
+use byteorder::{BigEndian, ReadBytesExt};
 use libra2_schemadb::{
     define_schema,
     schema::{KeyCodec, ValueCodec},
 };
 use libra2_types::transaction::Version;
-use byteorder::{BigEndian, ReadBytesExt};
 use std::mem::size_of;
 
 define_schema!(

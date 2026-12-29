@@ -361,6 +361,8 @@ fn supports_consensus_observer(peer_metadata: &PeerMetadata) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use bytes::Bytes;
+    use futures::StreamExt;
     use libra2_channels::{libra2_channel, message_queues::QueueStyle};
     use libra2_config::{config::PeerRole, network_id::NetworkId};
     use libra2_netcore::transport::ConnectionOrigin;
@@ -378,8 +380,6 @@ mod tests {
     };
     use libra2_storage_interface::Result;
     use libra2_types::{network_address::NetworkAddress, transaction::Version, PeerId};
-    use bytes::Bytes;
-    use futures::StreamExt;
     use mockall::mock;
     use std::collections::HashSet;
 

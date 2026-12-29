@@ -7,6 +7,7 @@
 
 use crate::db_access::DbAccessUtil;
 use anyhow::Result;
+use async_trait::async_trait;
 use libra2_storage_interface::{
     state_store::state_view::db_state_view::LatestDbStateCheckpointView, DbReaderWriter,
 };
@@ -17,7 +18,6 @@ use libra2_types::{
     state_store::MoveResourceExt,
     transaction::{SignedTransaction, Transaction},
 };
-use async_trait::async_trait;
 use std::{
     collections::HashMap,
     sync::{atomic::AtomicUsize, mpsc},

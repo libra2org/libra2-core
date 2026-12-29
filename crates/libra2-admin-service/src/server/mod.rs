@@ -4,6 +4,10 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use hyper::{
+    service::{make_service_fn, service_fn},
+    Body, Request, Response, Server, StatusCode,
+};
 use libra2_config::config::{AuthenticationConfig, NodeConfig};
 use libra2_consensus::{
     persistent_liveness_storage::StorageWriteProxy, quorum_store::quorum_store_db::QuorumStoreDB,
@@ -16,10 +20,6 @@ use libra2_system_utils::utils::reply_with_status;
 #[cfg(target_os = "linux")]
 use libra2_system_utils::{
     profiling::handle_cpu_profiling_request, thread_dump::handle_thread_dump_request,
-};
-use hyper::{
-    service::{make_service_fn, service_fn},
-    Body, Request, Response, Server, StatusCode,
 };
 use std::{
     collections::HashMap,

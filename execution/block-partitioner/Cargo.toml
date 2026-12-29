@@ -13,23 +13,23 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+default = []
+
 [dependencies]
-libra2-crypto = { workspace = true }
-libra2-logger = { workspace = true }
-libra2-metrics-core = { workspace = true }
-libra2-types = { workspace = true }
 bcs = { workspace = true }
 clap = { workspace = true }
 dashmap = { workspace = true }
 itertools = { workspace = true }
+libra2-crypto = { workspace = true }
+libra2-logger = { workspace = true }
+libra2-metrics-core = { workspace = true }
+libra2-types = { workspace = true }
 move-core-types = { workspace = true }
 once_cell = { workspace = true }
 rand = { workspace = true }
 rayon = { workspace = true }
 serde = { workspace = true }
-
-[dev-dependencies]
-criterion = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
 jemallocator = { version = "0.5.0", features = [
@@ -37,8 +37,8 @@ jemallocator = { version = "0.5.0", features = [
     "unprefixed_malloc_on_supported_platforms",
 ] }
 
-[features]
-default = []
+[dev-dependencies]
+criterion = { workspace = true }
 
 [[bench]]
 name = "v2"

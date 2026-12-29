@@ -7,10 +7,10 @@
 #[macro_use]
 extern crate criterion;
 
-use libra2_crypto::bulletproofs::MAX_RANGE_BITS;
 use bulletproofs::{BulletproofGens, PedersenGens, RangeProof};
 use criterion::{measurement::Measurement, BenchmarkGroup, BenchmarkId, Criterion, Throughput};
 use curve25519_dalek_ng::scalar::Scalar;
+use libra2_crypto::bulletproofs::MAX_RANGE_BITS;
 use merlin::Transcript;
 use rand::{thread_rng, Rng};
 use rand_core::RngCore;

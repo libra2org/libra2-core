@@ -12,12 +12,11 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[package.metadata.cargo-machete]
+ignored = ["bcs"]
+
 [dependencies]
 anyhow = { workspace = true }
-libra2-crypto = { workspace = true }
-libra2-crypto-derive = { workspace = true }
-libra2-dkg = { workspace = true }
-libra2-types = { workspace = true }
 ark-bls12-381 = { workspace = true }
 ark-ec = { workspace = true }
 ark-ff = { workspace = true }
@@ -30,12 +29,13 @@ ed25519-dalek = { workspace = true }
 hex = { workspace = true }
 hmac = { workspace = true }
 jsonwebtoken = { workspace = true }
+libra2-crypto = { workspace = true }
+libra2-crypto-derive = { workspace = true }
+libra2-dkg = { workspace = true }
+libra2-types = { workspace = true }
 once_cell = { workspace = true }
 rand = { workspace = true }
 regex = { workspace = true }
 serde = { workspace = true }
 serde-big-array = { workspace = true }
 sha2_0_10_6 = { workspace = true }
-
-[package.metadata.cargo-machete]
-ignored = ["bcs"]

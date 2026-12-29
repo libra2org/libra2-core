@@ -1,0 +1,39 @@
+name: Hosted Rust prerequisites
+description: Prepare an ephemeral Linux runner for the pinned Libra2 workspace
+inputs:
+  nextest:
+    description: Install the test runner
+    default: 'false'
+  prover:
+    description: Install the Move test dependencies
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Install native build dependencies
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          lld llvm clang libclang-dev cmake pkg-config libssl-dev libudev-dev \
+          libdw-dev libpq-dev protobuf-compiler
+        rustup component add clippy rustfmt
+        cargo --version
+        # RocksDB 8.10 relies on an indirect include removed in recent libstdc++.
+        echo 'CXXFLAGS=-include cstdint' >> "$GITHUB_ENV"
+        echo 'CARGO_BUILD_JOBS=3' >> "$GITHUB_ENV"
+        echo 'CARGO_INCREMENTAL=0' >> "$GITHUB_ENV"
+        for profile in DEV TEST CI RELEASE; do
+          echo "CARGO_PROFILE_${profile}_DEBUG=0" >> "$GITHUB_ENV"
+        done
+        echo 'LIBRA2_DISABLE_TELEMETRY=1' >> "$GITHUB_ENV"
+        echo 'APTOS_DISABLE_TELEMETRY=1' >> "$GITHUB_ENV"
+    - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2
+      if: inputs.nextest == 'true'
+      with:
+        tool: nextest
+    - name: Install Move prover
+      if: inputs.prover == 'true'
+      shell: bash
+      run: scripts/dev_setup.sh -b -y

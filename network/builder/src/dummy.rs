@@ -8,6 +8,7 @@
 //! Integration tests for validator_network.
 
 use crate::builder::NetworkBuilder;
+use futures::executor::block_on;
 use libra2_channels::libra2_channel;
 use libra2_config::{
     config::{Peer, PeerRole, PeerSet, RoleType, NETWORK_CHANNEL_SIZE},
@@ -25,7 +26,6 @@ use libra2_network::{
 };
 use libra2_time_service::TimeService;
 use libra2_types::{chain_id::ChainId, network_address::NetworkAddress, PeerId};
-use futures::executor::block_on;
 use maplit::hashmap;
 use rand::{rngs::StdRng, SeedableRng};
 use serde::{Deserialize, Serialize};

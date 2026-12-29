@@ -4,6 +4,7 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use hex;
 use libra2_api_types::{
     transaction::ValidatorTransaction as ApiValidatorTransactionEnum, AccountSignature,
     DeleteModule, DeleteResource, Ed25519Signature, EntryFunctionId, EntryFunctionPayload, Event,
@@ -31,7 +32,6 @@ use libra2_protos::{
     util::timestamp,
 };
 use libra2_types::jwks::jwk::JWK;
-use hex;
 use move_core_types::ability::Ability;
 use std::time::Duration;
 

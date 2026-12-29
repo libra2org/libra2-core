@@ -10,6 +10,8 @@ use crate::{
     NetworkLoadTest,
 };
 use anyhow::Error;
+use async_trait::async_trait;
+use itertools::{EitherOrBoth, Itertools};
 use libra2_config::config::{NodeConfig, OverrideNodeConfig};
 use libra2_forge::{
     NetworkContext, NetworkContextSynchronizer, NetworkTest, OverrideNodeConfigFn, Result, Swarm,
@@ -17,8 +19,6 @@ use libra2_forge::{
 };
 use libra2_sdk::move_types::account_address::AccountAddress;
 use libra2_types::PeerId;
-use async_trait::async_trait;
-use itertools::{EitherOrBoth, Itertools};
 use log::info;
 use rand::{
     rngs::{OsRng, StdRng},

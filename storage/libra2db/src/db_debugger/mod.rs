@@ -14,8 +14,8 @@ pub mod truncate;
 pub mod validation;
 mod watch;
 
-use libra2_storage_interface::Result;
 use clap::Parser;
+use libra2_storage_interface::Result;
 
 #[derive(Parser, Clone)]
 pub struct ShardingConfig {

@@ -9,6 +9,7 @@ use crate::{
     counters::DISCOVERY_COUNTS, file::FileStream, rest::RestStream,
     validator_set::ValidatorSetStream,
 };
+use futures::{Stream, StreamExt};
 use libra2_config::{config::PeerSet, network_id::NetworkContext};
 use libra2_crypto::x25519;
 use libra2_event_notifications::ReconfigNotificationListener;
@@ -20,7 +21,6 @@ use libra2_network::{
 };
 use libra2_time_service::TimeService;
 use libra2_types::on_chain_config::OnChainConfigProvider;
-use futures::{Stream, StreamExt};
 use std::{
     path::Path,
     pin::Pin,

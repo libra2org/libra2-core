@@ -5,6 +5,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::{errors::*, view::LatestView};
+use bytes::Bytes;
+use fail::fail_point;
 use libra2_logger::error;
 use libra2_mvhashmap::types::ValueWithLayout;
 use libra2_types::{
@@ -16,8 +18,6 @@ use libra2_types::{
 };
 use libra2_vm_logging::{alert, prelude::*};
 use libra2_vm_types::resolver::ResourceGroupSize;
-use bytes::Bytes;
-use fail::fail_point;
 use move_core_types::value::MoveTypeLayout;
 use rand::{thread_rng, Rng};
 use std::{collections::BTreeMap, sync::Arc};

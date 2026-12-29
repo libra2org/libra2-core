@@ -6,13 +6,13 @@
 
 use crate::{wait_for_all_nodes_to_catchup_to_version, Libra2PublicInfo};
 use anyhow::{bail, Context, Result};
-use libra2_config::config::DEFAULT_MAX_PAGE_SIZE;
-use libra2_rest_client::Client as RestClient;
 use async_trait::async_trait;
 use chrono::Utc;
 use core::time;
 use futures::future::join_all;
 use itertools::Itertools;
+use libra2_config::config::DEFAULT_MAX_PAGE_SIZE;
+use libra2_rest_client::Client as RestClient;
 use std::{
     collections::HashSet,
     time::{Duration, Instant},

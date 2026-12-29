@@ -6,11 +6,11 @@
 
 use crate::utils::{hash_to_scalar, random::random_scalar, HasMultiExp};
 use anyhow::bail;
-use libra2_crypto::signing_message;
-use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use blstrs::Scalar;
 use ff::Field;
 use group::Group;
+use libra2_crypto::signing_message;
+use libra2_crypto_derive::{BCSCryptoHash, CryptoHasher};
 use serde::{Deserialize, Serialize};
 use std::ops::{Mul, Neg};
 

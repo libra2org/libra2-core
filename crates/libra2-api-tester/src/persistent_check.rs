@@ -23,11 +23,11 @@ use crate::{
     utils::TestFailure,
 };
 use anyhow::anyhow;
+use futures::Future;
 use libra2_api_types::HexEncodedBytes;
 use libra2_rest_client::Client;
 use libra2_sdk::types::LocalAccount;
 use libra2_types::account_address::AccountAddress;
-use futures::Future;
 use tokio::time::{sleep, Instant};
 
 pub async fn account<'a, 'b, F, Fut>(

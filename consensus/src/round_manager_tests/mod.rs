@@ -34,6 +34,9 @@ use crate::{
     },
     util::time_service::{ClockTimeService, TimeService},
 };
+use futures::{
+    channel::mpsc, executor::block_on, future::Shared, stream::select, FutureExt, Stream, StreamExt,
+};
 use libra2_channels::{self, libra2_channel, message_queues::QueueStyle};
 use libra2_config::{
     config::{BlockTransactionFilterConfig, ConsensusConfig},
@@ -82,9 +85,6 @@ use libra2_types::{
     validator_verifier::{random_validator_verifier, ValidatorVerifier},
     waypoint::Waypoint,
     PeerId,
-};
-use futures::{
-    channel::mpsc, executor::block_on, future::Shared, stream::select, FutureExt, Stream, StreamExt,
 };
 use maplit::hashmap;
 use std::{

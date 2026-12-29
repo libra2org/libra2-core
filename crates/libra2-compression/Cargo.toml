@@ -20,8 +20,8 @@ once_cell = { workspace = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
+bcs = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-types = { workspace = true }
-bcs = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true }

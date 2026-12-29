@@ -6,8 +6,8 @@
 
 use crate::db_debugger::common::{DbDir, PAGE_SIZE};
 use anyhow::Result;
-use libra2_types::transaction::Version;
 use clap::Parser;
+use libra2_types::transaction::Version;
 
 #[derive(Parser)]
 #[clap(about = "List state snapshots before input version.")]

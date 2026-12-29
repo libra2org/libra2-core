@@ -12,17 +12,21 @@ publish = { workspace = true }
 repository = { workspace = true }
 rust-version = { workspace = true }
 
+[features]
+fuzzing = ["libra2-crypto/fuzzing"]
+testing = []
+
 [dependencies]
+base64 = { workspace = true }
+bcs = { workspace = true }
+chrono = { workspace = true }
+enum_dispatch = { workspace = true }
 libra2-crypto = { workspace = true }
 libra2-infallible = { workspace = true }
 libra2-logger = { workspace = true }
 libra2-temppath = { workspace = true }
 libra2-time-service = { workspace = true }
 libra2-vault-client = { workspace = true }
-base64 = { workspace = true }
-bcs = { workspace = true }
-chrono = { workspace = true }
-enum_dispatch = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -32,7 +36,3 @@ thiserror = { workspace = true }
 libra2-crypto = { workspace = true, features = ["fuzzing"] }
 libra2-crypto-derive = { workspace = true }
 rand = { workspace = true }
-
-[features]
-fuzzing = ["libra2-crypto/fuzzing"]
-testing = []

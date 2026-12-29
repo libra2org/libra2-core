@@ -19,11 +19,11 @@
 use super::ensure_slice_len_eq;
 use crate::define_schema;
 use anyhow::{format_err, Result};
+use byteorder::ReadBytesExt;
 use libra2_schemadb::{
     schema::{KeyCodec, ValueCodec},
     ColumnFamilyName,
 };
-use byteorder::ReadBytesExt;
 use num_derive::{FromPrimitive, ToPrimitive};
 use num_traits::{FromPrimitive, ToPrimitive};
 use std::mem::size_of;

@@ -17,6 +17,8 @@ use crate::{
     test_utils::mock_storage::MockStorage,
 };
 use anyhow::{anyhow, format_err, Result};
+use futures::{channel::mpsc, SinkExt};
+use futures_channel::mpsc::UnboundedSender;
 use libra2_channels::libra2_channel;
 use libra2_consensus_types::{
     common::{Payload, Round},
@@ -35,8 +37,6 @@ use libra2_types::{
     transaction::SignedTransaction,
     validator_signer::ValidatorSigner,
 };
-use futures::{channel::mpsc, SinkExt};
-use futures_channel::mpsc::UnboundedSender;
 use move_core_types::account_address::AccountAddress;
 use std::{collections::HashMap, sync::Arc, time::Duration};
 

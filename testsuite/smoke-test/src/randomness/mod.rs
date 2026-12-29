@@ -6,6 +6,7 @@
 
 use crate::utils;
 use anyhow::{anyhow, ensure, Result};
+use digest::Digest;
 use libra2_crypto::{compat::Sha3_256, Uniform};
 use libra2_dkg::weighted_vuf::traits::WeightedVUF;
 use libra2_forge::LocalSwarm;
@@ -17,7 +18,6 @@ use libra2_types::{
     randomness::{PerBlockRandomness, RandMetadata, WVUF},
     validator_verifier::ValidatorConsensusInfo,
 };
-use digest::Digest;
 use move_core_types::{account_address::AccountAddress, language_storage::CORE_CODE_ADDRESS};
 use rand::{prelude::StdRng, SeedableRng};
 use std::{collections::HashMap, time::Duration};

@@ -7,9 +7,9 @@
 mod fake_context;
 
 use anyhow::Result;
-use libra2_api::{get_api_service, spec::get_spec};
 use clap::{Parser, ValueEnum};
 use fake_context::get_fake_context;
+use libra2_api::{get_api_service, spec::get_spec};
 use std::{path::PathBuf, sync::Arc};
 
 #[derive(ValueEnum, Clone, Debug)]

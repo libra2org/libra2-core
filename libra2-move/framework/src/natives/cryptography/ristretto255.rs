@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use crate::natives::cryptography::{ristretto255_point, ristretto255_scalar};
+use curve25519_dalek::scalar::Scalar;
 use libra2_gas_algebra::GasExpression;
 use libra2_gas_schedule::{gas_params::natives::libra2_framework::*, NativeGasParameters};
 use libra2_native_interface::{
@@ -12,7 +13,6 @@ use libra2_native_interface::{
     SafeNativeError, SafeNativeResult,
 };
 use libra2_types::vm_status::StatusCode;
-use curve25519_dalek::scalar::Scalar;
 use move_binary_format::errors::PartialVMError;
 use move_core_types::gas_algebra::{InternalGasUnit, NumArgs};
 use move_vm_runtime::native_functions::NativeFunction;

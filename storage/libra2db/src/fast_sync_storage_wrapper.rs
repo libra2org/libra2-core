@@ -6,6 +6,7 @@
 
 use crate::Libra2DB;
 use anyhow::anyhow;
+use either::Either;
 use libra2_config::config::{NodeConfig, StorageDirPaths};
 use libra2_crypto::HashValue;
 use libra2_db_indexer::db_indexer::InternalIndexerDB;
@@ -18,7 +19,6 @@ use libra2_types::{
     state_store::{state_key::StateKey, state_value::StateValue},
     transaction::{TransactionOutputListWithProofV2, Version},
 };
-use either::Either;
 use std::{sync::Arc, time::Instant};
 use tokio::sync::watch::Sender;
 pub const SECONDARY_DB_DIR: &str = "fast_sync_secondary";

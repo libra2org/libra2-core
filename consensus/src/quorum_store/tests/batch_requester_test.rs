@@ -12,6 +12,7 @@ use crate::{
     },
     test_utils::create_vec_signed_transactions,
 };
+use claims::{assert_err, assert_ok_eq};
 use libra2_consensus_types::{
     common::Author,
     proof_of_store::{ProofOfStore, SignedBatchInfo},
@@ -26,7 +27,6 @@ use libra2_types::{
     validator_signer::ValidatorSigner,
     validator_verifier::{ValidatorConsensusInfo, ValidatorVerifier},
 };
-use claims::{assert_err, assert_ok_eq};
 use maplit::btreeset;
 use move_core_types::account_address::AccountAddress;
 use std::{

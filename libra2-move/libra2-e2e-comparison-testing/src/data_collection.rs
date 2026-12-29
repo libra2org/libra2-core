@@ -20,7 +20,9 @@ use libra2_types::{
     },
     write_set::TOTAL_SUPPLY_STATE_KEY,
 };
-use libra2_validator_interface::{Libra2ValidatorInterface, FilterCondition, RestDebuggerInterface};
+use libra2_validator_interface::{
+    FilterCondition, Libra2ValidatorInterface, RestDebuggerInterface,
+};
 use libra2_vm::{libra2_vm::Libra2VMBlockExecutor, VMBlockExecutor};
 use move_core_types::account_address::AccountAddress;
 use std::{

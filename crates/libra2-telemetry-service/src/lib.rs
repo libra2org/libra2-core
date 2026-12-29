@@ -12,11 +12,11 @@ use crate::{
     peer_location::PeerLocationUpdater,
     validator_cache::PeerSetCacheUpdater,
 };
-use libra2_crypto::{x25519, ValidCryptoMaterialStringExt};
-use libra2_types::{chain_id::ChainId, PeerId};
 use clap::Parser;
 use context::GroupedMetricsClients;
 use gcp_bigquery_client::Client as BigQueryClient;
+use libra2_crypto::{x25519, ValidCryptoMaterialStringExt};
+use libra2_types::{chain_id::ChainId, PeerId};
 use reqwest::Url;
 use serde::{Deserialize, Serialize};
 use std::{

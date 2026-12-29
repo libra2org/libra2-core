@@ -12,9 +12,9 @@ use crate::{
     schema::proposal_votes,
     util::{parse_timestamp, standardize_address},
 };
-use libra2_api_types::Transaction as APITransaction;
 use bigdecimal::BigDecimal;
 use field_count::FieldCount;
+use libra2_api_types::Transaction as APITransaction;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize, FieldCount, Identifiable, Insertable, Serialize)]

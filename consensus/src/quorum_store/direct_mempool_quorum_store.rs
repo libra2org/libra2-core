@@ -6,13 +6,6 @@
 
 use crate::{monitor, quorum_store::counters};
 use anyhow::Result;
-use libra2_consensus_types::{
-    common::{Payload, PayloadFilter, TransactionInProgress, TransactionSummary},
-    request_response::{GetPayloadCommand, GetPayloadResponse},
-};
-use libra2_logger::prelude::*;
-use libra2_mempool::{QuorumStoreRequest, QuorumStoreResponse};
-use libra2_types::transaction::SignedTransaction;
 use futures::{
     channel::{
         mpsc::{Receiver, Sender},
@@ -20,6 +13,13 @@ use futures::{
     },
     StreamExt,
 };
+use libra2_consensus_types::{
+    common::{Payload, PayloadFilter, TransactionInProgress, TransactionSummary},
+    request_response::{GetPayloadCommand, GetPayloadResponse},
+};
+use libra2_logger::prelude::*;
+use libra2_mempool::{QuorumStoreRequest, QuorumStoreResponse};
+use libra2_types::transaction::SignedTransaction;
 use std::{
     collections::BTreeMap,
     time::{Duration, Instant},

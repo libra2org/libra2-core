@@ -13,6 +13,7 @@ use crate::{
     },
 };
 use anyhow::{bail, ensure, Result};
+use futures::StreamExt;
 use libra2_indexer_grpc_utils::{
     config::IndexerGrpcFileStoreConfig, file_store_operator_v2::file_store_reader::FileStoreReader,
 };
@@ -22,7 +23,6 @@ use libra2_protos::{
     },
     transaction::v1::Transaction,
 };
-use futures::StreamExt;
 use prost::Message;
 use std::{
     collections::VecDeque,

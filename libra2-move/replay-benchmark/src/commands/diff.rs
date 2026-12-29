@@ -12,10 +12,10 @@ use crate::{
     workload::{TransactionBlock, Workload},
 };
 use anyhow::{anyhow, bail};
+use clap::Parser;
 use libra2_logger::Level;
 use libra2_types::transaction::TransactionOutput;
 use libra2_vm::{libra2_vm::Libra2VMBlockExecutor, VMBlockExecutor};
-use clap::Parser;
 use std::path::PathBuf;
 use tokio::fs;
 

@@ -4,6 +4,14 @@
 // Copyright © A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use hyper::{
+    header::{
+        ACCESS_CONTROL_ALLOW_CREDENTIALS, ACCESS_CONTROL_ALLOW_HEADERS,
+        ACCESS_CONTROL_ALLOW_METHODS, ACCESS_CONTROL_ALLOW_ORIGIN, CONTENT_TYPE,
+    },
+    service::{make_service_fn, service_fn},
+    Body, Method, Request, Response, Server, StatusCode,
+};
 use libra2_keyless_pepper_common::BadPepperRequestError;
 use libra2_keyless_pepper_service::{
     about::ABOUT_JSON,
@@ -21,14 +29,6 @@ use libra2_keyless_pepper_service::{
 };
 use libra2_logger::{error, info};
 use libra2_types::keyless::test_utils::get_sample_iss;
-use hyper::{
-    header::{
-        ACCESS_CONTROL_ALLOW_CREDENTIALS, ACCESS_CONTROL_ALLOW_HEADERS,
-        ACCESS_CONTROL_ALLOW_METHODS, ACCESS_CONTROL_ALLOW_ORIGIN, CONTENT_TYPE,
-    },
-    service::{make_service_fn, service_fn},
-    Body, Method, Request, Response, Server, StatusCode,
-};
 use serde::{de::DeserializeOwned, Serialize};
 use std::{convert::Infallible, fmt::Debug, net::SocketAddr, ops::Deref, time::Duration};
 

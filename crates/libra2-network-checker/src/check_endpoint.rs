@@ -6,6 +6,7 @@
 
 use crate::args::CheckEndpointArgs;
 use anyhow::{bail, Context, Result};
+use futures::{AsyncReadExt, AsyncWriteExt};
 use libra2_config::{
     config::{Error, RoleType, HANDSHAKE_VERSION},
     network_id::{NetworkContext, NetworkId},
@@ -20,7 +21,6 @@ use libra2_network::{
     },
 };
 use libra2_types::{account_address, chain_id::ChainId, network_address::NetworkAddress, PeerId};
-use futures::{AsyncReadExt, AsyncWriteExt};
 use std::{collections::BTreeMap, sync::Arc};
 use tokio::time::Duration;
 

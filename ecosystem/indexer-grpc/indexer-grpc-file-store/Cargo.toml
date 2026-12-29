@@ -14,13 +14,13 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow = { workspace = true }
+async-trait = { workspace = true }
+clap = { workspace = true }
+futures = { workspace = true }
 libra2-indexer-grpc-server-framework = { workspace = true }
 libra2-indexer-grpc-utils = { workspace = true }
 libra2-metrics-core = { workspace = true }
 libra2-moving-average = { workspace = true }
-async-trait = { workspace = true }
-clap = { workspace = true }
-futures = { workspace = true }
 once_cell = { workspace = true }
 redis = { workspace = true }
 serde = { workspace = true }

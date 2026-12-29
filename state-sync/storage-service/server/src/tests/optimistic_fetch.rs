@@ -12,6 +12,9 @@ use crate::{
     storage::StorageReader,
     tests::{mock, utils},
 };
+use arc_swap::ArcSwap;
+use dashmap::DashMap;
+use futures::channel::oneshot;
 use libra2_config::{
     config::{Libra2DataClientConfig, StorageServiceConfig},
     network_id::PeerNetworkId,
@@ -26,9 +29,6 @@ use libra2_storage_service_types::{
 };
 use libra2_time_service::TimeService;
 use libra2_types::epoch_change::EpochChangeProof;
-use arc_swap::ArcSwap;
-use dashmap::DashMap;
-use futures::channel::oneshot;
 use mini_moka::sync::Cache;
 use rand::{rngs::OsRng, Rng};
 use std::sync::Arc;

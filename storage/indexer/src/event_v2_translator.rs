@@ -4,10 +4,12 @@
 // Copyright (c) A-p-t-o-s Foundation
 // SPDX-License-Identifier: Apache-2.0
 
+use bytes::Bytes;
+use dashmap::DashMap;
 use libra2_db_indexer_schemas::schema::event_sequence_number::EventSequenceNumberSchema;
 use libra2_schemadb::DB;
 use libra2_storage_interface::{
-    state_store::state_view::db_state_view::LatestDbStateCheckpointView, Libra2DbError, DbReader,
+    state_store::state_view::db_state_view::LatestDbStateCheckpointView, DbReader, Libra2DbError,
     Result,
 };
 use libra2_types::{
@@ -50,8 +52,6 @@ use libra2_types::{
     state_store::{state_key::StateKey, TStateView},
     DummyCoinType,
 };
-use bytes::Bytes;
-use dashmap::DashMap;
 use move_core_types::{
     account_address::AccountAddress,
     language_storage::{StructTag, TypeTag},

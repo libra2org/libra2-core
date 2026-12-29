@@ -38,17 +38,17 @@ use crate::{
     },
     ProtocolId,
 };
+use bytes::Bytes;
+use futures::{
+    channel::oneshot,
+    stream::{FuturesUnordered, StreamExt},
+};
 use libra2_channels::{libra2_channel, message_queues::QueueStyle};
 use libra2_config::network_id::{NetworkContext, PeerNetworkId};
 use libra2_logger::prelude::*;
 use libra2_short_hex_str::AsShortHexStr;
 use libra2_time_service::{TimeService, TimeServiceTrait};
 use libra2_types::PeerId;
-use bytes::Bytes;
-use futures::{
-    channel::oneshot,
-    stream::{FuturesUnordered, StreamExt},
-};
 use rand::{rngs::SmallRng, Rng, SeedableRng};
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
