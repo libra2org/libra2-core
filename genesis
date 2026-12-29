@@ -7,6 +7,8 @@ core=$(pwd -P)
 study="$core/protocols/sovereign"
 if [[ ${1:-} == v110-* ]]; then
   export LIBRA2_STUDY_DIR="${LIBRA2_STUDY_DIR:-$HOME/.libra2-independent}"
+elif [[ ${1:-} == v120-* ]]; then
+  export LIBRA2_STUDY_DIR="${LIBRA2_STUDY_DIR:-$HOME/.libra2-institution}"
 fi
 cmd=${1:-v100-help}
 cmd=${cmd#v100-}
@@ -43,6 +45,8 @@ require_lab(){
 }
 if [[ -f "$R/checksums.sha256" ]];then
   case "$cmd" in
+    v120-checksums|v120-cleanup|v120-doctor|v120-build|v120-help) ;;
+    v120-*) echo "Study sealed. Choose a new R directory for changes.";exit 2 ;;
     v110-checksums|v110-audit|v110-doctor|v110-cleanup|v110-observatory|v110-build|v110-help) ;;
     observatory) test "$#" = 0 && { echo "$R/observatory.html";exit 0; } ;;
     audit|intent|checksums|doctor|build|help|regression|alink|stop|cleanup|hosts) ;;
@@ -50,6 +54,7 @@ if [[ -f "$R/checksums.sha256" ]];then
   esac
 fi
 case "$cmd" in
+  v120-*) source protocols/institution/commands.sh ;;
   v110-*) source protocols/independent/commands.sh ;;
   doctor) "$ALINK_PY" -c 'import cryptography,nacl,sys; assert sys.version_info >= (3,11);print(sys.version)'
     cargo --version; "$NODE" --version; test -x /usr/bin/sandbox-exec; echo "$R" ;;

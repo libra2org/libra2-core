@@ -20,6 +20,8 @@ MODES = ("native", "reputation", "rotation", "fixed", "adaptive", "explore", "in
 
 
 class Chain(Cell):
+    setup_command = "setup-x"
+
     def __init__(self, mode):
         if not __debug__ or not (mode in MODES or re.fullmatch("e[012]p[01]c[01]", mode)):
             raise ValueError("unsupported consensus profile")
@@ -35,7 +37,7 @@ class Chain(Cell):
     def boot(self):
         for role in self.peers:
             self.create(role)
-        sp.run(sandbox(L / "loopback.sb", EXE, "setup-x", self.d, self.mode),
+        sp.run(sandbox(L / "loopback.sb", EXE, self.setup_command, self.d, self.mode),
                check=True, timeout=120)
         ports.assign(self.d)
         self.cfg = load(self.d / "deployment.json")

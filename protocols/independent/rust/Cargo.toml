@@ -1,5 +1,6 @@
 [package]
 name = "alink-federation"
+default-run = "alink-federation"
 version = "0.3.0"
 edition = "2021"
 license = "Apache-2.0"

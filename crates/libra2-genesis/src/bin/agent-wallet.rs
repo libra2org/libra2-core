@@ -767,11 +767,14 @@ fn run() -> Result<Value> {
         "absolute private directory required"
     );
     let c = Config::load(d)?;
-    if mode == "audit" {
+    if mode == "audit" || mode == "observations" {
         ensure!(
             arg(3)? == hex::encode(c.pin()?) && arg(4)? == c.anchor.waypoint,
             "expected independent pins"
         );
+        if mode == "observations" {
+            return proof::observations(d, &c, arg(5)?.parse()?);
+        }
         return proof::audit(d, &c);
     }
     if matches!(mode, "verify" | "offline") {

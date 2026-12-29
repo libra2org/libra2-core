@@ -466,6 +466,7 @@ pub struct Builder {
     init_config: Option<InitConfigFn>,
     init_genesis_stake: Option<InitGenesisStakeFn>,
     init_genesis_config: Option<InitGenesisConfigFn>,
+    institution: Option<genesis_v2::Charter>,
     profile: Option<(
         genesis_v2::Charter,
         libra2_types::account_address::AccountAddress,
@@ -486,6 +487,7 @@ impl Builder {
             init_config: None,
             init_genesis_stake: None,
             init_genesis_config: None,
+            institution: None,
             profile: None,
         })
     }
@@ -536,6 +538,14 @@ impl Builder {
         self
     }
 
+    /// Standalone chain 4 laboratory. Record the public roster for proofs.
+    /// This is a standard Move deployment, separate from the closed X profile.
+    pub fn with_institution_lab(mut self, charter: genesis_v2::Charter) -> Self {
+        self.institution = Some(charter);
+        self.loopback = true;
+        self
+    }
+
     /// Build all of the validators and save their configs
     pub fn build<R>(
         mut self,
@@ -572,10 +582,11 @@ impl Builder {
         // all peer listeners together, outside both ephemeral and service
         // ranges, until their addresses have been committed and serialized.
         let mut reserved = Vec::new();
-        if self
-            .profile
-            .as_ref()
-            .is_some_and(|(c, _)| c.policy == genesis_v2::lab::evolution::policy())
+        if self.institution.is_some()
+            || self
+                .profile
+                .as_ref()
+                .is_some_and(|(c, _)| c.policy == genesis_v2::lab::evolution::policy())
         {
             use std::net::{Ipv4Addr, TcpListener};
 
@@ -639,7 +650,14 @@ impl Builder {
             0,
         )?;
 
-        validator.init_keys(Some(rng.gen()))?;
+        if self.institution.is_some() {
+            // Operators install secret files locally after checking genesis.
+            let identity = Identity::from_file(validator.dir.join(VALIDATOR_IDENTITY));
+            let config = validator.config.override_config_mut();
+            config.validator_network.as_mut().unwrap().identity = identity;
+        } else {
+            validator.init_keys(Some(rng.gen()))?;
+        }
 
         // By default, we don't start with VFNs, so ensure that the REST port is open
         let vfn_identity_path = validator.dir.join(VFN_IDENTITY);
@@ -732,7 +750,35 @@ impl Builder {
             }
         }
         for validator in validators.iter() {
-            configs.push(validator.try_into()?);
+            if self.institution.is_some() {
+                let id: PublicIdentity = read_yaml(validator.dir.join(PUBLIC_IDENTITY).as_path())?;
+                let config = validator.config.override_config();
+                let network = config.validator_network.as_ref().unwrap();
+                let public = &config.full_node_networks[0];
+                ensure!(id.consensus_public_key.is_some());
+                ensure!(id.consensus_proof_of_possession.is_some());
+                ensure!(id.validator_network_public_key.is_some());
+                ensure!(id.full_node_network_public_key.is_some());
+                configs.push(ValidatorConfiguration {
+                    owner_account_address: id.account_address.into(),
+                    owner_account_public_key: id.account_public_key.clone(),
+                    operator_account_address: id.account_address.into(),
+                    operator_account_public_key: id.account_public_key.clone(),
+                    voter_account_address: id.account_address.into(),
+                    voter_account_public_key: id.account_public_key,
+                    consensus_public_key: id.consensus_public_key,
+                    proof_of_possession: id.consensus_proof_of_possession,
+                    validator_network_public_key: id.validator_network_public_key,
+                    validator_host: Some((&network.listen_address).try_into()?),
+                    full_node_network_public_key: id.full_node_network_public_key,
+                    full_node_host: Some((&public.listen_address).try_into()?),
+                    stake_amount: 10,
+                    commission_percentage: 0,
+                    join_during_genesis: true,
+                });
+            } else {
+                configs.push(validator.try_into()?);
+            }
         }
 
         let mut genesis_config = GenesisConfiguration {
@@ -763,6 +809,24 @@ impl Builder {
             (init_genesis_config)(&mut genesis_config);
         }
 
+        if let Some(c) = &self.institution {
+            ensure!(self.profile.is_none() && c.lab && validators.len() == 7);
+            // Fees must never buy voting power on the fixed-seat test roster.
+            // Preserve all other default features and charge normal transaction gas.
+            let mut features = genesis_config
+                .initial_features_override
+                .take()
+                .unwrap_or_default();
+            features
+                .disable(libra2_types::on_chain_config::FeatureFlag::DISTRIBUTE_TRANSACTION_FEE);
+            genesis_config.initial_features_override = Some(features);
+            genesis_config.accounts.push(AccountBalance {
+                account_address: libra2_types::account_address::AccountAddress::new(
+                    c.founders[0].roles[2],
+                ),
+                balance: 100_000_000_000,
+            });
+        }
         // Build genesis & waypoint
         let mut genesis_info = GenesisInfo::new(
             ChainId::test(),
@@ -771,6 +835,15 @@ impl Builder {
             self.framework.clone(),
             &genesis_config,
         )?;
+        if let Some(mut charter) = self.institution.clone() {
+            charter.seats = std::array::from_fn(|i| {
+                genesis_v2::digest(&genesis_info.validators[i].consensus_pubkey)
+            });
+            std::fs::write(
+                self.config_dir.join("charter.bcs"),
+                bcs::to_bytes(&charter)?,
+            )?;
+        }
         if let Some((mut charter, relay)) = self.profile.clone() {
             ensure!(
                 genesis_info.validators.len() == 7,
