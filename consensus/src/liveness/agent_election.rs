@@ -68,7 +68,7 @@ impl Schedule {
                 .collect();
             let mut next_height = None;
             let mut cursor = checkpoint;
-            for _ in 0..HISTORY {
+            for offset in 0..HISTORY {
                 if cursor <= start.ledger_info().version() {
                     break;
                 }
@@ -94,8 +94,11 @@ impl Schedule {
                     ensure!(block.height.checked_add(1) == Some(height), "history gap");
                 }
                 next_height = Some(block.height);
+                // Recent 16 blocks count twice. The remainder retain a unit vote
+                // in the estimator only. No floating point or local time inputs.
+                let weight = if policy.factors().0 == 2 && offset < 16 { 2 } else { 1 };
                 if let Some(i) = seats.iter().position(|p| *p == block.proposer) {
-                    sample[i].0 += 1;
+                    sample[i].0 += weight;
                 }
                 ensure!(
                     block.failed_proposer_indices.len() <= 1024,
@@ -104,7 +107,7 @@ impl Schedule {
                 for index in block.failed_proposer_indices {
                     let author = old.get(usize::try_from(index)?).context("unknown seat")?;
                     if let Some(i) = seats.iter().position(|p| p == author) {
-                        sample[i].1 += 1;
+                        sample[i].1 += weight;
                     }
                 }
                 cursor = first - 1;
@@ -122,12 +125,13 @@ impl Schedule {
 }
 
 // Q16 posterior mean from successes and missed slots with a Beta(1,1)
-// prior. At most 64 successes and 65536 misses. Break ties cyclically.
+// prior. At most 80 weighted successes and 81920 weighted misses. Break ties cyclically.
 fn rank(sample: Sample, mode: Mode, epoch: u64) -> [usize; N] {
     let mut order = std::array::from_fn(|i| i);
     order.sort_by_key(|&i| {
         let (ok, miss) = sample[i];
-        let score = ((ok + 1) << 16) / (ok + miss + 2);
+        let prior = if mode.factors().0 == 2 { 4 } else { 1 };
+        let score = ((ok + prior) << 16) / (ok + miss + 2 * prior);
         let priority = match mode {
             Mode::Fixed => 0,
             Mode::Inverted => score,
@@ -149,7 +153,7 @@ fn slot(policy: Mode, rank: &[usize; N], round: Round) -> usize {
     let idx = t % 9;
     let pick = match idx {
         7 => 0,
-        8 if policy == Mode::Explore => 2 + (period % 5) as usize,
+        8 if policy == Mode::Explore || policy.factors().0 == 2 => 2 + (period % 5) as usize,
         8 => 1,
         _ => idx as usize,
     };
@@ -167,7 +171,7 @@ mod tests {
     use super::*;
     #[test]
     fn certified_outcomes_change_proposers_but_not_eligibility() {
-        for mode in [Mode::Fixed, Mode::Adaptive, Mode::Explore, Mode::Inverted] {
+        for mode in [Mode::Fixed, Mode::Adaptive, Mode::Explore, Mode::Inverted, Mode::E2p1c1] {
             for mask in 0u32..128 {
                 let samples = std::array::from_fn(|i| {
                     if mask & (1 << i) == 0 {

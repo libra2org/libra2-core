@@ -5,6 +5,9 @@ umask 077
 cd "$(dirname "$0")"
 core=$(pwd -P)
 study="$core/protocols/sovereign"
+if [[ ${1:-} == v110-* ]]; then
+  export LIBRA2_STUDY_DIR="${LIBRA2_STUDY_DIR:-$HOME/.libra2-independent}"
+fi
 cmd=${1:-v100-help}
 cmd=${cmd#v100-}
 if [[ $# -gt 0 ]];then shift;fi
@@ -40,12 +43,14 @@ require_lab(){
 }
 if [[ -f "$R/checksums.sha256" ]];then
   case "$cmd" in
+    v110-checksums|v110-audit|v110-doctor|v110-cleanup|v110-observatory|v110-build|v110-help) ;;
     observatory) test "$#" = 0 && { echo "$R/observatory.html";exit 0; } ;;
     audit|intent|checksums|doctor|build|help|regression|alink|stop|cleanup|hosts) ;;
     *) export R="$V/runs/repeat";mkdir -p "$R" ;;
   esac
 fi
 case "$cmd" in
+  v110-*) source protocols/independent/commands.sh ;;
   doctor) "$ALINK_PY" -c 'import cryptography,nacl,sys; assert sys.version_info >= (3,11);print(sys.version)'
     cargo --version; "$NODE" --version; test -x /usr/bin/sandbox-exec; echo "$R" ;;
   build) cargo build --locked -p libra2-node -p libra2-genesis --features libra2-node/agent-bft-lab ;;
@@ -77,7 +82,7 @@ case "$cmd" in
     find . -type f ! -name checksums.sha256 -print0 | xargs -0 shasum -a 256 >checksums.sha256) ;;
   stop|cleanup)
     for state in "$V"/active/z-x-*;do
-      [[ -f "$state" && ! -L "$state" && "${state##*/}" =~ ^z-x-[a-z]+-[0-9]+$ ]] || continue
+      [[ -f "$state" && ! -L "$state" && "${state##*/}" =~ ^z-x-[a-z0-9]+-[0-9]+$ ]] || continue
       touch "$state.stop"
     done
     for path in "$R" "$V/runs/repeat"; do

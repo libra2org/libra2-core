@@ -95,7 +95,7 @@ def expiry_proof(private, pin, waypoint, tx, ident):
         return attest("offline", Path(tmp), pin, waypoint, tx, ident)
 
 
-def review(folder, *, certified=None):
+def review(folder, *, certified=None, boundary_seats=7):
     assert folder.parent == ROOT and not folder.is_symlink()
     private = STATE / "private" / folder.name
     pin = read(folder / "pin.json")
@@ -158,7 +158,7 @@ def review(folder, *, certified=None):
         < timeline.index("replacement")
     )
     assert any(
-        e["event"] == "boundary" and len(e["before"]) == 7 and e["before"] == e["after"]
+        e["event"] == "boundary" and len(e["before"]) == boundary_seats and e["before"] == e["after"]
         for e in events
     )
     assert timeline.count("quarantined") == 1 and timeline.count("applied") == 5

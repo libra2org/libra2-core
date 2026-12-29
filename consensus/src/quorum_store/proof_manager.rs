@@ -31,7 +31,7 @@ pub enum ProofManagerCommand {
 }
 
 pub struct ProofManager {
-    batch_proof_queue: BatchProofQueue,
+    pub(super) batch_proof_queue: BatchProofQueue,
     back_pressure_total_txn_limit: u64,
     remaining_total_txn_num: u64,
     back_pressure_total_proof_limit: u64,
