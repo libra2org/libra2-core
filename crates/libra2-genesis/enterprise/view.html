@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Enterprise observatory · Libra2 Genesis VIII</title>
+    <style>
+      :root {
+        --ink: #142f35;
+        --muted: #526a6e;
+        --teal: #006a59;
+        --leaf: #acf7c5;
+        --dark: #102f33;
+        --line: #dbe4e2;
+        --bg: #f2f5f3;
+        --gold: #f4bd73;
+        --aqua: #50dcc3;
+        --mono: ui-monospace, "SF Mono", Menlo, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          15px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: var(--bg);
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      select {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 560;
+        cursor: pointer;
+        color: inherit;
+        background: #fff;
+        border: 1px solid #cad8d6;
+        border-radius: 8px;
+        padding: 9px 13px;
+        max-width: 100%;
+      }
+      button:hover,
+      select:hover {
+        border-color: #679a90;
+        background: #effbf6;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #bc6f13;
+        outline-offset: 3px;
+      }
+      button.solid,
+      button.chosen {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: white;
+      }
+      button.solid:hover,
+      button.chosen:hover {
+        background: #075446;
+      }
+      a {
+        color: var(--teal);
+      }
+      .wrap {
+        width: min(1264px, 94vw);
+        margin: auto;
+      }
+      header {
+        background: var(--dark);
+        color: white;
+      }
+      header .wrap {
+        height: 66px;
+      }
+      .brand,
+      .row,
+      .actions,
+      nav,
+      .spread {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+        font-weight: 690;
+      }
+      .brand svg {
+        width: 34px;
+      }
+      .brand span {
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        border-left: 1px solid #567070;
+        padding-left: 14px;
+        color: #cee1df;
+        font-weight: 500;
+      }
+      .micro,
+      th,
+      .badge {
+        font: 650 11px/1.4 var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--muted);
+      }
+      header .micro {
+        color: var(--leaf);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(25px, 3vw, 37px);
+        line-height: 1.17;
+        letter-spacing: -1.3px;
+      }
+      h2 {
+        font-size: 24px;
+        line-height: 1.2;
+        letter-spacing: -0.65px;
+      }
+      h3 {
+        font-size: 17px;
+        letter-spacing: -0.25px;
+      }
+      p {
+        color: var(--muted);
+        max-width: 76ch;
+      }
+      p + p {
+        margin-top: 10px;
+      }
+      .heading {
+        padding: 26px 0 19px;
+      }
+      .heading select {
+        font-size: 15px;
+        font-weight: 650;
+        padding-right: 22px;
+      }
+      .heading label {
+        display: grid;
+        gap: 4px;
+      }
+      .heading > div .micro {
+        margin-bottom: 6px;
+      }
+      .card,
+      .hero {
+        min-width: 0;
+        border-radius: 15px;
+        background: white;
+        border: 1px solid var(--line);
+        padding: 22px;
+        box-shadow: 0 3px 6px #092c3610;
+      }
+      section + section,
+      .gap {
+        margin-top: 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .summary {
+        grid-template-columns: minmax(0, 1.6fr) minmax(345px, 1fr);
+      }
+      .hero {
+        color: white;
+        border: 0;
+        background: #10383b;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px 27px;
+      }
+      .hero p {
+        color: #c7ddda;
+        line-height: 1.45;
+        max-width: 65ch;
+      }
+      .hero h2 {
+        font-size: clamp(23px, 2.3vw, 30px);
+        letter-spacing: -0.7px;
+        margin: 12px 0 6px;
+      }
+      .hero .micro {
+        color: #c8ddda;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 5px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        color: #075a48;
+        background: #d8f4e6;
+        padding: 5px 8px;
+      }
+      .badge.warn {
+        background: #ffedcf;
+        color: #78400c;
+      }
+      .badge.risk {
+        background: #ffe3da;
+        color: #8b2918;
+      }
+      .badge.estimate {
+        background: #e3ebff;
+        color: #2b4a86;
+      }
+      .badge.gray {
+        background: #e6ecee;
+        color: #39525c;
+      }
+      .dot {
+        display: inline-block;
+        height: 9px;
+        width: 9px;
+        border-radius: 50%;
+        background: var(--aqua);
+        margin-right: 6px;
+      }
+      .dot.gold {
+        background: var(--gold);
+      }
+      .legend {
+        font-size: 12px;
+        color: #d6e6e5;
+        display: flex;
+        gap: 19px;
+        align-items: center;
+        margin: 19px 0 5px;
+      }
+      #curve svg {
+        display: block;
+        overflow: visible;
+        width: 100%;
+        height: 135px;
+      }
+      .legend .micro {
+        margin-left: auto;
+        font-size: 10px;
+      }
+      .plot {
+        font: 11px var(--mono);
+        fill: #b5cec8;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 18px;
+        margin: 18px 0;
+      }
+      .number {
+        font-size: 31px;
+        letter-spacing: -1.1px;
+        line-height: 1.3;
+        font-weight: 660;
+      }
+      .hint,
+      small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .hint {
+        margin-top: 10px;
+      }
+      .band {
+        display: flex;
+        gap: 2px;
+        height: 13px;
+        overflow: hidden;
+        border-radius: 4px;
+        background: #e6eeeb;
+        margin: 10px 0;
+      }
+      .band b {
+        border-radius: 2px;
+      }
+      .band b:first-child {
+        background: var(--teal);
+      }
+      .totals {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      .totals strong {
+        font-size: 20px;
+      }
+      .thin {
+        font-weight: 450;
+        color: var(--muted);
+      }
+      #replay {
+        padding: 17px 22px;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .controls .row {
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .controls button {
+        font-size: 14px;
+        flex-shrink: 0;
+        line-height: 1.45;
+      }
+      .controls button.solid {
+        min-width: 88px;
+      }
+      .step {
+        font-size: 18px !important;
+        padding: 6px 13px;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--teal);
+        cursor: pointer;
+        min-width: 70px;
+        margin: 0;
+        height: 29px;
+      }
+      .rail {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .rail output {
+        font: 12px var(--mono);
+        white-space: nowrap;
+      }
+      .actions {
+        gap: 8px;
+      }
+      .actions button {
+        padding: 7px 11px;
+        font-size: 13px;
+      }
+      nav {
+        margin: 21px 0 16px;
+        border-bottom: 1px solid #cfdad8;
+        gap: 5px;
+        flex-wrap: nowrap;
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      nav button {
+        background: none;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 600;
+        border: 0;
+        padding: 11px 14px;
+        border-radius: 7px 7px 0 0;
+        color: #4e6769;
+      }
+      nav button[aria-selected="true"] {
+        background: none;
+        color: var(--teal);
+        box-shadow: inset 0 -3px var(--teal);
+      }
+      .card > h2,
+      .card > h3,
+      .card > .spread:first-child {
+        margin-bottom: 11px;
+      }
+      .card > .micro:first-child {
+        margin-bottom: 7px;
+      }
+      .list {
+        display: grid;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .jump {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        text-align: left;
+        padding: 12px;
+        border-color: var(--line);
+        font-size: 15px;
+        line-height: 1.32;
+      }
+      .jump b {
+        min-width: 31px;
+        font: 12px var(--mono);
+        color: var(--teal);
+      }
+      .jump span {
+        flex: 1;
+      }
+      .jump small {
+        display: block;
+        margin-top: 3px;
+        font-weight: 430;
+      }
+      .jump.here {
+        border-color: #00846c;
+        background: #edf9f6;
+      }
+      .jump:after {
+        content: "→";
+        color: #61817b;
+      }
+      .jump.disabled {
+        opacity: 0.6;
+      }
+      .scroll {
+        overflow-x: auto;
+        max-width: 100%;
+        margin: 12px 0 5px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        font-size: 14px;
+      }
+      th {
+        padding: 8px 11px 9px 0;
+        white-space: nowrap;
+        letter-spacing: 0.03em;
+      }
+      td {
+        padding: 10px 13px 10px 0;
+        border-top: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        padding-bottom: 4px;
+      }
+      td:last-child,
+      th:last-child {
+        padding-right: 0;
+      }
+      td button {
+        padding: 4px 8px;
+        font-size: 13px;
+      }
+      td b {
+        font-weight: 610;
+      }
+      details {
+        margin-top: 15px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--teal);
+        font-weight: 580;
+      }
+      pre {
+        font: 12px/1.55 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #edf3f1;
+        border-radius: 8px;
+        padding: 13px;
+        max-height: 380px;
+        overflow: auto;
+      }
+      .mono {
+        font: 12px/1.5 var(--mono);
+        overflow-wrap: anywhere;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 17px 0;
+      }
+      .callout {
+        border-left: 3px solid #c28127;
+        background: #fff6e8;
+        color: #7b4b0d;
+        padding: 12px 15px;
+        border-radius: 0 8px 8px 0;
+        margin-top: 14px;
+      }
+      .agent {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .agent button {
+        padding: 7px 12px;
+      }
+      .sheets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .sheets svg {
+        width: calc(50% - 6px);
+        max-width: 290px;
+        height: auto;
+        border: 1px solid #8aa5a0;
+        background: #f6f8f8;
+        border-radius: 5px;
+      }
+      .sheets svg:only-child {
+        width: 100%;
+      }
+      .pair {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 10px 0;
+      }
+      .metric {
+        min-width: 90px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .metric i {
+        height: 8px;
+        background: #159986;
+        border-radius: 2px;
+      }
+      .metric b {
+        min-width: 45px;
+        font: 13px var(--mono);
+      }
+      .bars {
+        border-left: 2px solid var(--aqua);
+        padding-left: 12px;
+        margin: 14px 0;
+      }
+      .bars strong {
+        display: block;
+      }
+      footer {
+        padding: 23px 0 36px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .data {
+        overflow-wrap: anywhere;
+      }
+      .hidden,
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 960px) {
+        .summary {
+          grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
+        }
+        .controls {
+          flex-wrap: wrap;
+        }
+        .controls .actions {
+          width: 100%;
+        }
+        .legend .micro {
+          display: none;
+        }
+        .heading {
+          padding-top: 16px;
+        }
+        .card {
+          padding: 18px;
+        }
+        .hero {
+          padding: 18px;
+        }
+      }
+      @media (max-width: 730px) {
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+        }
+        .heading {
+          padding: 17px 0 12px;
+          gap: 12px;
+        }
+        .heading label {
+          width: 100%;
+        }
+        .heading label .micro {
+          display: none;
+        }
+        .heading select {
+          width: 100%;
+        }
+        .brand {
+          font-size: 18px;
+          gap: 8px;
+        }
+        .brand span {
+          font-size: 12px;
+          padding-left: 8px;
+        }
+        header .wrap {
+          height: 54px;
+        }
+        header .micro {
+          font-size: 10px;
+        }
+        .controls {
+          gap: 8px;
+        }
+        #replay {
+          padding: 13px;
+        }
+        .actions {
+          gap: 5px;
+        }
+        .actions button {
+          padding: 8px;
+          font-size: 12px;
+        }
+        .controls button.solid {
+          min-width: 75px;
+        }
+        .controls .step {
+          padding: 6px 11px;
+        }
+        .rail {
+          gap: 6px;
+        }
+        .rail output {
+          font-size: 11px;
+        }
+        .kpis {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 7px;
+          margin: 10px 0;
+        }
+        .kpis .micro {
+          font-size: 10px;
+          letter-spacing: 0;
+        }
+        .kpis .number {
+          font-size: 23px;
+        }
+        .summary .card {
+          padding: 14px;
+        }
+        .kpis small {
+          display: none;
+        }
+        .hero h2 {
+          margin-top: 10px;
+        }
+        .hero .micro {
+          font-size: 10px;
+        }
+        #curve svg {
+          height: 114px;
+        }
+        .legend {
+          margin-top: 11px;
+        }
+        nav {
+          margin-top: 12px;
+        }
+        nav button {
+          padding: 11px;
+        }
+        section + section,
+        .gap {
+          margin-top: 12px;
+        }
+        .wrap {
+          width: 94vw;
+        }
+        .card {
+          padding: 16px;
+        }
+        h2 {
+          font-size: 21px;
+        }
+      }
+      @media (max-width: 395px) {
+        header .micro {
+          display: none;
+        }
+        .controls .rail {
+          width: 100%;
+          flex-basis: 100%;
+        }
+        .kpis {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero {
+          padding: 15px;
+        }
+      }
+      #mobile-tab {
+        display: none;
+      }
+      .legend strong {
+        font-size: 10px;
+        font-weight: 450;
+        color: #c8ddda;
+      }
+      @media (max-width: 730px) {
+        #tabs {
+          display: none;
+        }
+        #mobile-tab {
+          display: block;
+          width: 100%;
+          margin: 12px 0;
+          color: var(--teal);
+          font-weight: 640;
+          padding: 12px;
+        }
+        .legend strong {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap spread">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="#aef5c1"
+              stroke-width="4"
+              d="M4 6v15l15 9 15-9V6M12 3v13l7 4 7-4V3M4 30l15 8 15-8"
+            /></svg
+          >Libra2 <span>Genesis VIII</span>
+        </div>
+        <div class="micro">Offline replay</div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="spread heading">
+        <div>
+          <div class="micro" id="subtitle">Autonomous production</div>
+          <h1>Enterprise observatory</h1>
+        </div>
+        <label
+          ><span class="micro">Recorded scenario</span
+          ><select id="world" aria-label="Recorded scenario"></select
+        ></label>
+      </div>
+      <div id="empty" hidden class="card">
+        <h2>Awaiting a completed enterprise run</h2>
+        <p>Run an operating scenario and regenerate this report to inspect its receipts.</p>
+      </div>
+      <div id="stage">
+        <section class="grid summary">
+          <div class="hero">
+            <div>
+              <div class="spread">
+                <span id="kind"></span>
+                <div class="micro" id="clock"></div>
+              </div>
+              <h2 id="headline"></h2>
+              <p id="narrative"></p>
+            </div>
+            <div>
+              <div class="legend">
+                <span><i class="dot"></i>Treasury</span><span><i class="dot gold"></i>Escrow</span
+                ><strong>Dashed line · reserve</strong
+                ><span class="micro">Finalized revisions</span>
+              </div>
+              <div id="curve"></div>
+            </div>
+          </div>
+          <div id="balance" class="card"></div>
+        </section>
+        <section id="replay" class="card">
+          <div class="controls">
+            <div class="row">
+              <button id="prev" class="step" aria-label="Previous event">‹</button
+              ><button id="play" class="solid">▶ Play</button
+              ><button id="next" class="step" aria-label="Next event">›</button>
+            </div>
+            <div class="rail">
+              <input id="time" type="range" min="0" step="1" aria-label="Replay event" /><output
+                id="position"
+              ></output>
+            </div>
+            <div class="actions" id="shortcuts"></div>
+          </div>
+        </section>
+        <nav id="tabs" aria-label="Inspect evidence" role="tablist"></nav>
+        <select id="mobile-tab" aria-label="Inspect evidence"></select>
+        <div id="detail"></div>
+      </div>
+      <footer class="spread">
+        <span>Local study · 300 synthetic units per deployment · Simulated manufacturing</span
+        ><span>Libra2 Genesis v0.8.0</span>
+      </footer>
+    </main>
+    <script>
+      "use strict";
+      const data = /*DATA*/ null;
+
+      const $ = (id) => document.getElementById(id);
+      const labels = {
+        dissolve: "Voluntary dissolution",
+        renew: "Profitable renewal",
+        suspended: "Uncertain execution",
+        residual: "Late claim settlement",
+        adverse: "Adverse market",
+      };
+      const tabs = {
+        story: "Overview",
+        market: "Formation & bids",
+        money: "Treasury",
+        production: "Production",
+        authority: "Charter & evidence",
+        study: "Economics",
+        safety: "Verification",
+        release: "Publication",
+      };
+      const names = {
+        owner0: "A · Customer",
+        owner1: "B · Planner member",
+        owner2: "C · Layout",
+        owner3: "D · Replacement",
+        owner4: "E · Standby",
+        issuer: "F · Quality",
+        clock: "G · Integration",
+        plant: "Execution witness",
+        custody: "Custody witness",
+        planner: "Founding planner",
+        replacement: "Replacement planner",
+        consumer: "Customer application",
+      };
+      const agents = ["owner0", "owner1", "owner2", "owner3", "owner4", "issuer", "clock"];
+      const ops = {
+        propose: "A charter enters review",
+        negotiate: "Negotiations open",
+        ratify: "Members ratify the charter",
+        admit: "The roster is admitted",
+        activate: "The treasury opens",
+        reserve: "Capacity is reserved",
+        authorize: "Production is authorized",
+        start: "A work permit takes effect",
+        complete: "Delivery and payment settle together",
+        deliver: "Delivery precedes settlement",
+        settle: "The receivable clears",
+        wind: "New commitments stop",
+        close: "Residual cash is distributed",
+        transfer: "D takes over C’s reservation",
+        uncertain: "An outstanding claim is protected",
+        resume: "Operations resume",
+        renew: "The charter is renewed",
+        expire: "A reservation expires",
+        cancel: "The order is cancelled",
+      };
+      const esc = (v) =>
+        String(v ?? "—").replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      const num = (v, n = 0) =>
+        Number.isFinite(v)
+          ? v.toLocaleString("en-US", { maximumFractionDigits: n, minimumFractionDigits: n })
+          : "—";
+      const pct = (v) => (Number.isFinite(v) ? num(v * 100, 1) + "%" : "—");
+      const words = (s) =>
+        String(s ?? "")
+          .replaceAll("_", " ")
+          .toLowerCase();
+      const cap = (s) => s.slice(0, 1).toUpperCase() + s.slice(1);
+      const tag = (s, c = "") => `<span class="badge ${c}">${esc(s)}</span>`;
+      const table = (cols, rows) =>
+        `<div class="scroll"><table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => "<tr>" + row.map((cell) => `<td>${cell}</td>`).join("") + "</tr>").join("")}</tbody></table></div>`;
+      const more = (title, item) =>
+        item == null
+          ? ""
+          : `<details><summary>${esc(title)}</summary><pre>${esc(JSON.stringify(item, null, 2))}</pre></details>`;
+      const card = (title, body, top = "") =>
+        `<article class="card">${top ? `<div class="micro">${esc(top)}</div>` : ""}<h2>${esc(title)}</h2>${body}</article>`;
+      const grid = (...xs) => '<div class="grid">' + xs.join("") + "</div>";
+      const hint = (s) => `<p class="hint">${s}</p>`;
+      const note = (s) => `<div class="callout">${s}</div>`;
+      const line = (key, value) =>
+        `<div class="pair"><span class="thin">${esc(key)}</span><strong>${value}</strong></div>`;
+      const chip = (a, b, c = "") =>
+        `<div><div class="micro">${esc(a)}</div><div class="number">${esc(b)}</div><small>${esc(c)}</small></div>`;
+      const jump = (i, txt) => `<button data-jump="${i}">${esc(txt)}</button>`;
+      const pending = "<p>Awaiting this report. Regenerate after the study completes.</p>";
+      const unresolved = (j) => !["paid", "cancelled"].includes(j.phase);
+      const liquid = (b) => (b.rev >= 5 ? b.cash[7] : null);
+      const roleName = (k) => names[k] || k;
+      const controls = data["economic-comparison"],
+        charter = data.charter;
+      let mode = "story",
+        trace,
+        frames,
+        transactions,
+        idx = 0,
+        timer = null,
+        agent = 1,
+        part = null,
+        focusCase = "all",
+        f,
+        e,
+        t,
+        b,
+        past;
+      function first(test) {
+        return frames.findIndex((x) => test(x.event, x));
+      }
+      function at(op) {
+        return transactions.find((v) => v.op === op)?.index ?? -1;
+      }
+      const seen = (kind) => past.filter((r) => r.event === kind);
+      const last = (kind) => seen(kind).at(-1);
+      function explain() {
+        const p = e.proposal || {},
+          order = t.terms[0]?.[0],
+          who = roleName(e.process);
+        let what = ops[t.op] || cap(words(t.op));
+        let why = `${t.signers.length} authorizations were checked against the charter and the previous revision.`;
+        const final = ["final", "distribution recovered"].includes(e.event);
+        if (final) {
+          if (t.op === "activate")
+            why = `B, F and G contributed ${liquid(b)} units from their own balances. The charter protects a reserve of ${charter.reserve}.`;
+          if (t.op === "transfer")
+            why =
+              "Two witnesses and the required parties approved substitution before a permit existed. E kept its earned premium. D posted its own collateral.";
+          if (t.op === "complete")
+            why = `Order ${order} has a verified artifact and consumer receipt. The fee, service shares and provider bond cleared in this revision.`;
+          if (t.op === "reserve" || t.op === "authorize")
+            why = `Order ${order} binds buyer funds, treasury costs and provider collateral. No expected revenue is spendable yet.`;
+          if (t.op === "deliver")
+            why = `The consumer used order ${order}. Its signed receipt is in the ledger. Payment remains in escrow until settlement.`;
+          if (t.op === "close")
+            why = `No unresolved claims remain. B, F and G received ${b.distribution.join(", ")} units respectively. Closing retired the operating generations.`;
+          if (t.op === "wind")
+            why =
+              "The charter prevents new business. Existing claims retain priority over distributions to members.";
+          if (t.op === "uncertain")
+            why =
+              "An earlier start cannot be excluded. The enterprise suspends new work and keeps the affected funds in escrow.";
+          if (t.op === "renew")
+            why = `Members authorized another term through revision ${b.expiry}. The same capital and operating history continue.`;
+          return [
+            t.op === "uncertain"
+              ? "Unresolved"
+              : t.op === "deliver"
+                ? "Verified delivery"
+                : "Finalized",
+            t.op === "uncertain" ? "risk" : "",
+            what,
+            why,
+          ];
+        }
+        switch (e.event) {
+          case "outbox":
+            return [
+              "Pending",
+              "warn",
+              "A signed transaction awaits finality",
+              `The relay submitted revision ${e.revision}. Balances still reflect revision ${b.rev}.`,
+            ];
+          case "ballot":
+            return [
+              "Forecast",
+              "estimate",
+              e.votes.every((v) => v.choice === "accept")
+                ? "All members accept the terms"
+                : "Members challenge the terms",
+              e.votes
+                .map((v) => roleName(v.role).split(" · ")[0] + " · " + v.choice)
+                .join("     ") +
+                ". Each member compared its expected return with its outside option.",
+            ];
+          case "competition":
+            return [
+              "Proposal",
+              "estimate",
+              "Two production proposals compete",
+              `For recurring work, A chose ${roleName(e.recurring)}. For a short order, A chose ${roleName(e.short)}.`,
+            ];
+          case "discovery":
+            return [
+              "Signed offers",
+              "estimate",
+              "Capabilities enter the marketplace",
+              `The registry contains ${Object.keys(e.offers).length} authenticated advertisements. A quote gives no authority to spend.`,
+            ];
+          case "budget":
+          case "liquidity":
+            return [
+              "Proposal",
+              "estimate",
+              p.action === "defer"
+                ? "A profitable order exceeds available cash"
+                : "A budget enters review",
+              `Expected revenue ${p.benefit}, cost ${p.cost}. With ${p.available} on hand and a reserve of ${p.reserve}, the treasury can commit ${p.available - p.reserve}. The planner recommends ${p.action === "defer" ? "deferring the order" : p.action === "authorize" ? "authorization" : "refusal"}.`,
+            ];
+          case "bid":
+            return [
+              "Signed bid",
+              "estimate",
+              `Supplier ${String.fromCharCode(65 + e.terms[2])} responds to order ${e.terms[1]}`,
+              `The offer was ${e.terms[3]} against a floor of ${e.terms[4]}. The supplier’s decision was ${e.terms[5]}.`,
+            ];
+          case "denied":
+            return [
+              "Refused",
+              "risk",
+              e.scenario === "reserve floor" ? "The treasury rejects the order" : cap(e.scenario),
+              e.scenario === "reserve floor"
+                ? "Expected profit cannot fund the commitment. The reserve stays intact and the earlier obligation remains payable."
+                : "The attempted operation had no effect on the last finalized ledger.",
+            ];
+          case "stopped":
+            return [
+              "Process stopped",
+              "risk",
+              who + " stops",
+              "The process left the experiment. Finalized obligations and committed funds remain on the ledger.",
+            ];
+          case "started":
+            return [
+              "Process started",
+              "gray",
+              who + " starts",
+              "A new process receives only the permissions of its role. Earlier approvals cannot be reused in a new revision.",
+            ];
+          case "recovered":
+            return [
+              "Reconstruction",
+              "",
+              "The enterprise outlives its planner",
+              `A replacement reconstructed ${e.snapshot.obligations.length} outstanding order from revision ${e.snapshot.rev}. It can recommend ${e.snapshot.action} without participant keys.`,
+            ];
+          case "replacement discovered":
+            return [
+              "Signed offer",
+              "estimate",
+              "A new supplier offers capacity",
+              `D advertised ${e.advertisement.service} with a requested fee of ${e.advertisement.ask}. Transfer requires separate authorization.`,
+            ];
+          case "consumer restarted":
+            return [
+              "Restart",
+              "gray",
+              "Consumer records survive a restart",
+              `Order ${e.order} retains its application record. The signed delivery must still reach finality.`,
+            ];
+          default:
+            return [
+              "Recorded",
+              "gray",
+              cap(words(e.event)),
+              "The timeline retains the last finalized balance.",
+            ];
+        }
+      }
+      function chart() {
+        const width = Math.max(248, $("curve").clientWidth),
+          start = 30,
+          end = width - 13;
+        const tx = transactions.filter((x) => x.book.rev >= 5);
+        if (!tx.length) return "";
+        const max = Math.max(5, ...tx.flatMap((x) => [liquid(x.book), x.book.escrow])),
+          limit = 5 * Math.ceil(max / 5);
+        const X = (r) => start + ((end - start) * (r - 5)) / Math.max(1, tx.length - 1),
+          Y = (v) => 103 - (v / limit) * 91;
+        let svg = `<svg viewBox="0 0 ${width} 132" preserveAspectRatio="none" role="img" aria-label="Treasury and escrow from activation to the last recorded revision. Later observations are dimmed.">`;
+        for (const v of [0, limit / 2, limit])
+          svg += `<path d="M${start} ${Y(v)}H${end}" stroke="#35595a"/><text class="plot" x="0" y="${Y(v) + 4}">${v}</text>`;
+        svg += `<path d="M${start} ${Y(charter.reserve)}H${end}" stroke="#d1e1da" stroke-opacity=".46" stroke-dasharray="3,5"/>`;
+        for (const [fn, color] of [
+          [liquid, "#50dcc3"],
+          [(z) => z.escrow, "#f4bd73"],
+        ]) {
+          for (let n = 0; n < tx.length; n++) {
+            const z = tx[n].book,
+              x = X(z.rev),
+              y = Y(fn(z)),
+              col = z.rev > b.rev ? 0.36 : 1;
+            if (n)
+              svg += `<path d="M${X(z.rev - 1)} ${Y(fn(tx[n - 1].book))}H${x}V${y}" stroke="${color}" stroke-width="2.3" opacity="${col}" fill="none"/>`;
+            svg += `<circle cx="${x}" cy="${y}" r="${z.rev === b.rev ? 4.8 : 2.6}" fill="${color}" opacity="${col}"/>`;
+          }
+        }
+        if (b.rev >= 5)
+          svg += `<path d="M${X(b.rev)} 4V111" stroke="#dbece4" stroke-dasharray="2,4"/>`;
+        tx.forEach((x, i) => {
+          const v = x.book.rev;
+          if (i === 0 || i === tx.length - 1 || (i % 3 === 0 && i < tx.length - 2 && width > 420))
+            svg += `<text x="${X(v)}" y="125" text-anchor="middle" class="plot">R${v}</text>`;
+        });
+        return svg + "</svg>";
+      }
+      function topview() {
+        const [category, tone, title, text] = explain(),
+          cash = liquid(b),
+          funds = b.cash.reduce((x, y) => x + y, 0);
+        $("kind").innerHTML = tag(category, tone);
+        $("clock").textContent = `R${b.rev} · +${num(e.seconds, 2)} s`;
+        $("headline").textContent = title;
+        $("narrative").textContent = text;
+        $("curve").innerHTML = chart();
+        const open = b.jobs.filter(unresolved),
+          used = b.jobs.filter((j) => j.receipt).length;
+        $("balance").innerHTML =
+          `<div class="spread"><h3>Balance sheet</h3>${tag(words(b.phase), b.phase === "SUSPENDED" ? "risk" : b.phase === "WINDING_DOWN" ? "warn" : "")}</div><div class="kpis">${chip("Treasury", cash ?? "—", cash == null ? "Locked enrollment" : b.phase === "DISSOLVED" ? "Closed" : "Reserve floor " + charter.reserve)}${chip("Escrow", b.escrow, open.length + (open.length === 1 ? " open claim" : " open claims"))}${chip("Revenue", b.revenue, "Settled receipts")}${chip("Consumed", used, "Verified outputs")}</div><div class="totals"><div class="spread"><b>Supply accounted for</b><strong>${funds + b.escrow} <span class="thin">/ ${charter.supply}</span></strong></div><div class="band" aria-hidden="true"><b style="flex:${funds}"></b>${b.escrow ? `<b style="background:#eaad5c;flex:${b.escrow}"></b>` : ""}</div><div class="spread"><small>${funds} in accounts</small><small>${b.escrow} held</small></div></div>`;
+        $("time").value = idx;
+        $("position").textContent = `${idx + 1} / ${frames.length}`;
+        $("prev").disabled = !idx;
+        $("next").disabled = idx === frames.length - 1;
+        $("shortcuts").innerHTML = [
+          ["Start", 0],
+          ["Planner loss", first((x) => x.event === "stopped" && x.process === "planner")],
+          ["Liquidity", first((x) => x.event === "liquidity")],
+          ["Outcome", transactions.at(-1).index],
+        ]
+          .filter(([l, i]) => i >= 0)
+          .map(([l, i]) => jump(i, l))
+          .join("");
+      }
+
+      function milestone(i, title, note) {
+        return i < 0
+          ? ""
+          : `<button class="jump ${idx === i ? "here" : ""}" data-jump="${i}"><b>R${frames[i].rev}</b><span>${esc(title)}<small>${esc(note)}</small></span></button>`;
+      }
+      function overview() {
+        const end = transactions.at(-1).book,
+          decision = first((x) => x.event === "liquidity"),
+          incident = first((x) => x.event === "stopped" && x.process === "planner"),
+          recovery = first((x) => x.event === "recovered"),
+          unknown = at("uncertain");
+        const deficit = frames[decision]?.event.proposal;
+        const title =
+          incident < 0 ? "Operating through a cost shock" : "When the founding planner disappears";
+        const story =
+          incident < 0
+            ? "Follow the effect of changing production costs on realized results and renewal."
+            : "The founding planner, supplier C and standby E stopped. A replacement reconstructed the obligation from the ledger. " +
+              (unknown >= 0
+                ? "An earlier permit kept the order ineligible for replacement."
+                : "The reserved order moved to D before execution began.");
+        let steps = milestone(
+          at("activate"),
+          "Fund the enterprise",
+          "B, F and G contribute from existing balances",
+        );
+        steps += milestone(
+          at("complete"),
+          "Deliver the first order",
+          "Independent checks precede settlement",
+        );
+        steps += milestone(
+          incident,
+          "Lose the original planner",
+          "Existing obligations survive the stop",
+        );
+        steps += milestone(
+          recovery,
+          "Recover the order",
+          "Rebuild from signed state without original keys",
+        );
+        steps += milestone(
+          at("transfer"),
+          "Substitute D for C",
+          "Standby E retains the earned reservation premium",
+        );
+        steps += milestone(unknown, "Quarantine the obligation", "No evidence of non-execution");
+        if (deficit)
+          steps += milestone(
+            decision,
+            "Defer a profitable order",
+            `${deficit.cost} needed · ${deficit.available - deficit.reserve} available above reserve`,
+          );
+        steps += milestone(
+          at("settle"),
+          "Recover payment",
+          "Settle after verification of the outstanding job",
+        );
+        steps += milestone(at("renew"), "Continue trading", "Members authorize a second term");
+        steps += milestone(
+          at("wind"),
+          "Stop accepting new orders",
+          "Resolve outstanding claims before closure",
+        );
+        steps += milestone(
+          at("close"),
+          "Close the treasury",
+          `B, F and G received ${end.distribution.join(" / ")}`,
+        );
+        const details = `<p>${esc(story)}</p><div class="list">${steps}</div>`;
+        const cases = Object.entries(data.traces).map(([k, x]) => {
+          const z = x.transactions.at(-1).book;
+          return [
+            `<button data-world="${k}" class="${k === $("world").value ? "chosen" : ""}">${esc(labels[k])}</button>`,
+            tag(words(z.phase), z.phase === "SUSPENDED" ? "risk" : "gray"),
+            z.revenue,
+            z.escrow,
+          ];
+        });
+        return grid(
+          card(title, details, "Executive summary · jump to an event"),
+          "<div>" +
+            card(
+              "Recorded outcomes",
+              table(["Scenario", "Final state", "Revenue", "Held"], cases) +
+                hint(
+                  "Each row is a separate 300-unit deployment. This comparison includes final outcomes regardless of the replay position.",
+                ),
+              "End of each scenario",
+            ) +
+            `<div class="gap">${card("Current obligations", jobs() + eventDetail(), "Selected event")}</div></div>`,
+        );
+      }
+      function jobs() {
+        if (!b.jobs.length) return "<p>Orders have yet to enter the ledger.</p>";
+        return table(
+          ["Order", "Supplier", "Fee", "Permit", "Phase"],
+          b.jobs.map((j) => {
+            const [i, price, fee, k] = j.terms;
+            return [
+              `<button data-job="${i}">#${i}</button>`,
+              String.fromCharCode(65 + k) + (j.transferred ? " ↗" : ""),
+              fee,
+              j.permit ? "R" + j.permit : "—",
+              tag(j.phase, j.phase === "unknown" ? "risk" : unresolved(j) ? "warn" : ""),
+            ];
+          }),
+        );
+      }
+      function eventDetail() {
+        return more("Inspect recorded event", e);
+      }
+      function market() {
+        const o = last("discovery")?.offers || {},
+          c = last("competition"),
+          next = first((x) => x.event === "competition");
+        const prompt = next >= 0 ? jump(next, "Show competing quotes") : pending;
+        const offers = Object.entries(o).map(([k, x]) => [
+          esc(roleName(k)),
+          esc(x.service),
+          x.ask,
+          x.bond,
+          x.capacity,
+        ]);
+        const quotes = c
+          ? table(
+              ["Supplier", "Quote", "Risk", "Viable"],
+              c.quotes.map((x) => [
+                esc(roleName(x.name)),
+                x.quote,
+                x.risk,
+                x.viable ? "Yes" : "No",
+              ]),
+            ) +
+            line("Short opportunity", esc(roleName(c.short))) +
+            line("Recurring demand", esc(roleName(c.recurring)))
+          : prompt;
+        const votes = seen("ballot").flatMap((r) =>
+          r.votes.map((v) => [
+            esc(roleName(v.role)),
+            v.orders,
+            v.price,
+            v.fee,
+            num(v.expected / 100, 2),
+            num(v.outside / 100, 2),
+            tag(v.choice, v.choice === "accept" ? "" : "estimate"),
+          ]),
+        );
+        const bids = seen("bid").map((x) => {
+          const [rev, i, k, ask, limit, reply] = x.terms;
+          return [
+            "R" + rev,
+            i,
+            String.fromCharCode(65 + k),
+            ask,
+            limit,
+            tag(reply, reply === "accept" ? "" : "estimate"),
+          ];
+        });
+        return (
+          grid(
+            card(
+              "Capability marketplace",
+              offers.length
+                ? table(["Principal", "Service", "Ask", "Bond", "Slots"], offers) +
+                    more("Signed advertisement fields", o)
+                : prompt,
+              "Signed offers · through selected event",
+            ),
+            card(
+              "Competitive proposals",
+              quotes +
+                hint(
+                  "A compares viable bidders with its direct outside option. Quotes bind no treasury funds.",
+                ) +
+                more("Replacement offer", last("replacement discovered")?.advertisement),
+              "Customer decision",
+            ),
+          ) +
+          `<div class="gap">${grid(card("Member negotiation", votes.length ? table(["Member", "Orders", "Price", "Fee", "Expected", "Outside", "Decision"], votes) + hint("Expected net and outside options are forecasts in units. A signed ballot records member preferences.") + more("Ballot assumptions", seen("ballot")) : prompt, "Model estimates"), card("Supplier responses", bids.length ? table(["Rev", "Order", "Who", "Offer", "Floor", "Reply"], bids) : hint("Bids appear with the first operating proposal.") + jump(at("authorize"), "First order"), "Signed terms"))}</div>` +
+          more("Full formation study", data["formation-report"])
+        );
+      }
+      function money() {
+        const active = b.rev >= 5,
+          treasury = liquid(b),
+          exposure = b.jobs.filter(unresolved);
+        const receivable = exposure
+          .filter((j) => j.phase === "delivered")
+          .reduce((sum, j) => sum + j.terms[1], 0);
+        const held = exposure.reduce((sum, j) => sum + j.terms[2] + 2, 0),
+          roll = b.spend.filter(([r]) => r > b.rev - 7).reduce((s, [r, v]) => s + v, 0);
+        const p = last("liquidity")?.proposal || last("budget")?.proposal;
+        const crisis = p
+          ? `<div class="bars"><strong>R${p.revision} · ${esc(cap(p.action))}</strong>${line("Expected benefit", p.benefit)}${line("Commitment cost", p.cost)}${line("Cash above reserve", p.available - p.reserve)}${p.cost > p.available - p.reserve ? note("Funding shortfall of " + (p.cost - p.available + p.reserve) + " units. Expected income stays unavailable until settlement.") : ""}</div>`
+          : "<p>No planner budget yet.</p>";
+        let rows = agents.map((role, i) => [
+          `<button data-agent="${i}" class="${agent === i ? "chosen" : ""}">${esc(roleName(role))}</button>`,
+          i < b.cash.length - 1 ? b.cash[i] : "—",
+          b.generation[i],
+          f.online.includes(role) ? "Present" : "Absent",
+        ]);
+        if (!active) rows.push(["Restricted allocation", b.cash.at(-1), "—", "Locked"]);
+        const role = agents[agent];
+        const changes = transactions
+          .slice(0, b.rev)
+          .map((x, i) => {
+            const z = x.book,
+              previous = transactions[i - 1]?.book,
+              prior = previous?.cash || [];
+            if (agent >= z.cash.length - 1) return null;
+            const value = z.cash[agent],
+              diff = agent < prior.length - 1 ? value - prior[agent] : null;
+            return diff === 0
+              ? null
+              : [
+                  jump(x.index, "R" + z.rev),
+                  esc(cap(words(x.op))),
+                  diff == null ? "Allocation" : (diff > 0 ? "+" : "") + diff,
+                  value,
+                ];
+          })
+          .filter(Boolean);
+        return (
+          grid(
+            card(
+              "Working capital",
+              line("Treasury cash", treasury ?? "Locked") +
+                line(
+                  "Protected reserve",
+                  active && b.phase !== "DISSOLVED" ? charter.reserve : "—",
+                ) +
+                line(
+                  "Available above reserve",
+                  active ? Math.max(0, treasury - charter.reserve) : "—",
+                ) +
+                line("Treasury funds in escrow", held) +
+                line("Delivered receivables", receivable) +
+                line("Realized revenue less paid costs", b.revenue - b.paid) +
+                line("Prior seven revisions of spending", roll) +
+                hint(
+                  "Escrow also holds customer funding and supplier collateral. Receivables are claims on those funds. They never increase monetary supply.",
+                ),
+              "Reconstructed balance sheet",
+            ),
+            card(
+              "Most recent budget",
+              crisis +
+                more("Forecast and authority", p) +
+                more("Distribution to B, F and G", b.distribution.length ? b.distribution : null) +
+                eventDetail(),
+              "Proposal · synthetic units",
+            ),
+          ) +
+          `<div class="gap">${grid(card("Individual balances", table(["Account", "Cash", "Generation", "Process"], rows) + hint("Select an account to inspect its cash movements. Unbundled enrollment funds remain restricted until activation.")), card(roleName(role), changes.length ? table(["Revision", "Action", "Change", "Cash"], changes) : "<p>Awaiting allocation.</p>", "Finalized cash history"))}</div>`
+        );
+      }
+      function sheets(bundle) {
+        const [w, h] = bundle.request.stock,
+          plan = bundle.artifact.plan;
+        const colors = ["#17545c", "#71cfb2", "#e7b366", "#448b86", "#96b8d8", "#ca8864"];
+        return (
+          '<div class="sheets">' +
+          Array.from({ length: plan.sheets }, (_, n) => {
+            let rects = "";
+            for (const [i, s, x, y, a, b] of plan.placements)
+              if (s === n) {
+                rects += `<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${colors[i % 6]}" stroke="white" stroke-width=".07"/><text fill="${i % 6 === 0 || i % 6 === 3 ? "white" : "#122e35"}" font-size=".55" x="${x + a / 2}" y="${y + b / 2 + 0.2}" text-anchor="middle">${i}</text>`;
+              }
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Cutting layout for sheet ${n + 1}">${rects}</svg>`;
+          }).join("") +
+          "</div>"
+        );
+      }
+      function production() {
+        const available = b.jobs.filter((j) => j.receipt).map((j) => j.terms[0]);
+        if (!available.includes(part)) part = available.at(-1) ?? null;
+        const bundle = part == null ? null : trace.receipts[part];
+        const menu = `<div class="agent">${available.map((i) => `<button data-job="${i}" class="${part === i ? "chosen" : ""}">Order ${i}</button>`).join("")}</div>`;
+        let layout = "",
+          result = "";
+        if (bundle) {
+          const { quality: q, consumption: u, request: r, artifact: a } = bundle;
+          layout =
+            menu +
+            sheets(bundle) +
+            hint(
+              `${r.stock.join(" × ")} grid cells per sheet. Labels identify each placed part. Uncolored cells are unused.`,
+            ) +
+            line("Assemblies consumed", u.assembled) +
+            line("Waste in cells", q.waste) +
+            line("Makespan / deadline", q.makespan + " / " + r.deadline) +
+            line("Quality", tag(q.valid ? "Verified" : "Rejected")) +
+            line("Delivery", tag(q.on_time ? "On time" : "Late", q.on_time ? "" : "warn"));
+          result =
+            table(
+              ["Part", "Sheet", "Cut", "Lane", "Finish"],
+              a.operations.map(([i, s, c, d, l, x, y]) => [i, s, c + "–" + d, l, x + "–" + y]),
+            ) +
+            line("Applied by consumer", u.accepted ? "Yes" : "No") +
+            hint("Consumer kit digest") +
+            `<div class="mono">${esc(u.kit_hash)}</div>` +
+            more("Verified artifact and receipt", bundle) +
+            `<button id="artifact" class="gap">Export order JSON</button>`;
+        } else {
+          layout =
+            '<p>No finalized delivery yet. Step forward to inspect an actual verified layout.</p><div class="gap">' +
+            jump(at("complete"), "Show first delivery") +
+            "</div>";
+          result = jobs();
+        }
+        const study = data["production-results"];
+        return (
+          grid(
+            card("Material layout", layout, "Actual order artifact"),
+            card("Operation schedule", result, "Cutting and integration"),
+          ) +
+          `<div class="gap">${grid(
+            card(
+              "Supplier commitments",
+              jobs() +
+                hint(
+                  "An arrow marks a transferred reservation. A started permit prevents replacement.",
+                ),
+            ),
+            card(
+              "Matched production study",
+              study
+                ? table(
+                    ["Method", "Sheets", "On time", "Utilization", "p95 ms"],
+                    Object.entries(study.controls).map(([k, v]) => [
+                      esc(cap(k)),
+                      v.sheets,
+                      v.on_time,
+                      pct(v.utilization_ppm / 1e6),
+                      num(v.p95_ns / 1e6, 3),
+                    ]),
+                  ) +
+                    hint(
+                      num(study.orders) +
+                        " independent test orders. These controls are separate from the selected deployment.",
+                    )
+                : pending,
+            ),
+          )}</div>`
+        );
+      }
+
+      function authority() {
+        const approved = t.signers.map((k) => esc(roleName(k))).join(" · ");
+        const evidence =
+          `<div class="bars"><strong>R${b.rev} · ${esc(cap(words(t.op)))}</strong>${hint("Required signers verified by independent replay")}${approved}</div>` +
+          line("Ledger version", t.version) +
+          line("Scope", tag(words(b.phase))) +
+          hint("Transaction hash") +
+          `<div class="mono">${esc(t.hash)}</div>` +
+          hint(
+            "Each signature covers the deployment, charter, operation, registered generations, expiry and prior revision. The planner cannot sign.",
+          ) +
+          more("Command metadata and finalized book", t) +
+          eventDetail();
+        const actions = transactions.map((x, i) => [
+          jump(x.index, "R" + x.book.rev),
+          esc(cap(words(x.op))),
+          x.signers.length,
+          liquid(x.book) ?? "—",
+          x.book.escrow,
+        ]);
+        const terms = [
+          "mission",
+          "admission",
+          "permissions",
+          "transfer",
+          "evidence",
+          "suspension",
+          "withdrawal",
+        ]
+          .filter((k) => charter[k])
+          .map(
+            (k) => `<details><summary>${esc(cap(k))}</summary><p>${esc(charter[k])}</p></details>`,
+          )
+          .join("");
+        return grid(
+          "<div>" +
+            card("Authorization record", evidence, "Last finalized transaction") +
+            `<div class="gap">${card("Charter v" + charter.version, terms + more("All charter terms", charter) + hint("Charter digest") + `<div class="mono">${esc(trace.charter)}</div>` + hint("Deployment digest") + `<div class="mono">${esc(trace.deployment)}</div>`)}</div></div>`,
+          card(
+            "Transaction index",
+            table(["Go to", "Action", "Signers", "Treasury", "Held"], actions) +
+              hint("Select a revision to inspect it. The index shows the whole recording."),
+            "Authenticated history",
+          ),
+        );
+      }
+      function study() {
+        if (!controls) return card("Policy comparison", pending);
+        const set = focusCase === "all" ? controls.pooled : controls.by_case[focusCase];
+        const keys = Object.keys(set);
+        const max = Math.max(1, ...keys.map((k) => Math.abs(set[k].net)));
+        const list = keys
+          .filter((k) => k.length === 1)
+          .map((k) => {
+            const x = set[k],
+              v = x.totals || {};
+            return [
+              esc(k + " · " + controls.arms[k]),
+              `<span class="metric"><b>${num(x.net, 3)}</b><i style="width:${Math.round((100 * Math.abs(x.net)) / max)}px; background:${k === "H" ? "#9aaea9" : x.net < 0 ? "#a96024" : "#10866e"}"></i></span>`,
+              pct(x.on),
+              num(v.delivered),
+              num(v.blocked),
+              num(x.break_even_solicitations, 2),
+            ];
+          });
+        const selector = `<div class="spread"><select id="env" aria-label="Demand environment">${["all", ...Object.keys(controls.by_case)].map((k) => `<option value="${esc(k)}" ${focusCase === k ? "selected" : ""}>${k === "all" ? "All environments" : esc(cap(words(k)))}</option>`).join("")}</select><button id="export" class="solid">Export policy CSV</button></div>`;
+        const sim =
+          selector +
+          hint(esc(controls.economics)) +
+          table(
+            ["Policy", "Net per demand", "On time", "Delivered", "Blocked", "Break-even"],
+            list,
+          ) +
+          hint(
+            "Net and on-time figures are history averages. Break-even is measured in solicitations. H has perfect information and is a reference only.",
+          );
+        const effects = Object.entries(controls.simultaneous).map(([k, x]) => [
+          esc(k[0] + " − " + k[1]),
+          num(x.net.effect, 3),
+          num(x.net.lower, 3),
+          num(x.net.upper, 3),
+          tag(x.net.passes ? "Pass" : "Below", x.net.passes ? "" : "warn"),
+        ]);
+        const policy = Object.entries(controls.promotion)
+          .map(([k, x]) =>
+            line(cap(k), tag(x.promoted ? "Promoted" : "Held", x.promoted ? "" : "warn")),
+          )
+          .join("");
+        const model = data["learning-results"]?.challenger;
+        const speed = data.performance;
+        const performance = speed?.summary
+          ? table(
+              ["Method", "p95 s", "Approval ms", "Capital¹", "Cost"],
+              Object.entries(speed.summary).map(([method, row]) => [
+                esc(cap(words(method))),
+                num(row.p95, 2),
+                num(row.approval, 1),
+                num(row.capital_per, 2),
+                num(row.cost, 3),
+              ]),
+            ) +
+            hint(
+              `¹ Escrow unit-seconds per output. ${num(speed.blocks)} matched blocks.${speed.failed_trials?.length ? ` ${speed.failed_trials.length} failed trial(s). Incomplete blocks excluded. No promotion.` : ""} The legacy workload uses simulated jobs. The enterprise must verify schedules and close the treasury. These small-sample differences cannot be attributed to batching alone.`,
+            ) +
+            more("Reductions and paired intervals", speed.comparisons) +
+            more("Trial summary", speed.summary)
+          : pending;
+        return (
+          card(
+            "Policy comparison",
+            sim,
+            `Simulation · ${num(controls.worlds)} histories · ${num(controls.evaluations)} evaluations`,
+          ) +
+          `<div class="gap">${grid(card("Simultaneous intervals", table(["Pair", "Net Δ", "Lower", "Upper", "Bound"], effects) + hint("Pooled contrasts with the registered multiple-comparison adjustment. The selected environment affects only the policy table."), "All environments"), card("Promotion review", policy + hint("Operating default · " + esc(controls.default) + " standby") + more("Participation and power", controls.promotion) + more("Local model trial", model), "Registered decision"))}</div>` +
+          `<div class="gap">${grid(card("Matched performance", performance, "Separate enforcement trials"), card("Factorial study", more("Estimated main effects", controls.main_effects) + more("Learning and memory", data["learning-results"]) + more("Individual and total results", set), "Simulation · assumptions and outcomes"))}</div>`
+        );
+      }
+      function safety() {
+        const status = data.status,
+          account = data["economic-reconciliation"];
+        const counts = Object.entries(status?.counts || {})
+          .map(([k, v]) => tag(k + " " + v, k === "PASS" ? "" : k === "FAIL" ? "risk" : "warn"))
+          .join(" ");
+        const rows =
+          status?.gates?.map((x) => [
+            esc(x.id),
+            esc(x.name),
+            tag(x.status, x.status === "PASS" ? "" : x.status === "FAIL" ? "risk" : "warn"),
+            esc(Array.isArray(x.evidence) ? x.evidence.join(", ") : x.evidence),
+          ]) || [];
+        const summary =
+          line("History replay", tag("Verified")) +
+          line("Validator databases", trace.databases) +
+          line("Finalized revisions", transactions.length) +
+          line("Verified consumer receipts", Object.keys(trace.receipts).length) +
+          line("Accounting conformance", esc(account?.status || "Pending")) +
+          hint(
+            "Signatures, account balances and consumer receipts were replayed when this page was built. Charts and raw observations are an offline projection. This HTML file itself is not a trust root.",
+          ) +
+          more("Reconciliation summary", account);
+        const qualification = data.qualification;
+        const bounds = data["invariant-results"];
+        const threats =
+          [
+            "software_conformance",
+            "independent_operators",
+            "independent_runtime_attestation",
+            "physical_multi_host",
+          ]
+            .filter((k) => qualification[k])
+            .map((k) =>
+              line(cap(words(k)), tag(qualification[k], qualification[k] === "PASS" ? "" : "warn")),
+            )
+            .join("") +
+          (bounds?.partition
+            ? table(["Available validators", "Observed revision"], bounds.partition)
+            : "") +
+          note(
+            "A trusted local host runs separate software processes. The experiment does not establish physical independence or general resistance to more capable intelligence.",
+          ) +
+          more("Operator qualification", data.qualification) +
+          more("Invariant checks", data["invariant-results"]) +
+          more("Refusals through this event", seen("denied"));
+        return (
+          grid(
+            card("Replayed evidence", summary, "Entire deployment"),
+            card("Trust boundaries", threats, "Qualification"),
+          ) +
+          `<div class="gap">${card("Acceptance gates", status ? counts + table(["ID", "Requirement", "Status", "Evidence"], rows) : pending, "Study snapshot")}</div>`
+        );
+      }
+      function release() {
+        const p = data.publication;
+        if (!p) return card("GitHub publication", pending);
+        const prs = (p.pull_requests || []).map((x) => {
+          const url = String(x.url || "");
+          const name = /^https:\/\/github\.com\/libra2org\/libra2-core\/pull\/\d+$/.test(url)
+            ? `<a href="${esc(url)}" rel="noreferrer" target="_blank">PR #${esc(url.split("/").at(-1))}</a>`
+            : esc(url);
+          return [
+            name,
+            tag(x.merged ? "Merged" : x.draft ? "Draft" : "Open", x.merged ? "" : "warn"),
+            `<div class="mono">${esc(x.head)}</div>`,
+            esc(
+              Object.entries(x.rollup || {})
+                .map(([k, v]) => k + " " + v)
+                .join(" · "),
+            ),
+          ];
+        });
+        return (
+          card(
+            "Integration status",
+            tag(
+              p.merged_all ? "All merged" : "Integration incomplete",
+              p.merged_all ? "" : "warn",
+            ) +
+              hint("Snapshot from the publication record. Links open GitHub only when selected.") +
+              table(["Review", "State", "Head", "Recorded checks"], prs) +
+              more("Pull request evidence", p.pull_requests),
+          ) +
+          `<div class="gap">${card(
+            "Repository targets",
+            table(
+              ["Repository", "Verified integration revision"],
+              Object.entries(p.targets || {}).map(([k, x]) => [
+                esc(k),
+                `<span class="mono">${esc(x)}</span>`,
+              ]),
+            ),
+          )}</div>`
+        );
+      }
+      function display() {
+        const views = {
+          story: overview,
+          market,
+          money,
+          production,
+          authority,
+          study,
+          safety,
+          release,
+        };
+        $("detail").innerHTML = views[mode]();
+        $("mobile-tab").value = mode;
+        document
+          .querySelectorAll("#tabs button")
+          .forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === mode));
+      }
+      function step(i) {
+        idx = Math.max(0, Math.min(i, frames.length - 1));
+        f = frames[idx];
+        e = f.event;
+        t = transactions[f.rev - 1];
+        b = t.book;
+        past = frames.slice(0, idx + 1).map((x) => x.event);
+        topview();
+        display();
+        if (idx === frames.length - 1) pause();
+      }
+      function pause() {
+        clearInterval(timer);
+        timer = null;
+        $("play").textContent = "▶ Play";
+      }
+      function choose(key, initial = false) {
+        pause();
+        part = null;
+        $("world").value = key;
+        trace = data.traces[key];
+        frames = trace.frames;
+        transactions = trace.transactions;
+        $("subtitle").textContent =
+          `${trace.mechanism === "native" ? "Native ledger" : "Signed direct"} · ${transactions.length} revisions · ${frames.length} events`;
+        $("time").max = frames.length - 1;
+        const important = first((x) => x.event === "liquidity");
+        step(initial && important >= 0 ? important : 0);
+      }
+      function save(name, body, type) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([body], { type }));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      function csv() {
+        const rows = [
+          [
+            "environment",
+            "arm",
+            "policy",
+            "histories_mean_net",
+            "histories_mean_on_time",
+            "total_delivered",
+            "total_demands",
+            "total_blocked",
+            "break_even_solicitations",
+          ],
+        ];
+        for (const [env, group] of Object.entries({ all: controls.pooled, ...controls.by_case })) {
+          for (const [k, x] of Object.entries(group))
+            rows.push([
+              env,
+              k,
+              controls.arms[k],
+              x.net,
+              x.on,
+              x.totals.delivered,
+              x.totals.demands,
+              x.totals.blocked,
+              x.break_even_solicitations,
+            ]);
+        }
+        return rows
+          .map((row) => row.map((v) => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(","))
+          .join("\r\n");
+      }
+      $("tabs").innerHTML = Object.entries(tabs)
+        .map(([k, v]) => `<button role="tab" data-tab="${k}">${esc(v)}</button>`)
+        .join("");
+      $("mobile-tab").innerHTML = Object.entries(tabs)
+        .map(([k, v]) => `<option value="${k}">Inspect · ${esc(v)}</option>`)
+        .join("");
+      $("mobile-tab").onchange = (ev) => {
+        pause();
+        mode = ev.target.value;
+        display();
+      };
+      $("world").innerHTML = Object.keys(data.traces)
+        .map((k) => `<option value="${k}">${esc(labels[k])}</option>`)
+        .join("");
+      $("world").onchange = (ev) => choose(ev.target.value);
+      $("play").onclick = () => {
+        if (timer) {
+          pause();
+          return;
+        }
+        if (idx === frames.length - 1) step(0);
+        $("play").textContent = "Ⅱ Pause";
+        timer = setInterval(() => step(idx + 1), 1450);
+      };
+      $("time").oninput = (ev) => {
+        pause();
+        step(Number(ev.target.value));
+      };
+      $("prev").onclick = () => {
+        pause();
+        step(idx - 1);
+      };
+      $("next").onclick = () => {
+        pause();
+        step(idx + 1);
+      };
+      document.addEventListener("change", (ev) => {
+        if (ev.target.id === "env") {
+          pause();
+          focusCase = ev.target.value;
+          display();
+        }
+      });
+      document.addEventListener("click", (ev) => {
+        const el = ev.target.closest("button");
+        if (!el || ["play", "prev", "next"].includes(el.id)) return;
+        pause();
+        const x = el.dataset;
+        if ("tab" in x) {
+          mode = x.tab;
+          display();
+        }
+        if ("agent" in x) {
+          agent = Number(x.agent);
+          display();
+        }
+        if ("world" in x) {
+          choose(x.world);
+          step(transactions.at(-1).index);
+        }
+        if ("jump" in x) {
+          step(Number(x.jump));
+          if ($("headline").getBoundingClientRect().bottom < 0) $("stage").scrollIntoView();
+        }
+        if ("job" in x) {
+          mode = "production";
+          part = Number(x.job);
+          if (!b.jobs.find((j) => j.terms[0] === part)?.receipt) {
+            const target = transactions.find((v) =>
+              v.book.jobs.some((j) => j.terms[0] === part && j.receipt),
+            );
+            if (target) step(target.index);
+          }
+          display();
+        }
+        if (el.id === "export") save("genesis-v080-economics.csv", csv(), "text/csv;charset=utf-8");
+        if (el.id === "artifact")
+          save(
+            "order-" + part + ".json",
+            JSON.stringify(trace.receipts[part], null, 2),
+            "application/json",
+          );
+      });
+      window.addEventListener("resize", () => {
+        if (b) $("curve").innerHTML = chart();
+      });
+      if (Object.keys(data.traces).length) choose(Object.keys(data.traces)[0], true);
+      else {
+        $("stage").hidden = true;
+        $("empty").hidden = false;
+        $("world").disabled = true;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Mac lab. Keep runtime evidence outside of the repository.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/../../.."
+core=$(pwd -P)
+export X="$core/crates/libra2-genesis/exchange" PROD="$core/crates/libra2-genesis/production" FACT="$core/crates/libra2-genesis/factory"
+if [[ -z "${V:-}" ]]; then
+  export V="${LIBRA2_STUDY_DIR:-$HOME/.libra2-enterprise-080}"
+  mkdir -p "$V"
+  V=$(cd "$V" && pwd -P)
+  export V L="$V/policies" R="$V/runs/main" ROOT="$(dirname "$core")"
+  export BIN="${CARGO_TARGET_DIR:-$core/target}/debug"
+  export PY="${LIBRA2_PYTHON:-$(command -v python3)}" NODE=/usr/bin/false PYCLIENT="$PROD/none" TSCLIENT="$PROD/none"
+  mkdir -p "$L"
+  printf '%s\n' '(version 1)' '(allow default)' '(deny network*)' > "$L/offline.sb"
+  cp "$L/offline.sb" "$L/loopback.sb"
+  echo '(allow network* (local ip "localhost:*") (remote ip "localhost:*") (local unix-socket) (remote unix-socket))' >> "$L/loopback.sb"
+fi
+mkdir -p "$V/private" "$V/active" "$R"
+export LIBRA2_DISABLE_TELEMETRY=1 APTOS_DISABLE_TELEMETRY=1 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2
+ulimit -n 16384
+unset PYTHONOPTIMIZE
+export Y="$core/crates/libra2-genesis/enterprise"
+run(){ "$PY" -B "$Y/$1.py" "${@:2}"; }
+cmd=${1:-help}
+if [[ ${LIBRA2_STRICT_ATTESTATION:-0} != 0 ]];then
+ case "$cmd" in
+   build|audit|checksums|stop|help|observatory|hosts) ;;
+   *) echo "Missing independent runtime evidence. Admission denied." >&2;exit 3;;
+ esac
+fi
+if [[ -f "$R/checksums.sha256" ]]; then
+  case "$cmd" in
+    seal) echo "Sealed. Use a fresh study directory." >&2;exit 2;;
+    observatory) echo "$R/observatory.html";exit 0;;
+  esac
+fi
+case "$cmd" in
+  build) cargo build --offline --locked -p libra2-node -p libra2-genesis ;;
+  smoke) run experiment ;;
+  demo|crisis) run worlds dissolve ;;
+  form) run worlds dissolve/direct renew ;;
+  production) run goods_test ;;
+  recovery) run worlds suspended residual ;;
+  dissolve) run worlds dissolve adverse residual ;;
+  treasury) run experiment;run worlds dissolve renew suspended adverse residual;run audit80 reports ;;
+  learning|market)
+    run experiment
+    if [[ ! -s "$R/experiment-registry.json" ]]; then run science register;fi
+    if [[ ! -s "$R/economic-comparison.json" ]]; then run science run;fi
+    run science verify ;;
+  security) run worlds split dissolve;run audit80 security ;;
+  performance)
+    if [[ ! -s "$R/native-registry.json" ]];then run performance register;fi
+    if [[ ! -s "$R/performance.json" ]];then run performance run;fi
+    run performance verify ;;
+  hosts) run operators ;;
+  audit)
+    run experiment;run audit80 reports;run audit80 security
+    run audit80 deep;run performance deep;run goods_projection --verify
+    run science verify;run goods_test ;;
+  project) run goods_projection ;;
+  regression)
+    run science_test;run performance_test;run goods_test
+    cargo test --offline --locked -p genesis-v2 -p libra2-protos --lib --tests
+    cargo test --offline --locked -p libra2-consensus --features ai --lib ai_smoke ;;
+  observatory) run observatory ;;
+  checksums) (cd "$R";shasum -a 256 -c checksums.sha256) ;;
+  seal)
+    (cd "$R";test ! -e checksums.sha256
+     test -z "$(ls -A "$V/active")"
+     find . -type f ! -name checksums.sha256 -print0 | xargs -0 shasum -a 256 >checksums.sha256) ;;
+  stop)
+    for path in "$V"/active/{e,x}-*; do
+      [[ -f "$path" && ! -L "$path" && "${path##*/}" =~ ^[ex]-[a-z0-9_-]+-[0-9]+$ ]] || continue
+      touch "$path.stop"
+    done ;;
+  help) echo "Genesis VIII    build smoke demo form market production treasury crisis recovery dissolve learning performance security hosts project audit regression observatory seal checksums stop" ;;
+  *) echo "Unknown enterprise command" >&2;exit 2 ;;
+esac

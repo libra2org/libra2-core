@@ -1,0 +1,16 @@
+{
+  "version": "080.1", "identity": "hash of the deployment anchor and founding charter, revision 1",
+  "mission": "Verified rectangular cutting layouts and simulated schedules only",
+  "binding": "Chain, genesis, waypoint, nonce, policy and founding public identities are committed by the deployment digest. Revision and generation fence each operation.",
+  "members": {"B": ["planning",8], "F": ["verification",4], "G": ["integration",4]},
+  "admission": "All three independently agree. Closed roster. Amendment or new members require a new deployment after closure.",
+  "supply": 300, "allocation": [180,40,15,15,10,20,20], "reserve": 4,
+  "permissions": "A orders. Initial cash is progressively unbundled by consent over the first four locked enrollment revisions. B with F and G approves the fixed operating envelope. F and G countersign each new commitment. Each primary and standby must consent. No unrestricted transfers. Only A relays.",
+  "limits": {"orders": 16, "simultaneous":2, "supplier_lanes":1, "price":[10,18],"fee":[6,10],"bond":2,"operating_per_order":13,"rolling_8_revisions":39,"committed_treasury":26,"max_loss":6,"annualized_credit":0},
+  "cash": "A locks full price. Treasury pays E one earned unit and escrows fee plus F and G one each. Provider posts two. Replacement D quotes three for a new reservation but receives only the contracted fee on exercise. C gets its bond back at substitution. Nominal opportunity and negotiation costs are off-ledger. Cancellation refunds all escrow before start only.",
+  "transfer": "C and E grant a single C to D substitution before any permit, with A B D and two witnesses. Never replace a started permit. Outstanding claims survive inactivity.",
+  "evidence": "Unique order and lane, immutable permit, provider, verifier, integrator, two witnesses and idempotent consumer bind one artifact. Late completion remains payable.",
+  "expiry": "Order options expire after four revisions. Term ends at revision 32, renewable once for 32 further revisions by B F G. Settlement remains enabled.",
+  "suspension": "Any founding member may stop new work. Uncertain execution stays encumbered until verified. Only B F G may wind down or renew.",
+  "withdrawal": "No early withdrawal. Wind-down stops orders. Resolve work, refund cancellations or accept delivery, pay earned fees, return collateral, then distribute residual. B F G subscribe at risk with a 16 unit par recovery target, no guaranteed return. F and G receive floor(residual/4) each and B receives remainder. Closing retires authority."
+}
