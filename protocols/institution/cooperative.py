@@ -150,17 +150,19 @@ class Company(Lab):
             recovered = json.loads(link.journal.read_bytes())
             need(len(recovered["steps"]) == 6, "incorrect cursor")
             self.until(lambda: int(self.read(2, "/accounts/" + buyer)["sequence_number"]) == 1)
-            tx = self.read(
-                2,
-                "/transactions/by_hash/"
-                + json.loads((self.d / ("pending-" + name + ".json")).read_bytes())["hash"],
-            )
+            pending = json.loads((self.d / ("pending-" + name + ".json")).read_bytes())
+            tx = self.read(2, "/transactions/by_hash/" + pending["hash"])
+            payload = tx["payload"]
+            publisher, method = payload["function"].split("::", 1)
+            arguments = payload["arguments"]
             need(
                 tx["success"]
-                and tx["sender"] == buyer
-                and tx["payload"]["function"] == self.target + "::pay"
-                and tx["payload"]["arguments"]
-                == [self.org, "0x" + job, str(quote), "0x" + artifact],
+                and tx["hash"] == pending["hash"]
+                and address(tx["sender"]) == address(buyer)
+                and address(publisher) == address(self.addr["publisher"])
+                and method == "agent_org::pay"
+                and address(arguments[0]) == address(self.org)
+                and arguments[1:] == ["0x" + job, str(quote), "0x" + artifact],
                 "unbound settlement",
             )
             ack = dict(hash=tx["hash"], version=int(tx["version"]))
