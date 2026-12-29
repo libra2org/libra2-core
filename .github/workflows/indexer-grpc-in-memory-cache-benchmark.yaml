@@ -4,19 +4,17 @@ on:
   schedule:
     - cron: "0 0 * * *"
 
+permissions:
+  contents: read
+
 jobs:
   run-indexer-grpc-in-memory-cache-benchmark:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install grpcurl
-        run: curl -sSL "https://github.com/fullstorydev/grpcurl/releases/download/v1.8.7/grpcurl_1.8.7_linux_x86_64.tar.gz" | sudo tar -xz -C /usr/local/bin
-      - name: Rust setup
-        uses: libra2org/libra2-core/.github/actions/rust-setup@main
         with:
-            GIT_CREDENTIALS: ${{ secrets.GIT_CREDENTIALS }}
-      - name: build and run the benchmark
-        run: |
-          set -ex
-          cargo build --release --bin libra2-indexer-grpc-in-memory-cache-benchmark
-          ./target/release/indexer-grpc-in-memory-cache-benchmark
+          persist-credentials: false
+      - uses: ./.github/actions/hosted-rust
+      # This package is outside default-members. Let Cargo locate its executable.
+      - name: Build and run the benchmark
+        run: cargo run --locked --release -p libra2-indexer-grpc-in-memory-cache-benchmark
