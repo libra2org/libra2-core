@@ -767,7 +767,10 @@ fn run() -> Result<Value> {
         "absolute private directory required"
     );
     let c = Config::load(d)?;
-    if matches!(mode, "lot-proof" | "lot-replay") {
+    if matches!(
+        mode,
+        "lot-proof" | "lot-replay" | "ops-proof" | "ops-replay"
+    ) {
         ensure!(
             !d.join("keys").exists()
                 && arg(3)? == hex::encode(c.pin()?)
@@ -775,7 +778,13 @@ fn run() -> Result<Value> {
             "expected public deployment pins"
         );
         let file = Path::new(arg(6)?);
-        return proof::lot(&c, arg(5)?, file, mode == "lot-proof");
+        return proof::lot(
+            &c,
+            arg(5)?,
+            file,
+            mode.ends_with("-proof"),
+            mode.starts_with("ops-"),
+        );
     }
     if mode == "audit" || mode == "observations" {
         ensure!(

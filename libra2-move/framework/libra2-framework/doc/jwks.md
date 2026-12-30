@@ -2145,7 +2145,10 @@ Maintains the sorted-by-issuer invariant in <code><a href="jwks.md#0x1_jwks_AllP
 
 
 
-<pre><code><b>pragma</b> verify_duration_estimate = 80;
+<pre><code><b>pragma</b> opaque;
+<b>ensures</b> patch.variant.type_name.bytes == b"<a href="jwks.md#0x1_jwks_PatchRemoveAll">0x1::jwks::PatchRemoveAll</a>"
+    ==&gt; len(<a href="jwks.md#0x1_jwks">jwks</a>.entries) == 0;
+<b>pragma</b> verify_duration_estimate = 80;
 </code></pre>
 
 
