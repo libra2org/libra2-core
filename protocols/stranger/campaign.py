@@ -5,6 +5,7 @@ import json, os, secrets, shutil, signal, subprocess as sp, sys, time
 from pathlib import Path
 from channel import digest, load, require, save
 from native19 import readproof, short
+from drain import SettlementWindow
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [
@@ -345,11 +346,19 @@ class Trial(Lab):
                 )
 
             self.wait(done, 1800)
-            time.sleep(6)
-            self.wait(
-                lambda: all(int(x["state"]) in (3, 4) for x in self.market()["jobs"]),
-                300,
-            )
+            # Completion of the commissioned workloads does not mean that an
+            # independent seller has finished spending its new credit.
+            window = SettlementWindow()
+            try:
+                self.wait(
+                    lambda: window.ready(
+                        self.market()["jobs"], int(self.read()["ledger_timestamp"])
+                    ),
+                    300,
+                )
+            except TimeoutError:
+                # Preserve the last authenticated state, including open claims.
+                self.log("settlement_window_expired")
             for n in list(self.actors):
                 self.halt(n)
             tip = int(self.read()["ledger_version"])
@@ -374,6 +383,10 @@ class Trial(Lab):
         )
         with (R / "campaigns").open("a") as f:
             f.write(self.name + "\n")
+        require(
+            report["escrow"] == 0 and window.complete,
+            "settlement incomplete, inspect retained claims and replay",
+        )
 
 
 if __name__ == "__main__":
