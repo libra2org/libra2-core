@@ -258,7 +258,7 @@ impl ServiceManager for NodeManager {
             }
         }
 
-        let mut handles: Vec<JoinHandle<()>> = Vec::new();
+        let mut stream: Option<JoinHandle<Result<()>>> = None;
 
         if self.config.txn_stream.enabled {
             let addr = format!(
@@ -267,11 +267,9 @@ impl ServiceManager for NodeManager {
             );
             let rest = self.get_node_api_url().to_string();
             let socket = addr.parse()?;
-            handles.push(tokio::spawn(async move {
-                if let Err(e) = libra2_txnstream_server::run_server(socket, rest).await {
-                    tracing::error!(%addr, error = ?e, "txn-stream server failed");
-                }
-            }));
+            stream = Some(tokio::spawn(libra2_txnstream_server::run_server(
+                socket, rest,
+            )));
         }
 
         let node_thread_handle = thread::spawn(move || {
@@ -283,9 +281,12 @@ impl ServiceManager for NodeManager {
             if node_thread_handle.is_finished() {
                 return Err(anyhow!("Node thread finished unexpectedly"));
             }
-            // If the txn stream task exited, return error
-            for handle in &handles {
+            if let Some(handle) = &mut stream {
                 if handle.is_finished() {
+                    handle
+                        .await
+                        .context("txn-stream task panicked or was cancelled")?
+                        .context("txn-stream server failed")?;
                     return Err(anyhow!("txn-stream server task finished unexpectedly"));
                 }
             }

@@ -120,6 +120,7 @@ impl<T: QuorumStoreSender + Sync + 'static> BatchRequester<T> {
             let mut interval = time::interval(retry_interval);
             let mut futures = FuturesUnordered::new();
             let request = BatchRequest::new(my_peer_id, epoch, digest);
+            let mut subscription_open = true;
             loop {
                 tokio::select! {
                     _ = interval.tick() => {
@@ -158,7 +159,7 @@ impl<T: QuorumStoreSender + Sync + 'static> BatchRequester<T> {
                             }
                         }
                     },
-                    result = &mut subscriber_rx => {
+                    result = &mut subscriber_rx, if subscription_open => {
                         match result {
                             Ok(persisted_value) => {
                                 counters::RECEIVED_BATCH_FROM_SUBSCRIPTION_COUNT.inc();
@@ -166,6 +167,9 @@ impl<T: QuorumStoreSender + Sync + 'static> BatchRequester<T> {
                                 return Ok(maybe_payload.expect("persisted value must exist"));
                             }
                             Err(err) => {
+                                // A closed oneshot cannot be polled again. Peer RPCs and
+                                // the retry deadline must still make progress.
+                                subscription_open = false;
                                 debug!("channel closed: {}", err);
                             }
                         };

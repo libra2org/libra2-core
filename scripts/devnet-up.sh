@@ -5,7 +5,12 @@ umask 077
 cd "$(dirname "$0")/.."
 state=${LIBRA2_DEVNET_STATE:-"$PWD/target/local-devnet"}
 bin=${LIBRA2_BIN_DIR:-"${CARGO_TARGET_DIR:-target}/debug"}
-flags=(--bcs-stream-port 50052)
+# Keep the public local default. On hosted CI use a port below the
+# ephemeral range for both the node and the committed-transaction probe.
+default_port=50052
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then default_port=15052; fi
+stream_port=${LIBRA2_BCS_STREAM_PORT:-$default_port}
+flags=(--bcs-stream-port "$stream_port")
 case "${1:-}" in
  --no-txn-stream) flags=(--no-txn-stream);;
  "") ;;
@@ -30,7 +35,8 @@ startup_failed() {
   echo "Devnet startup failed after ${SECONDS}s: $1 (probe=$probe)" >&2
   for indicator in 'Address already in use' 'No space left on device' 'Too many open files' \
     'Resource temporarily unavailable' 'Permission denied' 'panicked at' \
-    'Node stopped unexpectedly' 'txn-stream server task finished' 'timed out'; do
+    'Node stopped unexpectedly' 'txn-stream server task finished' 'timed out' \
+    'txn-stream server failed' 'txn-stream task panicked' 'bind txnstream' 'serve txnstream'; do
     if grep -Fqi -- "$indicator" "$state/node.log"; then
       echo "Local diagnostic matched: $indicator" >&2
     fi
@@ -52,7 +58,7 @@ for ((i=0;i<150;i++)); do
     probe=node
   elif ! curl -fsS --max-time 2 http://127.0.0.1:8081/ >/dev/null 2>&1; then
     probe=faucet
-  elif [[ "${1:-}" != --no-txn-stream ]] && ! "$bin/txnstream-server" --probe; then
+  elif [[ "${1:-}" != --no-txn-stream ]] && ! "$bin/txnstream-server" --probe --addr "127.0.0.1:$stream_port"; then
     probe=stream
   else
     check_child
