@@ -5,9 +5,32 @@ import os, sys, json, time, tempfile, unittest, subprocess
 from cryptography.exceptions import InvalidSignature
 from channel import Channel, Key, V, encode, check, digest, public, uint, word
 from common19 import evaluate
+from drain import SettlementWindow
 
 
 class Profile(unittest.TestCase):
+    def test_late_earned_order(self):
+        window = SettlementWindow()
+        jobs = [{"id": "a", "state": "3"}]
+        self.assertFalse(window.ready(jobs, 0))
+        self.assertFalse(window.ready(jobs, 7_000_000))
+        jobs.append({"id": "b", "state": "1"})
+        for state in ("1", "2", "5"):
+            jobs[-1]["state"] = state
+            self.assertFalse(window.ready(jobs, 38_000_000))
+        jobs[-1]["state"] = "3"
+        self.assertFalse(window.ready(jobs, 39_000_000))
+        self.assertFalse(window.ready(jobs, 68_999_999))
+        self.assertTrue(window.ready(jobs, 69_000_000))
+
+    def test_fast_refund_resets_window(self):
+        window = SettlementWindow()
+        self.assertFalse(window.ready([], 1))
+        self.assertFalse(window.ready([], 1))
+        refund = [{"id": "b", "state": "4"}]
+        self.assertFalse(window.ready(refund, 30_000_001))
+        self.assertTrue(window.ready(refund, 60_000_001))
+
     def test_clients(self):
         for a, b in [(48, 50), (48, 51), (10, 10), (89, 89)]:
             args = [

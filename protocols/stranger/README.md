@@ -52,6 +52,8 @@ for n in 0 1 2; do ./genesis v190-stranger "$n"; done
 
 Use v190-all on a new empty run instead of the staged sequence through observatory. It never publishes or creates a challenger. A missing implementation produces a BLOCKED record. The separate reproduction and explicit one-time seal remain manual. Inspect v190-admission, v190-exit, v190-recovery and v190-performance for evidence coverage. Use v190-receipt DEPLOYMENT HASH PUBLISHER with bare 64-digit lowercase hex identifiers. Check the anchor against an independently retained checkpoint before relying on it. For a specific claim run ALINK_PY as the interpreter with payment.py PROOF EXPECTATION BLST_LIBRARY. The JSON expectation supplies waypoint, hash, pin, publisher, charter, minVersion, payer, seller, id, terms, service, a, b and net. Never derive those expected terms from the untrusted response.
 
+When the reference buyers finish, the launcher keeps participants alive for at least 30 seconds of ledger time with an unchanged, fully settled order book. A late order restarts that interval. This is a bounded observation window. At the five-minute cutoff or if escrow arrives during shutdown, the command retains the evidence and reports incomplete settlement. An audit can reconcile a liability without establishing payment.
+
 Stop only the processes of this study. The launcher terminates owned children in its cleanup path. Keep V/private, signing data, one-use invitations, build provenance and the complete run directory private. Archive only reviewed projections outside the live homes. Confirm all work has stopped before removing disposable state.
 
 ## Qualification limits
