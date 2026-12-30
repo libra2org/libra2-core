@@ -1,0 +1,44 @@
+{
+  "profile": "1.0.0-rc.2",
+  "design": "First frozen deployment includes independent-context challenger. Score unique first contact even if it fails. Internal plumbing pilots without challenger excluded. Log each recovery, correction or restart separately. Reproduce from pinned clean candidate, then GH. No pooling.",
+  "native": {
+    "technical": 3,
+    "commercial": 3,
+    "customerOpportunities": 12,
+    "technicalOpportunities": 3,
+    "commercialConditions": "pressure periods 4-6, growth 8-10, unobserved by seller, random private jobs and costs. Cut or verify digital production. Participation and withdrawal optional. Realized completed consumption only.",
+    "fault": "technical only. Cached peer operation after office loss. Stop three seats with open transaction, then add fifth. Lost response on consume. No coerced spending in primary commercial campaign.",
+    "seeds": "OS independent entropy for native decisions. Preserve all opportunities. One terminal attempt per pin. Timeout 1800 seconds for absence of progress. Abort on invalid proofs or invariant failure."
+  },
+  "model": {
+    "seed": 190732,
+    "trials": 10080,
+    "regimes": 24,
+    "periods": 200,
+    "unit": "paired history",
+    "arms": [
+      "local",
+      "direct",
+      "closed",
+      "central",
+      "replicated",
+      "native",
+      "adaptive",
+      "control"
+    ],
+    "inference": "paired mean +/- 2.74 SE across histories, two sided Bonferroni 8 comparisons. MDE 3.59 SE at 80%. Report lower tails and losses. Native runs descriptive only.",
+    "minimum": 1000
+  },
+  "gates": {
+    "H1": "First unaided enrollment and mandatory lifecycle including native proof on both sides",
+    "H2": "Post-start buyer and seller with no constitution or accounting violation",
+    "H3": "Unscripted competitive sale, distinct earned purchase and later return each primary network",
+    "H4": "Net difference exceeds 1000 modeled units per period with lower bound >1000 and matched native evidence",
+    "H5": "Offline proof after service removal including independent verifier",
+    "H6": "Settled positive premium with cheaper feasible competitor and measured avoided loss above incremental cost",
+    "H7": "All essential roles positive at fully loaded cost",
+    "H8": "Net of costs beats strongest simpler comparator, lower bound >1000 and independent forward-only validation"
+  },
+  "performance": "Median recurring gas -30%, nearest rank p95 -25%, paid throughput +50% jointly across paired nine-job batches",
+  "excluded": "Only pilots, controlled drills and reruns excluded from natural choice. Record all failures."
+}

@@ -1,0 +1,8 @@
+# RC.2 implementation notes · revision 1
+
+The original packet omitted two necessary details. Preserve original first-contact outcomes when applying these corrections. Every implementation receives the same rules.
+
+1. For a chain-4 account the native GET balance endpoint returns an **unquoted JSON integer**. Read its original decimal digits losslessly, including values above 2^53. Accept only 0 or a nonzero digit followed by digits, up to 18446744073709551615. Reject negatives, fractions, exponents, overflow and missing bodies. Ledger timestamps, account sequences and Move u64 resource fields are quoted decimal strings. ALink signed amounts remain strings. Example body for a balance of two million octas is `2000000`. An unreadable balance means no signature.
+2. Each privately commissioned deployment uses a new immutable workshop package. The revision 1 permit pays 3,500,000 native octas per applicant from a separately funded registrar. The original fixture paid 2,000,000. A client reserving two transaction ceilings plus delivery gas must check remaining funds *after* joining. The same allowance applies to every commercial role until at most twenty lifetime admissions. No automatic refill. This is a subsidy in a normal native account. It cannot fund an order in the workshop vault, but the protocol does not prevent a modified native signer from transferring gas funds elsewhere.
+
+The original profile did not specify the authenticated receipt encoding. See PROOFS.md. Provisional observation is insufficient for final payment. A client unable to check that evidence must label its observations unverified. The trial is private, single-machine and experimental. No external identity or independent administration is implied.

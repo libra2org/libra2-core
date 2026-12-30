@@ -221,6 +221,15 @@ fn certified(c: &Config, e: &Evidence, txid: &str, profile: &str) -> Result<Valu
     // are accepted exclusively by the new AgentOps proof entry points.
     let max_units = match user.payload() {
         TransactionPayload::EntryFunction(call)
+            if profile == "stranger" && call.module().name().as_str() == "lot" =>
+        {
+            match call.function().as_str() {
+                "form" | "permit" | "grant" | "join" | "rotate" | "suspend" | "leave" | "order"
+                | "deliver" | "consume" | "hold" | "resolve" | "refund" | "withdraw" => 10_000,
+                _ => bail!("unknown workshop entry"),
+            }
+        },
+        TransactionPayload::EntryFunction(call)
             if profile == "market" && call.module().name().as_str() == "lot" =>
         {
             match call.function().as_str() {

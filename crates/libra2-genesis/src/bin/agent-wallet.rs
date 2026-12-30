@@ -777,6 +777,8 @@ fn run() -> Result<Value> {
             | "mesh-replay"
             | "market-proof"
             | "market-replay"
+            | "stranger-proof"
+            | "stranger-replay"
     ) {
         ensure!(
             !d.join("keys").exists()
