@@ -9,6 +9,8 @@ if [[ ${1:-} == v110-* ]]; then
   export LIBRA2_STUDY_DIR="${LIBRA2_STUDY_DIR:-$HOME/.libra2-independent}"
 elif [[ ${1:-} == v120-* ]]; then
   export LIBRA2_STUDY_DIR="${LIBRA2_STUDY_DIR:-$HOME/.libra2-institution}"
+elif [[ ${1:-} == v140-* ]]; then
+  export LIBRA2_STUDY_DIR="${LIBRA2_STUDY_DIR:-$HOME/.libra2-lot}"
 elif [[ ${1:-} == v130-* ]]; then
   export LIBRA2_STUDY_DIR="${LIBRA2_STUDY_DIR:-$HOME/.libra2-exchange}"
 fi
@@ -49,6 +51,8 @@ if [[ -f "$R/checksums.sha256" ]];then
   case "$cmd" in
     # Keep projections on the requested study. The historical fallback below
     # redirects other profiles to runs/repeat, which may have no exchange.
+    v140-last-lot|v140-all|v140-intelligence|v140-economics|v140-observatory) echo "Choose a new R for a sealed study";exit 2 ;;
+    v140-*) ;;
     v130-doctor|v130-cleanup|v130-checksums|v130-help|v130-build|v130-docs) ;;
     v130-capabilities|v130-discovery|v130-negotiation|v130-agreement|v130-delivery|\
     v130-verification|v130-wallet|v130-org|v130-alink|v130-interoperability|\
@@ -64,6 +68,7 @@ if [[ -f "$R/checksums.sha256" ]];then
   esac
 fi
 case "$cmd" in
+  v140-*) source protocols/lot/commands.sh ;;
   v130-*) source protocols/exchange/commands.sh ;;
   v120-*) source protocols/institution/commands.sh ;;
   v110-*) source protocols/independent/commands.sh ;;

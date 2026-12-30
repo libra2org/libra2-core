@@ -174,7 +174,7 @@ class Lab(Chain):
         if expected != None:
             need(row["success"] == expected, row["vm_status"])
         if not row["success"]:
-            need("agent_org" in row["vm_status"], row["vm_status"])
+            need(self.target.split("::")[-1] in row["vm_status"], row["vm_status"])
         return info
 
     def state(self, seat=0):

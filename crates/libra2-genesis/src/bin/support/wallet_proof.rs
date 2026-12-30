@@ -142,6 +142,62 @@ fn acquire(node: &Node, txid: &str) -> Result<Evidence> {
     })
 }
 fn attest(c: &Config, e: &Evidence, txid: &str) -> Result<Value> {
+    let Transaction::UserTransaction(user) = &e.tx.transaction else {
+        bail!("not user")
+    };
+    ensure!(
+        (0..3).any(|i| user.sender() == c.sender(i)),
+        "wallet founder"
+    );
+    certified(c, e, txid)
+}
+
+// Public receipt validation is separate from the founder-only wallet path.
+// Neither mode provides access to keys, transaction construction or broadcast.
+pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool) -> Result<Value> {
+    let e: Evidence = if live {
+        acquire(&Node::new(c)?, id)?
+    } else {
+        ensure!(
+            file.is_file() && file.metadata()?.len() < 4_194_304,
+            "proof size"
+        );
+        bcs::from_bytes(&fs::read(file)?)?
+    };
+    let mut out = certified(c, &e, id)?;
+    let Transaction::UserTransaction(user) = &e.tx.transaction else {
+        bail!("not user")
+    };
+    let TransactionPayload::EntryFunction(call) = user.payload() else {
+        bail!("not entry")
+    };
+    out["module"] = json!(call.module().to_string());
+    out["function"] = json!(call.function().as_str());
+    out["args"] = json!(call.args().iter().map(hex::encode).collect::<Vec<_>>());
+    if call.module().name().as_str() == "lot" && out["success"] == true {
+        let name = format!("0x{}::Market", call.module());
+        let key = StateKey::resource(call.module().address(), &name.parse()?)?;
+        let value =
+            e.tx.changes
+                .get_write_op(&key)
+                .context("missing market")?
+                .as_state_value_opt()
+                .context("deleted market")?;
+        out["market"] = json!(hex::encode(value.bytes()));
+    }
+    if live {
+        use std::io::Write;
+        let mut dest = fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(file)?;
+        dest.write_all(&bcs::to_bytes(&e)?)?;
+        dest.sync_all()?;
+    }
+    Ok(out)
+}
+
+fn certified(c: &Config, e: &Evidence, txid: &str) -> Result<Value> {
     tx_id(txid)?;
     committee(c, &e.transitions, &e.ledger)?;
     let tx = &e.tx;
@@ -164,8 +220,7 @@ fn attest(c: &Config, e: &Evidence, txid: &str) -> Result<Value> {
     ensure!(
         user.chain_id() == ChainId::test()
             && user.gas_unit_price() == PRICE
-            && user.max_gas_amount() == GAS
-            && (0..3).any(|i| user.sender() == c.sender(i)),
+            && user.max_gas_amount() == GAS,
         "gas domain"
     );
     let events = tx

@@ -1,0 +1,180 @@
+{
+  "version": "0.6.0",
+  "wire": "TLS1.3 pinned mutual certificates. Signed sorted compact ASCII JSON, LF, 65536 bytes, u53, depth 32, no floats or null.",
+  "policy": "Explicit local profile. No downgrade. Signed 120s actor/domain/recipient nonce. Identical live retries return the prior result. Conflict or invalid input returns error=invalid. Timeout means unknown.",
+  "methods": {
+    "link.negotiate": {
+      "request": [
+        "version"
+      ],
+      "reply": [
+        "version"
+      ]
+    },
+    "inventory.discover": {
+      "request": [
+        "grade"
+      ],
+      "reply": [
+        "rows"
+      ]
+    },
+    "quote.request": {
+      "request": [
+        "lot",
+        "revision",
+        "pieces",
+        "bid"
+      ],
+      "reply": [
+        "lot",
+        "revision",
+        "pieces",
+        "rate",
+        "seller",
+        "fee",
+        "admin"
+      ]
+    },
+    "verify.request": {
+      "request": [
+        "agreement",
+        "delivery"
+      ],
+      "reply": [
+        "method",
+        "revision",
+        "result",
+        "artifact",
+        "evidence",
+        "terms"
+      ]
+    },
+    "agreement.recover": {
+      "request": [
+        "terms"
+      ],
+      "reply": [
+        "terms",
+        "version",
+        "stage"
+      ]
+    },
+    "capability.describe": {
+      "request": [
+        "version"
+      ],
+      "reply": [
+        "version",
+        "role",
+        "limits"
+      ]
+    }
+  },
+  "native": {
+    "init": [
+      "b",
+      "a",
+      "a",
+      "a"
+    ],
+    "admit": [
+      "a",
+      "u"
+    ],
+    "leave": [],
+    "open": [
+      "a",
+      "u",
+      "u",
+      "u"
+    ],
+    "rotate": [
+      "u",
+      "u",
+      "a"
+    ],
+    "close": [
+      "u"
+    ],
+    "register": [
+      "b",
+      "u",
+      "u",
+      "u"
+    ],
+    "split": [
+      "u",
+      "u",
+      "u",
+      "b"
+    ],
+    "transfer": [
+      "u",
+      "u",
+      "a"
+    ],
+    "combine": [
+      "u",
+      "u",
+      "u",
+      "u"
+    ],
+    "retire": [
+      "u",
+      "u"
+    ],
+    "reserve": [
+      "u",
+      "u",
+      "u",
+      "u",
+      "a",
+      "u",
+      "u",
+      "u",
+      "a",
+      "b"
+    ],
+    "begin": [
+      "u",
+      "b",
+      "u"
+    ],
+    "deliver": [
+      "u",
+      "b",
+      "b"
+    ],
+    "review": [
+      "u",
+      "b",
+      "b",
+      "u"
+    ],
+    "challenge": [
+      "u",
+      "b"
+    ],
+    "resolve": [
+      "u"
+    ],
+    "expire": [
+      "u"
+    ],
+    "settle": [
+      "u",
+      "b"
+    ],
+    "consume": [
+      "u",
+      "b"
+    ]
+  },
+  "types": {
+    "a": "address32",
+    "u": "u64le",
+    "b": "BCS bytes"
+  },
+  "transport": "Authenticated AgentLink calls plus signed AssetLink Move entry functions on the pinned immutable lot module. Native state and proof retrieval by version via agent-wallet lot-proof."
+}
