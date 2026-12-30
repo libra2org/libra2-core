@@ -12,7 +12,9 @@ use crate::{
 use libra2_forge::{Node, Swarm, SwarmExt};
 use libra2_logger::{debug, info};
 use libra2_types::{
-    dkg::DKGState, on_chain_config::OnChainRandomnessConfig, randomness::PerBlockRandomness,
+    dkg::DKGState,
+    on_chain_config::{ConfigurationResource, OnChainRandomnessConfig},
+    randomness::PerBlockRandomness,
 };
 use std::{sync::Arc, time::Duration};
 
@@ -60,35 +62,48 @@ async fn disable_feature_1() {
         .expect("Txn execution error.");
     debug!("disabling_vtxn_summary={:?}", txn_summary);
 
+    // Building the governance script may span several epochs on a cold runner.
+    // Anchor the transition to the actual transaction, before it reconfigures.
+    let prior = txn_summary.version.expect("committed disable transaction") - 1;
+    let target = super::get_on_chain_resource_at_version::<ConfigurationResource>(
+        &swarm.chain_info().rest_client(),
+        prior,
+    )
+    .await
+    .epoch()
+        + 1;
+    assert!(target >= 4);
     swarm
-        .wait_for_all_nodes_to_catchup_to_epoch(4, Duration::from_secs(epoch_duration_secs * 2))
+        .wait_for_all_nodes_to_catchup_to_epoch(
+            target,
+            Duration::from_secs(epoch_duration_secs * 2),
+        )
         .await
-        .expect("Waited too long for epoch 4.");
+        .expect("disable did not reconfigure");
 
-    info!("Now in epoch 4. DKG transcript should still be available. Randomness seed should be unavailable.");
     let dkg_session = get_on_chain_resource::<DKGState>(&client)
         .await
         .last_completed
-        .expect("dkg result for epoch 4 should be present");
-    assert_eq!(4, dkg_session.target_epoch());
+        .expect("transition requires a completed DKG");
+    assert_eq!(target, dkg_session.target_epoch());
     assert!(verify_dkg_transcript(&dkg_session, &decrypt_key_map).is_ok());
-
+    assert!(!get_current_consensus_config(&client)
+        .await
+        .is_vtxn_enabled());
     let randomness_seed = get_on_chain_resource::<PerBlockRandomness>(&client).await;
     assert!(randomness_seed.seed.is_none());
 
     swarm
-        .wait_for_all_nodes_to_catchup_to_epoch(5, Duration::from_secs(epoch_duration_secs * 2))
+        .wait_for_all_nodes_to_catchup_to_epoch(
+            target + 1,
+            Duration::from_secs(epoch_duration_secs * 2),
+        )
         .await
-        .expect("Waited too long for epoch 5.");
-
-    info!("Now in epoch 5. DKG transcript should be unavailable. Randomness seed should be unavailable.");
-    let maybe_last_complete = get_on_chain_resource::<DKGState>(&client)
+        .expect("first full epoch without validator transactions");
+    let latest = get_on_chain_resource::<DKGState>(&client)
         .await
         .last_completed;
-    assert!(
-        maybe_last_complete.is_none() || maybe_last_complete.as_ref().unwrap().target_epoch() != 5
-    );
-
+    assert!(latest.map_or(true, |dkg| dkg.target_epoch() == target));
     let randomness_seed = get_on_chain_resource::<PerBlockRandomness>(&client).await;
     assert!(randomness_seed.seed.is_none());
 }
