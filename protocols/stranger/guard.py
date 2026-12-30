@@ -30,7 +30,7 @@ if (
     or Path.cwd().is_relative_to(dest)
 ):
     reject(r)
-inspect = (
+inspect = cmd in {"v200-help", "v200-audit", "v200-test", "v200-economics"} or (
     cmd.removeprefix("v190-")
     in "audit checksums receipt status admission recovery exit performance help".split()
 )
@@ -50,7 +50,7 @@ for p in (
             reject(str(a))
         if (
             re.fullmatch(r"\.genesis-v0\.([0-9]+)\.0", a.name)
-            and int(a.name.split(".")[2]) < 19
+            and int(a.name.split(".")[2]) < (20 if cmd.startswith("v200-") else 19)
         ):
             reject(str(a))
 if dest.exists():
