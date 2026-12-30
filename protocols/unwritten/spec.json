@@ -1,0 +1,235 @@
+{
+  "version": "0.7.0",
+  "profile": "Private durable mailbox v1. UTF-8 compact key-sorted JSON with printable ASCII strings. Unsigned integer arguments through 100000000. Reply value through 2^53-1. No implicit fallback.",
+  "envelope": "Ed25519 signature hex over body with actor, args, id, method, pin, profile, reference and value. The SHA256 reference binds typed context. Deduplicate by actor, deployment and id. Immutable messages. Native expiry and generation are authoritative.",
+  "methods": {
+    "publish": [
+      "value"
+    ],
+    "bid": [
+      "pieces",
+      "remaining",
+      "rate",
+      "needs_schedule",
+      "capable"
+    ],
+    "buy": [
+      "mill",
+      "fab",
+      "forge"
+    ],
+    "reviewer": [
+      "primary",
+      "backup",
+      "challenger"
+    ],
+    "quote": [
+      "cost",
+      "ceiling",
+      "available"
+    ],
+    "produce": [
+      "count",
+      "durations",
+      "unused"
+    ],
+    "inspect": [
+      "count",
+      "durations",
+      "solution"
+    ],
+    "operate": [
+      "revenue",
+      "cost",
+      "available"
+    ],
+    "recover": [
+      "eligible",
+      "available",
+      "liability"
+    ]
+  },
+  "assetLink": {
+    "form": "bbl",
+    "list": "uuuu",
+    "offer": "uu",
+    "retain": "u",
+    "attest": "b",
+    "record": "ub",
+    "quarantine": "uu",
+    "demand": "ubuuuu",
+    "accept": "uuuuuub",
+    "expire": "u",
+    "begin": "u",
+    "deliver": "uub",
+    "substitute": "uuu",
+    "review": "uub",
+    "challenge": "uuub",
+    "resolve": "u",
+    "consume": "uu",
+    "settle": "u",
+    "authorize": "uu",
+    "claim": "uub",
+    "recover": "ub",
+    "decide": "uu",
+    "wind": "u",
+    "dissolve": "",
+    "finalize": ""
+  },
+  "types": {
+    "u": "u64le",
+    "b": "BCS byte vector",
+    "l": "BCS vector of addresses"
+  },
+  "lifecycle": [
+    "forming",
+    "active",
+    "restricted",
+    "pending",
+    "recovering",
+    "successor",
+    "suspended",
+    "winding_down",
+    "dissolution_pending",
+    "dissolved"
+  ],
+  "jobs": [
+    "funded",
+    "reserved",
+    "irreversible",
+    "delivered",
+    "reviewed",
+    "challenged",
+    "resolved",
+    "settled",
+    "returned"
+  ],
+  "errors": {
+    "timeout": "Unknown. Scan by checkpoint, sender and sequence before retrying identical bytes.",
+    "mismatch": "Reject conflicting identifier, profile, generation, reference or proof.",
+    "missing": "Withhold further purchasing while essential evidence is missing. Preserve liabilities."
+  },
+  "negotiation": {
+    "offer": [
+      "0.7.0"
+    ],
+    "require": [
+      "pin",
+      "charter",
+      "channel",
+      "assetLink"
+    ],
+    "fallback": false,
+    "legacy": "Use the 0.5/0.6 exchanges separately. Never downgrade a mandate."
+  },
+  "discovery": {
+    "directory": "config.json",
+    "anchor": "deployment.json",
+    "card": "rules",
+    "binding": "verify digest of rules against the certified form",
+    "mailbox": "archive/{actor}/m-{id}.json",
+    "receipts": "archive/{actor}/t-{version:012d}.json",
+    "certificate": "archive/{actor}/{hash}.bcs"
+  },
+  "capabilities": {
+    "mandates": [
+      "form",
+      "authorize",
+      "claim",
+      "recover",
+      "decide",
+      "wind",
+      "dissolve",
+      "finalize"
+    ],
+    "supply": [
+      "list",
+      "offer",
+      "demand",
+      "accept",
+      "expire",
+      "begin",
+      "deliver"
+    ],
+    "resolution": [
+      "review",
+      "challenge",
+      "substitute",
+      "resolve",
+      "consume",
+      "settle"
+    ],
+    "continuity": [
+      "retain",
+      "attest",
+      "record",
+      "quarantine"
+    ],
+    "inspection": [
+      "verified-users.json",
+      "balances.json",
+      "reconstruction.json"
+    ]
+  },
+  "rfp": {
+    "context": [
+      "id",
+      "pieces",
+      "durations",
+      "budget",
+      "startBefore",
+      "randomSaltHex",
+      "publishedAfterVersion"
+    ],
+    "cut": "21 per unit, 20 finished",
+    "schedule": "0 or three base-100 durations sorted ascending",
+    "substitution": "Any listed qualified source before reservation. Publish replacement reviewer after succession only for the stranded primary.",
+    "payment": "Objective verification then customer consumption then exact settlement."
+  },
+  "conversation": [
+    {
+      "actor": "client2",
+      "method": "publish",
+      "id": "rfp",
+      "args": [
+        2500000
+      ]
+    },
+    {
+      "actor": "fab",
+      "method": "bid",
+      "id": "bid2",
+      "args": [
+        5,
+        210,
+        160000,
+        1,
+        1
+      ],
+      "value": 800000
+    },
+    {
+      "actor": "client2",
+      "method": "buy",
+      "id": "buy",
+      "args": [
+        0,
+        800000,
+        900000
+      ],
+      "value": 2
+    }
+  ],
+  "example": {
+    "actor": "fab",
+    "method": "bid",
+    "args": [
+      4,
+      210,
+      150000,
+      1,
+      1
+    ],
+    "value": 600000
+  }
+}

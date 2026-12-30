@@ -54,7 +54,7 @@ fn version(cfg: &Value) -> Result<&str> {
     match cfg.get("alink") {
         None => Ok("0.5.0"),
         Some(v) => match v.as_str() {
-            Some(s @ ("0.5.0" | "0.6.0")) => Ok(s),
+            Some(s @ ("0.5.0" | "0.6.0" | "0.7.0")) => Ok(s),
             _ => Err("unsupported ALink profile".into()),
         },
     }
