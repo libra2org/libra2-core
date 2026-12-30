@@ -11,6 +11,8 @@ case "$cmd" in
     (set -C; printf '%s\n' 'technical trial only' >"$R/constitution.attempt")
     "$ALINK_PY" -B "$constitution/trial.py"
     "$ALINK_PY" -B "$constitution/audit20.py" ;;
+  v200-compare) "$ALINK_PY" -B "$constitution/crosscheck.py" "$@" ;;
+  v200-rebuild) sandbox-exec -f "$L/offline.sb" "$ALINK_PY" -B "$constitution/rebuild.py" ;;
   v200-audit) "$ALINK_PY" -B "$constitution/audit20.py" ;;
   v200-economics) "$ALINK_PY" -B "$constitution/costs20.py" "$@" ;;
   *) exit 2 ;;

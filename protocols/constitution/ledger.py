@@ -5,7 +5,6 @@ each transition from the authorized call, and compare the entire result.
 The two absolute deadlines originate from certified state, not a local clock.
 """
 
-from collections import Counter
 import copy
 from pathlib import Path
 import sys

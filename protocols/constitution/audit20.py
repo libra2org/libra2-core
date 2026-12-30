@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import re
-import sys
 
 from cases import ACTORS, plan
 from ledger import apply, decode, invariants, SUPPLY

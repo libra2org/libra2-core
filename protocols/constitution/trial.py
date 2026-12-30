@@ -23,7 +23,6 @@ from campaign import (
     caught_up,
     cmds,
     load,
-    require,
     sandbox,
     save,
     short,
@@ -42,10 +41,14 @@ class Constitution(Trial):
         # Give simultaneous deployments separate compiler workspaces.
         package = self.d / "package"
         shutil.copytree(HERE / "workshop" / "sources", package / "sources")
+        # Avoid publishing host-specific checkout paths in package metadata.
+        (self.d / "libra2-move").symlink_to(
+            HERE.parents[1] / "libra2-move", target_is_directory=True
+        )
         manifest = (
             (HERE / "workshop" / "Move.toml")
             .read_text()
-            .replace("../../../libra2-move", str(HERE.parents[1] / "libra2-move"))
+            .replace("../../../libra2-move", "../libra2-move")
         )
         (package / "Move.toml").write_text(manifest)
         sp.run(
@@ -76,6 +79,7 @@ class Constitution(Trial):
         (self.d / "owner0/keys").unlink()
         self.anchor = dict(
             kind="constitution",
+            manifest="relative",
             keeper="two-endpoint",
             pin=self.pin,
             waypoint=self.waypoint,

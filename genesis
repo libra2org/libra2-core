@@ -11,7 +11,7 @@ if [[ ${1:-} == v200-* ]]; then
   python3 -I -B protocols/stranger/guard.py "$V" "$R" "$1"
   export L="$V/policies"
   case "$1" in
-    v200-help|v200-audit|v200-economics|v200-test)
+    v200-help|v200-compare|v200-rebuild|v200-audit|v200-economics|v200-test)
       export BIN="${BIN:-${CARGO_TARGET_DIR:-$core/target}/debug}" ALINK_PY="${ALINK_PY:-$(command -v python3)}"
       cmd=$1
       shift
