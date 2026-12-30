@@ -529,11 +529,26 @@ spec libra2_framework::vesting {
 
         let acc = global<account::Account>(resource_addr);
         let post post_acc = global<account::Account>(resource_addr);
-        aborts_if !exists<coin::CoinStore<Libra2Coin>>(resource_addr) && !libra2_std::type_info::spec_is_struct<Libra2Coin>();
-        aborts_if !exists<coin::CoinStore<Libra2Coin>>(resource_addr) && ea && acc.guid_creation_num + 2 > MAX_U64;
-        aborts_if !exists<coin::CoinStore<Libra2Coin>>(resource_addr) && ea && acc.guid_creation_num + 2 >= account::MAX_GUID_CREATION_NUM;
-        ensures exists<account::Account>(resource_addr) && post_acc.authentication_key == account::ZERO_AUTH_KEY &&
-                exists<coin::CoinStore<Libra2Coin>>(resource_addr);
+        // register returns early for an existing store or a paired FA receiver.
+        // Only legacy creation allocates the deposit and withdrawal event handles.
+        let pair = coin::spec_paired_metadata<Libra2Coin>();
+        let metadata = std::option::spec_borrow(pair);
+        let paired_receiver = std::option::is_some(pair) && (
+            std::features::spec_new_accounts_default_to_fa_store_enabled() ||
+            (std::features::spec_new_accounts_default_to_fa_apt_store_enabled() &&
+                libra2_framework::object::object_address(metadata) == @0xa) ||
+            libra2_framework::primary_fungible_store::spec_primary_store_exists(resource_addr, metadata));
+        let registered = exists<coin::CoinStore<Libra2Coin>>(resource_addr) || paired_receiver;
+        // A feature-enabled virtual account can exist before its Account resource.
+        // Materialization creates the two account event handles before coin registration.
+        let initial_guid = if (exists<account::Account>(resource_addr)) acc.guid_creation_num else 2;
+        aborts_if !registered && !libra2_std::type_info::spec_is_struct<Libra2Coin>();
+        aborts_if !registered && initial_guid + 2 > MAX_U64;
+        aborts_if !registered && initial_guid + 2 >= account::MAX_GUID_CREATION_NUM;
+        ensures exists<account::Account>(resource_addr) && post_acc.authentication_key == account::ZERO_AUTH_KEY;
+        ensures !registered ==> exists<coin::CoinStore<Libra2Coin>>(resource_addr);
+        ensures exists<coin::CoinStore<Libra2Coin>>(resource_addr) || paired_receiver;
+        ensures post_acc.guid_creation_num == initial_guid + (if (registered) 0 else 2);
         ensures signer::address_of(result_1) == resource_addr;
         ensures result_2.account == resource_addr;
     }

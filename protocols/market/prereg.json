@@ -1,0 +1,31 @@
+{
+  "version": "XVIII.1",
+  "scope": "One Mac, chain 4, nonredeemable units. No endogenous policy has signing authority.",
+  "experiments": {
+    "pilot": "debug only, all interrupted deployments excluded and retained",
+    "primary": "3 independent genesis pins, p0 fault and language acceptance only, p1..5 voluntary commercial choice conditional on a native-only charter, p6..7 randomized paired settlement waves, no tuning from held-out results",
+    "reproduction": "one additional published-source deployment excluded from primary estimates",
+    "model": "240 development and 240 calibration histories disjoint from 10080 held out, 420 per regime, 200 periods. Same random tape for each policy. Independent unit is a history",
+    "intelligence": "24 prospective 1-period draws, freeze before outcome, prior holds only, local models, report misses. No promotion from tests on this host",
+    "payment": "independent synthetic budgets. Native premiums [-20000,0,10000,30000,60000,120000]. Random presentation, direct, durable replicated and native. Mandatory native purchases excluded. Only a matching final paid receipt counts."
+  },
+  "hypotheses": {
+    "H1": "Paid repeat and voluntary supplier return in every primary deployment, using only later eligible opportunities",
+    "H2": "Competitive less fixed net system benefit per period exceeds 1000 modeled units",
+    "H3": "Forecast option less spot exceeds 1000 after unused fees, lost orders and readiness costs",
+    "H4": "Hybrid less structured net exceeds 1000 after inference costs with lower Brier. Insufficient external evidence precludes promotion",
+    "H5": "At least eight overlapping backed commitments, at least one settlement during another dispute, no conservation error",
+    "H6": "Replicated loss avoided by native exceeds incremental operating cost and independent paid voluntary premium covers it, with positive uncertainty bounds",
+    "H7": "All necessary operators including infrastructure have positive fully loaded margins, unavailable costs block qualification"
+  },
+  "statistics": "H2 and H3 paired mean +/- 2.70 standard errors across histories (Bonferroni family of seven, two sided normal). MDE at 80% power = 3.55 SE. Report lower tail and closures. Remainder descriptive gates. No pooling primary and reproduction. Preserve null effects and failed tests.",
+  "performance": {
+    "unit": "matched nine-order wave, first eligible customer intent to last proof, identical paired workloads and prices. Include queueing. Recurring gas excludes setup. Compare isolated and subset settlement.",
+    "targets": [
+      0.3,
+      0.25,
+      0.5
+    ],
+    "summary": "median paired gas saving, nearest-rank P95 end-to-end latency reduction and sustained paid orders per second gain. Report paired ranges. Never qualify a safety violation."
+  }
+}

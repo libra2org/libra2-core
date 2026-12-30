@@ -769,7 +769,14 @@ fn run() -> Result<Value> {
     let c = Config::load(d)?;
     if matches!(
         mode,
-        "lot-proof" | "lot-replay" | "ops-proof" | "ops-replay" | "mesh-proof" | "mesh-replay"
+        "lot-proof"
+            | "lot-replay"
+            | "ops-proof"
+            | "ops-replay"
+            | "mesh-proof"
+            | "mesh-replay"
+            | "market-proof"
+            | "market-replay"
     ) {
         ensure!(
             !d.join("keys").exists()

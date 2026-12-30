@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"
+    />
+    <title>The Price of Tomorrow · Libra2</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f4eb;
+        color: #182e2c;
+        font:
+          15px/1.5 -apple-system,
+          system-ui,
+          sans-serif;
+        --ink: #123831;
+        --accent: #bd4423;
+        --line: #d8dacf;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 15px 4%;
+        background: var(--ink);
+        color: white;
+      }
+      header b {
+        font: 700 22px Georgia;
+      }
+      header small {
+        margin-left: auto;
+        color: #caf0d6;
+      }
+      main {
+        max-width: 1440px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 4%;
+        padding: 22px 4%;
+      }
+      nav {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 7px 10px;
+        background: white;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #dce9dd;
+      }
+      nav button {
+        border: none;
+        text-align: left;
+        background: none;
+        font-size: 14px;
+      }
+      nav button[aria-current="true"],
+      #go {
+        background: var(--ink);
+        color: white;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #ed953d;
+      }
+      h1 {
+        font:
+          normal clamp(36px, 5vw, 78px) / 1.02 Georgia,
+          serif;
+        letter-spacing: -0.045em;
+        margin: 14px 0;
+      }
+      h2 {
+        font: normal 25px Georgia;
+      }
+      small,
+      .k,
+      th {
+        font:
+          600 11px/1.5 ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #435d52;
+      }
+      p {
+        max-width: 74ch;
+      }
+      section,
+      article {
+        min-width: 0;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .line input {
+        min-width: 90px;
+        flex: 1;
+      }
+      .line select {
+        max-width: 100%;
+      }
+      input {
+        accent-color: #b74622;
+      }
+      .panel,
+      .tile {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fffefa;
+        padding: 18px;
+        margin: 12px 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .tile b {
+        font-size: clamp(20px, 2.7vw, 36px);
+        letter-spacing: -0.05em;
+        display: block;
+        font-variant-numeric: tabular-nums;
+      }
+      .tile {
+        padding: 14px;
+        overflow-wrap: anywhere;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 120px;
+        cursor: crosshair;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 410px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #eaf1e9;
+      }
+      pre {
+        max-height: 460px;
+        overflow: auto;
+        font:
+          12px/1.5 ui-monospace,
+          monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      summary {
+        cursor: pointer;
+      }
+      a {
+        color: var(--accent);
+      }
+      .bar {
+        height: 10px;
+        background: #e7e8df;
+        margin-top: 9px;
+      }
+      .bar i {
+        display: block;
+        background: #36775b;
+        height: 100%;
+      }
+      .badge {
+        font-size: 12px;
+        color: #a53816;
+        font-weight: bold;
+      }
+      .slot {
+        padding: 12px;
+        background: #e7efe6;
+        border-radius: 6px;
+      }
+      .slot[data-state="7"] {
+        background: #ffd8bc;
+      }
+      label input {
+        max-width: 100%;
+        width: 100%;
+      }
+      output {
+        font-weight: 600;
+      }
+      #menu {
+        display: none;
+      }
+      @media (max-width: 800px) {
+        main {
+          display: block;
+          padding: 14px;
+        }
+        nav {
+          display: none;
+        }
+        #menu {
+          display: block;
+          width: 100%;
+          margin: 0 0 15px;
+        }
+        header small {
+          font-size: 9px;
+        }
+        .panel {
+          padding: 11px;
+        }
+        .grid {
+          gap: 6px;
+        }
+        .tile,
+        .slot {
+          font-size: 12px;
+          padding: 9px;
+          overflow-wrap: anywhere;
+        }
+        .tile small {
+          font-size: 9px;
+        }
+        .tile b {
+          font-size: 18px;
+        }
+        header span {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header><b>Libra2</b><span> / Genesis XVIII</span><small>Private laboratory · Chain 4</small></header>
+    <main>
+      <nav aria-label="Market views"></nav>
+      <article>
+        <select id="menu" aria-label="Market view"></select>
+        <div class="line">
+          <small id="eyebrow"></small
+          ><select id="run" aria-label="Deployment"></select>
+        </div>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+        <div class="panel">
+          <div class="line">
+            <button id="go">Play</button><button id="prev" aria-label="Previous tick">−</button
+            ><input type="range" min="0" value="0" id="tick" aria-label="Committed transaction" /><button
+              id="next"
+              aria-label="Next tick"
+            >
+              +</button
+            ><output id="position"></output>
+          </div>
+          <svg
+            id="plot"
+            viewBox="0 0 900 120"
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="Concurrent native exposure across the run"
+          ></svg>
+          <div class="line"><small>Customer escrow · test octas</small><span id="status" class="badge"></span></div>
+        </div>
+        <div class="grid" id="numbers"></div>
+        <section id="detail"></section>
+        <details class="panel">
+          <summary>Inspect this certified write and receipt</summary>
+          <pre id="record"></pre>
+        </details>
+        <p id="source" class="k"></p>
+      </article>
+    </main>
+    <script type="application/json" id="evidence">
+      __EVIDENCE__
+    </script>
+    <script>
+      const $ = (x) => document.getElementById(x),
+        data = JSON.parse($("evidence").textContent),
+        eco = data.economics,
+        n = eco.native,
+        sim = eco.simulation;
+      const names = [
+        "The empty order book",
+        "The market",
+        "Tomorrow",
+        "The forecast",
+        "The wrong decision",
+        "The treasury calendar",
+        "Concurrent production",
+        "The price of trust",
+        "The returning customer",
+        "The competitor",
+        "The new entrant",
+        "The operator economy",
+        "The intelligence",
+        "The consensus",
+        "Break-even laboratory",
+        "The market that closed",
+        "The evidence",
+      ];
+      const notes = [
+        "Start with a funded treasury and no customers under contract. Play the ledger to follow nine commitments through a supplier outage. Periods 1–5 then test voluntary trade. The final two periods compare release methods.",
+        "Each buyer sets a ceiling. Suppliers can decline. Inspect price plus fee and compare the bids with the selected provider. These rows cover all trading periods of this deployment.",
+        "One lane and one bar back each ready service. Inspect the terms and time left on the ledger at the selected tick.",
+        "One-period signals were recorded before the draw. A dash means demand was never drawn for this opportunity.",
+        "Observe forfeited readiness fees and purchases without useful demand. The first cycle is a forced recovery test. Opportunity loss after a declined quote remains unknown.",
+        "Protected cash and restricted claims remain outside the exercise budget. The customer has already funded the maximum. The security bond comes from institutional cash.",
+        "Each slot has an independent revision. A conflicting score holds the affected delivery. Replay the first period to see other agreements settle.",
+        "Separate binding price experiment. Premium is relative to a 360,000 test-unit alternative. Randomized menus offered direct, central, replicated and two native routes.",
+        "Only later eligible opportunities after a completed order enter the repeat denominator. Switches compare the last provider with the next paid provider. All primary deployments.",
+        "Signed contracts with a common failure script. The three-process service tolerates a crashed follower. Timing boundaries differ from the native workload. No equivalence to Byzantine fault tolerance is implied.",
+        "The registrar grants commercial access in period 2. Prices decide whether an admitted seller ever wins. The grant adds no consensus authority.",
+        "Voluntary trades across deployments. Subtract modeled production, readiness and opportunity costs and certified gas. Energy, equipment and administration remain unpriced.",
+        "One-step prospective forecasts. Compare Brier scores and modeled net returns under one optimizer. Fixed actions below use the same structured information.",
+        "Inspect accepted and rejected writes, proof delay and the pause with four validators. All seven nodes share this host.",
+        "Hypothetical, outside the ledger. Adjust conditions to compare waiting and reserving over 100 opportunities. The laboratory never signs an order.",
+        "Paired model histories allow a market to stop trading. Closure means no commitment in the final 30 periods. It can reflect price, demand or liquidity.",
+        "Open the record for any tick. Match its transaction hash to the archived BCS proof and rerun v180-audit. Evidence stays local.",
+      ];
+      let v = 0,
+        t = 0,
+        run = 0,
+        playing;
+      const fmt = (x) =>
+        x == null ? "—" : typeof x === "number" ? x.toLocaleString("en-US", { maximumFractionDigits: 3 }) : String(x);
+      const escapeText = (x) => fmt(x).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      function table(head, rows) {
+        return (
+          '<div class="scroll"><table><thead><tr>' +
+          head.map((x) => "<th>" + x + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows.map((row) => "<tr>" + row.map((x) => "<td>" + escapeText(x) + "</td>").join("") + "</tr>").join("") +
+          "</tbody></table></div>"
+        );
+      }
+      const card = (label, value) =>
+        '<div class="tile"><small>' + label + "</small><b>" + escapeText(value) + "</b></div>";
+      const panel = (title, content) => '<div class="panel"><h2>' + title + "</h2>" + content + "</div>";
+      const states =
+        "Empty Funded Booked Ready Binding Delivered Reviewed Disputed Cleared Consumed Paid Expired Refunded Declined".split(
+          " ",
+        );
+      const kinds = ["Spot", "Binding", "Option"];
+      const options = names
+        .map((x, i) => '<option value="' + i + '">' + String(i + 1).padStart(2, "0") + "  " + x + "</option>")
+        .join("");
+      $("menu").innerHTML = options;
+      $("run").innerHTML = data.runs
+        .map((a, i) => '<option value="' + i + '">Deployment ' + (i + 1) + "</option>")
+        .join("");
+      const nav = document.querySelector("nav");
+      names.forEach((name, i) => {
+        const b = document.createElement("button");
+        b.textContent = String(i + 1).padStart(2, "0") + "  " + name;
+        b.onclick = () => choose(i);
+        nav.append(b);
+      });
+      function choose(i) {
+        v = i;
+        $("menu").value = i;
+        render();
+      }
+      function render() {
+        const a = data.runs[run],
+          ss = a.stages;
+        t = Math.min(ss.length - 1, Math.max(0, t));
+        const s = ss[t],
+          m = a.calendar[t],
+          q = a.opportunities,
+          receipt = a.rows.find((x) => x.version === s.version);
+        $("tick").max = ss.length - 1;
+        $("tick").value = t;
+        $("position").value = s.tick + " / " + ss.length;
+        $("status").textContent = "Period " + s.period + " · " + s.op + " · " + s.active + " active";
+        $("title").textContent = names[v];
+        $("intro").textContent = notes[v];
+        $("eyebrow").textContent = "The price of tomorrow  /  " + String(v + 1).padStart(2, "0");
+        [...nav.children].forEach((b, i) => b.setAttribute("aria-current", String(i === v)));
+        const mx = Math.max(...ss.map((r) => r.escrow)),
+          point = (i) => (i * 900) / (ss.length - 1);
+        $("plot").innerHTML =
+          '<path fill="#dce9db" stroke="#34765a" stroke-width="2" d="M0 113 ' +
+          ss.map((r, i) => "L" + point(i) + " " + (113 - (r.escrow * 100) / mx)).join(" ") +
+          ' L900 113 Z"/><path stroke="#b74622" stroke-width="3" d="M' +
+          point(t) +
+          ' 0v120"/>';
+        $("numbers").innerHTML =
+          card("Escrow", s.escrow) + card("Free treasury", m.unencumbered) + card("Bars cut", s.bars);
+        const slots =
+          '<div class="grid">' +
+          s.items
+            .map(
+              (r, i) =>
+                '<div class="slot" data-state="' +
+                r.state +
+                '"><small>Slot ' +
+                i +
+                " · r" +
+                r.rev +
+                "</small><br><strong>" +
+                states[r.state] +
+                "</strong><br>" +
+                fmt(r.price + r.fee) +
+                '<div class="bar"><i style="width:' +
+                Math.min(r.state, 10) * 10 +
+                '%"></i></div></div>',
+            )
+            .join("") +
+          "</div>";
+        let text = "",
+          src = a.directory + "/audit.json";
+        const show = (title, head, rows) => panel(title, table(head, rows));
+        if (v === 0 || v === 6)
+          text =
+            slots +
+            show(
+              "Inventory",
+              ["Provider", "Unallocated bars", "Free lanes with stock"],
+              s.stock.map((x, i) => [["Mill", "Fab", "Forge", "Entrant"][i], x, m.capacity[i]]),
+            );
+        if (v === 1 || v === 10)
+          text = show(
+            v === 1 ? "Quote book" : "Entrant offers",
+            ["Order", "Buyer", "Seller", "Strike", "Fee", "Limit", "Result"],
+            q.flatMap((o) =>
+              o.bids
+                .filter((b) => v === 1 || b.seller === 7)
+                .map((b) => [
+                  o.i,
+                  o.buyer,
+                  b.seller,
+                  b.price,
+                  b.fee,
+                  o.limit,
+                  b.refuse ? "Withdrew" : o.selected?.seller === b.seller ? (o.paid ? "Paid" : "Released") : "Lost",
+                ]),
+            ),
+          );
+        if (v === 2)
+          text = show(
+            "Current rights",
+            ["Slot", "Kind", "Seller", "Lane", "Ledger deadline", "Strike", "Fee"],
+            s.items.map((x, i) => [i, kinds[x.kind], x.seller, x.lane, x.until, x.price, x.fee]).filter((x) => x[2]),
+          );
+        if (v === 3)
+          text = show(
+            "Commercial signals",
+            ["Order", "Buyer", "Forecast %", "Demand", "Action", "Paid delivery"],
+            q.map((o) => [o.i, o.buyer, o.forecast, o.actual, o.selected ? kinds[o.kind] : "Decline", o.paid]),
+          );
+        if (v === 4)
+          text =
+            show(
+              "Releases",
+              ["Order", "Fee earned", "Refund", "Caller"],
+              a.cancellations.map((x) => [x.i, x.paid, x.refund, x.by]),
+            ) +
+            show(
+              "No demand after purchase",
+              ["Order", "Paid", "Use"],
+              a.sales.filter((x) => !x.actual).map((x) => [x.i, x.price + x.fee, x.actual]),
+            );
+        if (v === 5)
+          text =
+            show(
+              "Obligations by deadline",
+              ["Ledger time", "Orders", "Maximum", "Conditional", "Verification"],
+              Object.entries(m.buckets).map(([k, b]) => [k, b.rights, b.maximum, b.conditional, b.verification]),
+            ) +
+            show(
+              "Restricted balances",
+              ["Protected", "Claim", "Bonds", "Realized"],
+              [[3200000, s.claim, s.bonds, s.earned]],
+            );
+        if (v === 7) {
+          src = "trust.json";
+          text = show(
+            "Binding choices",
+            ["Order", "Buyer", "Budget", "Premium", "Selected", "Total"],
+            data.trust.choices.map((x) => [
+              x.i,
+              x.buyer,
+              x.policy.cap,
+              x.policy.premium,
+              x.t?.route || "Decline",
+              x.t?.price,
+            ]),
+          );
+        }
+        if (v === 8) {
+          src = "economics.json";
+          text = show(
+            n.repeat + " repeats from " + n.eligible + " opportunities",
+            ["Run", "Order", "Buyer", "Seller", "Spend", "Modeled value"],
+            n.orders.map((o) => [o.pin, o.i, o.buyer, o.provider, o.spend, o.benefit]),
+          );
+        }
+        if (v === 9) {
+          src = "replication.json + economics.json";
+          text =
+            show(
+              "Service exercise",
+              ["System", "Events", "Rejected", "Service ms", "Recovery ms", "Outstanding"],
+              Object.entries(data.replication).map(([k, o]) => [
+                k,
+                o.events,
+                o.rejected,
+                o.ms,
+                o.recoveryMs,
+                o.final.escrow,
+              ]),
+            ) +
+            show(
+              "Native waves",
+              ["Batch", "Orders", "Gas", "Release gas", "Elapsed ms"],
+              a.waves.map((x) => [x.batch, 9, x.gas, x.releaseGas, x.ms]),
+            );
+        }
+        if (v === 11) {
+          src = "economics.json";
+          text =
+            show(
+              "Supplier margins",
+              ["Seller", "Offers", "Paid", "Revenue", "Production", "Readiness", "Margin"],
+              Object.entries(n.suppliers).map(([k, x]) => [
+                k,
+                x.offers,
+                x.sales,
+                x.revenue,
+                x.production,
+                x.readiness,
+                x.margin,
+              ]),
+            ) + show("Service roles", ["Role", "After gas"], Object.entries(n.operatorsAfterGas));
+        }
+        if (v === 12) {
+          src = "intelligence.json";
+          text =
+            show(
+              "Forecast comparison",
+              ["Model", "N", "Brier", "Log loss", "Net", "Tokens"],
+              Object.entries(data.intelligence.scores).map(([k, x]) => [k, x.n, x.brier, x.logloss, x.net, x.tokens]),
+            ) + show("Decision comparison", ["Policy", "Gross"], Object.entries(data.intelligence.policies));
+        }
+        if (v === 13)
+          text =
+            show(
+              "Quorum recovery · " + a.partition.ms + " ms",
+              ["Seat", "Four live", "Five live"],
+              a.partition.five.map((x, i) => [i, a.partition.four[i], x]),
+            ) +
+            show(
+              "Transaction receipts",
+              ["Version", "Operation", "OK", "Broadcast ms", "Proof ms", "Gas"],
+              a.rows.map((x) => [x.version, x.op, x.success, x.broadcast, x.proof, x.gas]),
+            );
+        if (v === 14) {
+          src = "What-if calculation only";
+          text = panel(
+            "One-period assumptions",
+            '<div class="grid">' +
+              ["Demand %", "Strike", "Option fee", "Shortage %", "Capacity", "Settlement"]
+                .map(
+                  (x, i) =>
+                    "<label>" +
+                    x +
+                    '<br><output></output><input class="assumption" type="range" min="0" max="' +
+                    [100, 650000, 50000, 100, 100, 150000][i] +
+                    '" value="' +
+                    [60, 320000, 27000, 30, 60, 15000][i] +
+                    '"></label>',
+                )
+                .join("") +
+              '</div><div class="grid" id="compare"></div><p>Value per useful delivery is 500,000. Waiting risks shortage. Reserved capacity incurs a fee even when unused.</p>',
+          );
+        }
+        if (v === 15) {
+          src = "economics.json · simulated";
+          text =
+            show(
+              "Policy comparison",
+              ["Policy", "Mean net", "Lower 5%", "Closed %", "Orders missed"],
+              Object.entries(sim.policies).map(([k, x]) => [
+                k,
+                x.net.mean,
+                x.net.lower5,
+                x.closures * 100,
+                x.averages.missed,
+              ]),
+            ) +
+            show(
+              "Option versus spot",
+              ["Regime", "Gain", "Low", "High"],
+              Object.entries(sim.H3.regimes).map(([k, x]) => [k, x.mean, ...x.interval]),
+            );
+        }
+        if (v === 16)
+          text =
+            panel(
+              "Transaction " + s.version,
+              "<p>Deployment pin</p><pre>" +
+                a.pin +
+                '</pre><a href="' +
+                a.directory +
+                "/proofs/" +
+                receipt.h +
+                '.bcs">BCS proof</a> · <a href="' +
+                a.directory +
+                '/audit.json">Reconciliation</a> · <a href="checksums.sha256">Checksums</a>',
+            ) + show("Final balances", ["Account", "Octas"], Object.entries(a.balances));
+        $("detail").innerHTML = text;
+        $("source").textContent = "Evidence / " + src;
+        $("record").textContent = JSON.stringify({ receipt, state: s }, null, 2);
+        if (v === 14) {
+          const controls = [...document.querySelectorAll(".assumption")];
+          const solve = () => {
+            const [d, p, f, z, k, g] = controls.map((el) => {
+              el.previousElementSibling.value = fmt(+el.value);
+              return +el.value;
+            });
+            const can = Math.min(k, d),
+              reserve = can * (500000 - p - g) - k * f,
+              wait = can * (1 - z / 100) * (500000 - p - g);
+            $("compare").innerHTML = card("Reserve", reserve) + card("Wait", wait) + card("Difference", reserve - wait);
+          };
+          controls.forEach((c) => (c.oninput = solve));
+          solve();
+        }
+      }
+      $("menu").onchange = (e) => choose(+e.target.value);
+      $("run").onchange = (e) => {
+        run = +e.target.value;
+        render();
+      };
+      $("tick").oninput = (e) => {
+        t = +e.target.value;
+        render();
+      };
+      $("prev").onclick = () => {
+        t--;
+        render();
+      };
+      $("next").onclick = () => {
+        t++;
+        render();
+      };
+      $("plot").onclick = (e) => {
+        const box = e.currentTarget.getBoundingClientRect();
+        t = Math.round(((e.clientX - box.left) / box.width) * +$("tick").max);
+        render();
+      };
+      $("go").onclick = () => {
+        if (playing) {
+          clearInterval(playing);
+          playing = null;
+          $("go").textContent = "Play";
+        } else {
+          if (t == +$("tick").max) t = 0;
+          $("go").textContent = "Pause";
+          playing = setInterval(() => {
+            t++;
+            render();
+            if (t >= +$("tick").max) $("go").click();
+          }, 200);
+        }
+      };
+      render();
+    </script>
+  </body>
+</html>

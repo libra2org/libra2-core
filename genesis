@@ -5,7 +5,11 @@ umask 077
 cd "$(dirname "$0")"
 core=$(pwd -P)
 study="$core/protocols/sovereign"
-if [[ ${1:-} == v170-* ]]; then
+if [[ ${1:-} == v180-* ]]; then
+  : "${V:?Set V to a new absolute private study root}"
+  : "${R:?Set R explicitly inside V/runs}"
+  python3 -I -B protocols/market/guard.py "$V" "$R" "$1"
+elif [[ ${1:-} == v170-* ]]; then
   : "${V:?Set V to a new absolute private study root}"
   : "${R:?Set R explicitly inside V/runs}"
   python3 -I -B protocols/mesh/guard.py "$V" "$R" "$1"
@@ -60,7 +64,7 @@ if [[ -f "$R/checksums.sha256" ]];then
     # Keep projections on the requested study. The historical fallback below
     # redirects other profiles to runs/repeat, which may have no exchange.
     v160-last-sponsor|v160-all|v160-replication|v160-information|v160-economics|v160-observatory|v160-baseline) echo "Study sealed. Choose a new R."; exit 2 ;;
-    v170-*|v160-*) ;;
+    v180-*|v170-*|v160-*) ;;
     v150-unwritten-order|v150-all|v150-intelligence|v150-economics|v150-observatory) echo "Choose a new R for a sealed study";exit 2 ;;
     v150-*) ;;
     v140-last-lot|v140-all|v140-intelligence|v140-economics|v140-observatory) echo "Choose a new R for a sealed study";exit 2 ;;
@@ -80,6 +84,7 @@ if [[ -f "$R/checksums.sha256" ]];then
   esac
 fi
 case "$cmd" in
+  v180-*) source protocols/market/commands.sh ;;
   v170-*) source protocols/mesh/commands.sh ;;
   v160-*) source protocols/agentops/commands.sh ;;
   v150-*) source protocols/unwritten/commands.sh ;;
