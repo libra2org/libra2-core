@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Libra2 Contributors
 // SPDX-License-Identifier: Apache-2.0
 //! ALink 0.7 channel signer. No access to native transaction keys is required.
 use ed25519_dalek::{Signer, SigningKey};
