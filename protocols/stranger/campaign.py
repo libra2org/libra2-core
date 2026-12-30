@@ -53,6 +53,19 @@ class Trial(Lab):
         sandbox_text = (
             L / "loopback.sb"
         ).read_text() + f'\n(deny file-read-data file-write* {denied})\n(deny file-write* (subpath "{V}"))\n(allow file-read-data file-write* (subpath "{d}"))\n'
+        # Optional local delivery of raw, untrusted native proof bytes.
+        # Producers cannot read the entrant home. The entrant cannot write
+        # to the shared spool. A receipt never conveys signing authority.
+        witness = self.d / "receipts"
+        share = os.getenv("ALINK_EXPORT_RECEIPTS") == "1" and name in (
+            "outside",
+            "client",
+            "second",
+        )
+        if share:
+            witness.mkdir(exist_ok=True)
+            access = "file-read-data" if stranger else "file-read-data file-write*"
+            sandbox_text += f'(allow {access} (subpath "{witness}"))\n'
         policy.write_text(sandbox_text)
         env = {
             "PATH": "/usr/bin:/bin",
@@ -61,6 +74,8 @@ class Trial(Lab):
             "GOMAXPROCS": "2",
             "TMPDIR": str(d),
         }
+        if share:
+            env["ALINK_RECEIPT_DIR"] = str(witness)
         if not stranger:
             env.update({k: os.environ[k] for k in ("NODE", "PATH", "BIN", "HOME", "V")})
             env.update(
@@ -131,11 +146,15 @@ class Trial(Lab):
         )
         (self.d / "owner0/keys").unlink()
         roles = {"north": "2", "south": "2"}
-        if self.kind != "pilot":
+        if self.kind not in ("pilot", "pairings"):
             roles["outside"] = "3"
         roles["client"] = "1"
         if self.kind == "technical":
             roles["second"] = "1"
+        if self.kind == "pairings":
+            roles = dict(
+                north="2", south="2", west="2", client="1", second="1", third="1"
+            )
         invites = {n: secrets.token_hex(32) for n in roles}
         eligible = {digest(bytes.fromhex(invites[n])): r for n, r in roles.items()}
         charter = digest(
@@ -213,7 +232,15 @@ class Trial(Lab):
                 save(d / "intro.json", intro)
                 self.launch(n, [d / "participant"])
             else:
-                lang = self.langs[{"north": 0, "south": 1, "client": 2, "second": 0}[n]]
+                slot = {
+                    "north": 0,
+                    "south": 1,
+                    "west": 2,
+                    "client": 2,
+                    "second": 0,
+                    "third": 1,
+                }[n]
+                lang = self.langs[slot]
                 self.pins(d)
                 config = {**base, **intro}
                 config.update(
@@ -224,8 +251,9 @@ class Trial(Lab):
                     horizon=(
                         12
                         if self.kind == "commercial"
-                        else 3 if self.kind == "technical" else 1
+                        else 3 if self.kind in ("technical", "pairings") else 1
                     ),
+                    pairings=self.kind == "pairings",
                     limit=650000,
                     shocks=self.kind == "commercial",
                     drill=self.kind == "technical",
@@ -299,7 +327,16 @@ class Trial(Lab):
                 )
 
         def fetch(h):
-            x = readproof(self.out, self.pin, self.waypoint, h[2:], True)
+            # Retry only a transport failure on an existing transaction.
+            # Never resubmit a purchase or treat invalid evidence as transient.
+            for attempt in range(4):
+                try:
+                    x = readproof(self.out, self.pin, self.waypoint, h[2:], True)
+                    break
+                except ValueError as error:
+                    if attempt == 3 or "error sending request" not in str(error):
+                        raise
+                    time.sleep(attempt + 1)
             return dict(
                 hash=h,
                 sender=x["payer"],
@@ -342,7 +379,7 @@ class Trial(Lab):
                 return all(
                     (self.dirs[n] / "complete.json").exists()
                     for n in self.dirs
-                    if n in ("client", "second")
+                    if n in ("client", "second", "third")
                 )
 
             self.wait(done, 1800)
@@ -378,6 +415,10 @@ class Trial(Lab):
 
         report = reconstruct(self.out)
         save(self.out / "audit.json", report)
+        if self.kind == "pairings":
+            from pairings import check_coverage
+
+            save(self.out / "pairings.json", check_coverage(self.out, report))
         print(
             {k: report[k] for k in ("paid", "gas", "gross", "independent")}, flush=True
         )
@@ -390,5 +431,7 @@ class Trial(Lab):
 
 
 if __name__ == "__main__":
-    require(sys.argv[1] in ["technical", "commercial", "pilot", "reproduce"])
+    require(
+        sys.argv[1] in ["technical", "commercial", "pilot", "reproduce", "pairings"]
+    )
     Trial(sys.argv[1], int(sys.argv[2])).run()
