@@ -17,11 +17,14 @@ use crate::{
 use libra2_forge::{NodeExt, Swarm, SwarmExt};
 use libra2_logger::{debug, info};
 use libra2_types::{
+    account_config::CORE_CODE_ADDRESS,
     jwks::{
         jwk::JWK, secure_test_rsa_jwk, unsupported::UnsupportedJWK, AllProvidersJWKs, ProviderJWKs,
     },
     keyless::test_utils::get_sample_iss,
-    on_chain_config::{JWKConsensusConfigV1, OIDCProvider, OnChainJWKConsensusConfig},
+    on_chain_config::{
+        JWKConsensusConfigV1, OIDCProvider, OnChainJWKConsensusConfig, ValidatorSet,
+    },
 };
 use std::{sync::Arc, time::Duration};
 use tokio::time::sleep;
@@ -33,10 +36,14 @@ use tokio::time::sleep;
 async fn jwk_consensus_provider_change_mind() {
     // Big epoch duration to ensure epoch change does not help reset validators if they are stuck.
     let epoch_duration_secs = 1800;
+    const INITIAL_OBSERVERS: usize = 2;
 
     let (swarm, mut cli, _faucet) = SwarmBuilder::new_local(4)
         .with_num_fullnodes(1)
         .with_libra2()
+        // Reconfiguration credits fees to proposers. With the tiny default
+        // stake, one observer can otherwise hold a quorum by the first poll.
+        .with_init_genesis_stake(Arc::new(|_, stake| *stake = 100_000_000))
         .with_init_genesis_config(Arc::new(move |conf| {
             conf.epoch_duration_secs = epoch_duration_secs;
         }))
@@ -90,7 +97,7 @@ async fn jwk_consensus_provider_change_mind() {
     bob_jwks_server.update_request_handler(Some(Arc::new(MindChangingServer::new(
         r#"{"keys": ["BOB_JWK_V0"]}"#.as_bytes().to_vec(),
         r#"{"keys": ["BOB_JWK_V0_1"]}"#.as_bytes().to_vec(),
-        2,
+        INITIAL_OBSERVERS,
     ))));
     let config = OnChainJWKConsensusConfig::V1(JWKConsensusConfigV1 {
         oidc_providers: vec![
@@ -110,6 +117,28 @@ async fn jwk_consensus_provider_change_mind() {
 
     info!("Waiting for an on-chain update. 30 secs should be enough.");
     sleep(Duration::from_secs(30)).await;
+    // The transient key must reach too little voting power to be certified.
+    // Check the actual electorate after the provider update reconfigured it.
+    let validators = client
+        .get_account_resource_bcs::<ValidatorSet>(CORE_CODE_ADDRESS, "0x1::stake::ValidatorSet")
+        .await
+        .unwrap()
+        .into_inner();
+    assert!(validators.pending_inactive.is_empty());
+    let mut powers: Vec<u128> = validators
+        .active_validators
+        .iter()
+        .map(|v| u128::from(v.consensus_voting_power()))
+        .collect();
+    assert_eq!(powers.len(), 4);
+    powers.sort_unstable_by(|a, b| b.cmp(a));
+    let total: u128 = powers.iter().sum();
+    let early: u128 = powers[..INITIAL_OBSERVERS].iter().sum();
+    assert!(
+        total > 0 && early * 3 <= total * 2,
+        "unexpected voting powers {powers:?}"
+    );
+
     let patched_jwks = get_patched_jwks(&client).await;
     debug!("patched_jwks={:?}", patched_jwks);
     assert_eq!(
