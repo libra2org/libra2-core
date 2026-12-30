@@ -4417,11 +4417,22 @@ This address should be deterministic for the same admin and vesting contract cre
 <b>include</b> <b>if</b> (ea) <a href="account.md#0x1_account_CreateResourceAccountAbortsIf">account::CreateResourceAccountAbortsIf</a> <b>else</b> <a href="account.md#0x1_account_CreateAccountAbortsIf">account::CreateAccountAbortsIf</a> {addr: resource_addr};
 <b>let</b> acc = <b>global</b>&lt;<a href="account.md#0x1_account_Account">account::Account</a>&gt;(resource_addr);
 <b>let</b> <b>post</b> post_acc = <b>global</b>&lt;<a href="account.md#0x1_account_Account">account::Account</a>&gt;(resource_addr);
-<b>aborts_if</b> !<b>exists</b>&lt;<a href="coin.md#0x1_coin_CoinStore">coin::CoinStore</a>&lt;Libra2Coin&gt;&gt;(resource_addr) && !libra2_std::type_info::spec_is_struct&lt;Libra2Coin&gt;();
-<b>aborts_if</b> !<b>exists</b>&lt;<a href="coin.md#0x1_coin_CoinStore">coin::CoinStore</a>&lt;Libra2Coin&gt;&gt;(resource_addr) && ea && acc.guid_creation_num + 2 &gt; MAX_U64;
-<b>aborts_if</b> !<b>exists</b>&lt;<a href="coin.md#0x1_coin_CoinStore">coin::CoinStore</a>&lt;Libra2Coin&gt;&gt;(resource_addr) && ea && acc.guid_creation_num + 2 &gt;= <a href="account.md#0x1_account_MAX_GUID_CREATION_NUM">account::MAX_GUID_CREATION_NUM</a>;
-<b>ensures</b> <b>exists</b>&lt;<a href="account.md#0x1_account_Account">account::Account</a>&gt;(resource_addr) && post_acc.authentication_key == <a href="account.md#0x1_account_ZERO_AUTH_KEY">account::ZERO_AUTH_KEY</a> &&
-        <b>exists</b>&lt;<a href="coin.md#0x1_coin_CoinStore">coin::CoinStore</a>&lt;Libra2Coin&gt;&gt;(resource_addr);
+<b>let</b> pair = <a href="coin.md#0x1_coin_spec_paired_metadata">coin::spec_paired_metadata</a>&lt;Libra2Coin&gt;();
+<b>let</b> metadata = std::option::spec_borrow(pair);
+<b>let</b> paired_receiver = std::option::is_some(pair) && (
+    std::features::spec_new_accounts_default_to_fa_store_enabled() ||
+    (std::features::spec_new_accounts_default_to_fa_apt_store_enabled() &&
+        libra2_framework::object::object_address(metadata) == @0xa) ||
+    libra2_framework::primary_fungible_store::spec_primary_store_exists(resource_addr, metadata));
+<b>let</b> registered = <b>exists</b>&lt;<a href="coin.md#0x1_coin_CoinStore">coin::CoinStore</a>&lt;Libra2Coin&gt;&gt;(resource_addr) || paired_receiver;
+<b>let</b> initial_guid = <b>if</b> (<b>exists</b>&lt;<a href="account.md#0x1_account_Account">account::Account</a>&gt;(resource_addr)) acc.guid_creation_num <b>else</b> 2;
+<b>aborts_if</b> !registered && !libra2_std::type_info::spec_is_struct&lt;Libra2Coin&gt;();
+<b>aborts_if</b> !registered && initial_guid + 2 &gt; MAX_U64;
+<b>aborts_if</b> !registered && initial_guid + 2 &gt;= <a href="account.md#0x1_account_MAX_GUID_CREATION_NUM">account::MAX_GUID_CREATION_NUM</a>;
+<b>ensures</b> <b>exists</b>&lt;<a href="account.md#0x1_account_Account">account::Account</a>&gt;(resource_addr) && post_acc.authentication_key == <a href="account.md#0x1_account_ZERO_AUTH_KEY">account::ZERO_AUTH_KEY</a>;
+<b>ensures</b> !registered ==&gt; <b>exists</b>&lt;<a href="coin.md#0x1_coin_CoinStore">coin::CoinStore</a>&lt;Libra2Coin&gt;&gt;(resource_addr);
+<b>ensures</b> <b>exists</b>&lt;<a href="coin.md#0x1_coin_CoinStore">coin::CoinStore</a>&lt;Libra2Coin&gt;&gt;(resource_addr) || paired_receiver;
+<b>ensures</b> post_acc.guid_creation_num == initial_guid + (<b>if</b> (registered) 0 <b>else</b> 2);
 <b>ensures</b> <a href="../../libra2-stdlib/../move-stdlib/doc/signer.md#0x1_signer_address_of">signer::address_of</a>(result_1) == resource_addr;
 <b>ensures</b> result_2.<a href="account.md#0x1_account">account</a> == resource_addr;
 </code></pre>
