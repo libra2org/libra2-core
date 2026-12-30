@@ -167,6 +167,11 @@ impl TxnStream for TxnStreamSvc {
 
 /// Stream only data read from the configured local node.
 pub async fn run_server(addr: SocketAddr, rest: String) -> Result<()> {
+    // Reserve the requested port before the node makes outbound connections.
+    // In particular, 50052 can fall in the OS ephemeral port range.
+    let listener = tokio::net::TcpListener::bind(addr)
+        .await
+        .context("bind txnstream")?;
     let store = Arc::new(Client::new(rest.parse()?));
     let chain_id = tokio::time::timeout(Duration::from_secs(90), async {
         loop {
@@ -186,11 +191,36 @@ pub async fn run_server(addr: SocketAddr, rest: String) -> Result<()> {
     tonic::transport::Server::builder()
         .add_service(health_svc)
         .add_service(svc)
-        .serve_with_shutdown(addr, async {
-            let _ = tokio::signal::ctrl_c().await;
-        })
+        .serve_with_incoming_shutdown(
+            tokio_stream::wrappers::TcpListenerStream::new(listener),
+            async {
+                let _ = tokio::signal::ctrl_c().await;
+            },
+        )
         .await
         .context("serve txnstream")?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn occupied_stream_port_is_reported_before_rest_startup() {
+        let port = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = port.local_addr().unwrap();
+        let result = tokio::time::timeout(
+            Duration::from_secs(2),
+            run_server(addr, format!("http://{addr}")),
+        )
+        .await
+        .expect("binding must precede ledger polling")
+        .unwrap_err();
+        assert_eq!(
+            result.downcast_ref::<std::io::Error>().unwrap().kind(),
+            std::io::ErrorKind::AddrInUse
+        );
+    }
 }

@@ -12,7 +12,7 @@ path = "src/main.rs"
 anyhow = { workspace = true }
 bcs = { workspace = true }
 tokio = { workspace = true, features = ["rt-multi-thread", "macros", "signal"] }
-tokio-stream = { workspace = true }
+tokio-stream = { workspace = true, features = ["net"] }
 tonic = { workspace = true }
 tonic-health = { workspace = true }
 
