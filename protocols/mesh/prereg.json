@@ -1,0 +1,12 @@
+{
+ "protocol":"AgentMesh 1.0 / Lab 17", "registeredBefore":"first scored network",
+ "trial":"Three independent seven-seat chain-4 deployments. One interrupted two-buyer graph, then five matched pairs per deployment, n = 1 2 4 8 16. Randomize batch-first order with seed 17170 plus deployment index. Store generated customer work locally after capability offer. Pair workloads, verify equal technical inputs and payees. Separate cold publications, cancellation, fault and refusal. All stage calls identical except final settlement mask and any retries. Charge 100 per gas unit less actual refunds. No optional assurance removals.",
+ "primary":"Per wave mean gas per consumed ticket from open to last certified settlement including failures. Compare medians across waves. p95 nearest rank of wave latency to certified completion. Throughput = consumed tickets / sum of wave seconds. Include all sizes. Paired cluster bootstrap resample deployments 10000 times with seed 17173, percentile 95%, descriptive only with three independent clusters. Report negative outcomes.",
+ "targets":{"gas":30,"p95":25,"throughput":50,"unsafe":0,"difference":0},
+ "streams":{"development":17001,"calibration":17002,"heldout":17003,"AI":17004},
+ "unit":"100-period history in thousands of test octas. 10000 matched histories, 500 per regime. Shared exogenous draws. Paired mean, z=2.81 Bonferroni over ten two-sided comparisons, 5% family. Report fifth percentile. Minimum gain 100 thousand per history, positive minimum operator net and nonnegative accounting required.",
+ "architectures":["isolated","direct","central","replicated","individual","batch","adaptive"],
+ "contrasts":["direct-isolated","batch-central","batch-replicated","batch-individual","adaptive-batch","adaptive-central","minimum provider net","complementary access","specialization","succession"],
+ "regimes":["abundant","scarce","low demand","concurrent","small","complex","specialist","absence","review shortage","disputes","quiet","recovery exit","dear gas","cheap gas","reversal","correlated failure","low margin","relationships","concentration","lost buyer"],
+ "AI":"24 held-out cases per local model. Same price and deterministic feasibility check, deterministic search given at least as many candidate evaluations. Pay 1 thousand per second plus one octa per generated token. Compare hybrid improvement against deterministic search. No signing or promotion."
+}

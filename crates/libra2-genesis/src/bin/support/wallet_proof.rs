@@ -149,12 +149,12 @@ fn attest(c: &Config, e: &Evidence, txid: &str) -> Result<Value> {
         (0..3).any(|i| user.sender() == c.sender(i)),
         "wallet founder"
     );
-    certified(c, e, txid, false)
+    certified(c, e, txid, "lot")
 }
 
 // Public receipt validation is separate from the founder-only wallet path.
 // Neither mode provides access to keys, transaction construction or broadcast.
-pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool, ops: bool) -> Result<Value> {
+pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool, profile: &str) -> Result<Value> {
     let e: Evidence = if live {
         acquire(&Node::new(c)?, id)?
     } else {
@@ -164,7 +164,7 @@ pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool, ops: bool) -> R
         );
         bcs::from_bytes(&fs::read(file)?)?
     };
-    let mut out = certified(c, &e, id, ops)?;
+    let mut out = certified(c, &e, id, profile)?;
     let Transaction::UserTransaction(user) = &e.tx.transaction else {
         bail!("not user")
     };
@@ -197,7 +197,7 @@ pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool, ops: bool) -> R
     Ok(out)
 }
 
-fn certified(c: &Config, e: &Evidence, txid: &str, ops: bool) -> Result<Value> {
+fn certified(c: &Config, e: &Evidence, txid: &str, profile: &str) -> Result<Value> {
     tx_id(txid)?;
     committee(c, &e.transitions, &e.ledger)?;
     let tx = &e.tx;
@@ -221,7 +221,18 @@ fn certified(c: &Config, e: &Evidence, txid: &str, ops: bool) -> Result<Value> {
     // are accepted exclusively by the new AgentOps proof entry points.
     let max_units = match user.payload() {
         TransactionPayload::EntryFunction(call)
-            if ops && call.module().name().as_str() == "lot" =>
+            if profile == "mesh" && call.module().name().as_str() == "lot" =>
+        {
+            match call.function().as_str() {
+                "form" => 20_000,
+                "open" | "join" | "back" | "cancel" | "allocate" | "book" | "cut" | "replace"
+                | "rotate" | "deliver" | "archive" | "verify" | "correct" | "inspect"
+                | "standby" | "attest" | "resolve" | "consume" | "settle" | "wind" => 4_000,
+                _ => bail!("unknown AgentMesh entry"),
+            }
+        },
+        TransactionPayload::EntryFunction(call)
+            if profile == "ops" && call.module().name().as_str() == "lot" =>
         {
             match call.function().as_str() {
                 "form" => 20_000,
