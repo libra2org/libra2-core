@@ -8,10 +8,9 @@ on:
   schedule:
     - cron: "00 18 * * *"
 
-permissions: 
-   # contents: write # only for delete-branch option 
-   issues: write 
-   pull-requests: write 
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   linkChecker:
@@ -25,11 +24,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
 
+      - name: Preserve report even when repository issues are disabled
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lychee-report
+          path: ./lychee/out.md
+          if-no-files-found: error
+
       - name: Create Issue From File
-        if: env.lychee_exit_code != 0
+        if: always() && env.lychee_exit_code != 0 && github.event.repository.has_issues
         uses: peter-evans/create-issue-from-file@v4
         with:
           title: Link Checker Report
           content-filepath: ./lychee/out.md
           labels: report, automated issue
-          assignees: clay-aptos
+
+      - name: Reject broken links
+        if: always() && env.lychee_exit_code != 0
+        run: exit 1

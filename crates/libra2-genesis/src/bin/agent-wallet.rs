@@ -767,6 +767,16 @@ fn run() -> Result<Value> {
         "absolute private directory required"
     );
     let c = Config::load(d)?;
+    if matches!(mode, "lot-proof" | "lot-replay") {
+        ensure!(
+            !d.join("keys").exists()
+                && arg(3)? == hex::encode(c.pin()?)
+                && arg(4)? == c.anchor.waypoint,
+            "expected public deployment pins"
+        );
+        let file = Path::new(arg(6)?);
+        return proof::lot(&c, arg(5)?, file, mode == "lot-proof");
+    }
     if mode == "audit" || mode == "observations" {
         ensure!(
             arg(3)? == hex::encode(c.pin()?) && arg(4)? == c.anchor.waypoint,

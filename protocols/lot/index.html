@@ -1,0 +1,106 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The Last Lot · Libra2 Observatory</title>
+<style>
+*{box-sizing:border-box}body{--ink:#162f33;--green:#146449;--line:#cbd3ca;--red:#ad4318;margin:auto;background:#f7f6f0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white;display:flex;padding:16px 4vw;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font:700 24px Georgia;letter-spacing:-1px}header span{margin-right:auto;color:#b7e1d4}select,button{font:inherit;color:inherit;border:1px solid var(--line);background:white;padding:8px 12px;max-width:100%;border-radius:5px}select{color:var(--ink)}main{display:grid;grid-template-columns:228px minmax(0,1fr);max-width:1440px;padding:32px 4vw;margin:auto;gap:4vw}
+nav{display:grid;gap:3px;align-content:start}button{cursor:pointer;text-align:left;background:transparent;border-color:transparent;font-size:15px}
+button:hover,button[aria-pressed=true]{background:#dceae2;color:#054532}button[aria-pressed=true]{font-weight:650}small,.tag,header span{font:12px/1.5 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}button small{display:inline-block;margin-right:10px;color:#56736d}
+.tag{color:var(--green);font-weight:700}h1{font:500 clamp(36px,5vw,68px)/1.03 Georgia,serif;margin:13px 0;letter-spacing:-.04em}
+h2{font:500 26px Georgia;margin:1.1em 0 .6em}p{max-width:73ch;margin:12px 0 22px}article{min-width:0;overflow-wrap:anywhere}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,188px),1fr));margin:18px 0}.box{border:1px solid var(--line);padding:18px;background:#fffef9;border-radius:9px}.num{display:block;letter-spacing:-1px;font-size:30px;font-weight:500}
+.good{color:var(--green)}.bad{color:var(--red)}.rail{display:flex;height:52px;overflow:hidden;background:#d9e1dc;border-radius:4px;margin:12px 0;background-image:repeating-linear-gradient(125deg,transparent 0 6px,#fff6 6px 8px)}
+.rail i{border-right:2px solid #fff;color:white;text-align:center;line-height:52px;background:#12684e;font-style:normal}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px 12px}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:550;color:#41625b}tr.mark{background:#e2eee5}
+details{margin:12px 0}summary{cursor:pointer;color:#135d47}pre{font:13px/1.6 ui-monospace,monospace;background:#173136;color:#e6f6e7;padding:16px;overflow:auto;max-height:460px;border-radius:6px}
+label{display:inline-grid;margin-right:10px;gap:5px;color:#405e55;font-size:14px;max-width:100%}footer{font:12px/1.6 monospace;border-top:1px solid var(--line);margin-top:25px;padding-top:15px}
+@media(max-width:790px){main{display:block;padding:14px 5vw}nav{display:flex;overflow:auto;white-space:nowrap;margin-bottom:24px}header b{margin-right:auto}header span{display:none}.grid{grid-template-columns:1fr 1fr;gap:7px}.box{padding:12px}.num{font-size:23px}td,th{padding:9px}h1{font-size:42px}}
+</style>
+<header><b>Libra2 &nbsp; / &nbsp; XIV</b><span>Economic observatory &nbsp; · &nbsp; offline</span><select aria-label="Deployment" id=run></select></header>
+<main><nav aria-label="Views"></nav><article></article></main>
+<script>
+const data=/*DATA*/;
+const names=['The last lot','The economy','The commitment','The treasury','The verifier','The consensus','The disappearance','The price of trust','The alternative','The intelligence','The evidence'];
+const $=s=>document.querySelector(s), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=x=>typeof x==='number'?x.toLocaleString('en-US',{maximumFractionDigits:2}):esc(x??'—');
+const table=(heads,rows,mark=-1)=>'<div class=scroll><table><thead><tr>'+heads.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(mark===i?'mark':'')+'">'+row.map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const cards=rows=>'<div class=grid>'+rows.map(([title,n])=>'<div class=box><small>'+esc(title)+'</small><b class=num>'+fmt(n)+'</b></div>').join('')+'</div>';
+const raw=(title,r)=>'<details><summary>'+esc(title)+'</summary><pre>'+esc(JSON.stringify(r,null,2))+'</pre></details>';
+const select=(id,label,list,x=0)=>'<label>'+esc(label)+'<select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'" '+(x===i?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+const outcome=['','Funded','Cut','Delivered','Reviewed','Paid','Returned','Disputed','Restricted','Rejected'];
+const labels=['Local','Peer credit','Central','Replicated','Verified','Native','Institution','Adaptive','Abstain'];
+const fields=[[.5,1],[25,70],[0,data.study.calibration.settlement],[1,7],[.25,1],[.5,1],[0,5]];
+let page=0,job=0,history=0,tx=0,remove=0,params=[1,0,1,0,1,1,0];
+$('#run').innerHTML=data.records.map((x,i)=>'<option value="'+i+'">Run 0'+(i+1)+' · '+x.audit.pin.slice(0,8)+'</option>').join('');
+$('nav').innerHTML=names.map((n,i)=>'<button><small>'+String(i+1).padStart(2,'0')+'</small>'+n+'</button>').join('');
+$('nav').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{page=i;render()});
+$('#run').onchange=()=>{tx=0;render()};
+function render(){
+const d=data.records[+$('#run').value],m=d.market,a=d.audit,c=d.consensus,s=data.study,r=a.race,j=m.jobs[job],role=x=>Object.keys(d.identities).find(k=>d.identities[k]==='0x'+x)||'none';
+const jobSelect=select('job','Agreement',m.jobs.map((v,i)=>'#'+(i+1)+' · '+role(v.seller)+' · '+outcome[v.stage]),job);
+const txTable=rows=>table(['Version','Participant','Action','Result','Gas','Delay ms'],rows.map(t=>[t.version,t.role,t.function,t.success?'Final':'Aborted',t.gas,t.ms]));
+let h='<div class=tag>'+(['Modeled sensitivity','Paired simulation','Local inference · simulated plans'][page-7]||'Native replay · chain 4')+'</div><h1>'+names[page]+'</h1>';
+if(page===0){
+h+='<p>Two buyers each need 63 units from a single 100-unit lot. Only one can lock the stock. Inspect the competing signed transactions and the material left after the first cut.</p>';
+h+=cards([['Reservation','Buyer '+r.winner],['Capital held at lock',290000],['Applied to queue',m.jobs[0].consumed?'Yes':'No']]);
+h+='<div class=box><small>Lot 0 &nbsp; / &nbsp; first operation</small><div class=rail><i style="width:20%">20</i><i style="width:20%">20</i><i style="width:20%">20</i><i style="width:3%;background:#b5461e"></i></div>60 output &nbsp; · &nbsp; 3 kerf &nbsp; · &nbsp; 37 remaining</div><h2>Race for the same revision</h2>';
+h+=txTable(d.native.filter(t=>t.function==='reserve'&&/^agentB[01]$/.test(t.role)))+'<p>Buyer '+(1-r.winner)+' kept the principal and paid the abort fee. A smaller design used the yard instead. The winning customer disappeared before verification.</p>';
+}
+if(page===1){
+h+=cards([['Registered',m.issued],['Output',m.output],['Kerf',m.kerf],['Retired',m.waste]]);
+h+='<p>Issued length equals output, irreversible cutting loss, retired stock and all remaining lengths. Restricted lots still count as inventory.</p>';
+h+=table(['Lot','Owner','Grade','Revision','Remaining','State'],m.stock.map((x,i)=>[i,role(x.owner),x.grade,x.revision,x.remaining,x.retired?'Retired':x.locked?'Restricted':'Free']));
+h+='<h2>Settled transfers · test octas</h2>'+table(['Payee','Received','Own gas','Net'],Object.entries(a.income).map(([k,v])=>[k,v,a.gasByRole[k],v-a.gasByRole[k]]))+raw('Owner addresses',d.identities)
+}
+if(page===2){
+h+=jobSelect+cards([['Ordered',j.count],['Cut',j.units],['Escrow',j.escrow],['Consumed',j.consumed?'Yes':'No']]);
+h+=txTable(d.native.filter(t=>t.args.includes('20'+j.terms)||(['review','expire','resolve','consume','challenge'].includes(t.function)&&t.args[0]===job.toString(16).padStart(2,'0')+'00'.repeat(7))))+raw('Original terms',d.agreements[j.terms])+raw('Certified state',j)
+}
+if(page===3){
+h+=cards([['Accounts',a.assets],['Wallets + escrow',a.escrowAndCash],['Network fees',a.gas],['Opening supply',a.assets+a.escrowAndCash+a.gas]]);
+h+='<p>Test octas. Held funds are included in the wallet total. A closed wallet has returned its balance. Restricted principal earns no assumed return.</p>';
+h+=table(['Owner','Revision','Free','Protected','Held','Spent'],d.treasury.treasuries.map(w=>[role(w.owner),w.revision,w.free,w.active?w.reserve:0,w.held,w.spent]))+raw('Preflight checks and claims',d.treasury)+raw('Reconstructed balances',d.balances)
+}
+if(page===4){
+h+=jobSelect+'<p>Each authorized piece measures 20 units with one unit of kerf. The reviewer checks the parts and recomputes the artifact. Move checks the agreed digest before releasing payment. Evidence of a software cut cannot certify a physical part.</p>';
+const proof=d.dialogs.find(([q,b])=>b.body.result.terms===j.terms&&q.body.method==='verify.request');
+h+=cards([['Supplier award',proof?.[1].body.result.result],['Reviewer',role(j.reviewer)],['Review fee',proof?60000:0]])+raw('Signed request and reply',proof||'No review')+raw('Evidence commitment',j.receipt)
+}
+if(page===5){
+h+=cards([['Shared rounds',c.common],['Timeout rounds',c.timeoutRounds],['Disagreements',c.conflicts],['Recovery ms',r.recoveryMs]]);
+h+='<h2>Finality boundary</h2>'+table(['Connected','Ledger versions'],[['4 + 3 · halted',r.four.join(' / ')],['5 · advancing',r.five.join(' / ')]])+table(['Delay in ms','Median','95th','99th','Maximum'],Object.entries({Inclusion:a.inclusionMs,Proof:a.proofMs,Review:a.reviewMs}).map(([k,v])=>[k,v.p50,v.p95,v.p99,v.p100]))+raw('Inclusion by sender and observed proposals',c)+raw('Stopped validator reconstruction',d.reconstruction)
+}
+if(page===6){
+h+=select('remove','Recorded removal',['Customer','Primary verifier','Gateway','Yard supplier'],remove);
+h+='<h2>'+['Prefunded buyer disappeared','Backup reviewed the same terms','Replacement found the claim','Partial work remained restricted'][remove]+'</h2><p>'+['Supplier payment completed. '+(m.jobs[0].consumed?'An authorized consumer applied the result.':'No successor could consume the result.'),'The replacement could check the agreement without changing the award.','The spare directory served the original agreement identifier. Recovery by sender and sequence located the missing settlement response.','The yard had cut material. Expiry kept the full 250,000 claim restricted. A second expiration failed.'][remove]+'</p>';
+h+=raw('Recorded transitions',d.events.filter(e=>['signer-stopped','network','boundary','recovered-by-sequence'].includes(e.event)))+raw('Obligation after recovery',m.jobs[remove===3?6:0])+raw('Sequence lookup',d.recovery)
+}
+if(page===7){
+h+='<p>Modeled saving from choosing native over replicated settlement, in thousands of test octas. Positive values favor native. The selected relative reliability advantage is hypothetical.</p>';
+h+=fields.map((f,i)=>select('p'+i,['Loss fraction','Review cost','Consensus cost','Periods','Supplier share','Recovery','Repeats'][i],f,params[i])).join('');
+const points=data.surface.filter(row=>params.every((v,i)=>row[i+2]===fields[i][v]));
+h+='<h2>Transaction value × failure probability</h2>'+table(['Value','0%','5%','25%','60%'],[130,300,1500].map(v=>[v,...points.filter(row=>row[0]===v).map(row=>row[10])]))+raw('Assumptions and least-cost arms A–I',points)
+}
+if(page===8){
+const v=s.examples[history];h+=select('history','Matched environment',s.examples.map(e=>e.environment),history);
+h+='<p>Mean per 24-period history across 10,000 paired simulations. Payments cancel in social surplus. Values use thousands of test octas. The lower table follows the same first history for each policy.</p>';
+h+=table(['Strategy','Fulfilled','Buyer net','Social surplus'],Object.values(s.means).map((x,i)=>[labels[i],x.fulfilled,x.buyer,x.surplus]),5);
+h+='<h2>Matched replay</h2>'+table(['Period',...labels],v.events.map((x,i)=>[i+1,...Object.values(v.arms).map(a=>a.timeline[i][2])]))+raw('Simultaneous uncertainty intervals',s.intervals)+raw('Exogenous events and decisions',v)
+}
+if(page===9){
+h+='<p>Local models propose counts. The validator rejects invalid orders. The optimizer enumerates the same choices. A shadow charge values one millisecond at one test octa.</p>';
+h+=table(['Model','Case','Valid','Value','vs. fixed','vs. optimum'],data.ai.map(x=>[x.model,x.case,x.accepted?'Yes':'No',x.gross,x.vsFixed,x.vsSolver]))+raw('Typed proposals, constraints and errors',data.ai)
+}
+if(page===10){
+h+=select('tx','Transaction',d.native.map(t=>t.version+' · '+t.role+' · '+t.function),tx);
+const t=d.native[tx];h+='<p>Certified ledger root</p><code>'+esc(t.root)+'</code><p>Binary evidence in this deployment directory</p><code>proofs/'+esc(t.hash)+'.bcs</code>';
+h+=raw('Transaction and arguments',t)+raw('Independent reconstruction',a)+raw('Participant keys and addresses',d.identities)+raw('Signed exchanges',d.dialogs)+raw('Study calibration',s.calibration)
+}
+$('article').innerHTML=h+'<footer>LIBRA2 / CHAIN 4 · '+esc(d.name)+'<br>Single host · Experimental · No external network or funds</footer>';
+$('nav').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===page));
+$('article').querySelectorAll('select').forEach(el=>el.onchange=()=>{let v=+el.value;if(el.id==='tx')tx=v;else if(el.id==='history')history=v;else if(el.id==='job')job=v;else if(el.id==='remove')remove=v;else params[+el.id.slice(1)]=v;render();$('#'+el.id).focus()})
+}
+render();
+</script></html>

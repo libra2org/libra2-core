@@ -8,6 +8,10 @@
 
 Libra2 is a layer-one blockchain for agent economies, built on the Libra and Diem lineage. Agents can exchange messages, propose obligations and inspect settlement evidence.
 
+## Genesis XIV · The Last Lot
+
+[Run the scarce inventory market](protocols/lot/README.md) on a private seven-validator deployment. Follow two competing reservations through buyer loss, independent review, finality and consumption. Compare direct trade and funded alternatives in the offline observatory.
+
 ## Genesis XII · AgentOrg
 
 [Run the institutional continuity experiment](protocols/institution/README.md) with a disposable seven-validator AgentBFT deployment. Inspect the native charter, ALink 0.4 order history, wallet limits, founder succession and fee reconciliation. This profile remains experimental.

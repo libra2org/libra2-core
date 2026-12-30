@@ -50,13 +50,22 @@ fn signed(sk: &SigningKey, b: Value) -> Value {
     let s = hex::encode(sk.sign(b.to_string().as_bytes()).to_bytes());
     json!({"body":b,"signature":s})
 }
+fn version(cfg: &Value) -> Result<&str> {
+    match cfg.get("alink") {
+        None => Ok("0.5.0"),
+        Some(v) => match v.as_str() {
+            Some(s @ ("0.5.0" | "0.6.0")) => Ok(s),
+            _ => Err("unsupported ALink profile".into()),
+        },
+    }
+}
 fn verified<'a>(cfg: &Value, cert: &[u8], msg: &'a Value) -> Result<&'a Value> {
     let b = &msg["body"];
     let p = &cfg["peers"][b["actor"].as_str().ok_or("actor")?];
     check(
         msg.as_object().is_some_and(|m| m.len() == 2)
             && p["cert"] == hex::encode(Sha256::digest(cert))
-            && b["version"] == "0.5.0"
+            && b["version"] == version(cfg)?
             && b["domain"] == cfg["domain"],
     )?;
     let expiry = b["expires"].as_u64().ok_or("expiry")?;
@@ -125,7 +134,7 @@ fn main() -> Result<()> {
         getrandom::fill(&mut nonce).map_err(|_| "rng")?;
         let req = signed(
             &sk,
-            json!({"actor":actor,"domain":cfg["domain"],"version":"0.5.0","to":peer,"expires":now()+120,"method":cmd[0],"params":cmd[1],"id":hex::encode(nonce)}),
+            json!({"actor":actor,"domain":cfg["domain"],"version":version(&cfg)?,"to":peer,"expires":now()+120,"method":cmd[0],"params":cmd[1],"id":hex::encode(nonce)}),
         );
         writeln!(stream, "{req}")?;
         stream.flush()?;
@@ -167,7 +176,7 @@ fn main() -> Result<()> {
                 let data = read(&mut std::io::stdin())?;
                 let out = signed(
                     &sk,
-                    json!({"actor":actor,"domain":cfg["domain"],"version":"0.5.0","request":hash(&req),"expires":b["expires"],"result":data}),
+                    json!({"actor":actor,"domain":cfg["domain"],"version":version(&cfg)?,"request":hash(&req),"expires":b["expires"],"result":data}),
                 );
                 check(out.to_string().len() < 65536)?;
                 writeln!(stream, "{out}")?;
