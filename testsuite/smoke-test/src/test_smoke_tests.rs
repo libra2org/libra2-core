@@ -32,7 +32,7 @@ async fn test_libra2_node_after_get_bin() {
     let validator_peer_ids = swarm.validators().map(|v| v.peer_id()).collect::<Vec<_>>();
 
     // Before #5308 this re-compiled libra2-node and caused a panic on the vfn.
-    let _libra2_cli = crate::workspace_builder::get_bin("aptos");
+    let _libra2_cli = crate::workspace_builder::get_bin("libra2");
 
     let validator = validator_peer_ids[0];
     let _vfn = swarm
