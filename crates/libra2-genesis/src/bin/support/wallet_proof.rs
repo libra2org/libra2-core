@@ -149,12 +149,12 @@ fn attest(c: &Config, e: &Evidence, txid: &str) -> Result<Value> {
         (0..3).any(|i| user.sender() == c.sender(i)),
         "wallet founder"
     );
-    certified(c, e, txid)
+    certified(c, e, txid, false)
 }
 
 // Public receipt validation is separate from the founder-only wallet path.
 // Neither mode provides access to keys, transaction construction or broadcast.
-pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool) -> Result<Value> {
+pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool, ops: bool) -> Result<Value> {
     let e: Evidence = if live {
         acquire(&Node::new(c)?, id)?
     } else {
@@ -164,7 +164,7 @@ pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool) -> Result<Value
         );
         bcs::from_bytes(&fs::read(file)?)?
     };
-    let mut out = certified(c, &e, id)?;
+    let mut out = certified(c, &e, id, ops)?;
     let Transaction::UserTransaction(user) = &e.tx.transaction else {
         bail!("not user")
     };
@@ -197,7 +197,7 @@ pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool) -> Result<Value
     Ok(out)
 }
 
-fn certified(c: &Config, e: &Evidence, txid: &str) -> Result<Value> {
+fn certified(c: &Config, e: &Evidence, txid: &str, ops: bool) -> Result<Value> {
     tx_id(txid)?;
     committee(c, &e.transitions, &e.ledger)?;
     let tx = &e.tx;
@@ -217,10 +217,26 @@ fn certified(c: &Config, e: &Evidence, txid: &str) -> Result<Value> {
                 == InMemoryEventAccumulator::from_leaves(&event_hashes).root_hash(),
         "transaction proof mismatch"
     );
+    // Historical proofs still require the original envelope. Smaller ceilings
+    // are accepted exclusively by the new AgentOps proof entry points.
+    let max_units = match user.payload() {
+        TransactionPayload::EntryFunction(call)
+            if ops && call.module().name().as_str() == "lot" =>
+        {
+            match call.function().as_str() {
+                "form" => 20_000,
+                "restrict" | "accept" | "fund" | "replace" | "wind" => 700,
+                "order" | "cut" | "deliver" | "rotate" | "review" | "challenge" | "resolve"
+                | "consume" | "settle" | "expire" => 1_600,
+                _ => bail!("unknown AgentOps entry"),
+            }
+        },
+        _ => GAS,
+    };
     ensure!(
         user.chain_id() == ChainId::test()
             && user.gas_unit_price() == PRICE
-            && user.max_gas_amount() == GAS,
+            && user.max_gas_amount() == max_units,
         "gas domain"
     );
     let events = tx
@@ -231,7 +247,7 @@ fn certified(c: &Config, e: &Evidence, txid: &str) -> Result<Value> {
     ensure!(events.len() == 1, "fee event");
     let fee: FeeStatement = bcs::from_bytes(events[0].event_data())?;
     ensure!(
-        fee.gas_used() == info.gas_used() && fee.gas_used() <= GAS,
+        fee.gas_used() == info.gas_used() && fee.gas_used() <= user.max_gas_amount(),
         "gas charged"
     );
     let gas = (fee.gas_used() * PRICE)
@@ -241,7 +257,7 @@ fn certified(c: &Config, e: &Evidence, txid: &str) -> Result<Value> {
         json!({"chain_id":4,"version":tx.version,"epoch":e.ledger.ledger_info().epoch(),
         "tx_hash":txid,"sequence":user.sequence_number(),"success":info.status()==&ExecutionStatus::Success,
         "execution":format!("{:?}",info.status()),"payer":hex::encode(user.sender().into_bytes()),
-        "gas":gas,"gas_used":fee.gas_used(),"storage_fee":fee.storage_fee_used(),"storage_refund":fee.storage_fee_refund(),
+        "gas":gas,"max_units":user.max_gas_amount(),"gas_used":fee.gas_used(),"storage_fee":fee.storage_fee_used(),"storage_refund":fee.storage_fee_refund(),
         "ledger_version":e.ledger.ledger_info().version(),"ledger_root":e.ledger.ledger_info().transaction_accumulator_hash().to_hex_literal(),
         "write_hash":info.state_change_hash().to_hex_literal(),"native_pin":hex::encode(c.pin()?),"waypoint":c.anchor.waypoint}),
     )

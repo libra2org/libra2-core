@@ -1,0 +1,17 @@
+{
+  "version": "Genesis XVI 1.0",
+  "unit": "independent history, 100 periods, common draws before decisions",
+  "seeds": {"development": 16040, "calibration": 16041, "evaluation": 16042, "information": 16043},
+  "evaluation": 10000,
+  "architectures": ["signed", "central", "replicated", "XV", "XVI"],
+  "profiles": ["common", "isolated"],
+  "strategies": ["none", "fixed", "renewable", "adaptive", "informed"],
+  "environments": ["stable","variable","withdrawal","inflation","verifier shortage","rollovers","thin margin","scarcity","retention loss","correlated","delay","high value","frequent small","concentration","lost customer","failed negotiation"],
+  "estimand": "mean paired terminal commercial margin in thousands of experimental octas per history with interruptions, matched uninterrupted controls. No external conversion.",
+  "contrasts": ["isolated - common XVI adaptive", "XVI - replicated isolated adaptive", "XVI - XV isolated adaptive", "renewable - fixed XVI isolated", "informed - adaptive XVI isolated", "minimum essential service margin XVI isolated adaptive"],
+  "interval": "Bonferroni over six contrasts and two local hybrid vs deterministic comparisons, two sided family alpha .05, z=2.74, history standard errors. Tail lower 5% quantile.",
+  "minimum": 100,
+  "information": "48 unseen cases per model, common quote fee, no future shocks in prompts. 1k minimum net gain per case. Charge 1k per second inference plus one octa per generated token. 32s limit. No real keys.",
+  "native": "Three new chain-4 deployments. 0 separate fund, 1 and 2 combined accept and fund, 2 fresh published. Same 100 price, four orders. Compare medians of per-order recurring gas from order through settle including failures before next order and p95 order intent to certified settlement. 30% gas, 25% time. Descriptive only. No claim of safety noninferiority from three clusters.",
+  "sensitivity": "price replicated resources at 0.5x, 1x and 2x, include uninterrupted pairs. Calibrate gas with final receipts, replicated compute with measured replay. Physical independence blocked."
+}

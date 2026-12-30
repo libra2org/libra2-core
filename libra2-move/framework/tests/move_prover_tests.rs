@@ -84,7 +84,12 @@ pub fn run_prover_for_pkg(
 fn move_framework_prover_tests() {
     // Generate smaller verification programs sequentially. None selects all
     // shards, so every eligible verification target is still checked once.
-    run_prover_for_pkg("libra2-framework", 4, None);
+    let shards = if read_env_var(ENV_TEST_DISALLOW_TIMEOUT_OVERWRITE) == "1" {
+        12
+    } else {
+        4
+    };
+    run_prover_for_pkg("libra2-framework", shards, None);
 }
 
 #[test]

@@ -34,6 +34,11 @@ spec libra2_framework::jwks {
     }
 
     spec apply_patch(jwks: &mut AllProvidersJWKs, patch: Patch) {
+        // Prove the local mutation once. Callers cannot rely on unproved
+        // properties of arbitrary patch sequences or on a successful return.
+        pragma opaque;
+        ensures patch.variant.type_name.bytes == b"0x1::jwks::PatchRemoveAll"
+            ==> len(jwks.entries) == 0;
         pragma verify_duration_estimate = 80;
     }
 

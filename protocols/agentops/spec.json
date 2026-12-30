@@ -1,0 +1,40 @@
+{
+  "version":"0.8.0",
+  "profile":"AgentOps 1.0 / AgentWallet 7.0 / AgentVerify 2.1",
+  "transport":"POST /alink, TLS 1.3, mutual private CA, pinned leaf fingerprint and Ed25519 keys",
+  "frame":{"type":"object","required":["b","s"],"properties":{
+    "s":{"type":"string","pattern":"^[0-9a-f]{128}$"},
+    "b":{"type":"object","required":["version","pin","from","to","method","id","exp","data"],"properties":{
+      "version":{"const":"0.8.0"},"pin":{"type":"string","pattern":"^[0-9a-f]{64}$"},"from":{"type":"string"},"to":{"type":"string"},
+      "id":{"type":"string","format":"uuid"},"exp":{"type":"integer"},"method":{"type":"string"},"request":{"type":"string"},"data":{"type":"object"}
+    }}}
+  },
+  "limits":{"bytes":32768,"connectionCount":24,"callsPerProcess":2000,"deadlineMs":60000,"perSlot":1,"cycles":4,"feePrice":100,"renewalCap":640000},
+  "AgentLink":{
+    "link.negotiate":["admitted","{}","version role capability proof pin"],
+    "gateway.discover":["admitted","cycle","machines reviews epoch"],
+    "service.quote":["director or customer","cycle","owner cycle price slots measurement expires or withdraw minimum"],
+    "service.renew":["director or customer","cycle","same quote rules, no automatic debit"],
+    "service.probe":["admitted","cycle nonce","echo provider retained"],
+    "evidence.retain":["assigned roster machine","cycle machine work result contract layout","digest"],
+    "evidence.retrieve":["admitted","cycle","record or absent"],
+    "agreement.recover":["admitted","cycle","record or absent"],
+    "asset.status":["admitted","cycle","last locally observed cycle stage revision tick"],
+    "service.cancel":["director","cycle","noFutureRenewal"]
+  },
+  "AssetLink":{
+    "form":["publisher","pin charter roles"],"restrict":["director","tick"],"order":["customer","tick client a b c price"],
+    "accept":["director","tick machine provider production fee digest batch"],"fund":["director","tick"],
+    "cut":["machine","tick contract"],"replace":["director","tick provider fee digest"],"deliver":["machine","tick makespan"],
+    "rotate":["west","tick nextRevision"],"review":["active reviewer","tick revision makespan receipt"],
+    "challenge":["challenger","tick makespan"],"resolve":["rescue","tick receipt"],"consume":["customer","tick makespan receipt"],
+    "settle":["rescue","tick"],"expire":["rescue","tick"],"wind":["director","tick"]
+  },
+  "manifest":{
+    "operator":"west","service":"one-order continuity","capabilities":["retention","retrieval","verification","gateway","recovery assistance"],
+    "capacity":1,"availability":"one signed probe and successful retrieval before consumption","price":85500,"unit":"test octas per settled job","measurement":"nonce echo, immutable evidence digest and optimal two-station makespan","evidence":"signed exchanges, review, challenge, consumption and certified settlement","start":"funded or replaced","expiry":"480 seconds from order for delivery and review","renewal":"new quote and explicit accept, fee 50000..180000","termination":"cancel future orders, no early payment","replacement":"director at stage 5 for provider 7 only","dispute":"challenger and independent recomputation","failure":"no completion fee, preserve unresolved liabilities"
+  },
+  "lifecycle":["DISCOVERED","QUOTED","ACCEPTED","FUNDED","ACTIVE","MEASURED","VERIFIED","RENEWAL_PENDING","RENEWED","EXPIRED","REPLACED","DISPUTED","TERMINATED"],
+  "errors":{"403":"identity, limits, replay conflict, expired, unknown or forbidden","1":"role","2":"revision or stage","3":"capital","4":"evidence","5":"time"},
+  "example":{"method":"service.quote","data":{"cycle":1}}
+}
