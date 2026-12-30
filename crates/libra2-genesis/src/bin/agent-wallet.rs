@@ -769,7 +769,7 @@ fn run() -> Result<Value> {
     let c = Config::load(d)?;
     if matches!(
         mode,
-        "lot-proof" | "lot-replay" | "ops-proof" | "ops-replay"
+        "lot-proof" | "lot-replay" | "ops-proof" | "ops-replay" | "mesh-proof" | "mesh-replay"
     ) {
         ensure!(
             !d.join("keys").exists()
@@ -783,7 +783,7 @@ fn run() -> Result<Value> {
             arg(5)?,
             file,
             mode.ends_with("-proof"),
-            mode.starts_with("ops-"),
+            mode.split_once('-').context("proof profile")?.0,
         );
     }
     if mode == "audit" || mode == "observations" {
