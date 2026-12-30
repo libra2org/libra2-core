@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>AgentMesh • Production observatory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102f34;background:#f5f3ec;font:16px/1.55 system-ui}header,nav,.grid,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header{background:#08363b;color:#fff;padding:20px 4vw}strong{margin-right:auto;letter-spacing:.1em}main{max-width:1280px;padding:2vw 4vw;margin:auto}button,select,input{font:inherit;cursor:pointer}button,select{background:white;padding:8px;border:1px solid #bdcfc9;color:#103738;border-radius:6px}button:hover,button[aria-current=true]{background:#074a47;color:#fff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c35404}nav{gap:4px}nav button{font-size:14px}h1{font:clamp(30px,5vw,58px)/1.1 Georgia;margin:10px 0 20px}h2{font-size:18px}small,label{font-weight:600}small{color:#90520c;text-transform:uppercase;letter-spacing:.07em}article{margin-top:30px}section{background:#fff;border:1px solid #d4dfd9;padding:16px;margin:14px 0;border-radius:9px;overflow-wrap:anywhere}.grid{align-items:stretch}.card{flex:1 0 125px;background:#daebe3;padding:14px;border-radius:8px}.card b{font-size:21px;display:block}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:8px;border-bottom:1px solid #d7e3db;text-align:left;white-space:nowrap}th{background:#eaf1ec}code{overflow-wrap:anywhere}section:has(table){overflow:auto;padding:4px;max-height:50vh}.lane{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lane button{flex:1;min-width:100px;padding:14px 4px}.lane button b{display:block}.bar{height:16px;border-radius:3px;background:#efc688;margin-bottom:12px}.bar i{height:100%;display:block;background:#087770;border-radius:3px}input{max-width:100%;width:230px;accent-color:#087770}footer{margin:30px 0;border-top:1px solid #b5ccc2;padding:16px 0;font-size:14px}a{color:#075d58}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){header strong{width:100%}nav{flex-wrap:nowrap;overflow-x:auto;padding:6px 0}nav button{flex:none}article{margin-top:16px}.lane button{flex:1 0 40%}.lane em{display:none}}
+</style>
+<header><strong>LIBRA2 / MESH 17</strong><label>Deployment <select id=trial></select></label><label>Wave <select id=order></select></label></header>
+<main><nav aria-label=Views></nav><article></article><footer></footer></main>
+<script>
+const data=/*payload*/;
+const $=s=>document.querySelector(s), a=$("article"),t=$("#trial"),o=$("#order"),e=data.econ,p=e.performance,roles=data.roles;
+const names=['The order','Division of intelligence','The factory','Negotiation','Price interval','The money','Who gets paid','The challenger','Missing operator','The batch','Consensus','Intelligence','Competitors','Break-even lab','The next order','Evidence'];
+const esc=v=>String(v??"–").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"), f=v=>typeof v==="number"?v.toLocaleString('en-US',{maximumFractionDigits:3}):esc(v);
+function table(keys,rows){return '<section tabindex="0"><table><thead><tr>'+keys.split('|').map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(q=>'<tr>'+q.map(v=>'<td>'+f(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></section>'}
+const cards=m=>'<div class=grid>'+Object.entries(m).map(([k,v])=>'<div class=card>'+esc(k)+'<b>'+f(v)+'</b></div>').join('')+'</div>';
+const details=(k,m)=>'<details><summary>'+esc(k)+'</summary><pre>'+esc(JSON.stringify(m,null,2))+'</pre></details>';
+const chart=(k,x,y)=>esc(k)+' · '+f(x)+' / '+f(y)+'<div class=bar><i style="width:'+Math.min(100,Math.max(0,100*x/y))+'%"></i></div>';
+const opts=(el,m)=>el.innerHTML=m.map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('');
+opts(t,data.trials.map((v,i)=>'0'+(i+1)));
+let view=0;
+names.forEach((n,i)=>{const b=document.createElement("button");b.textContent=String(i+1).padStart(2,'0')+' '+n;b.onclick=()=>{view=i;render()};$("nav").append(b)});
+function reset(){opts(o,data.trials[t.value].orders.map(x=>x.cycle+" · "+x.n+" tickets"));render()}
+t.onchange=reset;o.onchange=render;
+function render(){
+ const x=data.trials[t.value],w=x.orders[o.value],g=w.graph,m=w.artifact.material,s=w.artifact.schedule,tx=x.ledger.filter(q=>q.wave===w.cycle);
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute("aria-current",i===view));
+ a.innerHTML='<small>'+([11,12].includes(view)?'Counterfactual • all runs':view===13?'Hypothetical • editable':view===9?'Paired native • all runs':'Native • digital work')+'</small><h1>'+names[view]+'</h1>';
+ const put=h=>a.insertAdjacentHTML("beforeend",h);
+ const ledger=rows=>table("Version|Caller|Action|Commit|Gas debit|Observed ms|Paid out",rows.map(q=>[q.v,q.actor,q.op,q.ok?'yes':'abort',q.gas,q.elapsed,Object.values(q.allocations??{}).reduce((a,b)=>a+b,0)]));
+ if(view<=1){
+ put(cards({Customer:w.cycle===1?'α + β':w.customer,Tickets:w.n,'Price each':w.price,'Bars used':m.bars.length,'Makespan':s.score,'Wave ms':w.latency}));
+ put('<section><h2>Committed graph · select a stage</h2><div class=lane>'+g.stages.map(v=>'<button><b>'+esc(v.op)+'</b>'+esc(v.owner)+'</button>').join('<em>→</em>')+'</div><div id=node></div></section>');
+ const buttons=document.querySelectorAll(".lane button");
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(c=>c.setAttribute('aria-current',c===b));const h=g.stages[i];$("#node").innerHTML='<p>Quoted by '+esc(h.owner)+' · due '+f(h.due)+' · scope <code>'+esc(h.scope)+'</code></p>'+ledger(tx.filter(q=>q.actor===h.owner||q.op===h.op))+details("Stage offers",g.quotes.filter(q=>q&&roles[q.owner]===h.owner))});buttons[0].click();
+ put('<p>Material and calendar reservations converge before cutting. Archives feed verification. Release follows inspection, standby and buyer consumption. Wave 1 replaces the scheduler and reviewer.</p>');
+ put(view?details('Planner alternatives and constraints',g.plans)+ledger(tx):table('Piece|Grade|Length|Release|Work|Due',g.need.parts.map((q,i)=>[i,q.grade,q.length,q.release,q.work.join(' + '),q.due]))+cards({'Ceiling each':g.need.ceiling,'Funded total':w.price*w.n}));
+ }
+ if(view===2){put('<section>'+m.bars.map(b=>chart('Bar '+b.bar+' · '+b.grade+' · offcut '+b.left,100-b.left,100)).join('')+'</section>'+details("Cut coordinates and kerf",m.pieces)+table('Piece|Op|Machine|Start|Finish|Setup',s.seq.map(q=>[q.i,q.j,q.m,q.start,q.end,q.setup]))+details("Closing stock",x.final.stock))}
+ if(view===3)put(table("Specialist|Minimum|Quantity|Limit|Disposition",g.quotes.map(q=>q?[roles[q.owner],q.minimum,q.quantity,q.max,g.selected.some(y=>y.owner===q.owner)?'in graph':'alternative']:['withdrawn']))+details("Plans",g.plans)+details("Contract",g));
+ if(view===4)put('<section>'+chart("Quoted floor",g.minimum,g.need.ceiling)+chart("Accepted",w.price,g.need.ceiling)+'</section>'+cards({'Room above floor':g.maxPremium,'Customer headroom':g.need.ceiling-w.price})+'<p>Per ticket. The quoted floor includes contingencies. Full operator costs and outside options are unknown.</p>');
+ if(view===5)put(cards({'Wave funding':w.n*w.price,'Wave gas':w.gas,'Closing escrow':x.final.demand,'Restricted':x.final.claim})+ledger(tx)+details("Release splits",tx.filter(q=>q.op==='settle'))+details("Closing ledger",x.final));
+ if(view===6)put('<p>All waves. Receipts less certified fees, before external costs. Customer spending and capital movements appear in closing balances.</p>'+table("Wallet|Receipts|Gas|Contribution|Final balance",Object.keys(x.balances).map(k=>[k,x.earnings[k]||0,x.burn[k]||0,x.margin[k],x.balances[k]]))+details("Process samples",x.resources));
+ if(view===7||view===8){const inc=x.ledger.filter(q=>q.wave===1);
+ put('<p>Wave 1 · after cutting, the original planner, scheduler, reviewer and assembler disappear. The peer’s first score conflicts with the witness. Inspection holds ticket 1. Standby confirms readiness. Ticket 2 settles before correction and resolution.</p><label>Replay through event <input id=cursor type=range min=1 max='+inc.length+' value='+inc.length+'></label><div id=replay></div>');
+ const c=$("#cursor");c.oninput=()=>{$("#replay").innerHTML=ledger(inc.slice(0,+c.value))};c.oninput();put(details('Rejected calls',x.abort))}
+ if(view===9)put(table('Mode|Tickets|Transactions|Total gas|Median / ticket|p95 ms|Tickets / s|Release wait ms',['individual','batch'].map(k=>{const q=p[k];return [k,q.n,q.transactions,q.gas,q.medianGas,q.p95ms,q.perSecond,q.releaseWaitMs]}))+details("Changes and cluster intervals",p)+table("Wave|Size|Batch|Releases|Gas|Wait ms",x.orders.map(q=>[q.cycle,q.n,q.batch,q.releases,q.gas,q.wait])));
+ if(view===10)put(cards({'Certified users':x.transactions,'Total gas':x.gas,'Wire bytes':x.wire})+'<p>Seven seats on one host. Compare ledger progress at four and five. Submission timings include observation delay.</p>'+details("Availability drill",x.partition)+ledger(tx));
+ if(view===11)for(const [k,q] of Object.entries(data.ai))put('<h2>'+esc(k)+'</h2>'+cards(q.classification)+table("Policy|Mean value",Object.entries(q.means))+details('Interval',q.interval));
+ if(view===12)put('<p>10,000 matched histories · thousands per history. Crash-only storage replay is measured separately.</p>'+table('Mechanism|Surplus|Customer|Institution|Worst operator|Completed|Bars|Work',e.heldout.means.map((r,i)=>[e.prereg.architectures[i],...r.slice(0,7)]))+details("Matched differences",e.heldout.contrasts)+details("Measured receipt replay",e.replication));
+ if(view===13){
+ const knobs=[["Demand",1,128,64],["Specialization saving",0,500000,100000],["Service price",500000,1250000,w.price],["Batch size",1,16,w.n],["Additional verification",0,150000,0],["Settlement per group",0,500000,Math.min(500000,w.gas)]];
+ put(knobs.map(([k,min,max,z])=>'<div class=row><label>'+k+' <input type=range min='+min+' max='+max+' value='+z+'></label><output></output></div>').join('')+'<p>Scenario only. Charge the quoted floor plus extra verification and group overhead. Credit specialization to customer value. No change to wallets.</p><div id=lab></div>');
+ const controls=[...a.querySelectorAll("input")];function calc(){const [n,b,r,l,v,c]=controls.map(k=>{k.parentElement.nextSibling.value=f(+k.value);return +k.value});const cost=n*(g.minimum+v)+Math.ceil(n/l)*c;$("#lab").innerHTML=cards({'Seller surplus':n*r-cost,'Buyer surplus':n*(g.need.ceiling+b-r),'Break-even price':Math.ceil(cost/n)})}controls.forEach(k=>k.oninput=calc);calc()}
+ if(view===14)put('<p>Actual re-entry within a finite series. The closing low ceiling falls below the service floor. Continued open-market demand remains untested.</p>'+table("Wave|Buyer|Supplier|Tickets|Ceiling|Price|Remaining room",x.orders.map(q=>[q.cycle,q.customer,q.supplier,q.n,q.graph.need.ceiling,q.price,q.graph.need.ceiling-q.price])));
+ if(view===15){put('<p>Receipt hashes · use v170-audit for offline reconstruction.</p><label>Record <select id=record></select></label><pre id=entry></pre>');const z=$("#record");opts(z,x.ledger.map(q=>q.v+' '+q.op));z.onchange=()=>{$("#entry").textContent=JSON.stringify(x.ledger[z.value],null,2);$("#entry").style.whiteSpace="pre-wrap";$("#entry").style.overflowWrap="anywhere"};z.onchange()}
+ $("footer").innerHTML='Test octas unless labelled · local evidence · <a href="'+encodeURIComponent(x.file)+'/audit.json">Audit</a> / <a href="economics.json">Study</a> / <a href="intelligence.json">Models</a> / <a href="checksums.sha256">Manifest</a><br>Deployment <code>'+esc(x.pin)+'</code>';
+}
+reset();
+</script></html>

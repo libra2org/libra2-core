@@ -1,0 +1,23 @@
+{
+ "version":"0.9.0","profile":"AgentMesh 1.0",
+ "transport":"POST /alink with TLS 1.3, private mutual CA, pinned peer certificate fingerprint, separate Ed25519 envelope",
+ "encoding":"UTF-8 JSON.stringify with insertion order preserved. ASCII keys and safe integers. Sign b, hash entire request frame for response.request. Lowercase hex. No reordering on retry.",
+ "frame":{"type":"object","required":["b","s"],"properties":{"s":{"type":"string","pattern":"^[0-9a-f]{128}$"},"b":{"type":"object","required":["version","mandate","generation","from","to","pin","id","exp","method","data"],"properties":{"version":{"const":"0.9.0"},"mandate":{"const":1},"generation":{"type":"integer","minimum":1},"from":{"type":"string"},"to":{"type":"string"},"pin":{"type":"string","pattern":"^[0-9a-f]{64}$"},"id":{"type":"string","format":"uuid"},"exp":{"type":"integer"},"method":{"type":"string"},"data":{"type":"object"},"request":{"type":"string","pattern":"^[0-9a-f]{64}$"}}}}},
+ "limits":{"bytes":32768,"calls":2000,"connections":24,"expiryMs":60000,"tickets":16,"cycles":12,"chain":4,"price":100,"maximumGas":4000,"bootstrapGas":20000},
+ "registry":{"type":"array","items":{"type":"object","required":["owner","role","units","ask","lease","mandate"],"properties":{"owner":{"type":"string"},"role":{"type":"string"},"units":{"type":"integer","minimum":0},"ask":{"type":"integer","minimum":0},"lease":{"const":"one-wave"},"mandate":{"const":1}}}},
+ "graph":{"type":"object","required":["k","need","plans","quotes","selected","supplier","premium","price","minimum","maxPremium","replace","fallback","stages"],"properties":{"k":{"type":"integer","minimum":0,"maximum":11},"need":{"type":"object","required":["parts","ceiling","nonce"]},"stages":{"type":"array","items":{"type":"object","required":["op","owner","scope","due"]}},"selected":{"type":"array","items":{"type":"object","required":["owner","scope","quantity","minimum","max","until","condition","renewal"]}}}},
+ "AgentLink":{
+ "link.negotiate":["admitted","{}","version pin cap"],"capability.publish":["admitted","cycle","capability"],"service.probe":["admitted","cycle nonce","echo retained"],
+ "request.publish":["admitted","cycle","scope quantity max"],"graph.propose":["current buyer","cycle need","links schedule cost expires"],
+ "stage.quote":["current buyer","cycle quantity ceiling scope","offer or withdrawal"],"stage.counter":["current buyer","cycle quantity ceiling scope","revised offer or withdrawal"],
+ "graph.get":["admitted","cycle","committed graph or pending"],"allocation.get":["admitted","cycle","strip plan or pending"],"schedule.get":["admitted","cycle","machine timeline or pending"],
+ "archive.get":["admitted","cycle","graph and both witnesses or pending"],"charge.get":["admitted","cycle","proof hash or pending"],"denial.get":["admitted","cycle","reservation denial or pending"],"batch.status":["admitted","cycle","paid mask and hash or pending"]},
+ "AssetLink":{
+ "form":["publisher","pin charter 19_addresses"],"open":["buyer","cycle owner quantity supplier price premium digest"],"join":["second buyer","cycle digest price"],"back":["director","cycle digest bond"],"cancel":["buyer","cycle"],
+ "allocate":["selected mill","cycle digest bars"],"book":["selected scheduler","cycle digest units"],"cut":["selected mill","cycle digest length"],"replace":["director","cycle digest"],"rotate":["director","cycle generation"],
+ "deliver":["selected scheduler","cycle digest makespan"],"archive":["vault","cycle digest"],"verify":["current reviewer","cycle revision digest score"],"inspect":["watcher","cycle digest score objection"],"standby":["recovery","cycle digest expiry"],"attest":["director","cycle inspectionGas recoveryGas digest"],
+ "correct":["current reviewer","cycle revision digest score"],"resolve":["recovery","cycle score digest"],"consume":["authorized buyer","cycle mask digest"],"settle":["assembler or relay","cycle mask"],"wind":["director","cycle"]},
+ "errors":{"403":"identity, binding, expiry, size, role, conflicting request or revision","1":"role","2":"state","3":"money","4":"proof","5":"expiry","6":"capacity"},
+ "retry":"At least once within expiry, byte-identical body and id. Inspect signed cache for ambiguous replies. On-chain recover pending.json by sender, sequence and transaction hash. Prove fresh ledger writes before advancing. Split a rejected atomic mask only into separately eligible items.",
+ "lifecycle":["proposed","countered","funded","reserved","cut","scheduled","archived","inspected","held or confirmed","consumed","settled or cancelled"]
+}

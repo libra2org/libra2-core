@@ -136,6 +136,8 @@ with tempfile.TemporaryDirectory() as tmp:
         require(first[0] == 200 and first == post(q))
         for change in (
             dict(version="0.7.0"),
+            dict(generation=0),
+            dict(mandate=0),
             dict(pin="00" * 32),
             dict(exp=1),
             dict(data=dict(other=3)),
@@ -143,7 +145,30 @@ with tempfile.TemporaryDirectory() as tmp:
             dict(data="x" * 33000),
         ):
             require(post(dict(q, **change))[0] == 403)
-        print("mutual TLS, reference client, idempotence and six rejections passed")
+        print("mutual TLS, reference client, idempotence and eight rejections passed")
     finally:
         p.terminate()
         p.wait()
+
+for args, minimum, offer in load(HERE / "vectors.json"):
+    paths = [
+        [Path(os.environ["V"]) / "specialist"],
+        [
+            os.environ["LIBRA2_SIGNER_PY"],
+            ROOT / "libra2-python-sdk/examples/mesh_specialist.py",
+        ],
+        [
+            os.environ["NODE"],
+            "--experimental-strip-types",
+            ROOT / "libra2-ts-sdk/examples/mesh-specialist.mts",
+        ],
+    ]
+    rows = [
+        json.loads(sp.check_output([*path, *map(str, args)], env=env)) for path in paths
+    ]
+    require(
+        rows[0] == rows[1] == rows[2]
+        and rows[0]["offer"] == offer
+        and rows[0]["minimum"] == minimum
+    )
+print("Five three-language quotations matched")
