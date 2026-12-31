@@ -11,6 +11,7 @@ import sys
 import time
 
 from policy import check
+from revision import ORIGINAL, GUARDED, PATH as CONTRACT, material
 
 HERE = Path(__file__).resolve().parent
 R = Path(os.environ["R"])
@@ -36,6 +37,7 @@ def source():
         str(p.relative_to(HERE)): digest(p)
         for p in [
             HERE / "plan.json",
+            HERE / "revision.py",
             HERE / "policy.py",
             HERE / "trial21.py",
             HERE / "firm.py",
@@ -54,6 +56,7 @@ def cases():
 
 
 def preregister():
+    material(GUARDED)
     check(
         shutil.disk_usage(R).free >= PLAN["resources"]["privateGiBMinimum"] * 2**30,
         "disk budget",
@@ -131,10 +134,22 @@ def audit():
         expected["audit21.py"]
         == "96914f0aac1e1f6736ef78b5b7d105fc7503c7177be07853eb439114b3a9ba3f"
     )
-    if historical:
-        expected["audit21.py"] = (
-            "7c949b2c68d0e41af5186ccf41b0f87ad75365fa8aa9bcba40898fab970ce9a0"
+    if expected[CONTRACT] == ORIGINAL:
+        material(ORIGINAL)
+        check(
+            historical
+            or expected["audit21.py"]
+            == "7c949b2c68d0e41af5186ccf41b0f87ad75365fa8aa9bcba40898fab970ce9a0"
         )
+        expected[CONTRACT] = GUARDED
+        expected["audit21.py"] = (
+            "00d4e65c5beace509dc3adf8e021ea4bbedfe3dd31d1c0a580e03a474df83da4"
+        )
+        expected["revision.py"] = (
+            "861f1ceb04eb524d9462cdbb46d488a4d6e7e207114a964f90a893f2bbcbfe51"
+        )
+    else:
+        check(expected[CONTRACT] == GUARDED and not historical)
     check(expected == source() and reg["plan"] == PLAN)
     for _, _, d in cases():
         check(
@@ -142,6 +157,8 @@ def audit():
             == reg["seeds"][d.name]
             == (d / "started").read_text().strip()
         )
+        anchor = get(runpath(d) / "anchor.json")
+        check(anchor["source"] == reg["sources"][CONTRACT])
         report = replay(runpath(d), V / "blst.dylib")
         recorded = d / "audit.json"
         if historical and d.name == "recovery-0":

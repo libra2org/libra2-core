@@ -13,6 +13,7 @@ from policy import check, use_product, ZERO
 from study import V, R, HERE, cases, get, put, digest
 from audit21 import runpath, publication
 from portable import verify
+from revision import material
 
 
 def rebuild(folder):
@@ -23,7 +24,8 @@ def rebuild(folder):
     with tempfile.TemporaryDirectory() as tmp:
         package = Path(tmp) / "package"
         dest = Path(tmp) / "payload.json"
-        shutil.copytree(HERE / "workshop/sources", package / "sources")
+        (package / "sources").mkdir(parents=True)
+        (package / "sources/industry.move").write_bytes(material(c["source"]))
         (package.parent / "libra2-move").symlink_to(
             HERE.parents[1] / "libra2-move", target_is_directory=True
         )
@@ -220,6 +222,7 @@ def export(cmd):
             "workshop/sources/industry.move",
             "terms.py",
             "ledger21.py",
+            "portable.py",
             "plan.json",
         ]
         if cmd == "packet"
@@ -230,7 +233,10 @@ def export(cmd):
     for rel in paths:
         out = dest / rel
         out.parent.mkdir(exist_ok=True, parents=True)
-        shutil.copyfile(HERE / rel, out)
+        source_path = (
+            HERE.parent / "stranger" / rel if rel == "portable.py" else HERE / rel
+        )
+        shutil.copyfile(source_path, out)
     manifest = dest / "SHA256SUMS"
     with manifest.open("x") as f:
         for p in sorted(dest.rglob("*")):
