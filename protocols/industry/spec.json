@@ -43,7 +43,11 @@
     "quantity": 1,
     "unit": "length cell",
     "deadline": "exclusive quote, inclusive delivery",
-    "substitution": "only after refund of an undelivered booking"
+    "substitution": "only after refund of an undelivered booking",
+    "sponsorLifetimeGross": 3000000,
+    "principalLifetimeGross": 1000000,
+    "group": "one controlling mandate for every root in this deployment, retired roots included",
+    "sponsorLimitAbort": 7
   },
   "native": [
     "form",
@@ -71,5 +75,6 @@
     "reconstruction.json",
     "consensus.json"
   ],
-  "limits": "Optional negotiation is a wallet check. Native acceptance requires the same posted tariff. Signed terms alone cannot move funds."
+  "limits": "Optional negotiation is a wallet check. Native acceptance requires the same posted tariff. Signed terms alone cannot move funds.",
+  "contractSourceSHA256": "05e57bc4e8fd20d0926683ed119e7c48e6be36a24545c1874905444a2d050ff7"
 }

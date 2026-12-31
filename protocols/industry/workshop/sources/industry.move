@@ -17,6 +17,10 @@ module institution::lot {
     const TIME: u64 = 5;
     const MONEY: u64 = 6;
     const LIMIT: u64 = 1000000;
+    // This private market has one mandatory controlling mandate. No principal
+    // selects a group or opts out. Even a retired root remains in the sum.
+    const SPONSOR_LIMIT: u64 = 3000000;
+    const GROUP_CAP: u64 = 7;
     const FEE: u64 = 40000;
     const ORDERED: u64 = 1;
     const DELIVERED: u64 = 2;
@@ -263,6 +267,13 @@ module institution::lot {
         assert!(live(x) && !g.revoked && g.generation == x.generation && g.supplier == supplier, AUTH);
         assert!(now_seconds() < g.until, TIME);
         assert!(g.used + price <= g.limit && x.gross + price <= LIMIT && x.open < 2, CAP);
+        let total = price;
+        let k = 0;
+        while (k < vector::length(&m.people)) {
+            total = total + vector::borrow(&m.people, k).gross;
+            k = k + 1
+        };
+        assert!(total <= SPONSOR_LIMIT, GROUP_CAP);
         assert!(price <= x.credit, MONEY);
         (i, j)
     }

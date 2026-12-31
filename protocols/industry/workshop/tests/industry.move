@@ -289,4 +289,87 @@ module institution::industry_tests {
         offer(&second, @0x42, @0x62, @0x43);
         lot::leave(&customer,addr(&@0x999),addr(&@0x41))
     }
+
+    fun customer_alias(root: &signer, worker: &signer, id: address, key: address, recovery: address,
+        reg: &signer, steward: &signer, source: &signer) {
+        libra2_account::create_account(id);
+        // Existing test currency, not a second mint or grant of authority.
+        lot::withdraw(source, pin(), addr(&@0x41), 1000000);
+        coin::transfer<Libra2Coin>(source, id, 1000000);
+        lot::permit(reg, pin(), addr(&id));
+        lot::permit(steward, pin(), addr(&id));
+        lot::join(root, pin(), addr(&recovery), 1000000, 1, 0, 0);
+        offer(root, id, key, @0x42);
+        offer(worker, id, key, @0x42)
+    }
+
+    fun two_timeouts(w: &signer, keeper: &signer, a: address, b: address) {
+        cut(w,a,0);
+        cut(w,b,1);
+        timestamp::fast_forward_seconds(41);
+        lot::refund(keeper,pin(),addr(&a));
+        lot::refund(keeper,pin(),addr(&b));
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61,
+      a=@0x81,b=@0x82,c=@0x83,d=@0x84,u=@0x91,v=@0x92,w=@0x93,x=@0x94)]
+    #[expected_failure(abort_code=7, location=institution::lot)]
+    fun aliases_cannot_reset_parent(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, a: signer,b: signer,c: signer,d: signer,
+        u: signer,v: signer,w: signer,x: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first,@0x41,@0x61,@0x42);
+        two_timeouts(&first,&reg,@0xa1,@0xa2);
+        customer_alias(&a,&u,@0x81,@0x91,@0xb1,&reg,&steward,&customer);
+        two_timeouts(&u,&reg,@0xa3,@0xa4);
+        lot::leave(&a,pin(),addr(&@0x81));
+        customer_alias(&b,&v,@0x82,@0x92,@0xb2,&reg,&steward,&customer);
+        two_timeouts(&v,&reg,@0xa5,@0xa6);
+        customer_alias(&c,&w,@0x83,@0x93,@0xb3,&reg,&steward,&customer);
+        two_timeouts(&w,&reg,@0xa7,@0xa8);
+        customer_alias(&d,&x,@0x84,@0x94,@0xb4,&reg,&steward,&customer);
+        // Each root individually qualifies. Eight refunds consumed 2,880,000.
+        cut(&x,@0xa9,0)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43,
+      first=@0x61,second=@0x62,next=@0x51,new_worker=@0x66)]
+    fun successor_finishes_existing_input(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer,second: signer,next: signer,new_worker: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first,@0x41,@0x61,@0x42);
+        offer(&second,@0x42,@0x62,@0x43);
+        lot::rotate(&next,pin(),addr(&@0x41));
+        blanks(&customer,&prime,&first);
+        // Original controller and worker make no further calls.
+        lot::rotate(&next,pin(),addr(&@0x41));
+        lot::rotate(&steward,pin(),addr(&@0x41));
+        commission(&second,@0x72);
+        lot::deliver(&shop,pin(),addr(&@0x72),52,40);
+        lot::consume(&prime,pin(),addr(&@0x72));
+        offer(&next,@0x41,@0x66,@0x42);
+        offer(&new_worker,@0x41,@0x66,@0x42);
+        lot::order(&new_worker,pin(),addr(&@0x73),addr(&@0x42),300000,52,40,addr(&@0x72),0);
+        lot::deliver(&prime,pin(),addr(&@0x73),52,92);
+        lot::consume(&next,pin(),addr(&@0x73));
+        lot::withdraw(&next,pin(),addr(&@0x41),11340000);
+        assert!(coin::balance<Libra2Coin>(@0x51)==11340000,104)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61)]
+    #[expected_failure(abort_code=5, location=institution::lot)]
+    fun late_worker_cannot_accept(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        timestamp::fast_forward_seconds(600);
+        offer(&first,@0x41,@0x61,@0x42)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43)]
+    #[expected_failure(abort_code=1, location=institution::lot)]
+    fun office_cannot_work(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&customer,@0x41,@0x31,@0x42)
+    }
 }

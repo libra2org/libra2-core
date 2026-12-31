@@ -24,6 +24,7 @@ from policy import (
 )
 from ledger21 import decode, SUPPLY
 from portable import ok
+from revision import material, GUARDED
 from native19 import readproof
 from channel import load
 
@@ -182,6 +183,8 @@ def transform(previous, current, tx, cash, anchor):
         )
         ok(grant["supplier"] == supplier and p["open"] < 2 and n <= p["credit"])
         ok(p["gross"] + n <= LIMIT and grant["used"] + n <= grant["limit"])
+        if anchor["source"] == GUARDED:
+            ok(sum(q["gross"] for q in m["people"]) + n <= 3000000, "sponsor limit")
         ok(
             lot < 6
             and a >= 10
@@ -290,12 +293,7 @@ def replay(root, library):
     c = load(root / "anchor.json")
     a = c["addresses"]
     ok(c["pin"] == load(root / "pin.json") and len(set(a.values())) == len(ACTORS) + 1)
-    ok(
-        c["source"]
-        == hashlib.sha256(
-            (HERE / "workshop/sources/industry.move").read_bytes()
-        ).hexdigest()
-    )
+    ok(c["source"] == hashlib.sha256(material(c["source"])).hexdigest())
     users = load(root / "verified-users.json")
     seats = load(root / "reconstruction.json")["relationships"]
     consensus = load(root / "consensus.json")
