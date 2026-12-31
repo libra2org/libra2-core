@@ -44,6 +44,19 @@ def record(event, **fields):
 
 
 class Firm:
+    offices = {
+        "publisher": ["form"],
+        "registry": ["permit"],
+        "steward": ["permit"],
+        "keeper": ["refund", "resolve"],
+        "heir": ["rotate"],
+    }
+    routes = ROUTES
+    producers = PRIMES
+
+    def offerable(self, supplier, jobs):
+        return supplier["role"] == 3 and not supplier["retired"]
+
     def __init__(self):
         self.c = load("firm.json")
         self.a = self.c["addresses"]
@@ -62,20 +75,13 @@ class Firm:
     def wallet(self, key):
         os.chdir(self.paths[key])
         if key not in self.wallets:
-            ops = {
-                "publisher": ["form"],
-                "registry": ["permit"],
-                "steward": ["permit"],
-                "keeper": ["refund", "resolve"],
-                "heir": ["rotate"],
-            }
             if key != self.name:
                 check(key.startswith(self.name + "-"))
                 allowed = ["grant", "order"]
             elif key in FIRMS:
                 allowed = ["join", "grant", "deliver", "consume", "hold"]
             else:
-                allowed = ops[key]
+                allowed = self.offices[key]
             native19.OPS["industry"] = allowed
             w = native19.Wallet(
                 dict(self.c, type="industry"), self.a["publisher"], self.urls
@@ -136,7 +142,7 @@ class Firm:
             )
 
     def grants(self, late=False):
-        for name in ROUTES[self.name]:
+        for name in self.routes[self.name]:
             if (name == "entrant") != late:
                 continue
             key = self.name + "-" + name
@@ -145,7 +151,7 @@ class Firm:
             self.send(key, "grant", *args)
 
     def arrival(self):
-        if self.name in PRIMES:
+        if self.name in self.producers:
             self.grants(True)
         else:
             check(self.name in ("registry", "steward", "entrant"))
@@ -262,7 +268,7 @@ class Firm:
             if j["root"] == self.id and j["state"] == 2:
                 self.accept(j)
                 return True
-        if self.name not in PRIMES:
+        if self.name not in self.producers:
             return False
         me = next(p for p in market["people"] if p["id"] == self.id)
         for cut in jobs:
@@ -277,7 +283,7 @@ class Firm:
             offers = {
                 p["id"]: p["ask"]
                 for p in market["people"]
-                if p["role"] == 3 and p["id"] not in tried and not p["retired"]
+                if self.offerable(p, jobs) and p["id"] not in tried
             }
             cap = min(me["credit"], LIMIT - me["gross"], cut["price"] - 40000)
             selected = shortlist(offers, 205000, cap, history(jobs, self.id))

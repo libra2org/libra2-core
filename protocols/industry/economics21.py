@@ -75,14 +75,18 @@ def controls(orders):
     )
 
 
-def evaluate(d):
+def evaluate(d, report=None):
     root = runpath(d)
     c = get(root / "anchor.json")
     a = c["addresses"]
     names = {v: k for k, v in a.items()}
-    report = get(
-        d / ("corrected.json" if (d / "corrected.json").exists() else "audit.json")
-    )
+    if report is None:
+        report = get(
+            d / ("corrected.json" if (d / "corrected.json").exists() else "audit.json")
+        )
+    from turnover import SCENARIOS, NOMINEES
+
+    extended = c["kind"] in SCENARIOS
     check(c["pin"] == report["pin"])
     prices = report["offers"]
     paid = [j for j in report["jobs"] if j["state"] == 4]
@@ -113,6 +117,13 @@ def evaluate(d):
         gas = sum(
             report["roles"][k]["gas"] for k in [n] + [n + "-" + s for s in ROUTES[n]]
         )
+        if extended and n in NOMINEES:
+            backup = NOMINEES[n]
+            gas += sum(
+                row["gas"]
+                for key, row in report["roles"].items()
+                if key == backup or key.startswith(backup + "-")
+            )
         check(p["credit"] == (LIMIT if n in CLIENTS else 0) + sales[n] - spending[n])
         firms[n] = dict(
             netSales=sales[n],
@@ -180,7 +191,9 @@ def evaluate(d):
     shops = Counter(names[j["supplier"]] for j in paid if j["stage"] == 2)
     buyers = Counter(n for n, _ in used)
     offices = {}
-    for n in ("registry", "steward", "keeper", "publisher", "heir", "seed"):
+    for n in ("registry", "steward", "keeper", "publisher", "seed") + (
+        () if extended else ("heir",)
+    ):
         row = report["roles"][n]
         rate = {"registry": 30000, "steward": 10000}.get(n, 0)
         offices[n] = dict(
@@ -189,7 +202,14 @@ def evaluate(d):
             gasMargin=rate * len(paid) - row["gas"],
             tradesAtObservedGas=(row["gas"] + rate - 1) // rate if rate else None,
         )
-    bars = sum(j["stage"] == 1 for j in paid)
+    if extended:
+        check(
+            sum(v["gas"] for v in offices.values())
+            + sum(f["gasIncludingWorkers"] for f in firms.values())
+            == report["gas"]
+        )
+    # A bad delivered cut also spent material even if the claim was refunded.
+    bars = sum(j["stage"] == 1 and j["review"] != 0 for j in report["jobs"])
     return dict(
         series=c["kind"],
         customers=dict(buyers),

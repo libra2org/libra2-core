@@ -11,7 +11,7 @@ if [[ ${1:-} == v210-* ]]; then
   python3 -I -B protocols/stranger/guard.py "$V" "$R" "$1"
   export L="$V/policies"
   case "$1" in
-    v210-help|v210-checksums|v210-audit|v210-compare|v210-doctor|v210-rebuild|v210-economics|v210-model)
+    v210-history|v210-help|v210-checksums|v210-audit|v210-compare|v210-doctor|v210-rebuild|v210-economics|v210-model)
       export BIN="${BIN:-${CARGO_TARGET_DIR:-$core/target}/debug}" ALINK_PY="${ALINK_PY:-$(command -v python3)}"
       export ROOT="${ROOT:-$(dirname "$core")}"
       cmd=$1

@@ -145,12 +145,16 @@ def audit_file(d):
 
 
 def consumers(folders):
+    out = verify_products([get(audit_file(d)) for d in folders])
+    print(out["batches"], "Go product batches", out["rejected"], "tamper rejections")
+
+
+def verify_products(reports):
     from copy import deepcopy
 
     rows = []
     want = []
-    for d in folders:
-        data = get(audit_file(d))
+    for data in reports:
         b = {k: data[k] for k in ("jobs", "products", "operatorFees")}
         rows.append(b)
         want.append("true")
@@ -206,7 +210,7 @@ def consumers(folders):
         ),
     )
     check(ans.stdout.splitlines() == want, "Go product verification")
-    print(len(folders), "Go product batches", want.count("false"), "tamper rejections")
+    return dict(batches=len(reports), rejected=want.count("false"))
 
 
 def export(cmd):
@@ -217,6 +221,8 @@ def export(cmd):
             "spec.json",
             "vectors.json",
             "README.md",
+            "CONTINUITY.md",
+            "continuity-plan.json",
             "consumer.go",
             "workshop/Move.toml",
             "workshop/sources/industry.move",

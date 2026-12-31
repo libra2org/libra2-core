@@ -3,6 +3,9 @@ industry="$core/protocols/industry"
 export LIBRA2_SIGNER_PY="$ROOT/libra2-python-sdk/.venv/bin/python"
 stage21() { local entry=$1; shift; "$ALINK_PY" -B "$industry/$entry.py" "$@"; }
 case "$cmd" in
+  v210-freeze) stage21 continuity register "$@" ;;
+  v210-continuity) require_lab; stage21 continuity execute "$@" ;;
+  v210-history) sandbox-exec -f "$L/offline.sb" "$ALINK_PY" -B "$industry/history21.py" "$@" ;;
   v210-help) cat "$industry/README.md" ;;
   v210-doctor)
     command -v sandbox-exec node go rustc >/dev/null
@@ -16,6 +19,7 @@ case "$cmd" in
   v210-conformance)
     ./genesis v210-model
     stage21 test_industry
+    stage21 test_turnover
     "$BIN/libra2" move test --package-dir "$industry/workshop" --named-addresses institution=0x1234 --skip-fetch-latest-git-deps ;;
   v210-industry|v210-recovery|v210-soak)
     require_lab

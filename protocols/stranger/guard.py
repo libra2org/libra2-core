@@ -31,6 +31,7 @@ if (
 ):
     reject(r)
 inspect = cmd in {
+    "v210-history",
     "v210-help",
     "v210-audit",
     "v210-checksums",
