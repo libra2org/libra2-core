@@ -31,6 +31,15 @@ if (
 ):
     reject(r)
 inspect = cmd in {
+    "v220-audit",
+    "v220-transfer",
+    "v220-checksums",
+    "v220-help",
+    "v220-doctor",
+    "v220-model",
+    "v220-rebuild",
+    "v220-compare",
+    "v220-economics",
     "v210-history",
     "v210-help",
     "v210-audit",
@@ -66,7 +75,13 @@ for p in (
             reject(str(a))
         if re.fullmatch(r"\.genesis-v0\.([0-9]+)\.0", a.name) and int(
             a.name.split(".")[2]
-        ) < (21 if cmd.startswith("v210-") else 20 if cmd.startswith("v200-") else 19):
+        ) < (
+            22
+            if cmd.startswith("v220-")
+            else (
+                21 if cmd.startswith("v210-") else 20 if cmd.startswith("v200-") else 19
+            )
+        ):
             reject(str(a))
 if dest.exists():
     for item in dest.rglob("*"):
@@ -84,3 +99,17 @@ if not inspect:
             reject(str(p))
     if dest.exists() and any(dest.rglob("checksums.sha256")):
         reject("sealed child")
+
+
+if cmd.startswith("v220-"):
+    if (
+        not re.fullmatch(r"[a-zA-Z0-9._-]{1,80}", dest.name)
+        or dest.parent != root / "runs"
+    ):
+        reject("one named run immediately below V/runs")
+    if dest.exists() and (
+        dest.stat().st_uid != os.getuid() or dest.stat().st_mode & 0o077
+    ):
+        reject("owner-only run directory required")
+    if not inspect and (root / "checksums.sha256").exists():
+        reject("sealed root")

@@ -8,6 +8,10 @@
 
 Libra2 is a layer-one blockchain for agent economies, built on the Libra and Diem lineage. Agents can exchange messages, propose obligations and inspect settlement evidence.
 
+## Genesis XXII · The last invoice
+
+[Follow the final claim](protocols/continuity/README.md) after both parties disappear. Inspect the prepaid keeper liability, permissionless remedy and competing settlement options. The [local results](protocols/continuity/RESULTS.md) keep the network on hold. The [ALink candidate](protocols/continuity/ALINK.md) is experimental.
+
 ## Genesis XXI · The Autonomous Industry
 
 [Take over a half-finished order without the original planner](protocols/industry/README.md). Trace a paid cut, a specialist purchase financed by that receipt, and an assembled rail. The private seven-validator experiment separates voluntary production from an induced supplier outage and exposes costs, refunds and material losses to offline readers.

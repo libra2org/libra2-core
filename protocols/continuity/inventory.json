@@ -1,0 +1,330 @@
+{
+  "status": "HOLD",
+  "approvedWindowUTC": null,
+  "stopByUTC": null,
+  "independentAnchorConfirmed": false,
+  "stopDrillPassed": false,
+  "hardwareEvidence": "unknown",
+  "operators": {
+    "buyer": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "prime": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "shop": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "backupShop": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "keeper": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "backupKeeper": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "registrar": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "steward": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "nominee": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "seat0": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "seat1": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "seat2": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "seat3": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "seat4": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "seat5": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    },
+    "seat6": {
+      "consentReference": null,
+      "administration": null,
+      "host": null,
+      "custody": null,
+      "release": null,
+      "failureDomain": null,
+      "funding": null,
+      "stopAuthority": null,
+      "resourceCeiling": null,
+      "costs": {
+        "setup": null,
+        "gas": null,
+        "idle": null,
+        "storage": null,
+        "proofs": null,
+        "labour": null,
+        "exit": null
+      }
+    }
+  }
+}

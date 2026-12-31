@@ -1,0 +1,22 @@
+{
+  "keys": {
+    "east": "3e536487869fa05308295a788a2c96a611b98102e8c8bd134f451b12ded026e0",
+    "forge": "8fdff601281915b9e179dcf3fd3b93a2737b14cb461678977ea9635a756c1121"
+  },
+  "proofs": {
+    "accept": "[\"AL22\",\"accept\",\"abababababababababababababababababababababababababababababababab\",\"direct\",\"east\",\"forge\",\"1\",\"52\",\"40\",\"400000\",\"0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010102020202020202020202020202020202020202020202020202020202020202020202020202020202\"] 9da24bc60e8edf76a6eee6688272992dff9bf5af5f77d20ff46c2b3c729255d3930ecc4493c985c2be2bb55115e7e491b56a4eaf045a0221e95a65021d13fc05",
+    "deliver": "[\"AL22\",\"deliver\",\"abababababababababababababababababababababababababababababababab\",\"direct\",\"east\",\"forge\",\"1\",\"52\",\"40\",\"400000\",\"0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010102020202020202020202020202020202020202020202020202020202020202020202020202020202\"] c19d182e57336a2e4c2f013ec54fd22a0b156bc4c9894af9ca69d1653d2b6a398633be5e3e3c92b5aa2a66006a94c9046c7a8f66db1e5e4a21ce8746fb002c05",
+    "quote": "[\"AL22\",\"quote\",\"abababababababababababababababababababababababababababababababab\",\"direct\",\"east\",\"forge\",\"1\",\"52\",\"40\",\"400000\",\"\"] 247fe3945c56a0067fabbad9705d25795fffdbbc147bf26d6f4beb0f69a19aeb2585738fc46d5f7fe5613e8a524254965a92b54d05b7ba7623792f97c6b7f501",
+    "reserve": "[\"AL22\",\"reserve\",\"abababababababababababababababababababababababababababababababab\",\"direct\",\"east\",\"forge\",\"1\",\"52\",\"40\",\"400000\",\"\"] c9745ed9bd9a8e0dc2a774a203c02cc0a218c5fa8fcb268ec4176c70b53ccc6662f3e419464b1ebf092cd3de04c6f8e43c8eadbc6d1709dfb01470fac39a2700"
+  },
+  "terms": [
+    "abababababababababababababababababababababababababababababababab",
+    "direct",
+    "east",
+    "forge",
+    "1",
+    "52",
+    "40",
+    "400000"
+  ]
+}
