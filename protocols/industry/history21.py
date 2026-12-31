@@ -7,6 +7,11 @@ from study import R, V, get, digest
 from audit21 import replay, runpath, by
 from policy import CLIENTS, LIMIT, check, shortlist
 from turnover import SCENARIOS, NOMINEES
+from economics21 import evaluate
+from comparison21 import fixed
+from reports import verify_products
+from inspection21 import unavailable
+from timing21 import measure
 from continuity import sources
 
 
@@ -21,7 +26,19 @@ def history(kind):
     check(kind in SCENARIOS)
     d = R / kind
     frozen = get(R / "freeze.json")
-    check(frozen["sources"] == sources())
+    expected = sources()
+    # Six completed trials preceded the correction to west's SDK placement.
+    # Only read those exact non-crash source manifests. Never rerun them.
+    if (
+        kind != "crash"
+        and frozen["revision"] == "50faaabdbef5c588c2310d0755f89fab6ef3cc90"
+        and expected["continuity.py"]
+        == "a88b4c87420a621372e4502ab8e3cf9c0f4fbdd2392e546f332acefa1ee2603d"
+    ):
+        expected["continuity.py"] = (
+            "da1b6cd1c7c946a4c0e92ab0012b575aab3a02ff55ec567e229d922cfd635059"
+        )
+    check(frozen["sources"] == expected)
     check(
         digest(d / "input")
         == frozen["seeds"][kind]
@@ -136,6 +153,7 @@ def history(kind):
     check(removed == [n for e in losses for n in e["actors"]])
     recovered = []
     if kind == "crash":
+        check(anchor["languages"]["west"] == "python")
         for row in journal(root, "west"):
             if row["event"] == "reconciled":
                 t = receipts[row["version"]]
@@ -153,6 +171,12 @@ def history(kind):
             and [v for p, v in recovered] == sorted(set(v for p, v in recovered))
         )
     histories = []
+    closures = []
+    check(len(losses) <= (2 if kind == "exhausted" else 1))
+    check(kind not in ("control", "dispute", "crash") or not losses)
+    check(not turns or losses)
+    check(len(turns) in (0, 2))
+
     for e in losses:
         lost = data[e["job"]]
         check(lost["stage"] == 2 and lost["lot"] == 0)
@@ -169,6 +193,26 @@ def history(kind):
             )
         )
         if kind == "absent":
+            key = lost["id"]
+            op = "resolve" if lost["review"] else "refund"
+            t = receipts[versions[op, key]]
+            check(t["payer"] == a["keeper"] and t["version"] <= shifts[0]["version"])
+            check(
+                not any(
+                    row["payer"] in (a[owner], a[prime])
+                    for v, row in receipts.items()
+                    if versions["order", key] < v <= shifts[0]["version"]
+                )
+            )
+            closures.append(
+                dict(
+                    method=op,
+                    version=t["version"],
+                    job=key,
+                    state=lost["state"],
+                    gas=t["gas"],
+                )
+            )
             continue
         check(lost["state"] == 5 and not lost["review"])
         refund = versions["refund", lost["id"]]
@@ -239,7 +283,17 @@ def history(kind):
                     ],
                 )
             )
+    availability = [
+        unavailable(root, anchor, p, consumers[p["product"]], V / "blst.dylib")
+        for p in result["products"]
+    ]
     result.update(
+        closures=closures,
+        inspection=availability,
+        economy=evaluate(d, result),
+        latency=measure(root, a, receipts, result["products"], versions, turns),
+        matched=fixed(result, a, states, versions),
+        consumer=verify_products([result]),
         scenario=kind,
         revision=anchor["revision"],
         losses=losses,

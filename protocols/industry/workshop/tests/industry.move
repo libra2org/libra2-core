@@ -372,4 +372,88 @@ module institution::industry_tests {
         start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
         offer(&customer,@0x41,@0x31,@0x42)
     }
+
+    // No off-chain success, including a correct but lost blank, authorizes pay.
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61)]
+    fun missing_before_delivery(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first,@0x41,@0x61,@0x42);
+        cut(&first,@0x71,0);
+        // The supplier computes both blanks but loses the artifact before publication.
+        let lost = vector[52u64 + 2, 40u64 + 4];
+        assert!(lost == vector[54,44], 105);
+        timestamp::fast_forward_seconds(41);
+        lot::refund(&steward,pin(),addr(&@0x71));
+        lot::withdraw(&customer,pin(),addr(&@0x41),12000000);
+        assert!(coin::balance<Libra2Coin>(@0x41) == 12000000, 106);
+        assert!(coin::balance<Libra2Coin>(@0x31) == 0, 107);
+        assert!(coin::balance<Libra2Coin>(@0x32) == 0, 108)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61)]
+    fun missing_private_copy_after_delivery(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first,@0x41,@0x61,@0x42);
+        cut(&first,@0x71,0);
+        timestamp::fast_forward_seconds(40);
+        lot::deliver(&prime,pin(),addr(&@0x71),54,44);
+        // Neither firm is available for review. The public witness is sufficient.
+        timestamp::fast_forward_seconds(18);
+        lot::resolve(&reg,pin(),addr(&@0x71));
+        lot::withdraw(&prime,pin(),addr(&@0x42),320000);
+        lot::withdraw(&customer,pin(),addr(&@0x41),11640000);
+        assert!(coin::balance<Libra2Coin>(@0x42) == 320000, 109);
+        assert!(coin::balance<Libra2Coin>(@0x31) == 30000, 110);
+        assert!(coin::balance<Libra2Coin>(@0x32) == 10000, 111)
+    }
+
+    fun replace_prime(next: &signer, steward: &signer) {
+        lot::rotate(next,pin(),addr(&@0x42));
+        lot::rotate(next,pin(),addr(&@0x42));
+        lot::rotate(steward,pin(),addr(&@0x42))
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43,
+      first=@0x61,second=@0x62,next=@0x52)]
+    #[expected_failure(abort_code=1, location=institution::lot)]
+    fun former_prime_worker(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer, next: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first,@0x41,@0x61,@0x42);
+        offer(&second,@0x42,@0x62,@0x43);
+        blanks(&customer,&prime,&first);
+        replace_prime(&next,&steward);
+        commission(&second,@0x72)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43,
+      first=@0x61,next=@0x52)]
+    #[expected_failure(abort_code=1, location=institution::lot)]
+    fun former_prime_cannot_claim(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, next: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first,@0x41,@0x61,@0x42);
+        cut(&first,@0x71,0);
+        replace_prime(&next,&steward);
+        lot::deliver(&prime,pin(),addr(&@0x71),54,44)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43,
+      first=@0x61,next=@0x51,fresh=@0x67)]
+    #[expected_failure(abort_code=3, location=institution::lot)]
+    fun fresh_worker_inherits_exhaustion(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, next: signer, fresh: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first,@0x41,@0x61,@0x42);
+        two_timeouts(&first,&reg,@0x71,@0x72);
+        lot::rotate(&next,pin(),addr(&@0x41));
+        lot::rotate(&next,pin(),addr(&@0x41));
+        lot::rotate(&steward,pin(),addr(&@0x41));
+        offer(&next,@0x41,@0x67,@0x42);
+        offer(&fresh,@0x41,@0x67,@0x42);
+        // 12,000,000 cash and an unused grant, but only 280,000 authority.
+        cut(&fresh,@0x73,2)
+    }
 }

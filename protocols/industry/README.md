@@ -1,5 +1,7 @@
 # Genesis XXI · The Autonomous Industry
 
+See [a new controller taking over a paid cut](CONTINUITY.md) for the six-shift extension, independent replay, signer interruptions and negative results.
+
 ## Take over a half-finished order without the original planner
 
 An east or west customer needs a rail with lengths a and b. A prime cuts one 100-unit bar. Its first invoice can finance the finisher. The customer orders assembly only after finishing. The simulated consumer reconstructs every cell, including the joint. The [contract](workshop/sources/industry.move) accepts only three ordered transformations.

@@ -8,7 +8,7 @@ import subprocess
 import sys
 import time
 
-from policy import CLIENTS, PRIMES, SHOPS, check, normalize
+from policy import CLIENTS, FIRMS, PRIMES, SHOPS, check, normalize
 from turnover import (
     ACCOUNTS,
     OFFICES,
@@ -24,12 +24,27 @@ from trial21 import Industry, R, save, short
 HERE = Path(__file__).resolve().parent
 
 
+def signer_layout(kind, languages):
+    # The drill targets west's Python SDK. Extra offices count towards the
+    # bootstrap rotation, so make the choice explicit before funding.
+    layout = list(languages)
+    if kind == "crash":
+        west = (OFFICES + FIRMS).index("west") % len(layout)
+        original = layout.index("python")
+        layout[west], layout[original] = layout[original], layout[west]
+    return layout
+
+
 class Continuity(Industry):
     accounts = ACCOUNTS
     operators = OFFICES
     routes = NETWORK
     nominee = NOMINEES
     participant = "successor.py"
+
+    def prepare(self):
+        self.langs = signer_layout(self.kind, self.langs)
+        super().prepare()
 
     def remove(self, job, names):
         # No credential, private quote, actor log or replacement is consulted.
