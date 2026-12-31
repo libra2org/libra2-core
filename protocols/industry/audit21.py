@@ -417,6 +417,12 @@ def replay(root, library):
         == (root.parent / "started").read_text().strip()
     )
     for n in FIRMS:
+        # Recovery ends before shift one. The scheduled entrant never joins.
+        if n == "entrant" and c["kind"] == "recovery":
+            ok(all(p["id"] != a[n] for p in m["people"]))
+            ok(not any(v["payer"] == a[n] for v in receipts))
+            ok(not (root / (n + "-business.ndjson")).exists())
+            continue
         for line in (root / (n + "-business.ndjson")).read_text().splitlines():
             r = json.loads(line)
             if r["event"] == "used":

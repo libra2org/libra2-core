@@ -15,6 +15,7 @@ case "$cmd" in
   v210-model) stage21 model ;;
   v210-conformance)
     ./genesis v210-model
+    stage21 test_industry
     "$BIN/libra2" move test --package-dir "$industry/workshop" --named-addresses institution=0x1234 --skip-fetch-latest-git-deps ;;
   v210-industry|v210-recovery|v210-soak)
     require_lab

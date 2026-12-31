@@ -1,0 +1,75 @@
+{
+  "profile": "ALink/Industry/0.21.0",
+  "stable": false,
+  "compatibleWithRC2": false,
+  "encoding": "ASCII JSON recursively sorted keys, compact separators, unsigned integers below 2^53, no escapes needed. Maximum 8192 bytes.",
+  "steps": [
+    "seller quote",
+    "buyer counter",
+    "seller assent"
+  ],
+  "signature": "Ed25519 over profile ASCII, one zero byte and canonical body. Prior is SHA-256 of entire preceding canonical row or 32 zero bytes.",
+  "body": {
+    "hex32": [
+      "pin",
+      "package",
+      "buyer",
+      "seller",
+      "parent",
+      "job",
+      "nonce",
+      "prior"
+    ],
+    "uint": [
+      "chain",
+      "generation",
+      "stage",
+      "lot",
+      "a",
+      "b",
+      "expires",
+      "price",
+      "step"
+    ],
+    "literal": {
+      "profile": "ALink/Industry/0.21.0"
+    }
+  },
+  "constraints": {
+    "chain": 4,
+    "maximumAgeSeconds": 300,
+    "minPrice": 120000,
+    "maxPrice": 450000,
+    "quantity": 1,
+    "unit": "length cell",
+    "deadline": "exclusive quote, inclusive delivery",
+    "substitution": "only after refund of an undelivered booking"
+  },
+  "native": [
+    "form",
+    "permit",
+    "join",
+    "grant",
+    "suspend",
+    "rotate",
+    "order",
+    "deliver",
+    "consume",
+    "hold",
+    "resolve",
+    "refund",
+    "leave",
+    "withdraw"
+  ],
+  "evidence": [
+    "anchor.json",
+    "package.json",
+    "verified-users.json",
+    "proofs/HASH.bcs",
+    "final.json",
+    "balances.json",
+    "reconstruction.json",
+    "consensus.json"
+  ],
+  "limits": "Optional negotiation is a wallet check. Native acceptance requires the same posted tariff. Signed terms alone cannot move funds."
+}
