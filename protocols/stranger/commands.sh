@@ -30,6 +30,10 @@ case "$cmd" in
     run19 inspect19 "${cmd#v190-}" "$@" ;;
   v190-audit) run19 reconcile ;;
   v190-conformance) run19 test_profile; run19 interop ;;
+  v190-pairings)
+    require_lab
+    (set -C; printf '%s\n' 'technical coverage only' >"$R/pairings.attempt")
+    run19 campaign pairings 0 ;;
   v190-first-contact|v190-stranger|v190-reproduce)
     require_lab
     case "$cmd" in

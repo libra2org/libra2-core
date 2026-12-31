@@ -30,7 +30,14 @@ if (
     or Path.cwd().is_relative_to(dest)
 ):
     reject(r)
-inspect = (
+inspect = cmd in {
+    "v200-help",
+    "v200-compare",
+    "v200-rebuild",
+    "v200-audit",
+    "v200-test",
+    "v200-economics",
+} or (
     cmd.removeprefix("v190-")
     in "audit checksums receipt status admission recovery exit performance help".split()
 )
@@ -48,10 +55,9 @@ for p in (
     for a in (p, *p.parents):
         if (a / "checksums.sha256").exists() and not inspect:
             reject(str(a))
-        if (
-            re.fullmatch(r"\.genesis-v0\.([0-9]+)\.0", a.name)
-            and int(a.name.split(".")[2]) < 19
-        ):
+        if re.fullmatch(r"\.genesis-v0\.([0-9]+)\.0", a.name) and int(
+            a.name.split(".")[2]
+        ) < (20 if cmd.startswith("v200-") else 19):
             reject(str(a))
 if dest.exists():
     for item in dest.rglob("*"):

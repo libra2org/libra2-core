@@ -59,3 +59,9 @@ Stop only the processes of this study. The launcher terminates owned children in
 ## Qualification limits
 
 Membership is bound to a native account. Channel rotation does not rotate the native signer. The reference profile lacks portable principal succession, renewal, independently verified hardware, autonomous adjudication of arbitrary work and a production directory. Standby contracting remains in earlier profiles. The operator plan needs seven seats distributed 2/2/2/1 with separate administration and custody, independent evidence stores, authenticated recovery and explicit authorization before external use. No same-host result qualifies this topology. No economic or AI benefit follows from a successful transaction.
+
+## Additional qualification
+
+Run `./genesis v190-pairings` in a fresh study directory after setup to exercise the nine directed SDK pairs. Three separate customer processes each commission one job from every discovered supplier. The application and work verifier share the reference implementation. The SDKs sign and submit independently. The driver checks the native sender sequence, matched use and payment for every direction and writes pairings.json. This is a technical fixture outside commercial scoring.
+
+The [Go payment reader](agentverify/README.md) can verify exported workshop receipts independently. Its optional local proof transport is disabled by default. These additions leave the original failed first contact and frozen packet intact.

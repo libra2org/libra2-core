@@ -1,6 +1,7 @@
 """An autonomous workshop member. No input from the supervisor after introduction."""
 
 import hashlib
+import os
 import secrets
 import sys
 import random
@@ -196,7 +197,19 @@ class Member:
                 )
                 save(path, artifact)
                 note("used", job=j, **artifact)
-            self.w.action("consume", j, h, code, lost=bool(self.c.get("drill")))
+            tx, _ = self.w.action("consume", j, h, code, lost=bool(self.c.get("drill")))
+            if destination := os.getenv("ALINK_RECEIPT_DIR"):
+                # The locator is untrusted. Validate the BCS proof against
+                # locally retained terms and the pinned deployment at the reader.
+                path = Path(destination) / (word(j).hex() + ".bcs")
+                blob = (Path("proofs") / (tx + ".bcs")).read_bytes()
+                require(0 < len(blob) <= 4 << 20)
+                temp = path.with_suffix(".tmp")
+                with temp.open("xb") as f:
+                    f.write(word(tx) + blob)
+                    f.flush()
+                    os.fsync(f.fileno())
+                temp.replace(path)
             return True
         return False
 
@@ -211,9 +224,17 @@ class Member:
             if 8 <= n < 11:
                 outside += 150000
         limit = min(budget, self.c["limit"], outside - 30000)
+        target = None
+        if self.c.get("pairings"):
+            # Conformance only. All three independently discovered seller
+            # addresses must be exercised once per SDK, regardless of price rank.
+            suppliers = sorted(a for a, row in self.peers.items() if row[3] == "2")
+            require(len(suppliers) == 3 and 0 <= n < 3)
+            target = suppliers[n]
+            limit = min(budget, self.c["limit"])
         bids = []
         for seller, values in list(self.peers.items()):
-            if seller == self.me or values[3] == "1":
+            if seller == self.me or values[3] == "1" or (target and seller != target):
                 continue
             try:
                 price, h = self.ch.call(
@@ -282,7 +303,7 @@ class Member:
                             if v[3] != "1" and s != self.me
                         ]
                     )
-                    >= 2
+                    >= (3 if self.c.get("pairings") else 2)
                 ):
                     save(stage, n + 1)
                     self.choose(credit, n)
