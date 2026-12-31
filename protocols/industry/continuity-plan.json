@@ -1,0 +1,15 @@
+{
+  "scope": "Genesis XXI supplementary research. Seven private deployments with separate keys, chains and waypoints under one administrator. One attempt per scenario. No replacement of failed trials.",
+  "resources": {"validators":7,"accountsPlusSeed":30,"shifts":6,"secondsPerShift":200,"secondsPerChain":2400,"gasUnits":10000,"principalGross":1000000,"sponsorGross":3000000},
+  "costs": "Each paid stage diverts 30000 to the registrar and 10000 to the steward. No keeper bounty. Gas additional. Each customer deposits 1000000. Suppliers deposit zero. Every signer has a separate 80000000 gas endowment. Direct-cost and operator sustainability gates remain those of plan.json.",
+  "primary": "For each booked interruption count a completed rail only on the same chain and lot after a verified first sale, payer loss, timeout refund, nominee request, separate steward confirmation, second generation purchase from another shop and customer use. Count repeat purchases only by that same customer from that principal on different later lots.",
+  "comparison": "Common synthetic stress demand across the control and fault arms. Different seller-local cost draws. No causal comparison of tariffs. Open uses an independent unconditioned seed. All zeros, failures, drains and missing triggers retained.",
+  "control": "No interruption. First lot has one high-value opportunity and a low-value outside alternative.",
+  "loss": "Remove prime and first booked finishing shop on lot zero. Neither returns. Both nominees always run. Seek one primary trace and at least one repeat purchase.",
+  "open": "Same shock as loss. No conditioning on opportunity or outcome. Report no trigger separately.",
+  "dispute": "Two initial high-value needs. Submit a defective east cut. Count unrelated consumptions while the claim is held. Delay keeper by ten seconds.",
+  "absent": "Remove customer and prime on the first booked finish. Test permissionless close without those actors in the first shift. Restore both next shift.",
+  "exhausted": "As loss, also remove the first generation-two substitute. The first lot must drain without a fabricated assembly. A later entrant may still use surviving material.",
+  "crash": "Three Python signer exits on west's join and grants. Kill after durable signature, after receiving POST response and after final transaction query. Require identical transaction identity and a verified native effect before further authorization.",
+  "interpretation": "Induced resilience evidence. No general autonomy, real markets, renewable power, controller independence, availability of detached data or production qualification inferred."
+}

@@ -22,6 +22,7 @@ from policy import (
     use_product,
     demand,
 )
+from turnover import ACCOUNTS, BACKUPS, NOMINEES, SCENARIOS, interruption, opportunity
 from ledger21 import decode, SUPPLY
 from portable import ok
 from revision import material, GUARDED
@@ -135,6 +136,28 @@ def transform(previous, current, tx, cash, anchor):
         cash[sender] -= amount
     elif task == "rotate":
         p = person(key)
+        if anchor.get("kind") in SCENARIOS:
+            prime = next(n for n in NOMINEES if addr[n] == key)
+            nominee = addr[NOMINEES[prime]]
+            ok(
+                len(args) == 1
+                and p["joined"]
+                and p["generation"] == 1
+                and p["successor"] == nominee
+                and p["controller"] == key
+            )
+            if not p["confirmed"]:
+                ok(sender == nominee and not p["recovering"])
+                p["confirmed"] = True
+            else:
+                ok(interruption(m, key) is not None, "unproven turnover")
+                if not p["recovering"]:
+                    ok(sender == nominee)
+                    p["recovering"] = True
+                else:
+                    ok(sender == m["steward"])
+                    p.update(generation=2, controller=nominee, recovering=False)
+            return m
         ok(
             sender == addr["heir"] == p["successor"]
             and not p["confirmed"]
@@ -147,6 +170,8 @@ def transform(previous, current, tx, cash, anchor):
         ok(
             root != vendor
             and p["joined"]
+            and not p["recovering"]
+            and not p["retired"]
             and person(vendor)["joined"]
             and expiry == anchor["until"]
             and limit == LIMIT
@@ -177,7 +202,10 @@ def transform(previous, current, tx, cash, anchor):
         p = person(grant["root"])
         vendor = person(supplier)
         ok(
-            grant["accepted"]
+            not p["recovering"]
+            and not p["retired"]
+            and not vendor["retired"]
+            and grant["accepted"]
             and not grant["revoked"]
             and grant["generation"] == p["generation"]
         )
@@ -255,13 +283,14 @@ def transform(previous, current, tx, cash, anchor):
             _, x, y = args
             review = after(key)["review"]
             ok(
-                sender == s["controller"]
+                not s["recovering"]
+                and sender == s["controller"]
                 and j["state"] == 1
                 and j["expires"] - 40 <= review - 18 <= j["expires"]
             )
             j.update(result=x, right=y, review=review, state=2)
         elif task == "hold":
-            ok(p["controller"] == sender and j["state"] == 2)
+            ok(not p["recovering"] and p["controller"] == sender and j["state"] == 2)
             j["state"] = 3
         else:
             ok(j["state"] in {"refund": [1], "consume": [2], "resolve": [2, 3]}[task])
@@ -272,7 +301,7 @@ def transform(previous, current, tx, cash, anchor):
                 == [(a + 2, b + 4), (a, b), (a, a + b)][j["stage"] - 1]
             )
             if task == "consume":
-                ok(sender == p["controller"] and paid)
+                ok(not p["recovering"] and sender == p["controller"] and paid)
             p["open"] -= 1
             m["bonds"] -= n // 8
             m["reserve"] += n // 8
@@ -289,10 +318,16 @@ def transform(previous, current, tx, cash, anchor):
     return m
 
 
-def replay(root, library):
+def replay(root, library, *, observe=None):
     c = load(root / "anchor.json")
     a = c["addresses"]
-    ok(c["pin"] == load(root / "pin.json") and len(set(a.values())) == len(ACTORS) + 1)
+    extended = c["kind"] in SCENARIOS
+    accounts = ACCOUNTS if extended else ACTORS
+    ok(set(a) == {"seed", *accounts})
+    ok(
+        c["pin"] == load(root / "pin.json")
+        and len(set(a.values())) == len(accounts) + 1
+    )
     ok(c["source"] == hashlib.sha256(material(c["source"])).hexdigest())
     users = load(root / "verified-users.json")
     seats = load(root / "reconstruction.json")["relationships"]
@@ -338,8 +373,8 @@ def replay(root, library):
         seq[sender] += 1
         fees[sender] += v["gas"]
         cash[sender] -= v["gas"]
-        if idx < len(ACTORS):
-            receiver = a[ACTORS[idx]]
+        if idx < len(accounts):
+            receiver = a[accounts[idx]]
             ok(
                 v["success"]
                 and sender == a["seed"]
@@ -349,7 +384,7 @@ def replay(root, library):
             ok(v["args"] == [receiver, encode(80000000)])
             cash[sender] -= 80000000
             cash[receiver] += 80000000
-        elif idx == len(ACTORS):
+        elif idx == len(accounts):
             ok(
                 v["success"]
                 and sender == a["publisher"]
@@ -370,6 +405,8 @@ def replay(root, library):
             actual = decode(v["market"])
             expected = transform(m, actual, v, cash, c)
             ok(expected == actual, "state divergence at " + str(v["version"]))
+            if observe is not None:
+                observe(v, m, actual)
             m = actual
             checked += 1
             if v["function"] == "consume" and not tests:
@@ -414,7 +451,8 @@ def replay(root, library):
         hashlib.sha256(seed.encode()).hexdigest()
         == (root.parent / "started").read_text().strip()
     )
-    for n in FIRMS:
+    for n in FIRMS + (BACKUPS if extended else ()):
+        principal = next((k for k, v in NOMINEES.items() if v == n), n)
         # Recovery ends before shift one. The scheduled entrant never joins.
         if n == "entrant" and c["kind"] == "recovery":
             ok(all(p["id"] != a[n] for p in m["people"]))
@@ -429,6 +467,12 @@ def replay(root, library):
                     {k: v for k, v in r.items() if k not in ("event", "ms")}
                 )
             if r["event"] == "choice":
+                if extended:
+                    ok(
+                        n in CLIENTS
+                        and r["need"]
+                        == opportunity(seed, r["need"]["lot"], n, c["kind"])
+                    )
                 if c["kind"] in ("industry", "soak"):
                     ok(r["need"] == demand(seed, r["need"]["lot"], n))
                 choices.append(dict(customer=n, **r))
@@ -436,7 +480,7 @@ def replay(root, library):
                 tx = payments[r["job"]]
                 j = byid[r["job"]]
                 ok(
-                    j["supplier"] == a[n]
+                    j["supplier"] == a[principal]
                     and r["net"] == j["price"] - 40000
                     and tx["version"] == r["version"]
                     and tx["tx_hash"] == "0x" + r["hash"]
@@ -450,7 +494,10 @@ def replay(root, library):
             )
     sort = lambda rows: sorted(rows, key=lambda r: r["product"])
     ok(sort(products) == sort(observed), "consumer record")
-    ok(len(choices) == len(CLIENTS) * (6 if c["kind"] in ("industry", "soak") else 1))
+    ok(
+        len(choices)
+        == len(CLIENTS) * (6 if extended or c["kind"] in ("industry", "soak") else 1)
+    )
     roles = {n: dict(gas=fees[addr], cash=cash[addr]) for n, addr in a.items()}
     for n, portion in (("registry", 30000), ("steward", 10000), ("keeper", 0)):
         roles[n]["gasMargin"] = portion * len(paid) - roles[n]["gas"]

@@ -42,10 +42,16 @@ from campaign import (
 
 
 class Industry(Trial):
+    accounts = ACTORS
+    operators = OPERATORS
+    routes = ROUTES
+    nominee = {"east": "heir"}
+    participant = "firm.py"
+
     def prepare(self):
         self.setup()
         self.new("seed", fund=False)
-        for name in ACTORS:
+        for name in self.accounts:
             self.new(name)
             self.dirs[name] = self.d / ("person-" + name)
         self.target = self.addr["publisher"] + "::lot"
@@ -105,11 +111,11 @@ class Industry(Trial):
         shutil.copyfile(dest, self.out / "package.json")
         for name, d in self.dirs.items():
             self.pins(d)
-        for i, name in enumerate(OPERATORS + FIRMS):
+        for i, name in enumerate(self.operators + FIRMS):
             d = self.dirs[name]
             children = {
                 name + "-" + k: str(self.dirs[name + "-" + k])
-                for k in ROUTES.get(name, ())
+                for k in self.routes.get(name, ())
             }
             allowed = " ".join(
                 '(subpath "' + path + '")' for path in [str(d), *children.values()]
@@ -129,8 +135,8 @@ class Industry(Trial):
                     self.anchor,
                     name=name,
                     nominee=(
-                        self.anchor["addresses"]["heir"]
-                        if name == "east"
+                        self.anchor["addresses"][self.nominee[name]]
+                        if name in self.nominee
                         else secrets.token_hex(32)
                     ),
                     sdk=cmds()[language],
@@ -151,7 +157,7 @@ class Industry(Trial):
         for n in ("publisher", "registry", "steward"):
             self.batch([n], "admit")
         self.batch(FIRMS[:-1], "admit")
-        self.batch(["heir"], "admit")
+        self.batch(tuple(self.nominee.values()), "admit")
         self.batch(CLIENTS + PRIMES, "grants")
 
     def start_firm(self, name, verb):
@@ -168,7 +174,9 @@ class Industry(Trial):
         )
         with (self.d / (name + ".log")).open("ab") as log:
             p = sp.Popen(
-                sandbox(d / "policy.sb", sys.executable, "-B", HERE / "firm.py", verb),
+                sandbox(
+                    d / "policy.sb", sys.executable, "-B", HERE / self.participant, verb
+                ),
                 env=env,
                 cwd=d,
                 start_new_session=True,
