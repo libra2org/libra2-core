@@ -1,0 +1,27 @@
+{
+  "version": "22.1",
+  "training": "XXI buyer gas 435500 across twelve opportunities. Use 1/4 of that per-opportunity tax rounded up to 10000 as a materiality floor.",
+  "cases": [
+    "last",
+    "healthy",
+    "fallback",
+    "unpaid",
+    "gone",
+    "silent",
+    "fixed",
+    "split",
+    "stranger",
+    "market0",
+    "market1",
+    "market2",
+    "failed",
+    "nosteward",
+    "noheir"
+  ],
+  "market": "Three unseen uniform seeds, two customers, six opportunities each. Same role-specific costs and geometries across arms. Entry at shift 1. No injected loss on these three native runs. Recovery is separate.",
+  "technical": "One high-value cut opportunity and one abstention fixture. Fallback loses preferred keeper. Silent declines for 24 ledger seconds. Unpaid leaves an open claim. Gone loses producer before delivery. Split halts three validators before intake and restores. No new demand in these arms.",
+  "turnover": "Synthetic deterministic entry stress input. Select first fixture with affordable competitive entrant, two eligible shops and potential repeat orders. This is a coverage fixture, excluded from demand and performance comparisons.",
+  "comparison": "Native vs direct bilateral, central, replicated, local. Settlement-only signed claim counterfactual with fixed awards and independent live alternatives. Separate choice cohorts on ordinary, intermittent and high loss workloads. No comparison of reliability across unmatched failures. Adaptive vs fixed-risk vs optimizer. No training on holdout.",
+  "metric": "Test octas per offered opportunity. Value only for accepted useful output within 140 seconds. Deduct effective buyer payments, gas, local production at stated cost, 20000 verification cost per commissioned rail, retained escrow at deadline and 1% of reserved call ceiling for financing. Unknown real overhead prevents positive system claim. Require +10000 and +5% against every qualified rival per block without reduced quality, losses to essential roles or weaker guarantees.",
+  "limits": "Chain 4 only. Seven nodes. Serial local deployments, 31 funded accounts at 80000000 disposable gas each. No top-ups. Max 6 shifts and 200s per shift, 150s per actor batch member, compiler 900s. Min 30 GiB free. Two runtime threads per node executor, 16384 descriptors, loopback only. Stop between deployments with STOP. Never retry a signed unknown. Record all setup and comparison failures."
+}

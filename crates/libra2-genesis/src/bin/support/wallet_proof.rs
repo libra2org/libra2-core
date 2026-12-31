@@ -226,6 +226,11 @@ fn certified(c: &Config, e: &Evidence, txid: &str, profile: &str) -> Result<Valu
             match call.function().as_str() {
                 "form" | "permit" | "grant" | "join" | "rotate" | "suspend" | "leave" | "order"
                 | "deliver" | "consume" | "hold" | "resolve" | "refund" | "withdraw" => 10_000,
+                // XXII authorizes only these additional receipt shapes. Market
+                // version, price and beneficiary are checked by the state reader.
+                "backed" if call.args().len() == 8 => 10_000,
+                "bid" if call.args().len() == 3 => 10_000,
+                "collect" if call.args().len() == 1 => 10_000,
                 _ => bail!("unknown workshop entry"),
             }
         },
