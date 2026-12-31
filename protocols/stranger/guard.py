@@ -32,6 +32,7 @@ if (
     reject(r)
 inspect = cmd in {
     "v220-audit",
+    "v220-transfer",
     "v220-checksums",
     "v220-help",
     "v220-doctor",
@@ -98,3 +99,17 @@ if not inspect:
             reject(str(p))
     if dest.exists() and any(dest.rglob("checksums.sha256")):
         reject("sealed child")
+
+
+if cmd.startswith("v220-"):
+    if (
+        not re.fullmatch(r"[a-zA-Z0-9._-]{1,80}", dest.name)
+        or dest.parent != root / "runs"
+    ):
+        reject("one named run immediately below V/runs")
+    if dest.exists() and (
+        dest.stat().st_uid != os.getuid() or dest.stat().st_mode & 0o077
+    ):
+        reject("owner-only run directory required")
+    if not inspect and (root / "checksums.sha256").exists():
+        reject("sealed root")

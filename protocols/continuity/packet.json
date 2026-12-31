@@ -1,0 +1,37 @@
+{
+  "protocol": "ALink/22-candidate",
+  "profile": "bilateral-rail/1",
+  "status": "experimental",
+  "transport": "isolated stdin/stdout line of ASCII JSON, max 4096 bytes",
+  "canonical": "UTF-8 of a JSON array of strings without whitespace or escapes, signature excluded",
+  "fields": [
+    "AL22",
+    "operation",
+    "deployment",
+    "route",
+    "owner",
+    "supplier",
+    "lot",
+    "a",
+    "b",
+    "price",
+    "raster"
+  ],
+  "operation": [
+    "quote",
+    "reserve",
+    "deliver",
+    "accept"
+  ],
+  "route": [
+    "direct",
+    "central",
+    "replicated"
+  ],
+  "identifiers": "deployment lowercase hex32, owner east|west, supplier mill|forge|entrant",
+  "numeric": "unsigned decimal minimal, lot 0 through 5, a and b each 10 through 82, a+b <= 92, 240000 <= total <= 900000",
+  "raster": "empty before delivery, then a pairs of 01 followed by b pairs of 02",
+  "signature": "Ed25519 over canonical bytes, public keys pinned per role and deployment, lowercase hex, supplier signs quote and deliver, buyer signs reserve and accept",
+  "mandate": "One owner/lot assignment per deployment. Six slots. Nonrenewing 1000000 per owner and 3000000 parent. Reject conflicting retry, wrong peer, unexpected role, noncanonical wire, downgrade, invalid proof or oversized request. Close connections on error.",
+  "native": "ALink/22-candidate chain 4, lot::backed, lot::bid and lot::collect. Different wire and proof profile from bilateral. No signature reuse."
+}
