@@ -5,7 +5,21 @@ umask 077
 cd "$(dirname "$0")"
 core=$(pwd -P)
 study="$core/protocols/sovereign"
-if [[ ${1:-} == v200-* ]]; then
+if [[ ${1:-} == v210-* ]]; then
+  : "${V:?Set V to a new private study root}"
+  : "${R:?Set R explicitly inside V/runs}"
+  python3 -I -B protocols/stranger/guard.py "$V" "$R" "$1"
+  export L="$V/policies"
+  case "$1" in
+    v210-help|v210-checksums|v210-audit|v210-compare|v210-doctor|v210-rebuild|v210-economics|v210-model)
+      export BIN="${BIN:-${CARGO_TARGET_DIR:-$core/target}/debug}" ALINK_PY="${ALINK_PY:-$(command -v python3)}"
+      export ROOT="${ROOT:-$(dirname "$core")}"
+      cmd=$1
+      shift
+      source protocols/industry/commands.sh
+      exit ;;
+  esac
+elif [[ ${1:-} == v200-* ]]; then
   : "${V:?Set V to a separate absolute private study root}"
   : "${R:?Set R explicitly inside V/runs}"
   python3 -I -B protocols/stranger/guard.py "$V" "$R" "$1"
@@ -111,6 +125,7 @@ if [[ -f "$R/checksums.sha256" ]];then
   esac
 fi
 case "$cmd" in
+  v210-*) source protocols/industry/commands.sh ;;
   v200-*) source protocols/constitution/commands.sh ;;
   v190-*) source protocols/stranger/commands.sh ;;
   v180-*) source protocols/market/commands.sh ;;

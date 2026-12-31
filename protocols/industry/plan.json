@@ -1,0 +1,28 @@
+{
+  "profile": "ALink Industry experimental 0.21.0",
+  "domain": "private chain 4, independent seats under shared administration",
+  "design": "Three voluntary trials under independently drawn demand, one separately induced recovery and one soak. Pilots excluded. Never replace observations.",
+  "shifts": 6,
+  "customers": 2,
+  "trials": {
+    "industry": 3,
+    "soak": 1,
+    "recovery": 1
+  },
+  "resources": {
+    "perRoot": 1000000,
+    "perShiftSeconds": 200,
+    "perDeploymentSeconds": 2400,
+    "privateGiBMinimum": 10,
+    "validators": 7,
+    "threadsPerActor": 1,
+    "maxFirmAccounts": 22,
+    "gasUnitsPerWorkshopCall": 10000
+  },
+  "policies": "A blinded integer seed generates geometry, value and local cost. Seller-local entropy determines cost and standing tariffs subject to exact on-chain acceptance. Select minimum observed cost plus 80000 times prior misses divided by attempts plus one. No award on a budget miss. Processing is sequential within a firm. New worker mandates share the controlling root. Commercial keys start from scratch.",
+  "shock": "Only in recovery. Force high customer outside costs for this drill. Remove the first booked finisher after a paid cut and restart its customer from ledger state. Three validator exits, no-progress check, return fifth then rest before trading. Keep all non-triggered trials.",
+  "primary": "Verified customer-accepted useful length on time per supplied 100-unit bar. Also compare realized modeled customer utility less outside costs and service costs, gas, failed trades and keeper charges. No substitution of spending for economic value.",
+  "economicGate": "Require strictly higher paired net surplus than every eligible competitor by at least 5 percent of its absolute aggregate in every held-out deployment, with no lower usable output, safety or completion rate. Missing cost or reliability observations withhold the claim. Report range across deployments, no population inference.",
+  "limits": "The posted tariff profile has no recurring rights, capacity options, hidden valuation access or repair grants. No public launch. One administrator cannot establish organizational independence. No P&L claims from a hypothetical alternative.",
+  "split": "Self-contained training and deterministic model cases. No commercial evaluation seed before freeze. Use all indexed commercial trials, literal zero demand and incomplete jobs count. Keep the recovery drill and soak separate."
+}
