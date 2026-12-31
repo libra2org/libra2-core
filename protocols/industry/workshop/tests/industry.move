@@ -1,0 +1,292 @@
+// SPDX-License-Identifier: Apache-2.0
+#[test_only]
+module institution::industry_tests {
+    use std::bcs::to_bytes as addr;
+    use libra2_framework::chain_id;
+    use libra2_framework::coin;
+    use libra2_framework::libra2_coin::{Self, Libra2Coin};
+    use libra2_framework::libra2_account;
+    use libra2_framework::timestamp;
+    use institution::lot;
+
+    fun pin(): vector<u8> { addr(&@institution) }
+
+    fun start(fw: &signer, issuer: &signer, reg: &signer, steward: &signer,
+              buyer: &signer, seller: &signer, finisher: &signer) {
+        chain_id::initialize_for_test(fw, 4);
+        timestamp::set_time_has_started_for_testing(fw);
+        let (burn, mint) = libra2_coin::initialize_for_test(fw);
+        libra2_account::create_account(@institution);
+        libra2_account::create_account(@0x31);
+        libra2_account::create_account(@0x32);
+        libra2_account::create_account(@0x41);
+        libra2_account::create_account(@0x42);
+        libra2_account::create_account(@0x43);
+        libra2_account::create_account(@0x51);
+        coin::deposit(@institution, coin::mint(4240000, &mint));
+        coin::deposit(@0x41, coin::mint(12000000, &mint));
+        coin::destroy_burn_cap(burn);
+        coin::destroy_mint_cap(mint);
+        lot::form(issuer, pin(), addr(&@0x31), addr(&@0x32));
+        lot::permit(reg, pin(), addr(&@0x41));
+        lot::permit(steward, pin(), addr(&@0x41));
+        lot::permit(reg, pin(), addr(&@0x42));
+        lot::permit(steward, pin(), addr(&@0x42));
+        lot::permit(reg, pin(), addr(&@0x43));
+        lot::permit(steward, pin(), addr(&@0x43));
+        lot::join(buyer, pin(), addr(&@0x51), 12000000, 1, 0, 0);
+        lot::join(seller, pin(), addr(&@0x52), 0, 2, 360000, 300000);
+        lot::join(finisher, pin(), addr(&@0x53), 0, 3, 200000, 0);
+        offer(buyer, @0x41, @0x61, @0x42);
+        offer(seller, @0x42, @0x62, @0x43);
+    }
+
+    fun offer(s: &signer, root: address, worker: address, provider: address) {
+        lot::grant(s, pin(), addr(&root), addr(&worker), addr(&provider), 1000000, 600)
+    }
+
+    fun cut(s: &signer, id: address, lot_no: u64) {
+        lot::order(s, pin(), addr(&id), addr(&@0x42), 360000, 52, 40, addr(&@0), lot_no)
+    }
+
+    fun blanks(buyer: &signer, seller: &signer, worker: &signer) {
+        cut(worker, @0x71, 0);
+        lot::deliver(seller, pin(), addr(&@0x71), 54, 44);
+        lot::consume(buyer, pin(), addr(&@0x71))
+    }
+
+    fun commission(s: &signer, id: address) {
+        lot::order(s, pin(), addr(&id), addr(&@0x43), 200000, 52, 40, addr(&@0x71), 0)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    fun second_invoice(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        blanks(&customer, &prime, &first);
+        commission(&second, @0x72);
+        lot::deliver(&shop, pin(), addr(&@0x72), 52, 40);
+        lot::consume(&prime, pin(), addr(&@0x72));
+        lot::order(&first, pin(), addr(&@0x73), addr(&@0x42), 300000, 52, 40, addr(&@0x72), 0);
+        lot::deliver(&prime, pin(), addr(&@0x73), 52, 92);
+        lot::consume(&customer, pin(), addr(&@0x73));
+        lot::withdraw(&customer, pin(), addr(&@0x41), 11340000);
+        lot::withdraw(&prime, pin(), addr(&@0x42), 380000);
+        lot::withdraw(&shop, pin(), addr(&@0x43), 160000);
+        assert!(coin::balance<Libra2Coin>(@0x42) == 380000, 101);
+        assert!(coin::balance<Libra2Coin>(@0x31) == 90000, 102);
+        assert!(coin::balance<Libra2Coin>(@0x32) == 30000, 103)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=4, location=institution::lot)]
+    fun lot_reuse(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        blanks(&customer, &prime, &first);
+        cut(&first, @0x72, 0)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=4, location=institution::lot)]
+    fun competing_custody(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        blanks(&customer, &prime, &first);
+        // Give the prime enough proceeds for two simultaneous commissions.
+        cut(&first, @0x74, 1);
+        lot::deliver(&prime, pin(), addr(&@0x74), 54, 44);
+        lot::consume(&customer, pin(), addr(&@0x74));
+        commission(&second, @0x72);
+        commission(&second, @0x73)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    fun replacement_after_timeout(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        blanks(&customer, &prime, &first);
+        commission(&second, @0x72);
+        timestamp::fast_forward_seconds(41);
+        lot::refund(&reg, pin(), addr(&@0x72));
+        commission(&second, @0x73);
+        lot::deliver(&shop, pin(), addr(&@0x73), 52, 40);
+        timestamp::fast_forward_seconds(18);
+        lot::resolve(&reg, pin(), addr(&@0x73));
+        lot::withdraw(&shop, pin(), addr(&@0x43), 160000)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=4, location=institution::lot)]
+    fun scrap_never_restored(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        cut(&first, @0x71, 0);
+        lot::deliver(&prime, pin(), addr(&@0x71), 43, 44);
+        lot::hold(&customer, pin(), addr(&@0x71));
+        lot::resolve(&reg, pin(), addr(&@0x71));
+        cut(&first, @0x72, 0)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=4, location=institution::lot)]
+    fun inconsistent_witness(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        cut(&first,@0x71,0);
+        lot::deliver(&prime,pin(),addr(&@0x71),54,43);
+        lot::consume(&customer,pin(),addr(&@0x71))
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=2, location=institution::lot)]
+    fun price_substitution(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        lot::order(&first,pin(),addr(&@0x71),addr(&@0x42),300000,52,40,addr(&@0),0)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=4, location=institution::lot)]
+    fun mismatched_geometry(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        blanks(&customer, &prime, &first);
+        lot::order(&second,pin(),addr(&@0x72),addr(&@0x43),200000,51,41,addr(&@0x71),0)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=6, location=institution::lot)]
+    fun unearned_input(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        commission(&second,@0x72)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61)]
+    #[expected_failure(abort_code=1, location=institution::lot)]
+    fun worker_must_consent(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        cut(&first,@0x71,0)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43)]
+    fun offer_cannot_bind_unwilling_key(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        lot::permit(&reg, pin(), addr(&@0x61));
+        lot::permit(&reg, pin(), addr(&@0x51))
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61)]
+    #[expected_failure(abort_code=5, location=institution::lot)]
+    fun expired_offer(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        timestamp::fast_forward_seconds(601);
+        offer(&first,@0x41,@0x61,@0x42)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=1, location=institution::lot)]
+    fun wrong_successor(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        lot::rotate(&prime,pin(),addr(&@0x41))
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62, next=@0x51)]
+    #[expected_failure(abort_code=1, location=institution::lot)]
+    fun only_ratified_successor_can_spend(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer, next: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        lot::rotate(&next,pin(),addr(&@0x41));
+        lot::rotate(&next,pin(),addr(&@0x41));
+        lot::rotate(&steward,pin(),addr(&@0x41));
+        cut(&first,@0x71,0)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=1, location=institution::lot)]
+    fun retirement(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        lot::leave(&customer,pin(),addr(&@0x41));
+        cut(&first,@0x71,0)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=3, location=institution::lot)]
+    fun gross_after_refunds(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        cut(&first,@0x71,0);
+        cut(&first,@0x72,1);
+        timestamp::fast_forward_seconds(41);
+        lot::refund(&reg,pin(),addr(&@0x71));
+        lot::refund(&reg,pin(),addr(&@0x72));
+        cut(&first,@0x73,2)
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=5, location=institution::lot)]
+    fun same_deadline_refund(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        cut(&first,@0x71,0);
+        timestamp::fast_forward_seconds(40);
+        lot::refund(&reg,pin(),addr(&@0x71))
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=5, location=institution::lot)]
+    fun double_keeper(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        cut(&first,@0x71,0);
+        timestamp::fast_forward_seconds(41);
+        lot::refund(&reg,pin(),addr(&@0x71));
+        lot::refund(&steward,pin(),addr(&@0x71))
+    }
+
+    #[test(fw=@0x1, issuer=@institution, reg=@0x31, steward=@0x32, customer=@0x41, prime=@0x42, shop=@0x43, first=@0x61, second=@0x62)]
+    #[expected_failure(abort_code=1, location=institution::lot)]
+    fun foreign_pin(fw: signer, issuer: signer, reg: signer, steward: signer,
+        customer: signer, prime: signer, shop: signer, first: signer, second: signer) {
+        start(&fw,&issuer,&reg,&steward,&customer,&prime,&shop);
+        offer(&first, @0x41, @0x61, @0x42);
+        offer(&second, @0x42, @0x62, @0x43);
+        lot::leave(&customer,addr(&@0x999),addr(&@0x41))
+    }
+}

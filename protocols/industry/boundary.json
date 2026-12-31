@@ -1,0 +1,91 @@
+{
+  "consent": false,
+  "waypointVerified": false,
+  "stopTested": false,
+  "actors": {
+    "buyer": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "prime": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "shop": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "backup": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "registry": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "steward": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "keeper": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "seat0": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "seat1": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "seat2": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "seat3": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "seat4": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "seat5": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    },
+    "seat6": {
+      "administrator": "lab",
+      "host": "local",
+      "custody": "lab",
+      "failureDomain": "shared"
+    }
+  }
+}

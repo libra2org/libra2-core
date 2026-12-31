@@ -31,6 +31,14 @@ if (
 ):
     reject(r)
 inspect = cmd in {
+    "v210-help",
+    "v210-audit",
+    "v210-checksums",
+    "v210-doctor",
+    "v210-model",
+    "v210-compare",
+    "v210-rebuild",
+    "v210-economics",
     "v200-help",
     "v200-compare",
     "v200-rebuild",
@@ -57,7 +65,7 @@ for p in (
             reject(str(a))
         if re.fullmatch(r"\.genesis-v0\.([0-9]+)\.0", a.name) and int(
             a.name.split(".")[2]
-        ) < (20 if cmd.startswith("v200-") else 19):
+        ) < (21 if cmd.startswith("v210-") else 20 if cmd.startswith("v200-") else 19):
             reject(str(a))
 if dest.exists():
     for item in dest.rglob("*"):
