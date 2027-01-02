@@ -31,6 +31,14 @@ if (
 ):
     reject(r)
 inspect = cmd in {
+    "v240-audit",
+    "v240-checksums",
+    "v240-doctor",
+    "v240-rebuild",
+    "v240-report",
+    "v230-audit",
+    "v230-checksums",
+    "v230-doctor",
     "v220-audit",
     "v220-transfer",
     "v220-checksums",
@@ -76,7 +84,9 @@ for p in (
         if re.fullmatch(r"\.genesis-v0\.([0-9]+)\.0", a.name) and int(
             a.name.split(".")[2]
         ) < (
-            22
+            23
+            if cmd.startswith("v230-")
+            else 22
             if cmd.startswith("v220-")
             else (
                 21 if cmd.startswith("v210-") else 20 if cmd.startswith("v200-") else 19
@@ -101,7 +111,7 @@ if not inspect:
         reject("sealed child")
 
 
-if cmd.startswith("v220-"):
+if cmd.startswith(("v220-", "v230-")):
     if (
         not re.fullmatch(r"[a-zA-Z0-9._-]{1,80}", dest.name)
         or dest.parent != root / "runs"

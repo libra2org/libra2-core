@@ -294,7 +294,7 @@ fn certified(c: &Config, e: &Evidence, txid: &str, profile: &str) -> Result<Valu
         "tx_hash":txid,"sequence":user.sequence_number(),"success":info.status()==&ExecutionStatus::Success,
         "execution":format!("{:?}",info.status()),"payer":hex::encode(user.sender().into_bytes()),
         "gas":gas,"max_units":user.max_gas_amount(),"gas_used":fee.gas_used(),"storage_fee":fee.storage_fee_used(),"storage_refund":fee.storage_fee_refund(),
-        "ledger_version":e.ledger.ledger_info().version(),"ledger_root":e.ledger.ledger_info().transaction_accumulator_hash().to_hex_literal(),
+        "ledger_version":e.ledger.ledger_info().version(),"ledger_time":e.ledger.ledger_info().timestamp_usecs()/1_000_000,"ledger_root":e.ledger.ledger_info().transaction_accumulator_hash().to_hex_literal(),
         "write_hash":info.state_change_hash().to_hex_literal(),"native_pin":hex::encode(c.pin()?),"waypoint":c.anchor.waypoint}),
     )
 }

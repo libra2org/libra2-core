@@ -54,6 +54,9 @@ class Industry(Trial):
     nominee = NOMINEES
     participant = "worker.py"
 
+    def package_profile(self, package):
+        """Leave the historical package unchanged unless a new trial specializes it."""
+
     def prepare(self):
         self.setup()
         self.new("seed", fund=False)
@@ -75,6 +78,7 @@ class Industry(Trial):
             .replace("../../../libra2-move", "../libra2-move")
         )
         (package / "Move.toml").write_text(manifest)
+        self.package_profile(package)
         sp.run(
             sandbox(
                 L / "offline.sb",

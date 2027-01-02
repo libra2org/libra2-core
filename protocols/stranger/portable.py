@@ -1,6 +1,6 @@
-"""Standalone successful chain-4 EntryFunction proof checker. No Libra2 code or network.
+"""Standalone chain-4 EntryFunction proof checker. No Libra2 code or network.
 Uses the cryptography library for Ed25519 and blst for BLS committee signatures.
-Deliberately rejects unsupported payloads, failed outcomes, changing committees and missing proof links.
+The default requires success. Only explicit lot abort checks admit a failed outcome.
 """
 
 import ctypes
@@ -140,7 +140,7 @@ def type_tag(r, depth=0):
         ok(tag <= 10)
 
 
-def changes(r, pub):
+def changes(r, pub, *, aborted=False):
     start = r.pos
     r.literal(b"\0")
     market = None
@@ -158,12 +158,12 @@ def changes(r, pub):
             and addr == pub
             and path == b"\x01" + pub + b"\x03lot\x06Market\0"
         ):
-            ok(market is None and data)
+            ok(not aborted and market is None and data)
             market = data
     return hashed("WriteSet", r.block(start)), market
 
 
-def verify(raw, anchor, txid, pin, publisher, library):
+def verify(raw, anchor, txid, pin, publisher, library, *, abort_code=None):
     r = Reader(raw)
     version = r.u()
     transaction = r.pos
@@ -189,7 +189,12 @@ def verify(raw, anchor, txid, pin, publisher, library):
     begin = r.pos
     r.literal(b"\0")
     gas = r.u()
-    r.literal(b"\0")
+    if abort_code is None:
+        r.literal(b"\0")
+    else:
+        # ExecutionStatus::MoveAbort, Module, exact publisher::lot, no optional metadata.
+        ok(type(abort_code) is int and 1 <= abort_code <= 7)
+        r.literal(b"\x02\x00" + module + b"\x03lot" + le(abort_code) + b"\0")
     ok(gas <= units and r.h() == h)
     events_root, writes = r.h(), r.h()
     for _ in range(2):
@@ -222,8 +227,9 @@ def verify(raw, anchor, txid, pin, publisher, library):
         ]
     ok(hashes[0] == events_root, "event accumulator")
     r.h()  # REST's claimed root is not a trust anchor.
-    computed, market = changes(r, module)
-    ok(computed == writes and market, "write set")
+    computed, market = changes(r, module, aborted=abort_code is not None)
+    ok(computed == writes, "write set")
+    ok(bool(market) == (abort_code is None), "market presence")
     root = hashed("TransactionInfo", info)
     count = r.tag()
     ok(count <= 63 and version < 1 << count)
@@ -263,7 +269,8 @@ def verify(raw, anchor, txid, pin, publisher, library):
         gasUnits=gas,
         unitPrice=price,
         netFee=fees[0],
-        market=market.hex(),
+        market=market.hex() if market is not None else None,
+        **({"abortCode": abort_code} if abort_code is not None else {}),
     )
 
 
