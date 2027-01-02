@@ -223,10 +223,7 @@ pub(super) fn span(
 ) -> Result<Value> {
     ensure!(from < to && to - from <= 4096, "interval budget");
     let owner = AccountAddress::from_hex(publisher)?;
-    let key = StateKey::resource(
-        &owner,
-        &format!("0x{}::lot::Market", publisher).parse()?,
-    )?;
+    let key = StateKey::resource(&owner, &format!("0x{}::lot::Market", publisher).parse()?)?;
     let s: Span = if live {
         let node = Node::new(c)?;
         let mut links = vec![];
@@ -239,11 +236,7 @@ pub(super) fn span(
                 bail!("unresolved version")
             };
             let (proof, ledger) = live::certificate(c.backup, version)?;
-            links.push(Link {
-                tx,
-                proof,
-                ledger,
-            });
+            links.push(Link { tx, proof, ledger });
         }
         let transitions = transitions(c.backup, &links.last().context("empty")?.ledger)?;
         Span {
@@ -289,7 +282,10 @@ pub(super) fn span(
             "interval link mismatch"
         );
         if link.tx.changes.get_write_op(&key).is_some() {
-            writers.push(json!([version, link.tx.transaction.hash().to_hex_literal()]));
+            writers.push(json!([
+                version,
+                link.tx.transaction.hash().to_hex_literal()
+            ]));
         }
     }
     if live {
@@ -302,9 +298,11 @@ pub(super) fn span(
         dest.sync_all()?;
     }
     let li = head.ledger_info();
-    Ok(json!({"from":from,"to":to,"links":s.links.len(),"writers":writers,"complete":writers.is_empty(),
+    Ok(
+        json!({"from":from,"to":to,"links":s.links.len(),"writers":writers,"complete":writers.is_empty(),
         "ledger_version":li.version(),"ledger_time":li.timestamp_usecs()/1_000_000,"epoch":li.epoch(),
-        "native_pin":hex::encode(c.pin()?),"waypoint":c.anchor.waypoint}))
+        "native_pin":hex::encode(c.pin()?),"waypoint":c.anchor.waypoint}),
+    )
 }
 
 fn certified(c: &Config, e: &Evidence, txid: &str, profile: &str) -> Result<Value> {
