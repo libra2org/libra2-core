@@ -795,6 +795,22 @@ fn run() -> Result<Value> {
             mode.split_once('-').context("proof profile")?.0,
         );
     }
+    if matches!(mode, "stranger-span" | "span-replay") {
+        ensure!(
+            !d.join("keys").exists()
+                && arg(3)? == hex::encode(c.pin()?)
+                && arg(4)? == c.anchor.waypoint,
+            "expected public deployment pins"
+        );
+        return proof::span(
+            &c,
+            arg(5)?,
+            arg(6)?.parse()?,
+            arg(7)?.parse()?,
+            Path::new(arg(8)?),
+            mode == "stranger-span",
+        );
+    }
     if mode == "audit" || mode == "observations" {
         ensure!(
             arg(3)? == hex::encode(c.pin()?) && arg(4)? == c.anchor.waypoint,

@@ -1,0 +1,23 @@
+Genesis XXV, the right to return. Private chain-4 laboratory. Network decision: HOLD.
+Needs V, R, L, BIN, ROOT, ALINK_PY, NODE. R is a fresh direct child of V/runs.
+
+Offline, no validator and no key. Exit 1 with REFUSED and the reason.
+  v250-doctor       versions, binary and charter identities, free space
+  v250-baseline     all 3,044 digests of v0.24.0          needs the v0.24.0 manifest in ROOT
+  v250-build        parse all programs, compile the charter and the naive control
+  v250-model        exhaustive histories                  fails if v0.25.0 allows one unsafe purchase
+  v250-conformance  both calculators over the same grid   fails on one differing byte
+  v250-economy      replay the market plan                needs plan.json and seeds.json in V/release
+  v250-crosswalk    carry the 129 prior rows unchanged
+  v250-audit        books of the completed run in R       needs R/trial, refuses a second audit result that differs
+  v250-packet, v250-export     implementer kit, reference kit, written to R
+  v250-seal, v250-checksums    seal R, check R
+  v250-report       offline viewer, written to R/observatory.html
+
+Native, seven local validators, one fresh R each. Exit 1 keeps the failed run.
+  v250-return <python|node>    buy, lose the client, leave, work outside, come back, late order aborts
+  v250-trial <name>            oneway, naive, dormant, hostile, cuts, race (4 to 8 min), secondhour (70 min)
+  v250-freeze                  new market plan in V/private/plan, refuses to replace one
+  v250-market <0|1|2>          execute one frozen block, refuses if any program changed after the freeze
+
+  v250-independent             exit 3: needs an outside author

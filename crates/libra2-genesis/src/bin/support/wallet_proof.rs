@@ -197,6 +197,114 @@ pub(super) fn lot(c: &Config, id: &str, file: &Path, live: bool, profile: &str) 
     Ok(out)
 }
 
+#[derive(Serialize, Deserialize)]
+struct Link {
+    tx: TransactionOnChainData,
+    proof: TransactionInfoWithProof,
+    ledger: Ledger,
+}
+#[derive(Serialize, Deserialize)]
+struct Span {
+    from: u64,
+    links: Vec<Link>,
+    transitions: Vec<Ledger>,
+}
+
+/// Authenticated interval: every version in (from, to] is opened against a certified
+/// ledger and its complete write set is searched for the Market. An endpoint that omits
+/// a charter transaction from its listing cannot hide the write.
+pub(super) fn span(
+    c: &Config,
+    publisher: &str,
+    from: u64,
+    to: u64,
+    file: &Path,
+    live: bool,
+) -> Result<Value> {
+    ensure!(from < to && to - from <= 4096, "interval budget");
+    let owner = AccountAddress::from_hex(publisher)?;
+    let key = StateKey::resource(&owner, &format!("0x{}::lot::Market", publisher).parse()?)?;
+    let s: Span = if live {
+        let node = Node::new(c)?;
+        let mut links = vec![];
+        for version in from + 1..=to {
+            let data = node
+                .rt
+                .block_on(node.client.get_transaction_by_version_bcs(version))?;
+            ensure!(data.state().chain_id == 4, "chain");
+            let TransactionData::OnChain(tx) = data.into_inner() else {
+                bail!("unresolved version")
+            };
+            let (proof, ledger) = live::certificate(c.backup, version)?;
+            links.push(Link { tx, proof, ledger });
+        }
+        let transitions = transitions(c.backup, &links.last().context("empty")?.ledger)?;
+        Span {
+            from,
+            links,
+            transitions,
+        }
+    } else {
+        ensure!(
+            file.is_file() && file.metadata()?.len() < 67_108_864,
+            "interval size"
+        );
+        bcs::from_bytes(&fs::read(file)?)?
+    };
+    ensure!(
+        s.from == from && s.links.len() as u64 == to - from,
+        "interval is not contiguous"
+    );
+    let head = &s.links.last().context("empty")?.ledger;
+    committee(c, &s.transitions, head)?;
+    let mut writers = vec![];
+    for (i, link) in s.links.iter().enumerate() {
+        let version = from + 1 + i as u64;
+        let li = link.ledger.ledger_info();
+        // The transition chain above is already verified; each link needs one signature check.
+        let epoch = li.epoch();
+        ensure!(
+            (1..=s.transitions.len() as u64).contains(&epoch),
+            "link epoch"
+        );
+        s.transitions[epoch as usize - 1]
+            .ledger_info()
+            .next_epoch_state()
+            .context("roster")?
+            .verify(&link.ledger)?;
+        link.proof.verify(li, version)?;
+        let info = link.proof.transaction_info();
+        ensure!(
+            link.tx.version == version
+                && info == &link.tx.info
+                && info.transaction_hash() == link.tx.transaction.hash()
+                && info.state_change_hash() == link.tx.changes.hash(),
+            "interval link mismatch"
+        );
+        if link.tx.changes.get_write_op(&key).is_some() {
+            writers.push(json!([
+                version,
+                link.tx.transaction.hash().to_hex_literal()
+            ]));
+        }
+    }
+    if live {
+        use std::io::Write;
+        let mut dest = fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(file)?;
+        dest.write_all(&bcs::to_bytes(&s)?)?;
+        dest.sync_all()?;
+    }
+    let li = head.ledger_info();
+    Ok(
+        json!({"from":from,"to":to,"links":s.links.len(),"writers":writers,"complete":writers.is_empty(),
+        "ledger_version":li.version(),"ledger_time":li.timestamp_usecs()/1_000_000,"epoch":li.epoch(),
+        "native_pin":hex::encode(c.pin()?),"waypoint":c.anchor.waypoint}),
+    )
+}
+
 fn certified(c: &Config, e: &Evidence, txid: &str, profile: &str) -> Result<Value> {
     tx_id(txid)?;
     committee(c, &e.transitions, &e.ledger)?;
@@ -231,6 +339,8 @@ fn certified(c: &Config, e: &Evidence, txid: &str, profile: &str) -> Result<Valu
                 "backed" if call.args().len() == 8 => 10_000,
                 "bid" if call.args().len() == 3 => 10_000,
                 "collect" if call.args().len() == 1 => 10_000,
+                // XXV: a retired principal resumes under its original consumption.
+                "rejoin" if call.args().len() == 5 => 10_000,
                 _ => bail!("unknown workshop entry"),
             }
         },
