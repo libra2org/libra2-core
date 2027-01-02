@@ -46,7 +46,7 @@ function draw(){const x=R[r],st=STAGE(x);$("steps").innerHTML=st.map((q,i)=>`<bu
 addEventListener("keydown",e=>{if(/SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight"&&s<5){s++;draw()}if(e.key==="ArrowLeft"&&s>0){s--;draw()}});
 $("run").innerHTML=R.map((x,i)=>`<option value="${i}">${esc(x.client.language)} client, ${esc(x.charter)} charter</option>`).join("");$("run").onchange=e=>{r=+e.target.value;draw()};
 const f=R[0];$("title").textContent=`It left at ${n(f.before.gross)}. It came back at ${n(f.before.gross)}.`;$("lead").textContent="A customer used part of its lifetime limit, lost its program, left, and worked elsewhere. This is what happened when it returned. Use the arrow keys.";
-$("late").innerHTML=R.map(x=>`<div class="stage"><small>${esc(x.charter)} charter, ${esc(x.client.language)} client</small><p><b class="${x.withheld.outcome==="OK"?"bad":"ok"}">${x.withheld.outcome==="OK"?"It executed":"It aborted ("+esc(x.withheld.outcome)+")"}</b></p><small>version ${n(x.withheld.version)}, gas ${n(x.withheld.gas)}</small></div>`).join("");
+$("late").innerHTML=D.late.map(x=>`<div class="stage"><small>${esc(x.charter)} charter, returned by ${esc(x.by)}</small><p><b class="${x.withheld.outcome==="OK"?"bad":"ok"}">${x.withheld.outcome==="OK"?"It executed":"It aborted ("+esc(x.withheld.outcome)+")"}</b></p><small>version ${n(x.withheld.version)}, gas ${n(x.withheld.gas)}</small></div>`).join("");
 const E=D.economy;if(E){const back=E.blocks.filter(b=>b.adaptive.returns).length,ord=E.blocks.reduce((a,b)=>a+b.adaptive.orders,0);$("marketlead").textContent=`Three blocks were frozen before their seeds were opened: twelve opportunities each, costs drawn from one distribution for everybody. A customer came back in ${back} of 3 blocks and Libra2 won ${ord} of 36 opportunities.`;
 $("market").innerHTML=E.blocks.map((b,i)=>{const v=[["Always outside",b.loyal.net],["Price only",b.optimizer.net],["Learns from its past",b.adaptive.net,"a"],["Libra2 only",b.native]],m=Math.max(1,...v.map(z=>Math.abs(z[1])));return`<h3>Block ${i+1}</h3>`+v.map(z=>`<div class="bar"><span>${z[0]}</span><i class="${z[2]||""}" style="width:${Math.max(1,Math.abs(z[1])/m*100)}%;${z[1]<0?"background:var(--no)":""}"></i><span>${n(z[1])}</span></div>`).join("")}).join("")}
 const T=D.trials;$("trial").innerHTML=T.map((x,i)=>`<option value="${i}">${esc(x.run)}</option>`).join("");function tries(){const x=T[+$("trial").value],k=$("show").value;$("tries").innerHTML=x.tries.filter(t=>!k||t.got!=="OK").map(t=>`<tr><td>${esc(t.by)}</td><td>${esc(t.op)}${t.root&&t.root!==t.by?" for "+esc(t.root):""}</td><td class="${t.got==="OK"?"ok":"bad"}">${esc(t.got)}</td><td class="n">${n(t.gas)}</td><td>${esc(t.why)}</td></tr>`).join("")}$("trial").onchange=$("show").onchange=tries;tries();
@@ -56,10 +56,11 @@ $("claims").innerHTML=(D.claims||[]).map(c=>`<tr><td>${c.id}</td><td>${c.status}
 def main(out):
     runs = sorted(d.name for d in (V / "runs").iterdir() if (d / "trial").exists() and not d.name.startswith("devmarket")); got = [f for f in map(facts, runs) if f]; ret = []
     for f in got:
-        if f["kind"] in ("returning", "naive"):
+        if f["kind"] == "returning":
             o, = (V / "runs" / f["run"]).glob("z-x-*"); ret.append({k: f.get(k) for k in ("run", "charter", "before", "gone", "outside", "client", "withheld")}); ret[-1]["decision"] = read(next(o.glob("replacement*/decision.json")))
+    late = [dict(charter=f["charter"], by="client, " + f["client"]["language"] if f["kind"] == "returning" else "step by step", withheld=f["withheld"]) for f in got if f["kind"] in ("returning", "naive")]
     ret.sort(key=lambda x: (x["charter"] != "return", x["client"]["language"] != "python")); acc = read(O / "acceptance.json")
-    data = dict(returns=ret, trials=[dict(run=f["run"], tries=f["tries"]) for f in got], economy=read(O / "economy.json"), claims=[{k: c[k] for k in ("id", "status", "actual", "nextTest")} for c in acc["criteria"]] if acc else None)
+    data = dict(returns=ret, late=late, trials=[dict(run=f["run"], tries=f["tries"]) for f in got], economy=read(O / "economy.json"), claims=[{k: c[k] for k in ("id", "status", "actual", "nextTest")} for c in acc["criteria"]] if acc else None)
     Path(out).write_text(PAGE.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))); print(json.dumps(dict(runs=len(got), returns=len(ret))))
 
 

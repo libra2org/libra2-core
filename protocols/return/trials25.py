@@ -40,9 +40,8 @@ class Returning(Doors):
         r = self.client("replacement", "acme", self.language, need); check(r["result"]["outcome"] == "used"); a, b = r["result"]["before"], r["result"]["after"]
         check(a["gross"] == before["gross"] == gone["gross"] and b["gross"] == a["gross"] + 200_000 and b["generation"] == a["generation"] == 1 and b["successor"] == a["successor"], "identity carried")
         check(b["slotsLeft"] == a["slotsLeft"] - 1 and b["lotsHeld"] == sorted(a["lotsHeld"] + [2]) and b["open"] == 0, "consumption carried"); self.stop("acme")
-        x = self.release(late, "OK" if self.charter == "naive" else "AUTH", "no-resurrection removed: the old grant lives again" if self.charter == "naive" else "the return revoked every older grant")
+        x = self.release(late, "AUTH", "the return revoked every older grant")
         self.facts = dict(language=self.language, before=before, gone=gone, client=r, outside=out, withheld=x, after=self.who("acme"))
-        if self.charter == "naive": return
         # M08. The same question through a gateway that hides the newest charter transaction.
         self.stop("registry", "steward"); self.delegate("bolt", 0, "forge"); j, o = self.book("bolt", 0, "forge", 0); hidden = self.use("bolt", j)
         need2 = dict(lot=1, a=30, b=40, value=620_000, outside=dict(price=440_000, seen=[2, 6])); self.act("bolt", ("leave", self.a["bolt"]))
@@ -71,7 +70,20 @@ class Returning(Doors):
         return dict(version=x["version"], believesRetired=next(p for p in x["market"]["people"] if p["id"] == self.a["bolt"])["retired"])
 
 
-class Naive(Returning): charter = "naive"
+class Naive(Returning):
+    """The matched control: the same start, the same held bytes, and a charter without the no-resurrection block.
+
+    A client would reuse the old grant that this charter leaves alive, and so spend the sequence number of the held order.
+    The return is therefore made step by step with a new worker, which leaves the held order untouched."""
+    charter = "naive"
+
+    def trial(self):
+        self.supplying("forge", "mill"); self.delegate("acme", 0, "mill"); self.buy("acme", 0, "mill", 0)
+        late = self.many({"acme": [("order", *self.terms("acme", 0, "mill", 1, 200_000), dict(key="acme-0"))]}, "hold")["acme"][0]; save(self.out / "withheld.json", late)
+        before = self.who("acme"); self.act("acme", ("leave", self.a["acme"]), ("withdraw", self.a["acme"], before["credit"])); gone = self.who("acme")
+        self.reopen("acme", 400_000, 0, 0); self.delegate("acme", 1, "mill"); self.buy("acme", 1, "mill", 2); back = self.who("acme"); check(back["gross"] == before["gross"] + 200_000)
+        x = self.release(late, "OK", "no-resurrection removed: the old grant lives again"); after = self.who("acme"); check(after["gross"] == back["gross"] + 200_000, "the forgotten order took the money")
+        self.facts = dict(language="stepwise", before=before, gone=gone, returned=back, withheld=x, after=after)
 
 
 class Dormant(Doors):
