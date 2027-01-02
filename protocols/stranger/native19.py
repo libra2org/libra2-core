@@ -51,7 +51,8 @@ def get(url, path=""):
         r = c.getresponse()
         if r.status != 200:
             raise OSError(r.status)
-        return json.loads(r.read(1 << 21))
+        # A page that carries the package publication exceeds two MiB.
+        return json.loads(r.read(1 << 23))
     finally:
         c.close()
 

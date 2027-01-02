@@ -226,7 +226,8 @@ class Firm:
                     )
                     break
                 except ValueError as exc:
-                    if attempt == 3 or "error sending request" not in str(exc):
+                    # A lagging seat may not hold a transaction another seat already listed.
+                    if attempt == 3 or not any(w in str(exc) for w in ("error sending request", "TransactionNotFound")):
                         raise
                     time.sleep(1)
             if receipt["args"] != ["20" + self.pin, "20" + j["id"]]:

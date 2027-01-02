@@ -1,0 +1,10 @@
+[package]
+name = "Exit"
+version = "0.24.0"
+upgrade_policy = "immutable"
+
+[addresses]
+institution = "_"
+
+[dependencies]
+Libra2Framework = { local = "../../../libra2-move/framework/libra2-framework" }
